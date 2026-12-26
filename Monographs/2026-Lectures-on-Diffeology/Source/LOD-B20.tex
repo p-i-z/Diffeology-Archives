@@ -14,240 +14,175 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{abstract}
-  We describe the parasymplectic structure on the space of geodesic trajectories of any Riemannian manifold.
+  We describe the space of geodesic trajectories of the $2$-torus as a quotient of the cylinder by $\ZZ^2$,
+  and we exhibit its natural parasymplectic structure.
 \end{abstract}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
-%% MARK: The Space Of Geodesics Of A Riemannian Manifold
+%% MARK: The Space Of Geodesics Of The 2-Torus
 %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-We consider a Hausdorff and second countable manifold $M$ equipped with a Riemannian metric $g$.
-The construction of the space of geodesic trajectories is described in \textsection\ref{On-geodesics}.
-Quotient spaces are equipped with the quotient diffeology.
-Let $UM$ be the unit tangent bundle
+It is well known that,
+if the space of (oriented) \emph{geodesic trajectories} (\emph{a.k.a.} unparametrized geodesics) of a manifold is a manifold,
+then this manifold is naturally symplectic.
+A famous example is the geodesics of the sphere $\Sph^2$,
+for which the space of geodesics is also $\Sph^2$, equipped with the standard surface element.%
+\footnote{For a judicious choice of constant.}
+The mapping from the unit bundle $\UnitBundle{\Sph^2} = \{(x,u)\in \Sph^2 \times \Sph^2 \mid u \cdot x = 0\}$ to $\Geod(\Sph^2)$ is realized by the moment map $\ell : (x,u) \mapsto x \wedge u$.
+
+Now,
+
+\uline{Question} What about the space of geodesics of the torus $\Torus^2$?
+
+It is certainly not a manifold because of the mixture of closed and non-closed geodesics.
+And what about the canonical symplectic structure?
+Does something of it remain?
+And what?
+
+In the following,
+we denote by $\Proj : \RR^2 \to \Torus^2 = \RR^2/\ZZ^2$ the projection.
+
+As usual in symplectic geometry,
+we realize the space $\Geod(\Torus^2)$ as the space of characteristics of the presymplectic form $d\lambda$ on the unit bundle $\U\Torus^2 \simeq \Torus^2 \times \Sph^1$,
+where
 $$
-  UM = \{y = (x,u) \mid x \in M \text{ and } u \in T_xM \text{ with } g(u,u) = 1 \}.
+  \lambda (\delta y) = u \cdot \delta x,
 $$
-The space of (oriented) geodesic trajectories $\Geod(M)$ is defined as the space of characteristics of the presymplectic form $d\lambda$ defined on $UM$,
-where $\lambda$ is the Cartan form
-$$
-  \lambda (\delta y) = g(u, \delta x),
-$$
-for all $\delta y \in T_yUM$.
-Its differential $d\lambda$ is given by
-$$
-  d\lambda(\delta y, \delta'y) = g(\hat \delta u,\delta'x) - g(\hat \delta' u,\delta x),
-$$
-where $\hat \delta u$ is defined by its coordinates in the charts:
-$$
-  \hat \delta u^\mu = \delta u^\mu + \Gamma^\mu_{\nu\rho}u^\nu\delta x^\rho.
-$$
-The $\Gamma^\mu_{\nu\rho}$ are the Christoffel symbols.
-We have seen that $\delta y \in \ker(d\lambda)$ if and only if:
-$$
-  \hat\delta u = 0 \text{ and } \delta x \propto u.
-$$
+with $y = (\Proj(x),u) \in \U\Torus^2$ and $\delta y = (\Der(\Proj)_x(\delta x), \delta u) \in T_y\U\Torus^2$.
 Thus,
-there is only one vector $\xi \in T_yUM$ such that:
+the characteristics of $d\lambda$ are the submanifolds
 $$
-  \xi \in \ker(d\lambda) \text{ and } \lambda(\xi) = 1.
+  \gamma = \big( \Proj \{x+tu\}_{t\in \RR}, u \big),
 $$
-It is defined by
+when $(\Proj(x),u)$ is a point in $\U\Torus^2$.
+We denote by $\pi$ the projection from $\U\Torus^2$ to $\Geod(\Torus^2)$,
 $$
-  \xi = \delta y \text{ with } \delta x = u \text{ and } \hat\delta u = 0.
-$$%
-This vector $\xi$ is called the \emph{Reeb vector}.
+  \pi : (\Proj(x),u) \mapsto \big( \Proj \{x+tu\}_{t\in \RR}, u \big).
+$$
 
-\textbf{Definition.} {\it A \emph{contact form} on a manifold $Y$ is any $1$-form $\lambda$ such that
+Let us relate this directly to the geodesics of the Euclidean plane $\RR^2$.
+Denoting by $J$ the $\pi/2$ rotation in $\RR^2$,
+each oriented line $\{x + t u\}_{t \in \RR}$ in $\RR^2$ is uniquely determined by its direction $u \in \Sph^1$
+and its signed distance $\rho = u \cdot J x \in \RR$ to the origin.
+This identifies the space of geodesics of the plane with the cylinder $\Geod(\RR^2) \simeq \RR \times \Sph^1$,
+with canonical projection
 $$
-  \ker(\lambda) \cap \ker(d\lambda) = \{0\},
-$$%
-and the \emph{Reeb vector field} is defined by
+  \pi_{\RR^2} : \U\RR^2 \to \RR \times \Sph^1,
+  \qquad
+  \pi_{\RR^2}(x,u) = (u \cdot J x, \, u).
 $$
-  \xi \in \ker(d\lambda) \text{ and } \lambda(\xi) = 1.
-$$}%
+Two lines in $\RR^2$ project to the same geodesic on $\Torus^2$ if and only if they differ by a lattice translation $k \in \ZZ^2$,
+which acts on the cylinder $\RR \times \Sph^1$ by
+$$
+  \underline{k}(\rho, u) = (\rho + u \cdot J k, \, u).
+$$
+Denoting by $p : \U\RR^2 \to \U\Torus^2$, $p(x,u) = (\Proj(x), u)$, the covering projection,
+both compositions in the commutative diagram below are compositions of subductions with the same fibers
+(the $(\RR \times \ZZ^2)$-orbits on $\U\RR^2$);
+hence $\Geod(\Torus^2)$ is canonically diffeomorphic to the quotient of the cylinder by $\ZZ^2$:
+$$
+  \Geod(\Torus^2) \simeq (\RR \times \Sph^1)/\ZZ^2,
+$$
+with quotient projection $\Class : \RR \times \Sph^1 \to \Geod(\Torus^2)$.
 
-We accept the following proposition:
-
-\textbf{Proposition.} {\it Two points $y$ and $y'$ are on the same characteristic of $d\lambda$,
+The space $\Geod(\Torus^2)$ of unparametrized geodesics of the $2$-torus is naturally a bundle%
+\footnote{But not a fiber bundle.}
+over the circle $\Sph^1$,
+thanks to the projection
+$$
+  \Proj_2 : \big( \Proj \{x+tu\}_{t\in \RR}, u \big) \mapsto u.
+$$
+The preimage $\Geod_u(\Torus^2) = \Proj_2^{-1}(u)$ is the space of all geodesics with slope $u$,
 that is,
-on the same maximal integral curve of the distribution $y \mapsto \ker(d\lambda)$,
-if and only if there is a real number $s$ such that:
-$$
-  e^{s\xi}(y) = y',
-$$
-where $e^{t\xi}$ denotes the maximal local flow of the Reeb vector field $\xi$.
-}
+the torus $T_u = \Torus^2/\Delta_u \simeq \RR / \{u \cdot J k \mid k \in \ZZ^2\}$,
+where $\Delta_u = \Proj(\RR u)$.
+Precisely,
+$T_u$ is a \emph{rational torus} (a circle) if $u$ is a rational vector,
+that is,
+if $\RR u \cap \ZZ^2 \simeq \ZZ$.
+And $T_u$ is an \emph{irrational torus} \cite{DI83} if $\RR u \cap \ZZ^2 = \{0\}$.
 
-The Reeb vector field on $UM$ generates what is called the \emph{geodesic flow}.
-We have then the following theorem:
+$$
+  \begin{tikzcd}[column sep=2em, row sep=3em, every label/.append style = {font = \small}]
+  \U\RR^2 \arrow[rr, "\pi_{\RR^2}"] \arrow[d, swap, "p"] & & \Geod(\RR^2) \simeq \RR \times \Sph^1 \arrow[d, "\Class"] \\
+  \U\Torus^2 \arrow[rr, "\pi"] \arrow[dr, swap, "\Proj_2"] & & \Geod(\Torus^2) \arrow{dl}{\Proj_2} \\
+  & \Sph^1 &
+  \end{tikzcd}
+$$
 
-\textbf{Theorem.} {\it Let $Y$ be a nonempty manifold,
-Hausdorff and second countable,
-equipped with a contact form $\lambda$.
-Then,
-there always exists on the space $\cS$ of characteristics of $d\lambda$ a unique parasymplectic form $\omega$ such that
-$$
-  \Class^*(\omega) = d\lambda,
-$$
-where $\Class : Y \to \cS = Y/\ker(d\lambda)$ is the projection.
-When $\cS$ is a manifold then $\omega$ is symplectic,
-but in any case $\omega$ still is a closed $2$-form on $\cS$.
-This is an example of \emph{symplectic reduction} with singularities similar to the one in Ex.~\ref{quasiprojective-space-reduction}.
-Moreover,
-if $Y$ has dimension $2n-1$ (contact manifolds are odd dimensional) then $\cS$ has dimension $2n-2$.
-}
+\begin{Article}{Parasymplectic structure on $\Geod(\Torus^2)$.}{}
+  There exists a unique closed $2$-form $\omega$ on $\Geod(\Torus^2)$ such that $\pi^*(\omega) = d\lambda$
+  (equivalently, $\Class^*(\omega) = d\rho \wedge d\theta$ on the cylinder $\RR \times \Sph^1$).
+  We say that $\omega$ is parasymplectic.%
+  \footnote{The analysis of $\Diff(\Geod(\Torus^2),\omega)$ and the universal moment map \cite[\textsection\,9.14]{PIZ13} is discussed in ``Diffeomorphisms of $\Geod(\Torus^2)$'',
+  in these notes.}
+\end{Article}
+
+\Note It is noteworthy that,
+in spite of the singularities of the space of geodesics,
+some closed and diffeomorphic to the circle (indexed by $\QQ$) and others unclosed and diffeomorphic to $\RR$,
+the symplectic form $\Omega = d\rho \wedge d\theta$ on the cylinder---and hence the presymplectic form $d\lambda$ on $\U\Torus^2$---descends to a smooth closed $2$-form on the quotient $\Geod(\Torus^2)$.
+The general case of an arbitrary Riemannian manifold (and, more generally, of any contact manifold) is treated in \S B22.
 
 \begin{proof}
-  We recall that the Reeb vector field of a contact form generates by integration a local $1$-parameter group of automorphisms of $\lambda$.
-  Indeed,
-  thanks to the Cartan formula one has first the vanishing Lie derivative:
+  Write $u = (\cos\theta, \sin\theta) \in \Sph^1$ and let $\Omega = d\rho \wedge d\theta$ be the canonical symplectic $2$-form on $\RR \times \Sph^1$.
+  On $\U\RR^2 = \RR^2 \times \Sph^1$, with $x = (x^1, x^2)$ and $\rho = u \cdot J x = -x^2\cos\theta + x^1\sin\theta$,
+  we have
   $$
-    \cL_\xi(\lambda) = [d\lambda](\xi) + d[\lambda(\xi)] = 0 + 0.
+    \pi_{\RR^2}^*(\Omega) = d\rho \wedge d\theta
+    = (\sin\theta\,dx^1 - \cos\theta\,dx^2) \wedge d\theta
+    = d(\cos\theta\,dx^1 + \sin\theta\,dx^2)
+    = p^*(d\lambda).
   $$
-  Thus,
-  the maximal local flow $(t,y) \mapsto e^{t\xi}(y)$,
-  defined on the open neighborhood $\mathcal{D} = \{(t,y) \in \RR \times Y \mid \alpha_y < t < \beta_y\}$ of $\{0\} \times Y$ in $\RR \times Y$,
-  preserves $\lambda$ wherever it is defined:
+  Moreover, $\Omega$ is invariant under the $\ZZ^2$-action on $\RR \times \Sph^1$:
+  for every $k = (m,n) \in \ZZ^2$, we have $u \cdot J k = m\sin\theta - n\cos\theta$, and hence
   $$
-    (e^{t\xi})^*(\lambda) = \lambda.
+    \underline{k}^*(\Omega)
+    = d(\rho + m\sin\theta - n\cos\theta) \wedge d\theta
+    = d\rho \wedge d\theta
+    = \Omega.
   $$
 
-  To prove that the form $d\lambda$ passes to the quotient $\cS$,
-  we apply the criterion \cite[\textsection 6.38]{PIZ13}.
-  Let $P,P' \colon U \to Y$ be two plots in $Y$ such that $\Class \circ P = \Class \circ P'$;
-  we must show that $d\lambda(P') = d\lambda(P)$ on $U$.
-
-  Around each point $(t_0, y_0) \in \mathcal{D}$,
-  since $\xi(e^{t_0\xi}(y_0)) \neq 0$,
-  the \emph{flow box theorem} provides a local diffeomorphism $\phi \colon V \to W \times \cI$
-  from an open neighborhood $V$ of $e^{t_0\xi}(y_0)$ onto the product of an open Euclidean domain $W \subset \RR^{2n-2}$ and an open interval $\cI \subset \RR$,
-  mapping $\xi$ to $(0,1)$ and the local flow $e^{s\xi}$ inside $V$ to the translation $(w,\tau) \mapsto (w,\tau+s)$.
-  By continuity of the local flow and local compactness of $Y$,
-  there exist $\epsilon > 0$ and a precompact open neighborhood $B$ of $y_0$ in $Y$ such that,
-  setting $I = [t_0 - \epsilon, t_0 + \epsilon]$,
-  one has $I \times \overline{B} \subset \mathcal{D}$ and $e^{t\xi}(y) \in V$ for all $(t,y) \in I \times \overline{B}$.
-  Because $Y$ is second countable,
-  so is the open subspace $\mathcal{D} \subset \RR \times Y$ (hence $\mathcal{D}$ is Lindel\"of).
-  Extracting a countable subcover from the open sets $(t_0-\epsilon, t_0+\epsilon) \times B$ yields a countable family of data
-  $(t_j, I_j, B_j, V_j, \phi_j)_{j \ge 1}$ with $I_j = [t_j - \epsilon_j, t_j + \epsilon_j]$ and $\phi_j \colon V_j \to W_j \times \cI_j$ such that
+  To show that $\Omega$ descends along the subduction $\Class \colon \RR \times \Sph^1 \to \Geod(\Torus^2)$,
+  we apply the criterion in \textsection\,6.38 of \cite{PIZ13}.
+  Let $P, P' \colon U \to \RR \times \Sph^1$ be two plots defined on the same open domain $U$ such that $\Class \circ P = \Class \circ P'$.
+  For each fixed $k \in \ZZ^2$, consider the coincidence subset
   $$
-    \mathcal{D} = \bigcup_{j \ge 1} \big(I_j \times \overline{B_j}\big)
-    \qquad \text{and} \qquad
-    e^{t\xi}(y) \in V_j \quad \text{for all } (t,y) \in I_j \times \overline{B_j}.
+    C_k = \big\{ r \in U \;\big|\; P'(r) = \underline{k}(P(r)) \big\}.
   $$
-  Now,
-  for every $j \ge 1$,
-  consider the subset of $U$ defined by
-  $$
-    C_j = \big\{ r \in U \;\big|\; P(r) \in \overline{B_j} \text{ and } \exists\, t \in I_j \text{ such that } P'(r) = e^{t\xi}(P(r)) \big\}.
-  $$
-  By the preceding proposition,
-  for every $r \in U$ the condition $\Class(P(r)) = \Class(P'(r))$ gives some $(t,P(r)) \in \mathcal{D}$ such that $P'(r) = e^{t\xi}(P(r))$,
-  and therefore $U = \bigcup_{j \ge 1} C_j$.
-  Moreover,
-  each $C_j$ is closed in $U$:
-  if a sequence $(r_\nu)$ in $C_j$ converges to $r \in U$,
-  with $t_\nu \in I_j$ satisfying $P'(r_\nu) = e^{t_\nu\xi}(P(r_\nu))$,
-  then $P(r) \in \overline{B_j}$ by continuity of $P$,
-  and by compactness of $I_j$ we may extract a subsequence with $t_\nu \to t \in I_j$;
-  continuity of the local flow on $\mathcal{D}$ and Hausdorffness of $Y$ then give $P'(r) = e^{t\xi}(P(r))$,
-  so $r \in C_j$.
+  Because $\RR \times \Sph^1$ is Hausdorff and $P$, $P'$, $\underline{k}$ are continuous,
+  each $C_k$ is closed in $U$,
+  and $\Class \circ P = \Class \circ P'$ implies $U = \bigcup_{k \in \ZZ^2} C_k$.
   Applying the Baire Category Theorem to every nonempty open subset of $U$,
-  we conclude that the open subset $W$ is dense in $U$\/:
+  the open subset
   $$
-    W = \bigcup_{j \ge 1} O_j, \qquad O_j = \mathrm{int}_U(C_j).
+    O = \bigcup_{k \in \ZZ^2} O_k, \qquad O_k = \mathrm{int}_U(C_k),
   $$
-  Fix an index $j \ge 1$ such that $O_j$ is nonempty,
-  and let $K_j \subset \RR$ be the compact interval with endpoints $0$ and $t_j$.
-  For every $y \in \overline{B_j}$,
-  both $0$ and $t_j$ lie in the open interval $(\alpha_y, \beta_y)$,
-  so $K_j \times \overline{B_j} \subset \mathcal{D}$.
-  By compactness,
-  there exist an open interval $J_j \supset K_j$ and an open neighborhood $W_j$ of $\overline{B_j}$ in $Y$ such that $J_j \times W_j \subset \mathcal{D}$.
-  Since $\cL_\xi(\lambda) = 0$,
-  we have $\frac{d}{ds}(e^{s\xi}|_{W_j})^*(\lambda) = 0$ for all $s \in J_j$,
-  hence $(e^{t_j\xi}|_{W_j})^*(\lambda) = \lambda|_{W_j}$.
-  Because $P(O_j) \subset \overline{B_j} \subset W_j$,
-  the smooth map $P_j \colon O_j \to V_j$ defined by $P_j(r) = e^{t_j\xi}(P(r))$ satisfies
+  is dense in $U$.
+  On each nonempty open set $O_k$, we have $P'|_{O_k} = \underline{k} \circ (P|_{O_k})$ with $k$ constant,
+  and therefore
   $$
-    \lambda(P_j) = \lambda(P)|_{O_j}
-    \qquad \text{and} \qquad
-    d\lambda(P_j) = d\lambda(P)|_{O_j}.
+    (P')^*(\Omega)\big|_{O_k}
+    = (P|_{O_k})^*(\underline{k}^*\Omega)
+    = P^*(\Omega)\big|_{O_k}.
   $$
-  On the other hand,
-  for every $r \in O_j$ there exists $t \in I_j$ such that $P'(r) = e^{t\xi}(P(r))$.
-  Since $I_j$ is an interval containing both $t_j$ and $t$,
-  the entire integral curve segment $s \mapsto e^{s\xi}(P(r))$ between $t_j$ and $t$ stays inside the single flow box $V_j$.
-  Inside $W_j \times \cI_j$,
-  the first projection $\Proj_1 \circ \phi_j$ is constant along connected integral curves of $(0,1)$,
-  so $\phi_j \circ P_j(r) = (f_j(r), \tau_1(r))$ and $\phi_j \circ P'(r) = (f_j(r), \tau_2(r))$ share the same smooth first component $f_j(r)$ for all $r \in O_j$.
-  Setting $s_j(r) = \tau_2(r) - \tau_1(r)$ defines a smooth real function $s_j$ on $O_j$ such that
-  $$
-    P'(r) = e^{s_j(r)\xi}(P_j(r)) \qquad \text{for all } r \in O_j.
-  $$
-  Writing $\underline{s}_Y = e^{s\xi}$ and $R(y)(s) = \underline{s}_Y(y)$,
-  we have $\underline{s}_Y^*(\lambda) = \lambda$ and $R(y)^*(\lambda) = ds$ (since $\lambda(\xi) = 1$).
-  Thus,
-  thanks to \cite[\textsection 8.37]{PIZ13},
-  for all $r \in O_j$:
-  \begin{multline*}
-    \lambda(P')_r  = \lambda\big(r \mapsto \underline{s_j(r)}_Y(P_j(r))\big)_r \\
-     = [\underline{s_j(r)}_Y^*(\lambda)](P_j)_r + [R(P_j(r))^*(\lambda)](s_j)_r 
-     = \lambda(P_j)_r + (ds_j)_r.
-  \end{multline*}
-  Taking the exterior derivative on the open set $O_j$ yields
-  $
-    d\lambda(P')|_{O_j} = d\lambda(P_j) = d\lambda(P)|_{O_j}.
-  $
-  Therefore,
-  the smooth $2$-forms $d\lambda(P')$ and $d\lambda(P)$ coincide on the dense open subset $W = \bigcup_{j \ge 1} O_j \subset U$,
-  and hence everywhere on $U$ by continuity.
-  According to \cite[\textsection 6.38--6.39]{PIZ13},
-  there exists a unique $2$-form $\omega$ on $\cS$ such that $\Class^*(\omega) = d\lambda$,
-  and $\omega$ is closed since $\Class^*(d\omega) = d^2\lambda = 0$.
+  Hence the smooth $2$-forms $(P')^*(\Omega)$ and $P^*(\Omega)$ agree on the dense open subset $O \subset U$,
+  and thus everywhere on $U$ by continuity.
 
-  As for the dimension of the quotient,
-  the diffeology of $\cS = Y/\ker(d\lambda)$ is generated by the transversals to the flow of the Reeb vector field,
-  which are $(2n-2)$-plots;
-  hence $\dim(\cS) \le 2n-2$.
-  When $n = 1$,
-  $\cS$ is discrete and has dimension $0 = 2n-2$.
-  When $n \ge 2$,
-  since $\lambda \wedge (d\lambda)^{n-1} \neq 0$ on $Y$,
-  we have $\Class^*(\omega^{n-1}) = (d\lambda)^{n-1} \neq 0$ and therefore $\omega^{n-1} \neq 0$ in $\Omega^{2n-2}(\cS)$;
-  in particular $\cS$ cannot be locally generated by plots of dimension strictly less than $2n-2$,
-  so $\dim(\cS) = 2n-2$.
-  When one can choose transversals that cut each orbit of the Reeb flow in at most one point,
-  they define local diffeomorphisms with the quotient $\cS$,
-  and $\cS$ is a manifold on which the $2$-form $\omega$ is non-degenerate,
-  therefore symplectic.
-  Otherwise,
-  and this is the most general case,
-  one cannot find such transversals everywhere and the flow cuts some of them infinitely many times.
-  It is what happens in particular on the $2$-torus for irrational geodesics.
+  By \textsection\,6.38--6.39 of \cite{PIZ13},
+  there exists a unique $2$-form $\omega \in \DForms^2(\Geod(\Torus^2))$ such that $\Class^*(\omega) = \Omega$.
+  From $\Class^*(d\omega) = d\Omega = 0$ and injectivity of $\Class^*$ we obtain $d\omega = 0$.
+  Finally, around the commutative diagram above,
+  $$
+    p^*(\pi^*(\omega)) = \pi_{\RR^2}^*(\Class^*(\omega)) = \pi_{\RR^2}^*(\Omega) = p^*(d\lambda).
+  $$
+  Since the covering map $p \colon \U\RR^2 \to \U\Torus^2$ is a subduction,
+  $p^*$ is injective on differential forms,
+  which gives $\pi^*(\omega) = d\lambda$.
 \end{proof}
 
-\textbf{Corollary.} {\it The space $\Geod(M)$ of geodesic trajectories,
-equipped with the quotient diffeology of the unit tangent bundle $UM$ by the kernel of the differential $d\lambda$,
-has dimension $2n-2$ and is parasymplectic for a closed $2$-form $\omega$ defined by $\Class^*(\omega) = d\lambda$.
-When $\Geod(M)$ is a manifold then $\omega$ is symplectic.
-}
-
-\textbf{Definition.} {\it We shall call \emph{symplectically generated} any parasymplectic space that admits a generating family of plots where the pullback of the parasymplectic form is symplectic.}
-
-Then,
-the parasymplectic structure on the quotient space $\cS$ in the general case of a contact form,
-and on $\Geod(M)$ in particular,
-is symplectically generated.
-Indeed,
-the restrictions of $d\lambda$ on the transversals of the Reeb vector field are non-degenerate since $\ker(d\lambda) = \xi\RR$.
-They give a generating family of plots on which the pullback of $\omega$ is symplectic.
-This is why I decided to call \emph{symplectically generated} this kind of parasymplectic space.
-That includes the spaces of geodesic trajectories as we just saw,
-but also the cone orbifolds \cite[\textsection 9.32]{PIZ13} or Prato's toric quasifolds \cite{EP01}.
-
-\vfill
-\centerline{\includegraphics[width=.5\textwidth]{Figures/separator.png}}
+%\vfill\n
+%\centerline{\includegraphics[width=.48\textwidth]{Figures/geodesic-sphere.pdf}}\n
+%\vfill\n

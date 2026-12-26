@@ -23,31 +23,32 @@
 %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Geodesic trajectories of the $2$-torus}
+\label{Geodesic trajectories of the 2-torus}
 
 We consider the space of geodesic trajectories of the $2$-torus $\Torus^2 = \RR^2/\ZZ^2$,
-see §B20: ``The geodesics of the $2$-torus'' in these notes.
+see \S B20: ``The geodesics of the $2$-torus'' in these notes.
 They are the projections of the affine lines in $\RR^2$ by the projection $\Class : \RR^2 \to \Torus^2$:
 $$%
   \Class : (x,y) \mapsto \big(e^{2i\pi x}, e^{2i\pi y}\big).
-  $$%
+$$%
 
 \begin{Article}{The geodesics of $\RR^2$}{}
   The set of (oriented) affine lines in $\RR^2$ is diffeomorphic to the tangent bundle of the circle $\Sph^1$.
   That is:
   $$%
     \Geod(\RR^2) \simeq \TgtBundle{\Sph^1} = \big\{ (u,r) \in \Sph^1 \times \RR^2 \mid u \cdot r = 0 \big\}.
-    $$%
+  $$%
   With every pair $(u,r)$ is associated the line
   $$%
     \Delta(u,r) = \{r + tu\}_{t \in \RR}.
-    $$%
+  $$%
   This space is also equivalent to $\Sph^1 \times \RR$,
   thanks to the mapping
   $$%
     (u,r) \mapsto (u, \rho = u \cdot \J r),
     \quad \text{with} \quad
     \J = \Vector{0 & -1 \\ 1 & 0}.
-    $$%
+  $$%
   The centered dot denotes the scalar product.
 \end{Article}
 
@@ -66,47 +67,47 @@ $$%
   The set of (oriented) affine lines in $\Torus^2$ is diffeomorphic to the quotient space
   $$%
     \Geod(\Torus^2) \simeq (\Sph^1 \times \RR) / \ZZ^2,
-    $$%
-  with the $\ZZ^2$-action defined by
+  $$%
+  where (reindexing the lattice via the automorphism $\J$ of $\ZZ^2$) the $\ZZ^2$-action is given by
   $$%
     \underline{k}(u,\rho) = (u, \rho + u \cdot k)
     \quad \text{for all} \quad
     k = (m,n) \in \ZZ^2.
-    $$%
+  $$%
 \end{Article}
 
-Let $u = (\cos(\theta), \sin(\theta))$,
+Let $u = (\cos(\theta), \sin(\theta))$;
 the action of $\ZZ^2$ on $\Sph^1 \times \RR$ becomes
 $$%
   \underline{(m,n)}(u,\rho) = (u, \rho + m \cos(\theta) + n \sin(\theta)).
-  $$%
+$$%
 We denote
 $$%
   \Class(u,\rho) \equiv (u, \Class_u(\rho)) = \big(u, \{\rho + k \cdot u \mid k \in \ZZ^2 \}\big),
-  $$%
+$$%
 and
 $$%
   \Proj_1 : (u, \Class_u(\rho)) \mapsto u,
-  $$%
+$$%
 the projection of $\Geod(\Torus^2)$ onto $\Sph^1$.
 
 \begin{Article}{The projection onto the circle}{}
   The fiber of the projection $\Proj_1$ is the torus
   $$%
     \Torus_u = \RR/[\ZZ \cos(\theta) + \ZZ \sin(\theta)].
-    $$%
+  $$%
   The torus $\Torus_u$ is irrational when $\cos(\theta)$ and $\sin(\theta)$ are independent over $\QQ$, and rational,
   diffeomorphic to a circle $\RR/a\ZZ$,
   otherwise.
-  
+
   It has a group structure:
   $$%
     \Class_u(\rho) + \Class_u(\rho') = \Class_u(\rho + \rho').
-    $$%
-  The projection $\Proj_1$ has a global section:
   $$%
-    \sigma \in \Cinfty(\Sph^1, \Geod(\Torus^2)), \quad \sigma : u \mapsto \Class_u(0).
-    $$%
+  The projection $\Proj_1$ has a global zero section:
+  $$%
+    \sigma_0 \in \Cinfty(\Sph^1, \Geod(\Torus^2)), \quad \sigma_0 : u \mapsto (u, \Class_u(0)).
+  $$%
   These are the geodesic trajectories passing through $0 \in \RR^2$.
 \end{Article}
 
@@ -118,279 +119,244 @@ the projection of $\Geod(\Torus^2)$ onto $\Sph^1$.
 \section{Diffeomorphisms of $\Geod(T^2)$}
 
 The diffeology of $\Geod(\Torus^2)$ is defined as the quotient diffeology of the manifold $\Sph^1 \times \RR$ by $\ZZ^2$,
-and then
+and equivalently
 $$%
   \Geod(\Torus^2) \simeq \RR^2/\ZZ^3,
-  $$%
+$$%
 where $(\ell,m,n) \in \ZZ^3$ acts on $\RR^2$ by:
 $$%
   (\ell, m, n)_{\RR^2}(\theta,\rho) = (\theta + 2\pi\ell, \rho + m \cos(\theta) + n \sin(\theta)).
-  $$%
+$$%
 
 \begin{Article}{Proposition 1}{}
-  Let $f \in \Diff(\Geod(\Torus^2))$,
-  then there exists $M \in \GL(2,\ZZ)$ such that
+  Let $f \in \Diff(\Geod(\Torus^2))$.
+  Then there exists a unique $M \in \GL(2,\ZZ)$ such that
   $$%
     \Proj_1 \circ f = \underline M \circ \Proj_1,
-    $$%
+  $$%
   where $\GL(2,\ZZ)$ acts on $\Sph^1$ by
   $$%
     \underline M (u) =  u'
     \quad \Leftrightarrow \quad u' = \frac{M u}{\|M u\|}.
-    $$%
+  $$%
   Let us call $\Psi$ the homomorphism
   $$%
     \Psi : \Diff(\Geod(\Torus^2)) \to \GL(2,\ZZ)
     \quad \text{with} \quad
     \Psi(f) = M.
-    $$%
-  We have a short exact sequence of homomorphisms:
   $$%
-    0  \to  \ker(\Psi) \to \Diff(\Geod(\Torus^2)) \to \GL(2,\ZZ) \to 0.
-    $$%
+  We have a split short exact sequence of groups:
+  $$%
+    1  \to  \ker(\Psi) \to \Diff(\Geod(\Torus^2)) \to \GL(2,\ZZ) \to 1.
+  $$%
 \end{Article}
 
 \begin{proof}
   Let $f \in \Diff(\Geod(\Torus^2))$.
-  The plot $f \circ \Class \circ \Class_1$ has a local smooth lifting $\Phi$,
-  that is,
+  Since $\Class \colon \Sph^1 \times \RR \to \Geod(\Torus^2)$ is a subduction,
+  the plot $f \circ \Class$ admits a local smooth lifting $\pphi$ around every point $(u_0, \rho_0) \in \Sph^1 \times \RR$,
+  defined on a small open rectangle $I \times J \subset \Sph^1 \times \RR$
+  (where $I \subset \Sph^1$ is an open arc and $J \subset \RR$ is an open interval),
+  such that
   $$%
-    f \circ \Class \circ \Class_1 =_\loc \Class \circ \Class_1 \circ \Phi.
-    $$%
-  Precisely,
-  if
+    \Class \circ \pphi = f \circ \Class \quad \text{on } I \times J.
   $$%
-    \Phi(\theta,\rho) = (\theta',\rho')
-    $$%
-  then,
-  for all $(\theta,\rho) \in \RR^2$ and all $(\ell,m,n) \in \ZZ^3$ there exists $(\ell',m',n') \in \ZZ^3$ such that:
+  Write $\pphi(u,\rho) = (\cU(u,\rho), \cR(u,\rho))$ on $I \times J$.
+  For every $(u,\rho) \in I \times J$ and every $k \in \ZZ^2$ such that $\rho + k \cdot u \in J$,
+  the points $(u,\rho)$ and $(u, \rho + k \cdot u)$ have the same image under $\Class$,
+  hence $\Class(\pphi(u, \rho + k \cdot u)) = \Class(\pphi(u, \rho))$.
+  Applying $\Proj_1$ gives
   $$%
-    \Phi(\theta + 2\pi\ell, \rho + m \cos(\theta) + n \sin(\theta)) = (\theta' + 2\pi\ell', \rho' + m' \cos(\theta') + n' \sin(\theta')).
-    $$%
-  Denoting
+    \cU(u, \rho + k \cdot u) = \cU(u, \rho)
+    \qquad \text{whenever } \rho, \, \rho + k \cdot u \in J.
   $$%
-    \pphi\big(\Class_1(\theta,\rho)\big) = \Class_1\big(\Phi(\theta, \rho)\big)
-    \quad \text{with} \quad
-    \Class_1(\theta, \rho) = \big(e^{i\theta}, \rho\big),
-    $$%
-  we have
-  $$%
-    \Class_1 \circ \Phi =_\loc \pphi \circ \Class_1,
-    $$%
-  and therefore
-  $$%
-    \Class \circ \pphi =_\loc f \circ \Class.
-    $$%
-  
-  \begin{center}
-    \begin{tikzcd}[column sep=large, row sep=large, every label/.append style = {font = \small}]
-      \RR \times \RR  \arrow[r, dashed, "\Phi"] \arrow[d, swap, "\Class_1"]  & \RR \times \RR \arrow[d, "\Class_1"]   \\
-      \Sph^1 \times \RR  \arrow[r, dashed, "\pphi"] \arrow[d, swap, "\Class"]  & \Sph^1 \times \RR \arrow[d, "\Class"]   \\
-      \Geod(\Torus^2) \arrow[r, swap, "f"] & \Geod(\Torus^2)
-    \end{tikzcd}
-  \end{center}
-  
-  Let $(u,\rho) \in \Sph^1 \times \RR$:
-  $$%
-    \pphi(u,\rho) = (u',\rho')
-    \quad \text{with} \quad
-    u' = \cU(u,\rho)
-    \quad \text{and} \quad
-    \rho' = \cR(u,\rho).
-    $$%
-  For all $k \in \ZZ^2$,
-  there exists $k' \in \ZZ^2$,
-  depending a priori on $k, u, \rho$, such that:
-  $$%
-    \pphi\big(\underline{k}(u,\rho)\big) = \underline{k'}\big(\pphi(u,\rho)\big).
-    $$%
-  We denote by $\underline{k}$ the action of $k \in \ZZ^2$.
-  Thus,
-  \begin{align*}
-    \pphi(u, \rho + u \cdot k) & = \underline{k'}(u',\rho') \\
-    \big(\cU(u,\rho + k \cdot u), \cR(u,\rho + k \cdot u)\big) & = (u', \rho' + u' \cdot k') \\
-    \big(\cU(u,\rho + k \cdot u), \cR(u,\rho + k \cdot u)\big) & = \big(\cU(u,\rho), \cR(u,\rho) + \cU(u,\rho) \cdot k').
-  \end{align*}
-  We obtain:
-  $$%
-    \left\{
-    \begin{aligned}
-    \cU(u,\rho + k \cdot u) & =  \cU(u,\rho) \hfill & (\diamondsuit) \\
-    \cR(u,\rho + k \cdot u) & =  \cR(u,\rho) + \cU(u,\rho) \cdot k' & (\heartsuit)
-    \end{aligned}
-    \right.
-    $$%
-  The first identity $(\diamondsuit)$ gives
-  $$%
-    \cU(u,\rho) = \cU(u, \rho + m \cos(\theta) + n \sin(\theta)),
-    $$%
-  where $u = (\cos(\theta), \sin(\theta))$ and for all $m,n \in \ZZ$.
-  Then,
-  for all irrational $u$,
-  by density of $\{m \cos(\theta) + n \sin(\theta) \mid m,n \in \ZZ\}$ in $\RR$,
-  we have:
-  $$%
-    \cU(u,\rho) = \cU(u,0).
-    $$%
-  Then,
-  because the set of irrational $u$ is dense in $\Sph^1$:
-  $$%
-    \text{For all } u \in \Sph^1, \quad u' = \cU(u)
-    $$%
-  is independent of $\rho$.
-  Thus,
-  the map $\pphi$ can be written as
-  $$%
-    \pphi : (u,\rho) \mapsto (u' = \cU(u), \rho' = \cR(u,\rho)).
-    $$%
-  The map $f$ then becomes
-  $$%
-    f(u, \Class_u(\rho)) = \big(u' = \cU(u), \Class_{u'}(\cR(u,\rho))\big).
-    $$%
-  Thus,
-  $f$ sends the fiber $\Torus_u$ to $\Torus_{u'}$,
-  and the restriction of $f$ to $\Torus_u$ is given by
-  $$%
-    f_u : \Class_u(\rho) \mapsto \Class_{u'}(\rho')
-    \quad \text{with} \quad
-    \rho' = \cR(u,\rho).
-    $$%
-  But since $f$ is a diffeomorphism,
-  its restriction to $\Torus_u$ is a diffeomorphism:
-  $$%
-    f_u = f \restriction \Torus_u \in \Diff(\Torus_u, \Torus_{u'}).
-    $$%
-  There exists then a map $F : \Sph^1 \to \Sph^1$ such that $u' = F(u)$ and the following diagram commutes:
-  
+  For every irrational $u \in I$,
+  the subgroup $\{k \cdot u \mid k \in \ZZ^2\}$ is dense in $\RR$,
+  so $\{\rho + k \cdot u \mid k \in \ZZ^2\} \cap J$ is dense in $J$.
+  By continuity of $\cU$,
+  $\rho \mapsto \cU(u,\rho)$ is constant on $J$ for every irrational $u \in I$.
+  Since irrational directions are dense in $I$,
+  $\cU(u,\rho)$ is independent of $\rho \in J$ for all $u \in I$.
+
+  Thus, for every $u \in \Sph^1$,
+  the map $\rho \mapsto \Proj_1(f(u, \Class_u(\rho)))$ is locally constant on $\RR$,
+  hence globally constant because $\RR$ is connected.
+  There exists therefore a unique map $F : \Sph^1 \to \Sph^1$ such that the diagram below commutes:
   \begin{center}
     \begin{tikzcd}[column sep=large, row sep=large, every label/.append style = {font = \small}]
       \Geod(\Torus^2) \arrow[d, swap, "\Proj_1"] \arrow[r, "f"] & \Geod(\Torus^2) \arrow[d, "\Proj_1"] \\
       \Sph^1  \arrow[r, swap, "F"]  & \Sph^1
     \end{tikzcd}
   \end{center}
-  
-  The map $F$ is a diffeomorphism because $f$ is a diffeomorphism and the projection $\Proj_1$ is a subduction.
-  Thus,
-  $f$ is an automorphism of the projection $\Proj_1$:
+  Since $\Proj_1$ is a subduction and $f$ is a diffeomorphism,
+  $F$ is smooth, and applying the same argument to $f^{-1}$ yields $F^{-1}$,
+  so $F \in \Diff(\Sph^1)$.
+  Moreover, for each $u \in \Sph^1$ with $u' = F(u)$,
+  $f$ restricts to a diffeomorphism $f_u \in \Diff(\Torus_u, \Torus_{u'})$ between the fibers.
+
+  By the classification of irrational tori \cite{DI83},
+  for every irrational $u \in \Sph^1$,
+  $\Torus_u$ and $\Torus_{u'}$ are diffeomorphic if and only if there exists $M \in \GL(2,\ZZ)$ such that
+  $M u = \lambda u'$ for some $\lambda \in \RR \setminus \{0\}$;
+  replacing $M$ by $-M$ if necessary, we may take $\lambda > 0$,
+  so that $F(u) = \underline{M}(u) = Mu/\|Mu\|$.
+  The same holds for every rational $u \in \Sph^1$ since $\GL(2,\ZZ)$ acts transitively on rational directions in $\Sph^1$.
+
+  Let us prove that $M \in \GL(2,\ZZ)$ is independent of $u$ and uniquely determined by $F$.
+  For each $M \in \GL(2,\ZZ)$, define
   $$%
-    [f \mapsto F] \in \Hom^\infty\big(\Diff(\Geod(\Torus^2)), \Diff(\Sph^1)\big).
-    $$%
-  On the other hand,
-  we know \cite{DI83} that $\Torus_u$ and $\Torus_{u'}$ are diffeomorphic if and only if:
+    E_M = \big\{ u \in \Sph^1 \;\big|\; F(u) = \underline{M}(u) \big\}.
   $$%
-    u' = F(u) \quad \Rightarrow \quad \exists M \in \GL(2,\ZZ), \ M u = \lambda u' \text{ for some } \lambda > 0.
-    $$%
-  Said differently,
+  Because $F$ and $\underline{M}$ are continuous and $\Sph^1$ is Hausdorff,
+  each $E_M$ is closed in $\Sph^1$,
+  and $\Sph^1 = \bigcup_{M \in \GL(2,\ZZ)} E_M$ is a countable union.
+  By the Baire Category Theorem applied to every nonempty open arc of $\Sph^1$,
+  the open set
   $$%
-    \exists M \in \GL(2,\ZZ), \ \RR u' = M(\RR u).
-    $$%
-  A priori $M$ depends on $u$.
-  Consider the circle $\Sph^1$ as the set of directions in $\RR^2$,
-  that is,
+    O = \bigcup_{M \in \GL(2,\ZZ)} O_M, \qquad O_M = \mathrm{int}_{\Sph^1}(E_M),
   $$%
-    \Sph^1 = [\RR^2 \setminus \{0\}] / ]0,\infty[
-    \quad \text{with} \quad
-    \Vector{x \\ y} \sim \lambda \Vector{x \\ y}
-    \quad \text{for all} \quad
-    \lambda \in ]0,\infty[.
-    $$%
-  The map $F$ has a lifting (at least locally) to $\RR^2 \setminus \{0\}$.
-  Call it $\tilde F$:
-  
+  is dense in $\Sph^1$.
+
+  Fix an arbitrary point $u_0 \in \Sph^1$.
+  Rotating coordinates in $\RR^2$ if necessary,
+  we may choose a small open arc $I \subset \Sph^1$ around $u_0$ on which $\cos\theta \neq 0$ for $u = (\cos\theta,\sin\theta) \in I$
+  and $\cos\theta' \neq 0$ for $u' = F(u) = (\cos\theta',\sin\theta') \in F(I)$.
+  In the projective coordinate $\tau = \tan\theta$ on $I$ (and $\tau' = \tan\theta'$ on $F(I)$),
+  $F|_I$ is represented by a smooth diffeomorphism $h \colon I_\tau \to I_{\tau'}$ on an open interval $I_\tau \subset \RR$ with $h'(\tau) \neq 0$.
+  In this coordinate, every $\underline{M}$ with $M = \Vector{a & b \\ c & d} \in \GL(2,\ZZ)$ is the M\"obius transformation
   $$%
-    \begin{tikzcd}[column sep=large, row sep=large, every label/.append style = {font = \small}]
-    \RR^2 \setminus \{0\} \arrow[d, swap, "\Class"] \arrow[r, dashed, "\tilde F"] & \RR^2 \setminus \{0\} \arrow[d, "\Class"] \\
-    \Sph^1  \arrow[r, swap, "F"]  & \Sph^1
-    \end{tikzcd}
-    \qquad \Class \circ \tilde F =_\loc F \circ \Class.
-    $$%
-  
-  Thus,
-  for all $u \in \Sph^1$,
-  for all $v = (x,y) \in \RR u$,
-  we have
+    \tau \longmapsto \frac{c + d\tau}{a + b\tau},
   $$%
-    \tilde F \Vector{x \\ y} = \Vector{a_u & b_u \\ c_u & d_u} \Vector{x \\ y}
-    \quad \text{with} \quad
-    M_u = \Vector{a_u & b_u \\ c_u & d_u} \in \GL(2,\ZZ),
-    $$%
-  and $\tilde F$ is smooth.
-  Let $(x',y') = \tilde F(x,y)$.
-  The map $(x,y) \mapsto x' = a_u x + b_u y$ is smooth.
-  Set $y = 1$ and consider the map $\xi : x \mapsto a_u x + b_u$ where $u = (x,1)/\sqrt{x^2 + 1}$.
-  Since $\tilde F$ is smooth,
-  $\xi$ is smooth on a neighborhood of $0$.
-  Assume $\xi(0) = 0$.
-  Its derivative satisfies
+  whose Schwarzian derivative
   $$%
-    \xi'(0) = \lim_{t \to 0} \frac{1}{t} \big(m(t) t + n(t)\big) = \lim_{t \to 0} \bigg( m(t) + \frac{n(t)}{t} \bigg),
-    $$%
-  with $m(t) = a_{u(t)}$ and $n(t) = b_{u(t)} - b_{u(0)}$, which are integers.
-  That is:
+    S(h) = \frac{h'''}{h'} - \frac{3}{2}\left(\frac{h''}{h'}\right)^2
   $$%
-    \lim_{t \to 0} \bigg( m(t) + \frac{n(t)}{t} - \xi'(0) \bigg) = 0.
-    $$%
-  Let $t = 1/N$ with $N \in \NN$ large.
-  Then,
+  vanishes identically.
+  Since $h$ coincides with a M\"obius transformation on each nonempty open subset $O_M \cap I$,
+  $S(h) = 0$ on the dense open subset $O \cap I$,
+  and hence $S(h) \equiv 0$ everywhere on $I_\tau$ by continuity.
+  Let $\varepsilon = +1$ if $h' > 0$ and $\varepsilon = -1$ if $h' < 0$,
+  and set $v = (\varepsilon h')^{-1/2} > 0$.
+  A direct differentiation gives
   $$%
-    \lim_{N \to \infty} \bigg(m(1/N) + N\, n(1/N) - \xi'(0)\bigg) = 0.
-    $$%
-  Hence $n(t) = b_{u(t)} - b_{u(0)} = 0$ and $m(t) = a_{u(t)} = \xi'(0) = a$.
-  Thus,
-  the matrix $M$ is constant.
-  
-  Now let us prove that $\Psi : \Diff(\Geod(\Torus^2)) \to \GL(2,\ZZ)$ is surjective.
-  Let $M \in \GL(2,\ZZ)$,
-  consider $\hat M : \Sph^1 \times \RR \to \Sph^1 \times \RR$:
+    v'' = -\frac{1}{2}\,S(h)\,v = 0 \quad \text{on } I_\tau,
+  $$%
+  so $v(\tau) = \alpha\tau + \beta$ is affine, $h'(\tau) = \varepsilon(\alpha\tau + \beta)^{-2}$,
+  and integrating shows that $h$ is a single M\"obius transformation on all of $I_\tau$.
+  Picking any $M \in \GL(2,\ZZ)$ with $O_M \cap I \neq \emptyset$,
+  we obtain $h = \underline{M}$ on $I_\tau$ and hence $F|_I = \underline{M}|_I$.
+
+  Moreover, if $\underline{M_1}|_J = \underline{M_2}|_J$ on a nonempty open arc $J \subset \Sph^1$,
+  then $M_2^{-1}M_1$ multiplies every vector in $J$ by a positive scalar,
+  so $M_2^{-1}M_1 = \lambda\,\Id$ with $\lambda > 0$;
+  since $\det(M_2^{-1}M_1) = \pm 1 = \lambda^2$, we have $\lambda = 1$ and hence $M_1 = M_2$.
+  Thus the assignment $u_0 \mapsto M \in \GL(2,\ZZ)$ is well-defined and locally constant on the connected circle $\Sph^1$,
+  proving that $F = \underline{M}$ for a unique constant $M \in \GL(2,\ZZ)$.
+
+  Finally, for any $M \in \GL(2,\ZZ)$, define $\hat M : \Sph^1 \times \RR \to \Sph^1 \times \RR$ by
   $$%
     \hat M(u,\rho) = (u',\rho')
     \quad \text{with} \quad
     u' = \frac{M u}{\|M u\|}
     \quad \text{and} \quad
     \rho' = \frac{\rho}{\|M u\|}.
-    $$%
-  Then,
+  $$%
+  Then
   $$%
     \hat M(u, \rho + k \cdot u) = (u', \rho' + k' \cdot u')
     \quad \text{with} \quad
-    k' = (M^{-1})^t k.
-    $$%
-  Thus,
-  $\hat M$ descends to the quotient $\Geod(\Torus^2) = [\Sph^1 \times \RR]/\ZZ^2$,
-  and $\Psi(\hat M) = M$.
-  Therefore $\Psi$ is surjective.
+    k' = (M^{-1})^t k \in \ZZ^2,
+  $$%
+  so $\hat M$ descends to a diffeomorphism of $\Geod(\Torus^2)$ satisfying $\Psi(\hat M) = M$
+  and $\widehat{M_1 M_2} = \hat M_1 \circ \hat M_2$.
+  Therefore $\Psi$ is a split surjection onto $\GL(2,\ZZ)$.
 \end{proof}
 
 \begin{Article}{Proposition 2}{}
-  The identity component of the kernel of the projection $\Psi : \Diff(\Geod(\Torus^2)) \to \GL(2,\ZZ)$ is isomorphic to the space of sections of the projection $\Proj_1$:
-  \begin{align*}
-    \ker(\Psi)^\circ & \simeq  \Sections(\Proj_1 : \Geod(\Torus^2) \to \Sph^1) \\
-    & = \{ \sigma \in \Cinfty(\Sph^1, \Geod(\Torus^2)) \mid \Proj_1 \circ \sigma = \Id_{\Sph^1} \}.
-  \end{align*}
-  Let $\sigma : u \mapsto \tau_u \in \Torus_u$ be such a section.
-  The diffeomorphism $\Sigma$ associated with $\sigma$ is given by addition inside the fiber:
+  The kernel $\ker(\Psi)$ of $\Psi : \Diff(\Geod(\Torus^2)) \to \GL(2,\ZZ)$
+  --- what physicists call the gauge group of the bundle $\Proj_1 : \Geod(\Torus^2) \to \Sph^1$ ---
+  is isomorphic to the semidirect product
   $$%
-    \Sigma : (u, \tau) \mapsto (u, \tau + \tau_u).
-    $$%
-  We recall that each fiber $\Torus_u = \RR/[\cos(\theta) \ZZ + \sin(\theta) \ZZ]$ is an abelian group.
-  %
-  The subgroup $\ker(\Psi)$ of $\Diff(\Geod(\Torus^2))$ is what physicists call the gauge group of the bundle $\Proj_1 : \Geod(\Torus^2) \to \Sph^1$.
-  It actually has two components.
-  We have described the identity component;
-  the second component is obtained by composing with the inversion $(u,\tau) \mapsto (u,-\tau)$.
+    \ker(\Psi) \simeq \Sections(\Proj_1 : \Geod(\Torus^2) \to \Sph^1) \rtimes \{\pm 1\},
+  $$%
+  where
+  $$%
+    \Sections(\Proj_1 : \Geod(\Torus^2) \to \Sph^1)
+    = \{ \sigma \in \Cinfty(\Sph^1, \Geod(\Torus^2)) \mid \Proj_1 \circ \sigma = \Id_{\Sph^1} \}
+  $$%
+  is the abelian group of smooth sections of $\Proj_1$.
+  Explicitly, every $f \in \ker(\Psi)$ is uniquely of the form
+  $$%
+    f(u, \tau) = (u, \, \varepsilon\tau + \tau_u),
+    \qquad \varepsilon \in \{\pm 1\},
+  $$%
+  where $\sigma : u \mapsto (u, \tau_u)$ belongs to $\Sections(\Proj_1)$.
+  Moreover, $\Sections(\Proj_1)$ has a monodromy homomorphism onto $\ZZ^2$,
+  so $\pi_0(\Sections(\Proj_1)) \simeq \ZZ^2$ and $\pi_0(\ker(\Psi)) \simeq \ZZ^2 \rtimes \{\pm 1\}$.
+  Its identity component $\ker(\Psi)^\circ$ consists of the fiber translations by sections admitting a global lifting to $\Sph^1 \times \RR$:
+  $$%
+    \ker(\Psi)^\circ \simeq \Cinfty(\Sph^1, \RR) / \big\{m\cos\theta + n\sin\theta \mid (m,n) \in \ZZ^2\big\}
+    \simeq \Cinfty(\Sph^1, \RR)/\ZZ^2.
+  $$%
 \end{Article}
 
 \begin{proof}
-  Let $f \in \ker(\Psi)$,
-  then $f_u \in \Diff(\Torus_u)$ for all $u \in \Sph^1$.
-  We know that all diffeomorphisms of $\Torus_u$ are the projections of affine maps $x \mapsto \lambda_u x + \mu_u$,
-  where $u \mapsto \mu_u$ is smooth and $\lambda_u = \pm 1$ (or $\lambda_u \in \{\pm 1\} \times \ZZ$ if $u$ is ``quadratic''),
-  see \cite{DI83}.
-  Thus,
-  since the irrational non-quadratic unit vectors are dense in $\Sph^1$,
-  $\lambda_u = \pm 1$.
-  Hence,
-  the value $\lambda_u = +1$ defines the identity component and $\lambda_u = -1$ corresponds to the inversion.
+  Let $f \in \ker(\Psi)$, so $\Proj_1 \circ f = \Proj_1$.
+  Around any point $(u_0,\rho_0) \in \Sph^1 \times \RR$,
+  let $\pphi(u,\rho) = (u, \cR(u,\rho))$ be a local smooth lifting of $f \circ \Class$ on a small open rectangle $I \times J \subset \Sph^1 \times \RR$.
+  For every fixed irrational $u \in I$,
+  $f_u \in \Diff(\Torus_u)$ lifts to an affine map $\rho \mapsto \lambda_u \rho + \mu_u$ on $\RR$,
+  where $\lambda_u = \pm 1$ whenever $\tan\theta$ is non-quadratic irrational
+  (while for quadratic $\tan\theta$, $\lambda_u$ lies in the unit group $\{\pm \varepsilon_u^n \mid n \in \ZZ\}$ of the corresponding quadratic order, see \cite{DI83}).
+  Hence $\frac{\partial \cR}{\partial \rho}(u,\rho) = \lambda_u \in \{-1,+1\}$ for all non-quadratic irrational $u \in I$ and all $\rho \in J$.
+  Because non-quadratic irrational directions are dense in $I$ and $\frac{\partial \cR}{\partial \rho}$ is continuous on the connected rectangle $I \times J$,
+  we obtain $\frac{\partial \cR}{\partial \rho}(u,\rho) \equiv \varepsilon \in \{-1,+1\}$ on $I \times J$,
+  so $\cR(u,\rho) = \varepsilon\rho + \mu(u)$ for a smooth function $\mu \colon I \to \RR$.
+  By connectedness of $\Sph^1 \times \RR$, the sign $\varepsilon \in \{\pm 1\}$ is globally constant,
+  and therefore
+  $$%
+    f(u,\tau) = (u, \, \varepsilon\tau + \tau_u)
+    \qquad \text{with } \sigma(u) = (u, \tau_u) = f(\sigma_0(u)).
+  $$%
+  Conversely, every $(\sigma, \varepsilon) \in \Sections(\Proj_1) \times \{\pm 1\}$ defines a diffeomorphism in $\ker(\Psi)$
+  with inverse $(u,\tau) \mapsto (u, \varepsilon\tau - \varepsilon\tau_u)$,
+  establishing $\ker(\Psi) \simeq \Sections(\Proj_1) \rtimes \{\pm 1\}$.
+
+  To determine the connected components of $\Sections(\Proj_1)$,
+  let $\sigma \in \Sections(\Proj_1)$.
+  Locally on open intervals $I_i \subset \RR$,
+  the plot $\theta \mapsto \sigma(e^{i\theta})$ admits smooth liftings $\mu_i \colon I_i \to \RR$.
+  On any connected overlap $I_i \cap I_j$,
+  the smooth difference $g(\theta) = \mu_j(\theta) - \mu_i(\theta)$ takes values in $\{m\cos\theta + n\sin\theta \mid (m,n) \in \ZZ^2\}$.
+  Applying the Baire Category Theorem to the closed subsets $C_{m,n} = \{\theta \in I_i \cap I_j \mid g(\theta) = m\cos\theta + n\sin\theta\}$,
+  we find that $g'' + g = 0$ holds on a dense open subset of $I_i \cap I_j$,
+  and hence everywhere on $I_i \cap I_j$ by continuity.
+  Consequently $g(\theta) = m\cos\theta + n\sin\theta$ for a constant pair $(m,n) \in \ZZ^2$ on $I_i \cap I_j$.
+  Adjusting the local liftings step by step along $\RR$ yields a global smooth lifting $\mu \colon \RR \to \RR$ such that
+  $\sigma(e^{i\theta}) = (e^{i\theta}, \Class_{e^{i\theta}}(\mu(\theta)))$ for all $\theta \in \RR$.
+  Applying the same Baire and differential-equation argument to $\mu(\theta + 2\pi) - \mu(\theta)$ on $\RR$
+  yields a unique constant vector $k(\sigma) = (m,n) \in \ZZ^2$
+  (independent of the choice of global lifting $\mu$, since any two differ by a $2\pi$-periodic $a\cos\theta + b\sin\theta$)
+  such that
+  $$%
+    \mu(\theta + 2\pi) - \mu(\theta) = m\cos\theta + n\sin\theta
+    \qquad \text{for all } \theta \in \RR.
+  $$%
+  The map $k \colon \Sections(\Proj_1) \to \ZZ^2$ is a group homomorphism;
+  it is surjective because every $(m,n) \in \ZZ^2$ is realized by the smooth section
+  $$%
+    \sigma_{m,n}(e^{i\theta}) = \Big(e^{i\theta}, \; \Class_{e^{i\theta}}\Big(\frac{\theta}{2\pi}(m\cos\theta + n\sin\theta)\Big)\Big).
+  $$%
+  Along any smooth path $s \mapsto \sigma_s$ ($s \in [0,1]$) in $\Sections(\Proj_1)$,
+  the same Baire argument on overlaps in $[0,1] \times \RR$ shows that local differences satisfy
+  $\partial_s g = 0$ and $\partial_\theta^2 g + g = 0$,
+  hence are constant elements of $\{m\cos\theta + n\sin\theta \mid (m,n) \in \ZZ^2\}$;
+  gluing over the contractible domain $[0,1] \times \RR$ yields a global smooth lifting $\mu(s,\theta)$
+  whose monodromy $k(\sigma_s) \in \ZZ^2$ is continuous in $s$, hence constant.
+  Conversely, two sections with the same monodromy are joined by the linear path $(1-s)\mu_0(\theta) + s\mu_1(\theta)$.
+  Therefore $\pi_0(\Sections(\Proj_1)) \simeq \ZZ^2$, $\pi_0(\ker(\Psi)) \simeq \ZZ^2 \rtimes \{\pm 1\}$,
+  and the identity component $\ker(\Psi)^\circ = \ker(k)$ consists precisely of the sections with $2\pi$-periodic liftings $\mu \in \Cinfty(\Sph^1,\RR)$,
+  modulo the subgroup $\{m\cos\theta + n\sin\theta \mid (m,n) \in \ZZ^2\} \simeq \ZZ^2$ of liftings of the zero section $\sigma_0$.
 \end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
