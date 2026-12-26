@@ -23,13 +23,15 @@
 %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-We consider a Hausdorff and second countable manifold $M$ equipped with a Riemannian metric $g$.
+We consider a nonempty Hausdorff and second countable manifold $M$ of dimension $n \ge 1$,
+equipped with a Riemannian metric $g$.
 The construction of the space of geodesic trajectories is described in \textsection\ref{On-geodesics}.
 Quotient spaces are equipped with the quotient diffeology.
 Let $UM$ be the unit tangent bundle
 $$
-  UM = \{y = (x,u) \mid x \in M \text{ and } u \in T_x(M) \text{ with } g(u,u) = 1 \}.
+  UM = \{y = (x,u) \mid x \in M \text{ and } u \in T_x(M) \text{ with } g(u,u) = 1 \},
 $$
+which is a nonempty Hausdorff and second countable manifold of dimension $2n-1$.
 The space of (oriented) geodesic trajectories $\Geod(M)$ is defined as the space of characteristics of the presymplectic form $d\lambda$ defined on $UM$,
 where $\lambda$ is the Cartan form
 $$
@@ -50,7 +52,8 @@ $$
   \hat\delta u = 0 \text{ and } \delta x \propto u.
 $$
 Thus,
-there is only one vector $\xi \in T_y(UM)$ such that:
+$\dim(\ker(d\lambda)) = 1$ at every point of $UM$,
+and there is only one vector $\xi \in T_y(UM)$ such that:
 $$
   \xi \in \ker(d\lambda) \text{ and } \lambda(\xi) = 1.
 $$
@@ -62,19 +65,25 @@ This vector $\xi$ is called the \emph{Reeb vector}.
 
 \textbf{Definition.} {\it A \emph{contact form} on a manifold $Y$ is any $1$-form $\lambda$ such that
 $$
-  \ker(\lambda) \cap \ker(d\lambda) = \{0\},
+  \dim(\ker(d\lambda)) = 1 \qquad \text{and} \qquad \ker(\lambda) \cap \ker(d\lambda) = \{0\}
 $$%
-and the \emph{Reeb vector field} is defined by
+at every point of $Y$.
+The \emph{Reeb vector field} is then the unique vector field $\xi$ defined by
 $$
-  \xi \in \ker(d\lambda) \text{ and } \lambda(\xi) = 1.
+  \xi \in \ker(d\lambda) \qquad \text{and} \qquad \lambda(\xi) = 1.
 $$}%
+
+Because $d\lambda$ is skew-symmetric and has $1$-dimensional kernel everywhere,
+any manifold carrying a contact form is odd dimensional.
+In particular,
+the Cartan form $\lambda$ on $UM$ is a contact form.
 
 We accept the following proposition:
 
 \textbf{Proposition.} {\it Two points $y$ and $y'$ are on the same characteristic of $d\lambda$,
 that is,
 on the same maximal integral curve of the distribution $y \mapsto \ker(d\lambda)$,
-if and only if there is a real number $s$ such that:
+if and only if there is a real number $s$ such that $e^{s\xi}(y)$ is defined and:
 $$
   e^{s\xi}(y) = y',
 $$
@@ -84,8 +93,7 @@ where $e^{t\xi}$ denotes the maximal local flow of the Reeb vector field $\xi$.
 The Reeb vector field on $UM$ generates what is called the \emph{geodesic flow}.
 We have then the following theorem:
 
-\textbf{Theorem.} {\it Let $Y$ be a nonempty manifold,
-Hausdorff and second countable,
+\textbf{Theorem.} {\it Let $Y$ be a nonempty Hausdorff and second countable manifold of dimension $2n-1$ ($n \ge 1$),
 equipped with a contact form $\lambda$.
 Then,
 there always exists on the space $\cS$ of characteristics of $d\lambda$ a unique parasymplectic form $\omega$ such that
@@ -93,11 +101,10 @@ $$
   \Class^*(\omega) = d\lambda,
 $$
 where $\Class : Y \to \cS = Y/\ker(d\lambda)$ is the projection.
-When $\cS$ is a manifold then $\omega$ is symplectic,
+The quotient $\cS$ has dimension $2n-2$.
+When the quotient diffeology on $\cS$ is a manifold diffeology then $\omega$ is symplectic,
 but in any case $\omega$ still is a closed $2$-form on $\cS$.
 This is an example of \emph{symplectic reduction} with singularities similar to the one in Ex.~\ref{quasiprojective-space-reduction}.
-Moreover,
-if $Y$ has dimension $2n-1$ (contact manifolds are odd dimensional) then $\cS$ has dimension $2n-2$.
 }
 
 \begin{proof}
@@ -184,24 +191,18 @@ if $Y$ has dimension $2n-1$ (contact manifolds are odd dimensional) then $\cS$ h
   Inside $W_j \times \cI_j$,
   the first projection $\Proj_1 \circ \phi_j$ is constant along connected integral curves of $(0,1)$,
   so $\phi_j \circ P_j(r) = (f_j(r), \tau_1(r))$ and $\phi_j \circ P'(r) = (f_j(r), \tau_2(r))$ share the same smooth first component $f_j(r)$ for all $r \in O_j$.
-  Setting $s_j(r) = \tau_2(r) - \tau_1(r)$ defines a smooth real function $s_j$ on $O_j$ such that
+  On the flow box $W_j \times \cI_j$,
+  the pushed-forward $1$-form $\tilde{\lambda}_j = (\phi_j^{-1})^*(\lambda|_{V_j})$ satisfies $\tilde{\lambda}_j(\partial_\tau) = 1$ and $\cL_{\partial_\tau}(\tilde{\lambda}_j) = 0$.
+  Since $\cI_j$ is an interval,
+  the coefficients of $\tilde{\lambda}_j$ are independent of $\tau$,
+  so $\tilde{\lambda}_j = \Proj_1^*(\alpha_j) + d\tau$ for a smooth $1$-form $\alpha_j$ on $W_j$.
+  Pulling back $\lambda|_{V_j} = \phi_j^*(\tilde{\lambda}_j)$ by $P_j$ and $P'$ on $O_j$ then gives
   $$
-    P'(r) = e^{s_j(r)\xi}(P_j(r)) \qquad \text{for all } r \in O_j.
+    \lambda(P_j) = f_j^*(\alpha_j) + d\tau_1
+    \qquad \text{and} \qquad
+    \lambda(P')|_{O_j} = f_j^*(\alpha_j) + d\tau_2 = \lambda(P_j) + d(\tau_2 - \tau_1).
   $$
-  Writing $\underline{s}_Y = e^{s\xi}$ and $\Rm(y)(s) = \underline{s}_Y(y)$,
-  we have $\underline{s}_Y^*(\lambda) = \lambda$ and $\Rm(y)^*(\lambda) = ds$ (since $\lambda(\xi) = 1$).
-  Thus,
-  thanks to \cite[\textsection 8.37]{PIZ13},
-  for all $r \in O_j$:
-  \begin{multline*}
-    \lambda(P')_r  = \lambda\big(r \mapsto \underline{s_j(r)}_Y(P_j(r))\big)_r \\
-     = [\underline{s_j(r)}_Y^*(\lambda)](P_j)_r + [\Rm(P_j(r))^*(\lambda)](s_j)_r 
-     = \lambda(P_j)_r + (ds_j)_r.
-  \end{multline*}
-  Taking the exterior derivative on the open set $O_j$ yields
-  $
-    d\lambda(P')|_{O_j} = d\lambda(P_j) = d\lambda(P)|_{O_j}.
-  $
+  Taking the exterior derivative on the open set $O_j$ yields $d\lambda(P')|_{O_j} = d\lambda(P_j) = d\lambda(P)|_{O_j}$.
   Therefore,
   the smooth $2$-forms $d\lambda(P')$ and $d\lambda(P)$ coincide on the dense open subset $O = \bigcup_{j \ge 1} O_j \subset U$,
   and hence everywhere on $U$ by continuity.
@@ -220,17 +221,59 @@ if $Y$ has dimension $2n-1$ (contact manifolds are odd dimensional) then $\cS$ h
   we have $\Class^*(\omega^{n-1}) = (d\lambda)^{n-1} \neq 0$ and therefore $\omega^{n-1} \neq 0$ in $\Omega^{2n-2}(\cS)$;
   in particular $\cS$ cannot be locally generated by plots of dimension strictly less than $2n-2$,
   so $\dim(\cS) = 2n-2$.
-  When one can choose transversals that cut each orbit of the Reeb flow in at most one point,
-  they define local diffeomorphisms with the quotient $\cS$,
-  and $\cS$ is a manifold on which the $2$-form $\omega$ is non-degenerate,
-  therefore symplectic.
+
+  Suppose now that the quotient diffeology on $\cS$ is a manifold diffeology.
+  Around any point $s_0 \in \cS$,
+  there exist an open set $\Omega \subset \RR^m$ ($0 \in \Omega$),
+  a D-open neighborhood $U_0$ of $s_0$ in $\cS$,
+  and a diffeomorphism $\psi \colon \Omega \to U_0$ with $\psi(0) = s_0$.
+  Since $\Class \colon Y \to \cS$ is a subduction,
+  shrinking $\Omega$ around $0$ (and replacing $U_0$ by $\psi(\Omega)$) yields a smooth lift $\sigma \colon \Omega \to Y$ such that $\Class \circ \sigma = \psi$.
+  Set $y_0 = \sigma(0)$ and $V_0 = \Class^{-1}(U_0)$,
+  which is open in $Y$.
+  The smooth map $f = \psi^{-1} \circ \Class|_{V_0} \colon V_0 \to \Omega$ satisfies $f \circ \sigma = \mathrm{id}_\Omega$,
+  so $df_{y_0} \colon T_{y_0}(Y) \to \RR^m$ is surjective;
+  moreover $\xi(y_0) \in \ker(df_{y_0})$ since $f$ is constant along integral curves of $\xi$.
+  On the other hand,
+  $f^*(\psi^*\omega) = (\psi \circ f)^*(\omega) = d\lambda|_{V_0}$.
+  Hence for any $v \in \ker(df_{y_0})$ and $w \in T_{y_0}(Y)$,
+  $$
+    d\lambda_{y_0}(v,w) = (\psi^*\omega)_0(df_{y_0}(v), df_{y_0}(w)) = 0,
+  $$
+  so $v \in \ker(d\lambda_{y_0}) = \RR\xi(y_0)$.
+  Thus $\ker(df_{y_0}) = \RR\xi(y_0)$,
+  which gives $m = (2n-1) - 1 = 2n-2$.
+  Furthermore,
+  if $u \in \RR^{2n-2}$ satisfies $(\psi^*\omega)_0(u, u') = 0$ for all $u' \in \RR^{2n-2}$,
+  choosing $v \in T_{y_0}(Y)$ with $df_{y_0}(v) = u$ yields $d\lambda_{y_0}(v,w) = 0$ for all $w \in T_{y_0}(Y)$,
+  whence $v \in \ker(d\lambda_{y_0}) = \ker(df_{y_0})$ and $u = 0$.
+  Therefore $\omega$ is non-degenerate at every point of $\cS$,
+  hence symplectic.
+  Notice also that $\sigma(\Omega)$ is a transversal to $\xi$ cutting each orbit in at most one point.
+
+  Conversely,
+  if there exists a generating family of transversals $\iota \colon W \to Y$ ($W \subset \RR^{2n-2}$ open) to the Reeb vector field such that each transversal cuts each orbit in at most one point (that is, each orbit it meets in one and only one point),
+  then the quotient diffeology on $\cS$ is a manifold diffeology.
+  Indeed,
+  for each such transversal $\iota$,
+  the map $\Phi(t,w) = e^{t\xi}(\iota(w))$ is a local diffeomorphism on its open domain in $\RR \times W$,
+  so its image $\Class^{-1}(q(W))$ is open in $Y$ and $q(W)$ is D-open in $\cS$,
+  where $q = \Class \circ \iota$.
+  Since $q$ is injective,
+  any plot $P \colon U \to \cS$ with values in $q(W)$ lifts locally around $r_0 \in U$ to a smooth map $\tilde P$ into $Y$,
+  and composing $\tilde P$ with a local inverse $\Phi^{-1} = (\tau, \varpi)$ shows that $q^{-1} \circ P = \varpi \circ \tilde P$ is locally smooth.
+  Thus each $q \colon W \to q(W)$ is a diffeomorphism onto a D-open subset of $\cS$;
+  because these subsets cover $\cS$,
+  $\cS$ is a manifold on which $\omega$ is symplectic.
   Otherwise,
   and this is the most general case,
-  one cannot find such transversals everywhere and the flow cuts some of them infinitely many times.
-  It is what happens in particular on the $2$-torus for irrational geodesics.
+  one cannot find such transversals everywhere and the flow cuts some of them more than once (finitely many times in orbifold cases,
+  or infinitely many times,
+  as happens in particular on the $2$-torus for irrational geodesics).
 \end{proof}
 
-\textbf{Corollary.} {\it The space $\Geod(M)$ of geodesic trajectories,
+\textbf{Corollary.} {\it For any nonempty Hausdorff and second countable Riemannian manifold $M$ of dimension $n \ge 1$,
+the space $\Geod(M)$ of geodesic trajectories,
 equipped with the quotient diffeology of the unit tangent bundle $UM$ by the kernel of the differential $d\lambda$,
 has dimension $2n-2$ and is parasymplectic for a closed $2$-form $\omega$ defined by $\Class^*(\omega) = d\lambda$.
 When $\Geod(M)$ is a manifold then $\omega$ is symplectic.
