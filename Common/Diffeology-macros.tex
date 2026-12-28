@@ -53,6 +53,18 @@
 %% Why per-letter? Because each old command has its own semantic meaning.
 %% ------------------------------------------------------------------------
 
+%% ------------------------------------------------------------------------
+%% Regex search/replace in Xcode (ICU regex) — manual, per-command control
+%% Search "..." replace by ``...''
+%% The regex pattern is:
+%%
+%% Search
+%% "([^"]*)"
+%%
+%% and the replacement by:
+%% ``$1''
+%% ------------------------------------------------------------------------
+
 %% To be sure that these packages are loaded
 \RequirePackage{amsmath, amssymb}
 
@@ -242,7 +254,7 @@
 
 %% A chosen volume form of a manifold $M$ of any dimension.
 %% If $\dim(M) = n$ then $\Vol \in \DForms^n(M)$.
-\newcommand{\Vol}{\mathrm{vol}}
+\newcommand{\Vol}{\mathbf{vol}}
 
 %% The surface form of a 2-dimensional manifold.
 %% This is a specific name for the volume form of a surface.
@@ -710,6 +722,17 @@
 
 %% \CP : Complex projective space
 \newcommand{\CP}{\mathbf{CP}}
+
+%% \Geod : The space of geodesics. Usage \Geod(M) the space of geodesics of a minifold M
+%% Also \Geod_\curv the space of geodesic curves (parametrized geodesics)
+%% and \Geod_\traj the space of geodesic trajectories (unparamitrized geodesics)
+\newcommand{\Geod}{\operatorname{Geod}}
+
+%% \curv The subscript for "curves" used in \Geod_\curv
+\newcommand{\curv}{\mathrm{curv}}
+
+%% \traj The subscript for "trajectories" used in \Geod_\traj
+\newcommand{\traj}{\mathrm{traj}}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
