@@ -4,7 +4,7 @@
 %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\chapter*{\S B31. Foliations and Diffeology}
+\chapter*{\S B31. Foliations and Foliages}
 \setcounter{footnote}{0}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -19,47 +19,59 @@
   with the exception of Kronecker's foliation of a torus by an irrational line,
   I have not delved into this class of examples in the textbook.
   In \cite{IL90} we treated the particular case of the foliation of an $n$-dimensional torus $\Torus^n$ by an irrational hyperplane.
-  In this note we go a little further into what diffeology can say about the space of leaves of a foliated manifold.
+  In this note we go further into what diffeology can say about the space of leaves of a foliated manifold,
+  by introducing the subcategory of \emph{foliages} in $\Category{Diffeology}$
+  ---~sitting strictly above second countable quasifolds~---
+  and studying the descent of invariant differential forms
+  (in particular, symplectically generated parasymplectic spaces)
+  as well as their structure groupoids and $\CC^*$-algebras.
 \end{abstract}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
-%% MARK: Content
+%% MARK: Foliations and Transversals
 %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 Let us begin by recalling what a foliation is \cite{Law74}.
 Let $M$ be an $n$-manifold \cite[4.1]{PIZ13}.
 We say that a partition $\cL$ of $M$ into connected subspaces
+(for the subset diffeology \cite[1.33, 5.7]{PIZ13})%
+\footnote{Meaning connected in the sense of diffeology \cite[\S 5.7]{PIZ13}}
 is a {\em foliation} if there exists an atlas of charts
 $$
-  \pphi : \RR^k \times \RR^m \supset \U \to M, \quad \text{with } k = n-m,
+  \varphi : \RR^k \times \RR^m \supset U \to M, \quad \text{with } k = n-m,
 $$
 such that for every $L \in \cL$,
-the preimage under $\pphi$ of each connected component of $L \cap \pphi(\U)$ is a vertical slice $\U_r = \U \cap [\{r\} \times \RR^m]$,
-for some $r \in \RR^k$,
-see \cite[1.33, 5.7]{PIZ13}.
+the preimage under $\varphi$ of each connected component of $L \cap \varphi(U)$
+(again for the subset diffeology)
+is a vertical slice $U_r = U \cap (\{r\} \times \RR^m)$,
+for some $r \in \RR^k$.
 In simple words,
 a foliation is a partition that locally looks like a product of Euclidean spaces.
 
 The elements $L$ of $\cL$ are called the {\em leaves} of the foliation.
-The charts $\pphi$ above are called {\em adapted} to the foliation $\cL$.
+Any chart $\varphi : U \to M$ of $M$ satisfying the vertical-slice condition above is called {\em adapted} to the foliation $\cL$.
 Note that the leaves,
 equipped with the subset diffeology,
 are $m$-dimensional submanifolds \cite[4.4]{PIZ13}.
 Indeed,
 with the notations above,
-the restrictions $\pphi \restriction \U_r$ are local diffeomorphisms
-from $\RR^m$ to $L$.
+for each connected component $\varphi(U_r)$ of $L \cap \varphi(U)$,
+$\varphi(U_r)$ is D-open in $L \cap \varphi(U)$ and hence in $L$,
+so the restriction $\varphi \restriction U_r$ is a local diffeomorphism from $\RR^m$ to $L$.
 
 \begin{Article}{Transversals.}{}
-  We call a {\em transversal} of $\cL$ any $k$-plot $Q : V \to M$ such that there exists an adapted chart $\pphi : V \to M$ for which $Q(r) = \pphi(r,0)$.
+  We call a {\em transversal} of $\cL$ any $k$-plot $Q : V \to M$
+  ($V \subset \RR^k$ open)
+  such that there exists an adapted chart $\varphi : U \to M$ with $V \times \{0\} \subset U$
+  for which $Q(r) = \varphi(r,0)$ for all $r \in V$.
   A plot $P$ in $M$ is said to be {\em transversal} if it takes its values in the image of a transversal $Q$.
 \end{Article}
 
 \begin{figure}[htb]
   \includegraphics[width=0.7\textwidth]{Figures/foliation.jpg}
-  %\vspace{-1.0\baselineskip}\n
+  %\vspace{-1.0\baselineskip}
   \caption{Rectification of the flow.}
   \label{Rectification of the flow}
 \end{figure}
@@ -70,30 +82,647 @@ and let $\pi : M \to \cL$ be the projection,
 that is,
 $\pi(x) = L$ if and only if $x \in L \in \cL$.
 
-\begin{Article}{The space of leaves.}{}
-  Let $M$ be a second countable Hausdorff manifold,
-  and let $\cL$ be a foliation on $M$.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Foliages
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+In \textsection L9 and \textsection B1 we considered the chain of subcategories
+$$
+  \Category{Manifolds} \preceq \Category{Orbifolds} \preceq \Category{Quasifolds} \preceq \Category{Diffeology},
+$$
+where quasifolds are modeled locally on quotients $\RR^n/\Gamma$ with $\Gamma \subset \Aff(\RR^n)$ countable.
+Spaces of leaves of general regular foliations
+---~including the spaces of geodesic trajectories $\Geod(M)$ on curved Riemannian manifolds (\textsection B22)~---
+do not fit inside $\Category{Quasifolds}$:
+their transverse holonomy is generally nonlinear and only locally defined,
+and when leaves are dense their D-topology can be indiscrete,
+so one cannot model them by small D-open charts $\RR^n/\Gamma$.
+To capture them intrinsically inside $\Category{Diffeology}$,
+we pass directly to generating families and their nebulae.
+
+\begin{Article}{Foliages.}{}
+  Let $X$ be a diffeological space and let $n \ge 0$ be an integer.
+  A {\em foliage atlas} of dimension $n$ on $X$ is a pair $(\cF, \cP_0)$ such that:
   \begin{enumerate}
-    \item Let $Q : V \to M$ be a transversal.
-      Then for every $L \in \cL$,
-      the set $L \cap Q(V)$ (or equivalently $\{r \in V \mid Q(r) \in L\}$)
-      is at most countable,
-      hence either empty or (diffeologically) discrete.
-    \item There exist generating families of $\cL$,
-      equipped with the quotient diffeology,
-      consisting of parametrizations $\cQ = \pi \circ Q$,
-      where $Q$ is a transversal plot.
-    \item The dimension \cite[2.22]{PIZ13} of the quotient $\cL$ is constant and equal to $k = n-m$.
+    \item $\cF$ is a countable covering generating family of $n$-plots of $X$,
+    with nebula
+    $$
+      \cN = \coprod_{F \in \cF} \Domain(F)
+      = \{(F,r) \mid F \in \cF \QuadText{and} r \in \Domain(F)\}
+    $$
+    and evaluation subduction $\Eval : \cN \to X$,
+    $\Eval(F,r) = F(r)$;
+    \item $\cP_0$ is a countable set of local diffeomorphisms of $\cN$ lifting $\Id_X$,
+    that is,
+    $\Eval \circ \phi = \Eval \restriction \Domain(\phi)$ for all $\phi \in \cP_0$,
+    which acts transitively on the fibers of $\Eval$:
+    \begin{multline*}
+      \forall\,\nu, \nu' \in \cN, \quad
+      \Eval(\nu) = \Eval(\nu') \implies \\
+      \exists\,\phi \in \cP_0 \SpacedText{such that} \nu \in \Domain(\phi) \SpacedText{and} \phi(\nu) = \nu'.
+    \end{multline*}
+  \end{enumerate}
+  A diffeological space $X$ admitting a foliage atlas of dimension $n$ is called an {\em $n$-foliage}
+  (or simply a {\em foliage}).
+\end{Article}
+
+We denote by $\Category{Foliages}$ the full subcategory of $\Category{Diffeology}$ whose objects are foliages.
+The term {\em foliage} (French: {\em feuillage}) is meant to evoke an abstract space of leaves.
+Note that condition~(2) excludes branching singularities such as the cross $\{xy = 0\} \subset \RR^2$
+(equipped either with the gluing diffeology generated by the two axes or with the subset diffeology)
+or the nodal quotient $\RR / (0 \sim 1)$,
+where distinct branches meet at a singular point with no local diffeomorphism relating them.
+By contrast,
+the semicubic cusp $\{(t^2, t^3) \mid t \in \RR\} \subset \RR^2$ with the subset diffeology is diffeomorphic to $\RR$ by Joris's theorem,
+and is therefore trivially a $1$-foliage.
+
+\begin{Article}{Elementary properties of foliages.}{}
+  Let $X$ be a nonempty $n$-foliage with foliage atlas $(\cF, \cP_0)$.
+  \begin{enumerate}
+    \item For every $x \in X$,
+    the fiber $\Eval^{-1}(x) \subset \cN$
+    ---~and hence $F^{-1}(x) \subset \Domain(F)$ for every $F \in \cF$~---
+    is at most countable,
+    hence diffeologically discrete.
+    \item The diffeological dimension \cite[1.78, 2.22]{PIZ13} of $X$ is constant and equal to $n$.
+    In particular,
+    $n$ is a diffeological invariant of $X$.
+  \end{enumerate}
+  Moreover,
+  every second countable $n$-manifold,
+  $n$-orbifold,
+  or $n$-quasifold
+  (more generally, any one admitting a countable atlas)
+  is an $n$-foliage.
+  
+  Thus,
+for second countable spaces,
+we have the refined chain of subcategories
+$$
+  \Category{Manifolds} \preceq \Category{Orbifolds} \preceq \Category{Quasifolds} \preceq \Category{Foliages} \preceq \Category{Diffeology}.
+$$
+\end{Article}
+
+\begin{proof}
+  (1) Fix $x \in X$ and choose $\nu_0 \in \Eval^{-1}(x)$.
+  By transitivity of $\cP_0$,
+  every $\nu' \in \Eval^{-1}(x)$ is of the form $\phi(\nu_0)$ for some $\phi \in \cP_0$ with $\nu_0 \in \Domain(\phi)$.
+  Since $\cP_0$ is countable,
+  $\Eval^{-1}(x)$ is at most countable,
+  and therefore discrete for the subset diffeology \cite[Exercise 8]{PIZ13}.
+
+  (2) Because $\cF$ is a covering generating family of $n$-plots,
+  $\dim(X) \le n$.
+  If $n = 0$,
+  then $\dim(X) = 0$.
+  Suppose $n \ge 1$ and,
+  for contradiction,
+  that around some point $X$ is generated by plots of dimension at most $n-1$.
+  Choose $F \in \cF$ with nonempty domain $U \subset \RR^n$ whose image contains that point.
+  Then there exist a nonempty open ball $B \subset U$,
+  a plot $G : V \to X$ with $V \subset \RR^d$ open ($0 \le d \le n-1$),
+  and a smooth map $h : B \to V$ such that $F \restriction B = G \circ h$
+  (where $d = 0$ covers the case in which $F \restriction B$ is constant).
+  Let $r_{\max} = \max_{r \in B} \Rank(\Der(h)_r) \le d \le n-1$.
+  Since $\Rank(\Der(h))$ is lower semicontinuous,
+  there exists a nonempty open ball $B' \subset B$ on which $\Rank(\Der(h)) = r_{\max}$ is constant.
+  By the constant rank theorem,
+  for any $r_0 \in B'$,
+  the fiber $h^{-1}(h(r_0)) \cap B'$ is a nonempty smooth submanifold of dimension $n - r_{\max} \ge 1$,
+  hence uncountable.
+  Since $h^{-1}(h(r_0)) \cap B' \subset F^{-1}(F(r_0))$,
+  this contradicts (1).
+  Therefore $\dim(X) = n$ everywhere on $X$.
+
+  For the last assertion,
+  since every $n$-manifold or $n$-orbifold is an $n$-quasifold and every second countable space is Lindel\"of,
+  it suffices to consider an $n$-quasifold $X$ admitting a countable atlas $\cA = \{f_i\}_{i \in I}$,
+  where each $f_i$ is a local diffeomorphism from $\RR^n/\Gamma_i$ to $X$ with $\Gamma_i \subset \Aff(\RR^n)$ countable.
+  Let $\cF = \{F_i = f_i \circ \Class_i \restriction \tilde U_i\}_{i \in I}$
+  (with $\tilde U_i = \Class_i^{-1}(\Domain(f_i))$)
+  be the associated countable strict generating family.
+  For every pair $(i,j) \in I \times I$,
+  the open subset $W_{ij} = F_i^{-1}(f_j(\Domain(f_j))) \subset \Domain(F_i)$ is second countable.
+  By the lifting theorem for local diffeomorphisms of quasifolds (\textsection B1),
+  every point of $W_{ij}$ has an open neighborhood on which $f_j^{-1} \circ f_i$ lifts to a local diffeomorphism into $\Domain(F_j)$.
+  Extracting an at most countable cover $\{B_{i,j,\ell}\}_{\ell \in L_{ij}}$ of $W_{ij}$ by open balls carrying local diffeomorphism lifts $\psi_{i,j,\ell} : B_{i,j,\ell} \to \Domain(F_j)$,
+  the family
+  $$
+    \cP_0 = \big\{\gamma \circ \psi_{i,j,\ell} \;\big|\; i,j \in I,\; \ell \in L_{ij},\; \gamma \in \Gamma_j\big\}
+  $$
+  (viewed as local diffeomorphisms of $\cN$) is countable,
+  lifts $\Id_X$,
+  and acts transitively on the fibers of $\Eval$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: The Space of Leaves
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+We can now give a precise diffeological description of the space of leaves of a regular foliation.
+
+\begin{Article}{The space of leaves.}{}
+  Let $M$ be a nonempty second countable Hausdorff $n$-manifold,
+  and let $\cL$ be a foliation of codimension $k = n-m$ on $M$,
+  equipped with the quotient diffeology.
+  Then:
+  \begin{enumerate}
+    \item $\cL$ is a $k$-foliage,
+    admitting a foliage atlas whose generating family consists of parametrizations $F_i = \pi \circ Q_i$ built from a countable family of transversals $Q_i$.
+    \item For every transversal $Q : V \to M$ and every leaf $L \in \cL$,
+    the set $\{r \in V \mid Q(r) \in L\}$ (equivalently $L \cap Q(V)$) is at most countable,
+    hence either empty or diffeologically discrete.
+    \item The dimension of $\cL$ is constant and equal to $k = n-m$.
+  \end{enumerate}
+  In particular,
+for any integer $n \ge 1$ and any nonempty Hausdorff second countable $(2n-1)$-manifold $Y$ equipped with a contact form $\lambda$,
+the space of Reeb characteristics $\cS = Y/\ker(d\lambda)$ (\textsection B22) is a $(2n-2)$-foliage;
+consequently,
+the space $\Geod(M)$ of geodesic trajectories of any nonempty Hausdorff second countable Riemannian $n$-manifold $M$ ($n \ge 1$) is a $(2n-2)$-foliage.
+\end{Article}
+
+\begin{proof}
+  (1) By shifting coordinates and shrinking domains to products of open balls,
+  every point of $M$ belongs to the image of an adapted chart
+  $\varphi : V \times W \xrightarrow{\sim} \Omega \subset M$,
+  where $V \subset \RR^k$ and $W \subset \RR^m$ are open balls with $0 \in W$,
+  and the plaques of $\Omega$
+  (the connected components of $L \cap \Omega$ in the subset diffeology)
+  are the vertical slices $\varphi(\{r\} \times W)$ ($r \in V$).
+  Since $M$ is second countable,
+  we can cover $M$ by a countable family $\{\varphi_i : V_i \times W_i \xrightarrow{\sim} \Omega_i\}_{i \in I}$ of such adapted charts.
+  Define the transversals $Q_i : V_i \to M$ by $Q_i(r) = \varphi_i(r,0)$
+  and the countable family $\cF = \{F_i \mid i \in I\}$ of $k$-plots of $\cL$ by $F_i = \pi \circ Q_i$.
+
+  Let us check that $\cF$ is a covering generating family of $\cL$.
+  For every leaf $L \in \cL$,
+  choosing $x \in L$ and $i \in I$ with $x = \varphi_i(r,u) \in \Omega_i$ gives $F_i(r) = \pi(\varphi_i(r,0)) = \pi(x) = L$,
+  so $\cF$ covers $\cL$.
+  Given any plot $P : \Delta \to \cL$ and $s_0 \in \Delta$,
+  there exist an open neighborhood $\Delta' \subset \Delta$ of $s_0$ and a smooth lift $\tilde P : \Delta' \to M$ such that $\pi \circ \tilde P = P \restriction \Delta'$.
+  Pick $i \in I$ with $\tilde P(s_0) \in \Omega_i$,
+  shrink $\Delta'$ so that $\tilde P(\Delta') \subset \Omega_i$,
+  and write $\varphi_i^{-1}(\tilde P(s)) = (r(s), u(s)) \in V_i \times W_i$.
+  Because $\varphi_i(r(s), u(s))$ and $\varphi_i(r(s), 0) = Q_i(r(s))$ lie on the same vertical plaque $\varphi_i(\{r(s)\} \times W_i)$,
+  they lie on the same leaf,
+  so $P(s) = \pi(\tilde P(s)) = F_i(r(s))$ for all $s \in \Delta'$.
+  Hence $\cF$ is a countable covering generating family of $k$-plots of $\cL$,
+  with nebula $\cN = \coprod_{F \in \cF} \{F\} \times \Domain(F)$.
+
+  Next,
+  for any $i,j \in I$,
+  set $O_{ij} = \varphi_i^{-1}(\Omega_i \cap \Omega_j) \subset V_i \times W_i$.
+  Because the transition diffeomorphism $\varphi_j^{-1} \circ \varphi_i$ sends vertical plaques into vertical plaques,
+  its first component $\Proj_1 \circ \varphi_j^{-1} \circ \varphi_i(r,u)$ is locally independent of $u$ and has invertible differential with respect to $r$.
+  By the inverse function theorem,
+  around each point $(r_0, u_0) \in O_{ij}$ there exist open balls $D \subset V_i$ and $A \subset W_i$ with $(r_0, u_0) \in D \times A \subset O_{ij}$
+  such that the induced smooth map $\tau_{i,j,D,A} : D \to V_j$ defined by
+  $\tau_{i,j,D,A}(r) = \Proj_1(\varphi_j^{-1}(\varphi_i(r,u)))$
+  (independent of $u \in A$ because $A$ is connected)
+  is a diffeomorphism onto an open subset of $V_j$.
+  Because $O_{ij} \subset \RR^k \times \RR^m$ is second countable,
+  it is Lindel\"of,%
+  \footnote{Recall that every second countable topological space is Lindel\"of,
+  that is,
+  every open cover admits a countable subcover.
+  Equivalently,
+  one may restrict from the outset to open balls $D \subset V_i$ and $A \subset W_i$ with rational centers and rational radii,
+  which already form a countable basis of the Euclidean topology.}
+  so we may extract an at most countable subcover $\{D_\alpha \times A_\alpha\}_{\alpha \in \Lambda_{ij}}$ of $O_{ij}$.
+  Viewing each $\tau_{i,j,D_\alpha, A_\alpha}$ as a local diffeomorphism from $\{F_i\} \times D_\alpha$ into $\{F_j\} \times V_j$ inside $\cN$,
+  and collecting them over all $i,j \in I$ and $\alpha \in \Lambda_{ij}$,
+  we obtain a countable set $\cE$ of elementary local diffeomorphisms of $\cN$;
+  each $\tau \in \cE$ lifts $\Id_\cL$ because $\varphi_i(r,0) \sim \varphi_i(r,u) = \varphi_j(\tau(r), u') \sim \varphi_j(\tau(r),0)$.
+  Let $\cP_0$ be the countable set of all finite compositions of elements of $\cE$ with nonempty domain.
+
+  To verify transitivity of $\cP_0$ on the fibers of $\Eval$,
+  let $(F, r), (F', r') \in \cN$ satisfy $F(r) = F'(r') = L$,
+  and choose indices $i, j \in I$ with $F = F_i$ and $F' = F_j$.
+  Since the leaf $L$ is a connected $m$-dimensional submanifold,
+  there exists a continuous path $\gamma : \ClosedInterval{0,1} \to L$ in the leaf topology
+  (the D-topology of $L$)
+  from $Q_i(r) = \varphi_i(r,0)$ to $Q_j(r') = \varphi_j(r',0)$.
+  The plaques $\varphi_\ell(\{r_\ell\} \times W_\ell) \subset L$ form an open cover of $L$ in the leaf topology.
+  By compactness of $\ClosedInterval{0,1}$,
+  there exist a subdivision $0 = t_0 < t_1 < \dots < t_N = 1$ ($N \ge 1$) and plaques $\varphi_{i_a}(\{r_a\} \times W_{i_a}) \subset L$ ($a = 0, \dots, N-1$)
+  such that $\gamma(\ClosedInterval{t_a, t_{a+1}}) \subset \varphi_{i_a}(\{r_a\} \times W_{i_a})$ for every $a = 0, \dots, N-1$.
+  Set $(j_0, \rho_0) = (i, r)$,
+  $(j_{a+1}, \rho_{a+1}) = (i_a, r_a)$ for $a = 0, \dots, N-1$,
+  and $(j_{N+1}, \rho_{N+1}) = (j, r')$.
+  Then for each $b = 0, \dots, N$,
+  the plaques $\varphi_{j_b}(\{\rho_b\} \times W_{j_b})$ and $\varphi_{j_{b+1}}(\{\rho_{b+1}\} \times W_{j_{b+1}})$ intersect
+  (at $\gamma(0)$ for $b = 0$, at $\gamma(t_b)$ for $1 \le b \le N-1$, and at $\gamma(1)$ for $b = N$),
+  so there exists an elementary map $\tau_b \in \cE$ defined on a neighborhood of $(F_{j_b}, \rho_b)$ sending $(F_{j_b}, \rho_b)$ to $(F_{j_{b+1}}, \rho_{b+1})$.
+  The composite $\phi = \tau_N \circ \dots \circ \tau_0 \in \cP_0$ is then defined on a neighborhood of $(F, r)$ and maps $(F, r)$ to $(F', r')$.
+  Thus $(\cF, \cP_0)$ is a foliage atlas of dimension $k$ on $\cL$.
+
+  (2) Given any transversal $Q : V \to M$ coming from an adapted chart $\varphi : U \to M$ with $V \times \{0\} \subset U$,
+  cover $V$ by at most countably many open balls $V_\alpha$ admitting open balls $W_\alpha \subset \RR^m$ ($0 \in W_\alpha$) with $V_\alpha \times W_\alpha \subset U$,
+  and adjoin the adapted charts $\varphi \restriction (V_\alpha \times W_\alpha)$ to the countable cover $\{\varphi_i\}_{i \in I}$ in (1).
+  By item~(1) of the preceding proposition,
+  each set $\{r \in V_\alpha \mid Q(r) \in L\} = (\pi \circ Q \restriction V_\alpha)^{-1}(L)$ is at most countable,
+  and therefore so is their countable union $\{r \in V \mid Q(r) \in L\}$.
+
+  (3) This follows immediately from (1) and item~(2) of the preceding proposition.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Descent of Differential Forms
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The Baire-category descent technique of \textsection B22 extends verbatim to differential forms of arbitrary degree on any foliage,
+providing a unified characterization of symplectically generated foliages.
+
+\begin{Article}{Descent of invariant differential forms.}{}
+  Let $X$ be an $n$-foliage with foliage atlas $(\cF, \cP_0)$,
+  nebula $\cN$,
+  and evaluation subduction $\Eval : \cN \to X$.
+  Let $\{\omega_F \in \DForms^p(\Domain(F))\}_{F \in \cF}$ be a family of differential $p$-forms,
+  equivalently a $p$-form $\omega_{\cN} \in \DForms^p(\cN)$.
+  There exists a differential $p$-form $\omega \in \DForms^p(X)$ such that $\omega(F) = \omega_F$ for all $F \in \cF$
+  (that is, $\Eval^*(\omega) = \omega_{\cN}$)
+  if and only if $\omega_{\cN}$ is $\cP_0$-invariant:
+  $$
+    \phi^*(\omega_{\cN}) = \omega_{\cN} \restriction \Domain(\phi)
+    \QuadText{for all} \phi \in \cP_0.
+  $$
+  When it exists,
+  $\omega$ is unique;
+  moreover,
+  $\omega$ is closed if and only if every $\omega_F$ is closed.
+  In particular,
+  if $n = 2m$ and $\{\omega_F\}_{F \in \cF}$ is a $\cP_0$-invariant family of symplectic $2$-forms,
+  then $(X, \omega)$ is a symplectically generated parasymplectic space (\textsection B22).
+\end{Article}
+
+\begin{proof}
+  Necessity is immediate:
+  if $\Eval^*(\omega) = \omega_{\cN}$ and $\phi \in \cP_0$,
+  then $\Eval \circ \phi = \Eval \restriction \Domain(\phi)$ yields
+  $\phi^*(\omega_{\cN}) = (\Eval \circ \phi)^*(\omega) = (\Eval \restriction \Domain(\phi))^*(\omega) = \omega_{\cN} \restriction \Domain(\phi)$.
+
+  Conversely,
+  assume $\omega_{\cN}$ is $\cP_0$-invariant.
+  By the pullback criterion \cite[6.38--6.39]{PIZ13} applied to the subduction $\Eval : \cN \to X$,
+  it suffices to show that for any two plots $P, P' : U \to \cN$ ($U \subset \RR^d$ open) satisfying $\Eval \circ P = \Eval \circ P'$,
+  one has $(P')^*(\omega_{\cN}) = P^*(\omega_{\cN})$ on $U$.
+
+  For each $\phi \in \cP_0$,
+  its open domain $\Domain(\phi) \subset \cN$ is a union of countably many compact subsets $K_{\phi,\ell} \subset \Domain(\phi)$ ($\ell \ge 1$).
+  For every $\phi \in \cP_0$ and $\ell \ge 1$,
+  define
+  $$
+    C_{\phi,\ell} = \big\{ u \in U \;\big|\; P(u) \in K_{\phi,\ell} \SpacedText{and} P'(u) = \phi(P(u)) \big\}.
+  $$
+  Each $C_{\phi,\ell}$ is closed in $U$:
+  if a sequence $(u_\nu)$ in $C_{\phi,\ell}$ converges to $u \in U$,
+  then $P(u) \in K_{\phi,\ell} \subset \Domain(\phi)$ because $K_{\phi,\ell}$ is closed in the Hausdorff manifold $\cN$ and $P$ is continuous;
+  continuity of $\phi$ on $\Domain(\phi)$ and of $P'$ on $U$ then give
+  $P'(u) = \lim_{\nu \to \infty} P'(u_\nu) = \lim_{\nu \to \infty} \phi(P(u_\nu)) = \phi(P(u))$,
+  so $u \in C_{\phi,\ell}$.
+
+  By transitivity of $\cP_0$ on the fibers of $\Eval$,
+  we have $U = \bigcup_{\phi \in \cP_0,\, \ell \ge 1} C_{\phi,\ell}$,
+  a countable union of closed subsets of $U$.
+  Applying the Baire Category Theorem to every nonempty open subset of $U$ shows that the open subset
+  $$
+    O = \bigcup_{\phi \in \cP_0,\, \ell \ge 1} O_{\phi,\ell}, \qquad O_{\phi,\ell} = \mathrm{int}_U(C_{\phi,\ell}),
+  $$
+  is dense in $U$.
+  On each open set $O_{\phi,\ell}$,
+  we have $P' \restriction O_{\phi,\ell} = \phi \circ (P \restriction O_{\phi,\ell})$,
+  and hence
+  $$
+    (P')^*(\omega_{\cN}) \restriction O_{\phi,\ell}
+    = (P \restriction O_{\phi,\ell})^*(\phi^*(\omega_{\cN}))
+    = (P \restriction O_{\phi,\ell})^*(\omega_{\cN} \restriction \Domain(\phi))
+    = P^*(\omega_{\cN}) \restriction O_{\phi,\ell}.
+    $$
+  Thus the smooth $p$-forms $(P')^*(\omega_{\cN})$ and $P^*(\omega_{\cN})$ coincide on the dense open set $O \subset U$,
+  and hence everywhere on $U$ by continuity.
+  Consequently,
+  there exists a unique $p$-form $\omega \in \DForms^p(X)$ such that $\Eval^*(\omega) = \omega_{\cN}$.
+  Finally,
+  since $\Eval$ is a subduction,
+  $\Eval^*$ is injective and commutes with the exterior derivative,
+  so $d\omega = 0$ if and only if $d\omega_{\cN} = 0$.
+\end{proof}
+
+\textbf{Remark 1 (Unconditional descent).}
+Notice that this descent theorem holds unconditionally for all foliages,
+without any Hausdorffness or quasi-analyticity assumption.
+It simultaneously encompasses Reeb leaf spaces $Y/\ker(d\lambda)$ and geodesic spaces $\Geod(M)$ (\textsection B22),
+cone orbifolds,
+and Prato's symplectic toric quasifolds.
+
+\textbf{Remark 2 (Basic forms and de Rham cohomology).}
+Because $\Eval^*$ commutes with the exterior derivative,
+the descent theorem identifies the diffeological de Rham complex $\DForms^*(X)$ of any foliage $X$ with the complex $\DForms^*(\cN)^{\cP_0}$ of $\cP_0$-invariant forms on the nebula,
+and hence $\HDR^*(X) \cong H^*(\DForms^*(\cN)^{\cP_0})$.
+When $X = \cL$ is the space of leaves of a regular foliation on a Hausdorff second countable manifold $M$,
+a form $\alpha \in \DForms^p(M)$ is \emph{basic}
+(that is, $\iota_v \alpha = 0$ and $\DLie_v \alpha = 0$ for all vector fields $v$ tangent to the leaves)
+if and only if on every adapted chart $\varphi_i : V_i \times W_i \to \Omega_i$ of the product-ball cover constructed above it takes the form $\varphi_i^*(\alpha) = \Proj_1^*(\omega_{F_i})$ for a $\cP_0$-invariant family $\{\omega_{F_i} \in \DForms^p(V_i)\}$.
+Thus $\pi^* : \DForms^*(\cL) \to \DForms^*_b(M, \cL)$ is an isomorphism of cochain complexes,
+recovering the theorem of Hector,
+Mac\'{\i}as-Virg\'os,
+and Sanmart\'{\i}n-Carb\'on \cite[Theorem 3.5]{HMVS11}
+and extending it to arbitrary foliages without requiring an ambient foliated manifold.
+Note also that strongly homogeneous quotients $G/\Gamma$
+---~where $G$ is a connected simply connected Lie group and $\Gamma \subset G$ is a dense countable subgroup,
+generalizing the irrational torus $\Torus_\alpha$~---
+are themselves quasi-analytic foliages
+(in the sense of the next section).
+In \cite[Section 4]{HMVS11},
+the authors combine the isomorphism $\HDR^*(\cL) \cong H^*_b(M, \cL)$ with Fedida's theorem
+(identifying the leaf space of a minimal Lie foliation on a compact manifold with such a quotient $G/\Gamma$),
+diffeological covering theory,
+$C^0$-diffeologies,
+and the automatic smoothness of continuous Lie group homomorphisms
+to deduce the topological invariance of basic cohomology for minimal Lie foliations
+(and, via Molino's structure theory, for Riemannian foliations)
+on compact manifolds
+---~a rigidity phenomenon specific to the Lie group setting rather than general foliages.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Structure Groupoids and C*-Algebras
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+We now examine how the structure groupoid and $\CC^*$-algebra construction of \textsection B1 behaves on foliages.
+Given a foliage atlas $(\cF, \cP_0)$ of $X$ with nebula $\cN$,
+we define its {\em structure groupoid} $\GG$ as in \textsection B1 with $\Obj(\GG) = \cN$ and:
+$$
+  \Mor(\GG) = \big\{ \germ(\Phi)_\nu \;\big|\; \Phi \in \Diff_\loc(\cN),\; \nu \in \Domain(\Phi),\; \Eval \circ \Phi = \Eval \restriction \Domain(\Phi) \big\},
+$$
+equipped with the functional germ diffeology,
+with source and target maps $\Src(\germ(\Phi)_\nu) = \nu$ and $\Trg(\germ(\Phi)_\nu) = \Phi(\nu)$,
+and with groupoid composition in diagrammatic order
+$$
+  \germ(\Phi_1)_\nu \cdot \germ(\Phi_2)_{\Phi_1(\nu)} = \germ(\Phi_2 \circ \Phi_1)_\nu
+  \QuadText{whenever} \Trg(\germ(\Phi_1)_\nu) = \Src(\germ(\Phi_2)_{\Phi_1(\nu)}).
+$$
+We also denote by $\GG(\cP_0) \subset \GG$ the subgroupoid generated by the germs of elements of $\cP_0$
+(that is, germs of finite compositions of elements of $\cP_0$ and their inverses).
+
+\begin{Article}{The \'etale property.}{}
+  For any foliage atlas $(\cF, \cP_0)$ of $X$:
+  \begin{enumerate}
+    \item The transitivity components of both $\GG(\cP_0)$ and $\GG$ coincide with the fibers of $\Eval : \cN \to X$.
+    \item Both $\GG$ and $\GG(\cP_0)$ are {\em \'etale}:
+    for every $\Phi \in \Diff_\loc(\cN)$ lifting $\Id_X$ defined on an open ball $\cB \subset \cN$,
+    the set $\cO_\Phi = \{\germ(\Phi)_t \mid t \in \cB\}$ is an open bisection in $\Mor(\GG)$.
+    \item $\Mor(\GG(\cP_0))$ is an open subgroupoid of $\Mor(\GG)$ covered by countably many open bisections;
+    it is locally compact and second countable,
+    and its source and target fibers are at most countable and discrete.
   \end{enumerate}
 \end{Article}
 
 \begin{proof}
-  Since $Q$ is the restriction of an adapted chart $\pphi$,
-  we have $Q(r) = \pphi(r,0)$.
-  A leaf $L$ is locally given by fixing the first $k$ coordinates.
-  The set $\{r \in V \mid Q(r) \in L\}$ consists of those $r$ for which the leaf through $\pphi(r,0)$ is exactly $L$.
-  Because leaves are transverse to the transversal,
-  this set is discrete in $V$,
-  hence at most countable.
-  The other statements follow directly from the definition of the quotient diffeology and the local product structure.
+  (1) Every arrow in $\Mor(\GG)$ connects two points in the same fiber of $\Eval$,
+  and transitivity of $\cP_0$ provides an arrow in $\GG(\cP_0) \subset \GG$ between any two points of the same fiber.
+
+  (2) The maps $\Src \restriction \cO_\Phi : \germ(\Phi)_t \mapsto t$ and $\Trg \restriction \cO_\Phi : \germ(\Phi)_t \mapsto \Phi(t)$ are bijections onto the open subsets $\cB$ and $\Phi(\cB)$ of $\cN$ with smooth inverses.
+  To prove that $\cO_\Phi$ is D-open in $\Mor(\GG)$,
+  let $P : s \mapsto \bmg_s$ be a plot in $\Mor(\GG)$ with $s_0 \in P^{-1}(\cO_\Phi)$,
+  so $\bmg_{s_0} = \germ(\Phi)_{r_0}$ where $r_0 = \Src(\bmg_{s_0}) \in \cB$.
+  Locally around $s_0$,
+  there exist a connected open ball $\cV$ centered at $s_0$,
+  an open ball $\cB' \subset \cB$ centered at $r_0$,
+  and a smooth family $s \mapsto (\Phi_s, r_s)$ on $\cV$ such that $\bmg_s = \germ(\Phi_s)_{r_s}$,
+  $\cB' \subset \Domain(\Phi_s)$,
+  $r_s \in \cB'$,
+  and $\Phi_{s_0} \restriction \cB' = \Phi \restriction \cB'$.
+  For each fixed $r \in \cB'$,
+  the smooth map $s \mapsto \Phi_s(r)$ from the connected ball $\cV$ into $\cN$ takes values in the countable (hence diffeologically discrete) fiber $\Eval^{-1}(\Eval(r))$,
+  so it is constant on $\cV$:
+  $\Phi_s(r) = \Phi_{s_0}(r) = \Phi(r)$ for all $s \in \cV$ and all $r \in \cB'$.
+  Thus $\bmg_s = \germ(\Phi)_{r_s} \in \cO_\Phi$ for all $s \in \cV$,
+  so $P^{-1}(\cO_\Phi)$ is open and $\cO_\Phi$ is an open bisection.
+
+  (3) Let $\cP_0^*$ be the countable closure of $\cP_0$ under finite compositions and inverses.
+  Covering each $\Domain(\phi)$ ($\phi \in \cP_0^*$) by countably many open balls $\cB \subset \Domain(\phi)$ expresses $\Mor(\GG(\cP_0))$ as a countable union of open bisections $\cO_{\phi \restriction \cB}$.
+  Hence $\Mor(\GG(\cP_0))$ is D-open in $\Mor(\GG)$ (therefore \'etale),
+  locally compact and second countable (each open bisection being diffeomorphic to a Euclidean ball),
+  and each fiber $\Src^{-1}(\nu)$ or $\Trg^{-1}(\nu)$ intersects every open bisection in at most one point,
+  so it is countable and discrete.
 \end{proof}
+
+As we shall see in the first counterexample below,
+for a general $\Cinfty$ foliage the full morphism space $\Mor(\GG)$ can fail to be Hausdorff or second countable.
+To extend Renault's Hausdorff groupoid $\CC^*$-algebra construction from \textsection B1 directly,
+we introduce the natural quasi-analytic condition.
+
+\begin{Article}{Quasi-analytic foliages and $\CC^*$-algebras.}{}
+  A foliage atlas $(\cF, \cP_0)$ is called {\em quasi-analytic} if,
+  whenever two local diffeomorphisms $\Phi_1, \Phi_2 \in \Diff_\loc(\cN)$ lifting $\Id_X$ are defined on the same connected open subset $W \subset \cN$ and coincide on a nonempty open subset of $W$,
+  then $\Phi_1 = \Phi_2$ on $W$.
+
+  Two foliage atlases $(\cF, \cP_0)$ and $(\cF', \cP'_0)$ of $X$ are called {\em compatible} if $\cF \cup \cF'$ supports a foliage atlas on $X$.
+  (In particular, any two transversal foliage atlases of the same regular foliation $(M, \cL)$ are compatible.)
+
+  \begin{enumerate}
+    \item If $(\cF, \cP_0)$ is a quasi-analytic foliage atlas of $X$,
+    then its full structure groupoid $\GG$ is \'etale,
+    locally compact,
+    second countable,
+    and Hausdorff,
+    with countable discrete source and target fibers.
+    Equipped with the counting-measure Haar system,
+    it yields a groupoid $\CC^*$-algebra $\fA(\GG)$ as in \textsection B1 and \cite{JR80}.
+    \item If $(\cF, \cP_0)$ and $(\cF', \cP'_0)$ are compatible quasi-analytic foliage atlases of $X$,
+    then the combined foliage atlas on $\cF \cup \cF'$ is automatically quasi-analytic,
+    the space
+    $$
+      Z = \big\{ \germ(f)_\nu \;\big|\; f \in \Diff_\loc(\cN, \cN'),\; \nu \in \Domain(f),\; \Eval' \circ f = \Eval \restriction \Domain(f) \big\}
+    $$
+    is a Muhly--Renault--Williams $(\GG, \GG')$-equivalence,
+    and the associated $\CC^*$-algebras $\fA(\GG)$ and $\fA(\GG')$ are strongly Morita-equivalent.
+  \end{enumerate}
+  
+  Note that for a general (non-quasi-analytic) foliage atlas $(\cF, \cP_0)$,
+  one may still associate a $\CC^*$-algebra to the \'etale,
+  locally compact,
+  second countable (possibly non-Hausdorff) holonomy groupoid $\GG(\cP_0)$ via Connes's construction of the convolution algebra spanned by continuous compactly supported functions on individual open bisections.
+  
+\end{Article}
+
+\begin{proof}
+  (1) Let $\bmg = \germ(\Phi)_\nu$ and $\bmg' = \germ(\Psi)_{\nu'}$ be two distinct germs in $\Mor(\GG)$.
+  If $\nu \neq \nu'$ (resp.\ $\Phi(\nu) \neq \Psi(\nu')$),
+  then $\bmg$ and $\bmg'$ are separated by the preimages under $\Src$ (resp.\ $\Trg$) of disjoint open neighborhoods in the Hausdorff manifold $\cN$.
+  If $\nu = \nu'$ and $\Phi(\nu) = \Psi(\nu)$ with $\germ(\Phi)_\nu \neq \germ(\Psi)_\nu$,
+  choose a connected open ball $\cB \subset \Domain(\Phi) \cap \Domain(\Psi)$ centered at $\nu$.
+  The open bisections $\cO_{\Phi \restriction \cB}$ and $\cO_{\Psi \restriction \cB}$ are disjoint:
+  if $\germ(\Phi)_t = \germ(\Psi)_t$ for some $t \in \cB$,
+  then $\Phi$ and $\Psi$ agree on an open neighborhood of $t$ in $\cB$,
+  and quasi-analyticity on the connected ball $\cB$ gives $\Phi \restriction \cB = \Psi \restriction \cB$,
+  contradicting $\germ(\Phi)_\nu \neq \germ(\Psi)_\nu$.
+  Thus $\Mor(\GG)$ is Hausdorff.
+
+  Next,
+  if $\cN = \varnothing$ then $\Mor(\GG) = \varnothing$ and there is nothing to prove;
+  assume $\cN \neq \varnothing$ and fix a countable basis $\{\cB_m\}_{m \ge 1}$ of connected open balls of $\cN$ and,
+  for each $\phi \in \cP_0$,
+  a countable compact exhaustion $\Domain(\phi) = \bigcup_{\ell \ge 1} K_{\phi,\ell}$.
+  Given any $\bmg = \germ(\Phi)_\nu \in \Mor(\GG)$,
+  pick $\cB_m$ with $\nu \in \cB_m \subset \Domain(\Phi)$.
+  By the Baire Category Theorem applied to the countable closed cover
+  $C_{\phi,\ell} = \{r \in \cB_m \mid r \in K_{\phi,\ell} \text{ and } \Phi(r) = \phi(r)\}$ of $\cB_m$,
+  there exist $\phi \in \cP_0$ and $\ell \ge 1$ with $\mathrm{int}_{\cB_m}(C_{\phi,\ell}) \neq \varnothing$,
+  hence a basis ball $\cB_j \subset \mathrm{int}_{\cB_m}(C_{\phi,\ell})$ on which $\Phi \restriction \cB_j = \phi \restriction \cB_j$.
+  By quasi-analyticity on the connected ball $\cB_m$,
+  for each triple $(m, j, \phi) \in \NN \times \NN \times \cP_0$ there is at most one local diffeomorphism $\Phi_{m,j,\phi} : \cB_m \to \cN$ lifting $\Id_X$ that agrees with $\phi$ on $\cB_j$.
+  Hence the countable family of open bisections $\{\cO_{\Phi_{m,j,\phi}}\}$ covers $\Mor(\GG)$,
+  showing that $\Mor(\GG)$ is locally compact and second countable,
+  with countable discrete source and target fibers.
+  Since $\Mor(\GG)$ is covered by open bisections diffeomorphic to Euclidean balls,
+  composition and inversion are continuous for the product D-topology,
+  so $\GG$ is a locally compact,
+  second countable,
+  Hausdorff \'etale topological groupoid.
+
+  (2) Let $(\cF'', \cP''_0)$ be a foliage atlas on $\cF'' = \cF \cup \cF'$,
+  with nebula $\cN''$ and structure groupoid $\GG''$.
+  Both $\cN$ and $\cN'$ are open and closed unions of connected components of $\cN''$.
+  To see that $(\cF'', \cP''_0)$ is quasi-analytic,
+  let $\Phi_1, \Phi_2 \in \Diff_\loc(\cN'')$ lift $\Id_X$ on a connected open subset $W \subset \cN''$ and coincide on a nonempty open subset $U \subset W$.
+  Since $\Phi_1(W)$ and $\Phi_2(W)$ are connected and intersect on $\Phi_1(U)$,
+  they lie in the same connected component of $\cN''$,
+  hence both in $\cN$ or both in $\cN'$.
+  Then $\Phi_2 \circ \Phi_1^{-1}$ and $\Id_{\Phi_1(W)}$ are local diffeomorphisms of that single nebula defined on the connected open set $\Phi_1(W)$ that lift $\Id_X$ and coincide on the nonempty open set $\Phi_1(U)$;
+  quasi-analyticity of that atlas gives $\Phi_2 \circ \Phi_1^{-1} = \Id_{\Phi_1(W)}$,
+  hence $\Phi_1 = \Phi_2$ on $W$.
+
+  By (1),
+  $\Mor(\GG'')$ is \'etale,
+  locally compact,
+  second countable,
+  and Hausdorff,
+  and $Z = \Src_{\GG''}^{-1}(\cN) \cap \Trg_{\GG''}^{-1}(\cN')$ is an open and closed subspace of $\Mor(\GG'')$,
+  hence locally compact and Hausdorff,
+  with open (\'etale) projections $\Src : Z \to \cN$ and $\Trg : Z \to \cN'$.
+  With our diagrammatic composition law
+  (which interchanges the roles of source and target relative to \cite{MRW87}),
+  $\GG$ acts on the left of $Z$ along $\Src$ by precomposition and $\GG'$ acts on the right of $Z$ along $\Trg$ by postcomposition.
+  These commuting actions are continuous and free,
+  and the left action map $\rho : \GG \star Z \to Z \times Z$,
+  $\rho(\bmg, z) = (\bmg \cdot z, z)$,
+  is a diffeomorphism onto the closed subset $Z \star Z = \{(z',z) \in Z \times Z \mid \Trg(z') = \Trg(z)\}$ of $Z \times Z$ with inverse $(z',z) \mapsto (z' \cdot z^{-1}, z)$;
+  hence $\rho$ is proper,
+  and symmetrically so is the right action of $\GG'$.
+  Moreover,
+  $\Trg : Z \to \cN'$ is $\GG$-invariant,
+  induces an injection $Z/\GG \hookrightarrow \cN'$
+  (since $\Trg(z) = \Trg(z') \implies z' = (z' \cdot z^{-1}) \cdot z$),
+  and is surjective because $\cF$ covers $X$ and $\cP''_0$ acts transitively on fibers of $\Eval''$.
+  Because $\Trg$ is open,
+  it induces a homeomorphism $Z/\GG \xrightarrow{\sim} \Obj(\GG')$,
+  and symmetrically $Z/\GG' \xrightarrow{\sim} \Obj(\GG)$.
+  By \cite[Theorem 2.8]{MRW87},
+  $\fA(\GG)$ and $\fA(\GG')$ are strongly Morita-equivalent.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Two Illuminating Counterexamples
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+In the case of quasifolds (\textsection B1),
+quasi-analyticity held automatically because $\Gamma \subset \Aff(\RR^n)$,
+and any two atlases of the same quasifold were automatically compatible because every smooth lift of a local diffeomorphism was forced to be a local diffeomorphism.
+The following two elementary examples show why neither property survives in full generality for foliages.
+
+\begin{Article}{Two counterexamples.}{}
+  \textbf{1. Uncountable isotropy without quasi-analyticity.}
+  Let $I_n = \OpenInterval{2^{-n-1}, 2^{-n}} \subset \OpenInterval{0,1}$ ($n \ge 1$) be pairwise disjoint open intervals accumulating at $0$.
+  For each $n \ge 1$,
+  choose a nontrivial smooth function $\rho_n \in \Cinfty_c(I_n)$ such that $\Modulus{\rho_n'(x)} < 1/2$ on $\RR$ and $\sup_{x \in I_n} \Modulus{\rho_n^{(q)}(x)} \le 2^{-n}$ for all $0 \le q \le n$.
+  Then each $h_n(x) = x + \rho_n(x)$ is a global diffeomorphism of $\RR$ supported in $I_n$,
+  and $\Gamma = \langle h_n : n \ge 1 \rangle \subset \Diff(\RR)$ is countable (isomorphic to $\bigoplus_{n \ge 1} \ZZ$).
+  Thus $X = \RR/\Gamma$,
+  with $\cF = \{\Class : \RR \to X\}$ and $\cP_0 = \Gamma$,
+  is a $1$-foliage
+  (realizable as the leaf space of the suspension of $\Gamma$ over a second countable surface with fundamental group $F_\infty$).
+
+  However,
+  for every subset $S \subset \ZZ_{>0}$,
+  the map $\varphi_S(x) = x + \sum_{n \in S} \rho_n(x)$ is a global smooth diffeomorphism of $\RR$
+  (the supports $I_n$ are disjoint, $\varphi_S'(x) > 1/2$ everywhere, and the bounds $\le 2^{-n}$ ensure uniform $\Cinfty$ convergence of all derivatives)
+  satisfying $\varphi_S(x) \in \{x, h_n(x)\} \subset \Gamma \cdot x$ for all $x \in \RR$,
+  so $\Class \circ \varphi_S = \Class$.
+  Two subsets $S, S' \subset \ZZ_{>0}$ define the same germ at $0$ if and only if their symmetric difference $S \triangle S'$ is finite.
+  Hence $\Src^{-1}(0) \cap \Trg^{-1}(0) \subset \Mor(\GG)$ has cardinality $2^{\aleph_0}$:
+  the full structure groupoid $\GG$ is strictly larger than $\GG(\Gamma)$,
+  non-Hausdorff
+  (for instance, $\germ(\varphi_{\ZZ_{>0}})_0$ and $\germ(\Id_\RR)_0$ cannot be separated because $\varphi_{\ZZ_{>0}}$ agrees with $\Id_\RR$ on $\OpenInterval{-\infty, 0}$),
+  and not second countable.
+
+  \medskip\noindent
+  \textbf{2. A diffeological diffeomorphism with no local diffeomorphism lift.}
+  Let $\cN = \RR$ and let $\cP_0 = \{\phi^\ell \mid \ell \in \ZZ\} \cup \{\Id_{\RR}\}$ be the countable set of local diffeomorphisms generated by the single real-analytic local diffeomorphism
+  $$
+    \phi(x) = x^{15} \QuadText{defined on} \RR \setminus \{0\}.
+  $$
+  The quotient $X = \RR/\cP_0$ is a $1$-foliage;
+  in fact,
+  it is the leaf space of the regular real-analytic foliation by horizontal lines on the Hausdorff second countable $2$-manifold $M$ obtained by gluing
+  $U_1 = \OpenInterval{-1/2, 1/2} \times \RR$ and $U_2 = \OpenInterval{0,1} \times (\RR \setminus \{0\})$
+  via $(t,x) \mapsto (t,x)$ on $\OpenInterval{0, 1/2} \times (\RR \setminus \{0\})$
+  and $(t,x) \mapsto (t-1, x^{15})$ on $\OpenInterval{1/2, 1} \times (\RR \setminus \{0\})$.
+  Moreover,
+  the foliage atlas $(\{\Class\}, \cP_0)$ is quasi-analytic:
+  on each connected component of $\RR \setminus \{-1, 0, 1\}$,
+  any local diffeomorphism $\Phi$ lifting $\Id_X$ has the form $\Phi(x) = x^{15^\ell}$ for a constant $\ell \in \ZZ$;
+  differentiability across $\pm 1$
+  (where $(x^{15^\ell})' = 15^\ell$)
+  forces the exponent $\ell$ to match on both sides,
+  and being a local diffeomorphism across $0$ forces $\ell = 0$
+  (so $\Phi = \Id$ on any connected domain containing $0$).
+
+  The smooth maps $\tilde f(x) = x^3$ and $\hat g(y) = y^5$ on $\RR$ commute with $\phi$
+  (since $(x^{15})^3 = (x^3)^{15}$ and $(y^{15})^5 = (y^5)^{15}$),
+  hence descend to smooth maps $f, g : X \to X$.
+  Since $(x^3)^5 = (x^5)^3 = x^{15} \sim x$ for $x \neq 0$ and $0 \mapsto 0$,
+  we have $g \circ f = \Id_X$ and $f \circ g = \Id_X$,
+  so $f : X \to X$ is a {\em diffeological diffeomorphism}.
+
+  Yet $f$ admits {\em no} local diffeomorphism lift around $0$.
+  Indeed,
+  let $\varphi : \OpenInterval{-\epsilon, \epsilon} \to \RR$ ($0 < \epsilon \le 1$) be any smooth local lift of $f$.
+  Since $\Class^{-1}(\Class(0)) = \{0\}$,
+  we have $\varphi(0) = 0$,
+  and for every $x \in \OpenInterval{0, \epsilon}$,
+  $\varphi(x) > 0$ lies in the orbit $\{x^{3 \cdot 15^\ell} \mid \ell \in \ZZ\}$.
+  Therefore $\ell(x) = \log_{15}\!\big(\frac{\log \varphi(x)}{3 \log x}\big)$ is a continuous $\ZZ$-valued function on $\OpenInterval{0, \epsilon}$,
+  hence constant:
+  $\varphi(x) = x^{3 \cdot 15^\ell}$ on $\OpenInterval{0, \epsilon}$.
+  If $\ell \ge 0$,
+  then $3 \cdot 15^\ell \ge 3$ and $\varphi'(0) = 0$,
+  so $\varphi$ is not a local diffeomorphism;
+  if $\ell \le -1$,
+  then $0 < 3 \cdot 15^\ell \le 1/5 < 1$ and $\varphi'(x) \to +\infty$ as $x \to 0^+$,
+  so $\varphi$ is not even differentiable at $0$.
+
+  Consequently,
+  the two quasi-analytic foliage atlases $(\cF, \cP_0)$ and $(\cF', \cP_0)$
+  (with $\cF = \{\Class\}$ and $\cF' = \{f \circ \Class\}$)
+  generate the exact same diffeology on $X$,
+  yet they are not compatible at $0$:
+  any arrow $\germ(h)_0 \in Z$ landing on $(f \circ \Class, 0)$ would satisfy $f \circ \Class \circ h = \Class$,
+  so $\varphi = h^{-1}$ would be a local diffeomorphism lift of $f$ around $0$,
+  which is impossible.
+  This phenomenon arises from the incompleteness of the holonomy map $\phi(x) = x^{15}$,
+  whose domain as a local diffeomorphism excludes the boundary point $0$
+  ---~a situation excluded for quasifolds (\textsection B1),
+  where every element of $\Gamma \subset \Aff(\RR^n)$ acts globally and affinely on $\RR^n$.
+\end{Article}
+
