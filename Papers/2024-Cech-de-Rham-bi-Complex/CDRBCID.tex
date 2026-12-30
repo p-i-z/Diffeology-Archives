@@ -247,7 +247,7 @@ diagrams={>={Straight Barb[scale=0.8]}}
   
   %\date{\today}
   \date{January 31, 1922.}
-
+  
   \address{Patrick Iglesias-Zemmour --- Einstein Institute of Mathematics,
   The Hebrew University of Jerusalem,
   Campus Givat Ram,
@@ -260,10 +260,10 @@ diagrams={>={Straight Barb[scale=0.8]}}
   
   \maketitle
   
-%  \tikz[overlay,remember picture]\n
-%  {\n
-%  \node at ($(current page.west)+(1.5,0)$) [rotate=90] {\Huge\textcolor{gray}{Draft Version -- \pdfcreationdate}}% \pdfcreationdate}};\n
-%  }\n
+  %  \tikz[overlay,remember picture]\n
+  %  {\n
+  %  \node at ($(current page.west)+(1.5,0)$) [rotate=90] {\Huge\textcolor{gray}{Draft Version -- \pdfcreationdate}}% \pdfcreationdate}};\n
+  %  }\n
   
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   %%
@@ -281,7 +281,7 @@ diagrams={>={Straight Barb[scale=0.8]}}
     can be interpreted as some group of $(\RR,+)$ principal fiber bundles.
     That introduces a first characteristic class for diffeological spaces which does not exist for manifolds.
   \end{abstract}
-    
+  
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   %%
   %% MARK: - § Introduction
@@ -418,8 +418,8 @@ diagrams={>={Straight Barb[scale=0.8]}}
     the set of (smooth) paths in $\X$,
     that is,
     $$
-    \Paths(\X) = \Cinfty(\RR,\X),
-    $$
+      \Paths(\X) = \Cinfty(\RR,\X),
+      $$
     is equipped with the functional diffeology.
   \end{article}
   
@@ -430,27 +430,27 @@ diagrams={>={Straight Barb[scale=0.8]}}
     that associates with every plot $\P \colon \U \to \X$ a smooth $k$-form $\alpha(\P)$ on $\U$,
     such that for any smooth parametrization $\F$ in $\U$,
     $$
-    \alpha(\P \circ \F) = \F^*(\alpha(\P)).
-    $$}
+      \alpha(\P \circ \F) = \F^*(\alpha(\P)).
+      $$}
     The set of differential $k$-forms on $\X$ is a real vector space denoted by $\Omega^k(\X)$.
     The total complex is denoted by
     $$
-    \Omega^\star(\X) = \bigoplus_{k \in \NN} \Omega^k(\X).
-    $$
+      \Omega^\star(\X) = \bigoplus_{k \in \NN} \Omega^k(\X).
+      $$
     Let $\X'$ be another diffeological space and $f \colon \X \to \X'$ be a smooth map,
     and let $\alpha' \in \Omega^k(\X')$.
     Then,
     the pullback of $\alpha'$ by $f$ is denoted by $f^*(\alpha')$,
     this is an element of $\Omega^k(\X)$ and it is defined by
     $$
-    f^*(\alpha)(\P) = \alpha(f \circ \P).
-    $$
+      f^*(\alpha)(\P) = \alpha(f \circ \P).
+      $$
     The exterior differential and the exterior product are defined as follows:
     $$
-    (d_\dR\alpha)(\P) = d_\dR[\alpha(\P)]
-    \quad \text{and} \quad
-    (\alpha \wedge \beta)(\P) = \alpha(\P) \wedge \beta(\P),
-    $$
+      (d_\dR\alpha)(\P) = d_\dR[\alpha(\P)]
+      \quad \text{and} \quad
+      (\alpha \wedge \beta)(\P) = \alpha(\P) \wedge \beta(\P),
+      $$
     where the exterior De Rham differential $d_\dR$ is a linear operator mapping $\Omega^k(\X)$ to $\Omega^{k+1}(\X)$,
     for all $k \in \NN$;
     and the wedge product is a bilinear operator from $\Omega^k \times \Omega^\ell$ to $\Omega^{k+\ell}$.
@@ -459,28 +459,28 @@ diagrams={>={Straight Barb[scale=0.8]}}
     with unit the constant function equal to $1$.
     The graduated subalgebra of De Rham cocycles (closed forms) and the ideal of De Rham coboundaries (exact forms) are well defined,
     $$
-    \Z_\dR^\star(\X) = \bigoplus_{k \in \NN} \Z_\dR^k(\X)
-    \quad \text{and} \quad
-    \B_\dR^\star(\X) = \bigoplus_{k \in \NN} \B_\dR^k(\X).
-    $$
+      \Z_\dR^\star(\X) = \bigoplus_{k \in \NN} \Z_\dR^k(\X)
+      \quad \text{and} \quad
+      \B_\dR^\star(\X) = \bigoplus_{k \in \NN} \B_\dR^k(\X).
+      $$
     Where:
     $\Z_\dR^k(\X) = \ker d_\dR \colon \Omega^k(\X) \to \Omega^{k+1}(\X)$,
     $\B_\dR^k(\X) = d_\dR\big(\Omega^{k-1}(\X)\big)$ and $\B_\dR^0(\X) =\{0\}$.
     The De Rham cohomology groups are then defined as usual:
     $$
-    \H^k_\dR(\X) = \Z^k_\dR(\X)/\B_\dR(\X)
-    \quad \text{and} \quad
-    \H_\dR^\star(\X) = \bigoplus_{k \in \NN} \H^k_\dR(\X).
-    $$
+      \H^k_\dR(\X) = \Z^k_\dR(\X)/\B_\dR(\X)
+      \quad \text{and} \quad
+      \H_\dR^\star(\X) = \bigoplus_{k \in \NN} \H^k_\dR(\X).
+      $$
     
     \textsc{Note.} The De Rham cohomology is still homotopic invariant in diffeology.
     The proof uses the \emph{Chain-Homotopy Operator} \cite[\textsection 6.83]{PIZ13},
     which is a linear operator satisfying:
     $$
-    \cK \colon \Omega^k(\X) \to \Omega^{k-1}(\Paths(\X))
-    \quad \text{with} \quad
-    \cK \circ d + d \circ \cK = \hat 1^* - \hat 0^*,
-    $$
+      \cK \colon \Omega^k(\X) \to \Omega^{k-1}(\Paths(\X))
+      \quad \text{with} \quad
+      \cK \circ d + d \circ \cK = \hat 1^* - \hat 0^*,
+      $$
     where $\hat t(\gamma) = \gamma(t)$,
     for all $\gamma \in \Paths(\X)$.
     Precisely,
@@ -542,8 +542,8 @@ diagrams={>={Straight Barb[scale=0.8]}}
     The \emph{nebula} $\cN$ of the generating family $\fF$ is the sum of the domains of its elements,
     that is,
     $$
-    \cN = \coprod_{\F \in \fF} \dom(\F) = \{ (\F, r) \mid \F \in \fF \text{ and } r \in \dom(\F) \}
-    $$
+      \cN = \coprod_{\F \in \fF} \dom(\F) = \{ (\F, r) \mid \F \in \fF \text{ and } r \in \dom(\F) \}
+      $$
     A plot in the nebula is any smooth parametrization with values,
     locally,
     into some fixed $\dom(\F)$.
@@ -551,10 +551,10 @@ diagrams={>={Straight Barb[scale=0.8]}}
     the set of indices $\F \in \fF$ is discrete for the sum diffeology.
     A nebula comes with its \emph{evaluation map} defined by:
     $$
-    \ev \colon \cN \to \X
-    \quad \text{with} \quad
-    \ev(\F,r) = \F(r).
-    $$
+      \ev \colon \cN \to \X
+      \quad \text{with} \quad
+      \ev(\F,r) = \F(r).
+      $$
     The evaluation map is a subduction,
     that is,
     it realizes $\X$ as a quotient of $\cN$.
@@ -574,8 +574,8 @@ diagrams={>={Straight Barb[scale=0.8]}}
     the pullback $\pr_1 \colon \P^*(\Y) \to \U$ is locally trivial with fiber $\F$,
     where
     $$
-    \P^*(\Y) = \{ (r,y) \in \U \times \Y \mid \P(r) = \pi(y \}.
-    $$
+      \P^*(\Y) = \{ (r,y) \in \U \times \Y \mid \P(r) = \pi(y \}.
+      $$
     A \emph{principal fibration},
     or a \emph{principal fiber bundle},
     is a diffeological fiber bundle $\pi \colon \Y \to \X$ with a smooth free action of a diffeological group $\G$,
@@ -612,49 +612,49 @@ diagrams={>={Straight Barb[scale=0.8]}}
     and let $(f,a) \mapsto f^*(a)$ be a covariant action of $\cM$ on some Abelian group $\A$.
     For all $f,g \in \cM$ and all $a,b \in \A$,
     $$
-    f^*(g^*(a)) = (g \circ f)^*(a)
-    \quad \text{and} \quad
-    f^*(a+b) = f^*(a) + f^*(b).
-    $$
+      f^*(g^*(a)) = (g \circ f)^*(a)
+      \quad \text{and} \quad
+      f^*(a+b) = f^*(a) + f^*(b).
+      $$
     The set $\sC^k(\cM,\A)$ of $k$-cochains from $\cM$ to $\A$ is defined as the space of maps $\sigma$ from $\cM^k$ to $\A$.
     $$
-    \sC^k(\cM,\A) = \Maps(\cM^k,\A)
-    \quad \text{and} \quad
-    \sC^0(\cM,\A) = \A.
-    $$
+      \sC^k(\cM,\A) = \Maps(\cM^k,\A)
+      \quad \text{and} \quad
+      \sC^0(\cM,\A) = \A.
+      $$
     The $i$-th simplicial faces of the cochain $\sigma$ are then defined by,
     $$
-    \left \{ \begin{array}{lcl}
+      \left \{ \begin{array}{lcl}
       \delta_0\sigma (f_0,\ldots,f_k) & = & f_0^*\big(\sigma(f_1,\ldots,f_k)\big) \\
       \delta_{i}\sigma (f_0,\ldots,f_k) & = &\sigma(f_0,\ldots,f_{i}\circ f_{i-1},\ldots,f_k),
       \quad  0<i\leq k  \\
       \delta_{k+1}\sigma (f_0,\ldots,f_k) & = & \sigma(f_0,\ldots,f_{k-1}) \\
-    \end{array}\right.
-    $$
+      \end{array}\right.
+      $$
     for $k \geq 1$. And for $k=0$,
     the two simplicial faces of the cochain $a$ are given by
     $$
-    \delta_0(a)(f) = f^*(a)
-    \quad \text{and} \quad
-    \delta_1(a)(f) = a.
-    $$
+      \delta_0(a)(f) = f^*(a)
+      \quad \text{and} \quad
+      \delta_1(a)(f) = a.
+      $$
     The Hochschild coboundary operator is then defined by
     $$
-    \delta \colon \sC^k(\cM,\A) \to \sC^{k+1}(\cM,\A)
-    \quad \text{with} \quad
-    \delta = \sum_{i=0}^{k+1} (-1)^i\delta_i.
-    $$
+      \delta \colon \sC^k(\cM,\A) \to \sC^{k+1}(\cM,\A)
+      \quad \text{with} \quad
+      \delta = \sum_{i=0}^{k+1} (-1)^i\delta_i.
+      $$
     This coboundary operator satisfies as expected $\delta \circ \delta = 0$ and then defines a cohomology.
     The group of $k$-cocycles is denoted by $\sZ^k(\cM,\A)$,
     the group of $k$-boundaries is denoted by $\sB^k(\cM,\A)$,
     and the \emph{Hochschild cohomology groups} are denoted by $\sH^k(\cM,\A)$.
     $$
-    \left \{ \begin{array}{lcl}
-      \sZ^k(\cM,\A) & = & \ker[\delta \colon \sC^k(\cM,\A) \to \sC^{k+1}(\cM,\A)], \quad k\geq 0. \\[.3ex]
-      \sB^k(\cM,\A) & = & \delta \big(\sC^{k-1}(\cM,\A)\big), \quad k>0, \quad \text{and} \quad \sB^0(\cM,\A) =0. \\[.3ex]
+      \left \{ \begin{array}{lcl}
+      \sZ^k(\cM,\A) & = & \ker[\delta \colon \sC^k(\cM,\A) \to \sC^{k+1}(\cM,\A)], \quad k\geq 0. \\ [.3ex]
+      \sB^k(\cM,\A) & = & \delta \big(\sC^{k-1}(\cM,\A)\big), \quad k>0, \quad \text{and} \quad \sB^0(\cM,\A) =0. \\ [.3ex]
       \sH^k(\cM,\A) & = & \sZ^k(\cM,\A)/\sB^k(\cM,\A), \quad k \geq 0.
-    \end{array}\right.
-    $$
+      \end{array}\right.
+      $$
     
     \textsc{Remark.} The first Hochschild cohomology group has a particularly simple interpretation.
     One gets immediately,
@@ -666,8 +666,8 @@ diagrams={>={Straight Barb[scale=0.8]}}
     And since $\sB^0(\cM,\A) = \{0\}$,
     we get
     $$
-    \sH^0(\cM,\A) = \{ a \in \A \mid f^*(a) = a, \forall f \in \cM \}.
-    $$
+      \sH^0(\cM,\A) = \{ a \in \A \mid f^*(a) = a, \forall f \in \cM \}.
+      $$
     This cohomology group is the subgroup in $\A$ made of fixed elements by the covariant action of the monoid $\cM$.
   \end{article}
   
@@ -686,13 +686,13 @@ diagrams={>={Straight Barb[scale=0.8]}}
     Let $\cD$ be the diffeology of $\X$,
     and let $\fB$ be the set of its round plots:
     $$
-    \fB = \{ \phi \in \cD \mid \dom(\phi) \text{ is some Euclidean open ball $\B$} \}.
-    $$
+      \fB = \{ \phi \in \cD \mid \dom(\phi) \text{ is some Euclidean open ball $\B$} \}.
+      $$
     We will denote by $\cB$ the nebula of the family $\fB$,
     that is,
     $$
-    \cB = \coprod_{\phi \in \fB} \dom(\phi) = \{ (\phi, r) \mid \phi \in \fB \text{ and } r \in \dom(\phi) \},
-    $$
+      \cB = \coprod_{\phi \in \fB} \dom(\phi) = \{ (\phi, r) \mid \phi \in \fB \text{ and } r \in \dom(\phi) \},
+      $$
     and $\ev \colon \cB \to \X$ be the evaluation map $\ev(\phi,r) = \phi(r)$.
     
     Let us,
@@ -705,20 +705,20 @@ diagrams={>={Straight Barb[scale=0.8]}}
     to the identity of $\X$,
     that is,
     $$
-    \cM = \{ f \in \Cinfty(\cB,\cB) \mid \ev \circ f = \ev \};
-    $$
+      \cM = \{ f \in \Cinfty(\cB,\cB) \mid \ev \circ f = \ev \};
+      $$
     }
     and let
     $$
-    f(\phi,r) = (f_\fB(\phi), f_\phi(r)),
-    $$
+      f(\phi,r) = (f_\fB(\phi), f_\phi(r)),
+      $$
     where $f \mapsto f_\fB \in \Maps(\fB,\fB)$ is the action of $\cM$ on the set of indices $\fB$,
     and $f_\phi \in \Cinfty(\dom(\phi), \dom(f_\fB(\phi)))$.
     
     \textsc{Note.} Actually we can restrict our attention to the sub-monoid
     $$
-    \cM' = \{ f\in \cM\mid \#\, \Supp(f) < \infty \}
-    $$
+      \cM' = \{ f\in \cM\mid \#\, \Supp(f) < \infty \}
+      $$
     of transformations with finite support,
     $\Supp(f) = \{ \phi \in \fB \mid f_\phi \neq \id_{\dom(\phi)} \}$.
     It seems that nowhere in this work this is necessary,
@@ -732,27 +732,27 @@ diagrams={>={Straight Barb[scale=0.8]}}
     Let $\alpha \in \Omega^k(\X)$,
     its pullback
     $$
-    \tilde\alpha = \ev^*(\alpha)
-    $$
+      \tilde\alpha = \ev^*(\alpha)
+      $$
     is the smooth $k$-form on $\cB$ satisfying
     $$
-    \tilde\alpha \restriction \{\phi\} \times \dom(\phi) = \alpha(\phi).
-    $$
+      \tilde\alpha \restriction \{\phi\} \times \dom(\phi) = \alpha(\phi).
+      $$
     And since for all $f \in \cM$,
     $\ev \circ f = \ev$,
     $$
-    f^*(\tilde\alpha) = \tilde\alpha
-    \quad \text{for all} \quad
-    f \in \cM.
-    $$
+      f^*(\tilde\alpha) = \tilde\alpha
+      \quad \text{for all} \quad
+      f \in \cM.
+      $$
     The evaluation map $\ev$ defines a morphism of De Rham complex
     $$
-    \ev^* \colon \Omega^\star(\X) \to \Omega^\star(\cB)
-    $$
+      \ev^* \colon \Omega^\star(\X) \to \Omega^\star(\cB)
+      $$
     which takes its values in the subspace
     $$
-    \Omega^\star_\cM(\cB) = \{ \tilde\alpha \in \Omega^\star(\cB) \mid \forall f \in \cM, \ f^*(\tilde\alpha) = \tilde\alpha \}
-    $$
+      \Omega^\star_\cM(\cB) = \{ \tilde\alpha \in \Omega^\star(\cB) \mid \forall f \in \cM, \ f^*(\tilde\alpha) = \tilde\alpha \}
+      $$
     of smooth forms on $\cB$ invariant by the covariant action of $\cM$.
     Conversely:
     
@@ -762,15 +762,15 @@ diagrams={>={Straight Barb[scale=0.8]}}
     if and only if it is invariant by the action of the gauge monoid $\cM$,
     that is
     $$
-    f^*(\tilde\alpha) = \tilde\alpha \quad \text{for all} \quad f \in \cM.
-    $$
+      f^*(\tilde\alpha) = \tilde\alpha \quad \text{for all} \quad f \in \cM.
+      $$
     The form $\alpha \in \Omega^k(\X)$ such that $\tilde\alpha = \ev^*(\alpha)$ is then unique.}
     
     In other word,
     the pullback $\ev^*$ realizes a De Rham complex equivalence:
     $$
-    \Omega^\star(\X) \simeq \Omega^\star_\cM(\cB).
-    $$
+      \Omega^\star(\X) \simeq \Omega^\star_\cM(\cB).
+      $$
     The complex of differential forms on $\X$ is then identified with a subcomplex of the ordinary complex of smooth forms on the bubbles space.
     
     \textsc{Remark.} It is interesting to notice that,
@@ -780,8 +780,8 @@ diagrams={>={Straight Barb[scale=0.8]}}
     is also the quotient of $\cB$ by the action of the gauge monoid $\cM$,
     that is,
     $$
-    \X \simeq \cB/\cM.
-    $$
+      \X \simeq \cB/\cM.
+      $$
     Therefore,
     considering the special structure of the nebula $\cB$,
     it is not surprising that $\Omega^\star(\cB/\cM)$ identifies with $\Omega^\star_\cM(\cB)$ as its pullback by the evaluation map $\ev$,
@@ -815,7 +815,7 @@ diagrams={>={Straight Barb[scale=0.8]}}
   
   \begin{proof}
     \begin{figure}[t]
-      \includegraphics[width=.7\textwidth]{Figures/Form-alpha.pdf}
+      \includegraphics[width=.7\textwidth]{Form-alpha.pdf}
       %\vspace{-.25\baselineskip}
       \caption{The form $\alpha$ on $\X$.}
       \label{Form-alpha}
@@ -912,13 +912,13 @@ diagrams={>={Straight Barb[scale=0.8]}}
     Let $\cM$ be the gauge monoid of the evaluation map $\ev \colon \cB \to \X$.
     Let $\R$ be an Abelian group and let
     $$
-    \A = \Maps(\fB,\R).
-    $$
+      \A = \Maps(\fB,\R).
+      $$
     be the group of maps from the round plots to $\R$.
     It is convenient to see $\A$ as the group of locally constant maps from the nebula $\cB$ to $\R$
     \[
-    \A = \{ \tau \colon \cB \to \R \mid \forall \phi \in \fB, \exists c_\phi \in \R, \tau \restriction \{\phi\} \times \dom(\phi) = c_\phi \},
-    \]
+      \A = \{ \tau \colon \cB \to \R \mid \forall \phi \in \fB, \exists c_\phi \in \R, \tau \restriction \{\phi\} \times \dom(\phi) = c_\phi \},
+      \]
     where $\{\phi\} \times \dom(\phi)$ is a component of $\cB$ and $c_\phi$ some element in $\R$.
     
     We denote by $\vC^k(\X,\R)$ the group of \Cech $k$-cochains on $\X$ with values in $\R$,
@@ -948,8 +948,8 @@ diagrams={>={Straight Barb[scale=0.8]}}
     $\vH^0(\X,\RR)$ is the set of local constant real functions on $\X$,
     that is,
     \[
-    \vH^0(\X,\RR) = \Maps(\pi_0(\X),\RR).
-    \]
+      \vH^0(\X,\RR) = \Maps(\pi_0(\X),\RR).
+      \]
   \end{article}
   
   %% MARK: • Cech Cohomology Of Tori
@@ -971,20 +971,20 @@ diagrams={>={Straight Barb[scale=0.8]}}
     $\T_\K$ is a connected diffeological space,
     the projection
     $$
-    \pi \colon \RR^n \to \T_\K,
-    $$
+      \pi \colon \RR^n \to \T_\K,
+      $$
     is the universal covering of $\T_\K$ \cite[\textsection 8.26]{PIZ13},
     and $\K$ is the first group of homotopy,
     its \emph{fundamental group} \cite[\textsection 5.15]{PIZ13},
     $$
-    \tilde \T_\K = \RR^n
-    \quad \text{and} \quad
-    \pi_1(\T_\K) = \K.
-    $$
+      \tilde \T_\K = \RR^n
+      \quad \text{and} \quad
+      \pi_1(\T_\K) = \K.
+      $$
     Since $\T_\K$ is connected,
     $$
-    \vH^0(\T_\K,\RR) = \RR.
-    $$
+      \vH^0(\T_\K,\RR) = \RR.
+      $$
     In order to compute the \Cech cohomology of $\T_\K$,
     we remark that,
     since the plots $\phi \in \fB$ are defined on balls,
@@ -992,8 +992,8 @@ diagrams={>={Straight Barb[scale=0.8]}}
     there exists a smooth map $f \colon \B \to \RR^n$ that lifts $\phi \colon \B \to \T_\K$.
     That is,
     $$
-    \phi = \pi \circ f.
-    $$
+      \phi = \pi \circ f.
+      $$
     This map is unique as soon as we fix the image of one point in $\B$.
     The set of liftings of $\phi$ is indexed by $\K$.
     Now,
@@ -1004,29 +1004,29 @@ diagrams={>={Straight Barb[scale=0.8]}}
     $\F(\phi,r) = (\phi', r')$.
     That is,
     $$
-    \F(\phi) = [\phi' \colon \B' \to \T_\K]
-    \quad\text{with}\quad
-    \phi' \circ \F = \phi.
-    $$
+      \F(\phi) = [\phi' \colon \B' \to \T_\K]
+      \quad\text{with}\quad
+      \phi' \circ \F = \phi.
+      $$
     Let us pick a lifting $f'$ for $\phi'$.
     We have then,
     $$
-    \phi' \circ \F = \phi, \quad \phi = \pi \circ f, \quad \phi' = \pi \circ f'.
-    $$
+      \phi' \circ \F = \phi, \quad \phi = \pi \circ f, \quad \phi' = \pi \circ f'.
+      $$
     Hence,
     $$
-    \pi \circ f' \circ \F = \pi \circ f \quad \Rightarrow \quad \exists k \in \K, \quad f' \circ \F = f + k,
-    $$
+      \pi \circ f' \circ \F = \pi \circ f \quad \Rightarrow \quad \exists k \in \K, \quad f' \circ \F = f + k,
+      $$
     and this $k$ is unique.
     
     \begin{figure}[ht]
       \[
-      \begin{tikzcd}[column sep=large,every label/.append style = {font = \small}]
+        \begin{tikzcd}[column sep=large,every label/.append style = {font = \small}]
         \B \arrow[rr, "\F"] \arrow[dd,swap, "f"] \arrow[dr, "\phi"] &       &  \B' \arrow[dd, "f'"] \arrow[dl, swap, "\phi'"]  \\
         & \T_\K &  \\
         \RR^n \arrow[rr, swap, "k"] \arrow[ur, swap, "\pi"]                  &       &  \RR^n \arrow[ul, "\pi"]
-      \end{tikzcd}
-      \]
+        \end{tikzcd}
+        \]
       \vspace{-.5cm}
       \caption{Element of the Gauge Monoid of $\T_\K$.}
       \label{cohomology-of-the-torus}
@@ -1037,25 +1037,25 @@ diagrams={>={Straight Barb[scale=0.8]}}
     choosing for each $\phi \in \fB$ a lifting $f$ in $\RR$,
     defines a map
     $$
-    \kappa : \cM \to \Maps(\fB,\K) \quad\text{by}\quad k = \kappa(\F)(\phi).
-    $$
+      \kappa : \cM \to \Maps(\fB,\K) \quad\text{by}\quad k = \kappa(\F)(\phi).
+      $$
     Note this:
     
     \begin{itemize}
-    \item[--] The elements $k \in \K$ belong to $\cM$,
-    since $\pi \colon \RR^n \to \T_\K$ is a round plot and $\pi \circ k = \pi$,
-    that is,
-    $k_\fB(\pi) = \pi$ and $k_\pi(x) = x+k$.
-    \item[--] The liftings $f$ also belong to $\cM$ with $f(\phi,r) = (\pi, f(r))$,
-    that is:
-    $f_\fB(\phi) = \pi$ and $f_\phi(r) = f(r)$.
+      \item[--] The elements $k \in \K$ belong to $\cM$,
+      since $\pi \colon \RR^n \to \T_\K$ is a round plot and $\pi \circ k = \pi$,
+      that is,
+      $k_\fB(\pi) = \pi$ and $k_\pi(x) = x+k$.
+      \item[--] The liftings $f$ also belong to $\cM$ with $f(\phi,r) = (\pi, f(r))$,
+      that is:
+      $f_\fB(\phi) = \pi$ and $f_\phi(r) = f(r)$.
     \end{itemize}
     
     \textsc{Proposition.} {\it For every $p$-cocycle $\sigma \in \vZ^p(\T_\K,\RR)$,
     there exists a $(p-1)$-cochain $\epsilon$ such that
     $$
-    \sigma(\F_1,\dots,\F_p)(\phi) = \sigma(k_1,\dots,k_p)(\pi) + \delta\epsilon(\F_1,\dots,\F_p)(\phi),
-    $$
+      \sigma(\F_1,\dots,\F_p)(\phi) = \sigma(k_1,\dots,k_p)(\pi) + \delta\epsilon(\F_1,\dots,\F_p)(\phi),
+      $$
     with $\F_i \colon \phi_i \to \phi_{i+1}$,
     $\phi_1=\phi$,
     $k_i = \kappa(\F_i)(\phi_i)$,
@@ -1066,11 +1066,11 @@ diagrams={>={Straight Barb[scale=0.8]}}
     %
     \begin{figure}[ht]
       \[
-      \begin{tikzcd}[column sep=normal,every label/.append style = {font = \small}]
+        \begin{tikzcd}[column sep=normal,every label/.append style = {font = \small}]
         \phi_1 \arrow[r, "\F_1"] \arrow[d,swap, "f_1"] & \phi_2 \arrow[r, "\F_2"] \arrow[d,swap, "f_2"] & \phi_3 \arrow[d, "f_3"] \arrow[r, "\F_3"] & \dots \arrow[r, "\F_{p-1}"] & \phi_p \arrow[d, swap, "f_p"] \arrow[r, "\F_p"] & \phi_{p+1} \arrow[d, "f_{p+1}"] \\
         \RR^n \arrow[r, swap, "k_1"] &  \RR^n \arrow[r, swap, "k_2"] & \RR^n \arrow[r, swap, "k_3"] & \dots \arrow[r,swap, "k_{p-1}"] & \RR^n \arrow[r, swap, "k_p"] & \RR^n
-      \end{tikzcd}
-      \]
+        \end{tikzcd}
+        \]
       \vspace{-.5cm}
       \caption{Cocycle Morphism For $\T_\K$.}
       \label{Cocycle-Morphism-For-TK}
@@ -1081,14 +1081,14 @@ diagrams={>={Straight Barb[scale=0.8]}}
     defines a morphism in cohomology from $\vH^p(\T_\K, \RR)$ to $\sH^p(\K,\RR)$,
     which is an isomorphism:
     $$
-    \vH^\star(\T_\K, \RR) \simeq \sH^\star(\K,\RR).
-    $$
+      \vH^\star(\T_\K, \RR) \simeq \sH^\star(\K,\RR).
+      $$
     Where $\sH^\star(\K,\RR)$ is the ordinary cohomology of the group $\K$ with real coefficients.}
   \end{article}
   
   \begin{proof}
     \begin{figure}[ht]
-      \includegraphics[width=.6\textwidth]{Figures/Epsilon.pdf}
+      \includegraphics[width=.6\textwidth]{Epsilon.pdf}
       %\vspace{-.33\baselineskip}
       \caption{Representing $\epsilon(\F_1,\dots,\F_{p-1})(\phi)$.}
       \label{Epsilon}
@@ -1099,27 +1099,27 @@ diagrams={>={Straight Barb[scale=0.8]}}
     for $i=1,\dots,p$.
     Let us consider the sum
     $$
-    %\S_p = \sum_{i=0}^{p} (-1)^i \, \delta\sigma([\F_1,F_{p-i}],f_{p-i+1},[k_{p-i+1},k_p])(\phi)
-    \S_p = \sum_{i=0}^{p} (-1)^i \, \delta\sigma(\F_1,\dots,F_{p-i},f_{p-i+1},k_{p-i+1},\dots,k_p)(\phi)
-    $$
+      %\S_p = \sum_{i=0}^{p} (-1)^i \, \delta\sigma([\F_1,F_{p-i}],f_{p-i+1},[k_{p-i+1},k_p])(\phi)
+      \S_p = \sum_{i=0}^{p} (-1)^i \, \delta\sigma(\F_1,\dots,F_{p-i},f_{p-i+1},k_{p-i+1},\dots,k_p)(\phi)
+      $$
     This sum begins with $\delta\sigma(\F_1,\dots,\F_p,f_{p+1})$ and ends with $(-1)^p\delta\sigma(f_1,k_1,\dots,k_p)$.
     Let us define $\epsilon \in \vC^{p-1}(\T_\K,\RR)$,
     by
     $$
-    %\epsilon(\F_1,\dots,\F_{p-1})(\phi) = \sum_{i=0}^{p-1}(-1)^{i}\sigma([\F_1,\F_{p-1-i}],f_{p-i},[k_{p-i},k_{p-1}])(\phi),
-    \epsilon(\F_1,\dots,\F_{p-1})(\phi) = \sum_{i=0}^{p-1}(-1)^{i}\sigma(\F_1,\dots,\F_{p-1-i},f_{p-i},k_{p-i},\dots,k_{p-1})(\phi),
-    $$
+      %\epsilon(\F_1,\dots,\F_{p-1})(\phi) = \sum_{i=0}^{p-1}(-1)^{i}\sigma([\F_1,\F_{p-1-i}],f_{p-i},[k_{p-i},k_{p-1}])(\phi),
+      \epsilon(\F_1,\dots,\F_{p-1})(\phi) = \sum_{i=0}^{p-1}(-1)^{i}\sigma(\F_1,\dots,\F_{p-1-i},f_{p-i},k_{p-i},\dots,k_{p-1})(\phi),
+      $$
     for $p > 1$,
     and for $p=1$\,:
     $$
-    \epsilon \in \Maps(\fB,\RR) \quad\text{with}\quad \epsilon(\phi) = \sigma(f_1),
-    $$
+      \epsilon \in \Maps(\fB,\RR) \quad\text{with}\quad \epsilon(\phi) = \sigma(f_1),
+      $$
     with $\phi = \phi_1$ and $\pi \circ f_1 = \phi_1$.
     
     We shall show firstly that:
     $$
-    \S_p = (-1)^{p+1}[\sigma(\F_1,\dots,\F_p)(\phi) - \sigma(k_1,\dots,k_p)(\pi)] + \delta\epsilon(\F_1,\dots,\F_p)(\phi).
-    $$
+      \S_p = (-1)^{p+1}[\sigma(\F_1,\dots,\F_p)(\phi) - \sigma(k_1,\dots,k_p)(\pi)] + \delta\epsilon(\F_1,\dots,\F_p)(\phi).
+      $$
     We shall begin by computing the example with $p=3$ to identify the recursivity of the computation of $\S_p$.
     But before that,
     we will change our notation and denote $\ul{k}_{i+1} = k_i$,
@@ -1154,13 +1154,13 @@ diagrams={>={Straight Barb[scale=0.8]}}
     Then,
     the development of $S_3$ becomes then:
     $$
-    \begin{array}{c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c}
-      + & \cancel 1\cdot 2\cdot 3\cdot [4]\cdot(1) & - & (1\cdot 2)\cdot 3\cdot [4] & + & 1\cdot (2\cdot 3)\cdot[4] & - & 1\cdot 2\cdot (3\cdot 4]   & + & 1\cdot 2\cdot 3 \\[.25cm]
-      - & \cancel 1\cdot 2\cdot [3]\cdot \ul4\cdot(1) & + & (1\cdot 2)\cdot [3]\cdot \ul4 & - & 1\cdot (2\cdot 3]\cdot\ul4   & + & 1\cdot 2\cdot [3\cdot \ul4)   & - & 1\cdot 2\cdot [3] \\[.25cm]
-      + & \cancel 1\cdot [2]\cdot \ul3\cdot \ul4\cdot(1) & - & (1\cdot 2]\cdot \ul3 \cdot \ul4  & + & 1\cdot [2 \cdot \ul3)\cdot\ul4  & - & 1\cdot [2]\cdot (\ul3\cdot \ul4) & + & 1\cdot [2]\cdot \ul3 \\[.25cm]
+      \begin{array}{c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c}
+      + & \cancel 1\cdot 2\cdot 3\cdot [4]\cdot(1) & - & (1\cdot 2)\cdot 3\cdot [4] & + & 1\cdot (2\cdot 3)\cdot[4] & - & 1\cdot 2\cdot (3\cdot 4]   & + & 1\cdot 2\cdot 3 \\ [.25cm]
+      - & \cancel 1\cdot 2\cdot [3]\cdot \ul4\cdot(1) & + & (1\cdot 2)\cdot [3]\cdot \ul4 & - & 1\cdot (2\cdot 3]\cdot\ul4   & + & 1\cdot 2\cdot [3\cdot \ul4)   & - & 1\cdot 2\cdot [3] \\ [.25cm]
+      + & \cancel 1\cdot [2]\cdot \ul3\cdot \ul4\cdot(1) & - & (1\cdot 2]\cdot \ul3 \cdot \ul4  & + & 1\cdot [2 \cdot \ul3)\cdot\ul4  & - & 1\cdot [2]\cdot (\ul3\cdot \ul4) & + & 1\cdot [2]\cdot \ul3 \\ [.25cm]
       - & \cancel{[1]}\cdot \ul2\cdot \ul3\cdot \ul4\cdot[1] & + & [1\cdot \ul2)\cdot \ul3 \cdot \ul4  & - & [1] \cdot (\ul2 \cdot \ul3)\cdot\ul4 & + & [1]\cdot \ul2\cdot (\ul3\cdot \ul4)& - & [1]\cdot \ul2\cdot \ul3
-    \end{array}
-    $$
+      \end{array}
+      $$
     %
     According to our notations,
     the commutativity $f_{i+1} \circ \F_i = \ul{k}_{i+1} \circ f_i$ becomes $(i \cdot i+1] = [i\cdot \ul{i+1})$.
@@ -1168,61 +1168,60 @@ diagrams={>={Straight Barb[scale=0.8]}}
     we cancel the two by two opposite terms:
     %
     $$
-    \begin{array}{c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c}
-      + & \cancel 1\cdot 2\cdot 3\cdot [4]\cdot(1)                     & - & (1\cdot 2)\cdot 3\cdot [4]                   & + & 1\cdot (2\cdot 3)\cdot[4]                 & - & \cancel{1\cdot 2\cdot (3\cdot 4]}    & + & \fbox{$1\cdot 2\cdot 3$} \\[.25cm]
-      - & \cancel 1\cdot 2\cdot [3]\cdot \ul4\cdot(1)                  & + & (1\cdot 2)\cdot [3]\cdot \ul4                & - & \xcancel{1\cdot (2\cdot 3]\cdot\ul4}      & + & \cancel{1\cdot 2\cdot [3\cdot \ul4)} & - & 1\cdot 2\cdot [3] \\[.25cm]
-      + & \cancel 1\cdot [2]\cdot \ul3\cdot \ul4\cdot(1)               & - & \bcancel{(1\cdot 2]\cdot \ul3 \cdot \ul4}    & + & \xcancel{1\cdot [2 \cdot \ul3)\cdot\ul4}  & - & 1\cdot [2]\cdot (\ul3\cdot \ul4)     & + & 1\cdot [2]\cdot \ul3 \\[.25cm]
+      \begin{array}{c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c}
+      + & \cancel 1\cdot 2\cdot 3\cdot [4]\cdot(1)                     & - & (1\cdot 2)\cdot 3\cdot [4]                   & + & 1\cdot (2\cdot 3)\cdot[4]                 & - & \cancel{1\cdot 2\cdot (3\cdot 4]}    & + & \fbox{$1\cdot 2\cdot 3$} \\ [.25cm]
+      - & \cancel 1\cdot 2\cdot [3]\cdot \ul4\cdot(1)                  & + & (1\cdot 2)\cdot [3]\cdot \ul4                & - & \xcancel{1\cdot (2\cdot 3]\cdot\ul4}      & + & \cancel{1\cdot 2\cdot [3\cdot \ul4)} & - & 1\cdot 2\cdot [3] \\ [.25cm]
+      + & \cancel 1\cdot [2]\cdot \ul3\cdot \ul4\cdot(1)               & - & \bcancel{(1\cdot 2]\cdot \ul3 \cdot \ul4}    & + & \xcancel{1\cdot [2 \cdot \ul3)\cdot\ul4}  & - & 1\cdot [2]\cdot (\ul3\cdot \ul4)     & + & 1\cdot [2]\cdot \ul3 \\ [.25cm]
       - &  \fbox{$\cancel{[1]}\cdot \ul2\cdot \ul3\cdot \ul4\cdot[1]$} & + & \bcancel{[1\cdot \ul2)\cdot \ul3 \cdot \ul4} & - & [1] \cdot (\ul2 \cdot \ul3)\cdot\ul4      & + & [1]\cdot \ul2\cdot (\ul3\cdot \ul4)  & - & [1]\cdot \ul2\cdot \ul3
-    \end{array}
-    $$
+      \end{array}
+      $$
     Then,
     we pull upwards and to the left, one degree, the terms that are below the diagonal of the canceled terms.
     That gives the following table:
     $$
-    \begin{array}{c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c}
-      + & \cancel 1\cdot 2\cdot 3\cdot [4]\cdot(1)                     & - & (1\cdot 2)\cdot 3\cdot [4]              & + & 1\cdot (2\cdot 3)\cdot[4]             & - & 1\cdot 2\cdot [3]        & + & \fbox{$1\cdot 2\cdot 3$} \\[.25cm]
-      - & \cancel 1\cdot 2\cdot [3]\cdot \ul4\cdot(1)                  & + & (1\cdot 2)\cdot [3]\cdot \ul4           & - & 1\cdot [2]\cdot (\ul3\cdot \ul4)      & + & 1\cdot [2]\cdot \ul3     &   &  \\[.25cm]
-      + & \cancel 1\cdot [2]\cdot \ul3\cdot \ul4\cdot(1)               & - & [1] \cdot (\ul2 \cdot \ul3)\cdot\ul4    & + & [1]\cdot \ul2\cdot (\ul3\cdot \ul4)   & - &  [1]\cdot \ul2\cdot \ul3 &   &  \\[.25cm]
+      \begin{array}{c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c}
+      + & \cancel 1\cdot 2\cdot 3\cdot [4]\cdot(1)                     & - & (1\cdot 2)\cdot 3\cdot [4]              & + & 1\cdot (2\cdot 3)\cdot[4]             & - & 1\cdot 2\cdot [3]        & + & \fbox{$1\cdot 2\cdot 3$} \\ [.25cm]
+      - & \cancel 1\cdot 2\cdot [3]\cdot \ul4\cdot(1)                  & + & (1\cdot 2)\cdot [3]\cdot \ul4           & - & 1\cdot [2]\cdot (\ul3\cdot \ul4)      & + & 1\cdot [2]\cdot \ul3     &   &  \\ [.25cm]
+      + & \cancel 1\cdot [2]\cdot \ul3\cdot \ul4\cdot(1)               & - & [1] \cdot (\ul2 \cdot \ul3)\cdot\ul4    & + & [1]\cdot \ul2\cdot (\ul3\cdot \ul4)   & - &  [1]\cdot \ul2\cdot \ul3 &   &  \\ [.25cm]
       - &  \fbox{$\cancel{[1]}\cdot \ul2\cdot \ul3\cdot \ul4\cdot[1]$} &  & &  &      &  &   &  &
-    \end{array}
-    $$
+      \end{array}
+      $$
     Beginning with the framed elements,
     we get:
     $$
-    + 1\cdot 2\cdot 3 - \cancel{[1]}\cdot \ul2\cdot \ul3\cdot \ul4\cdot[1] = \sigma(\F_1,\F_2,\F_3)(\phi) - \sigma(k_1,k_2,k_3)(\pi).
-    $$
+      + 1\cdot 2\cdot 3 - \cancel{[1]}\cdot \ul2\cdot \ul3\cdot \ul4\cdot[1] = \sigma(\F_1,\F_2,\F_3)(\phi) - \sigma(k_1,k_2,k_3)(\pi).
+      $$
     Next,
     from left to right and top to bottom,
     the three columns give:
     \begin{eqnarray*}
-      \allowdisplaybreaks
-      \text{Column 1} & = &  + \cancel 1\cdot 2\cdot 3\cdot [4]\cdot(1) - \cancel 1\cdot 2\cdot [3]\cdot \ul4\cdot(1) + \cancel 1\cdot [2]\cdot \ul3\cdot \ul4\cdot(1)\\[.2cm]
-      & = & + \sigma(\F_2,\F_3,f_4)(\phi_2) - \sigma(\F_2,f_3,\ul k_4)(\phi_2) + \sigma(f_2,\ul k_3,\ul k_4)(\phi_2)\\[.2cm]
-      & = & + \epsilon (\F_2,\F_3)(\F_1(\phi))\\[.2cm]
-      \text{Column 2} & = &  - (1\cdot 2)\cdot 3\cdot [4] + (1\cdot 2)\cdot [3]\cdot \ul4 - [1] \cdot (\ul2\cdot \ul3)\cdot\ul4 \\[.2cm]
-      & = & - \sigma(\F_2\circ \F_1,\F_3,f_4)(\phi) + \sigma(\F_2 \circ \F_1,f_3, \ul k_4)(\phi) - \sigma(f_1,\ul k_3 \circ \ul k_2 ,\ul k_4)(\phi)\\[.2cm]
-      & = & - \epsilon(\F_2 \circ \F_1,\F_3)(\phi) \\[.2cm]
-      \text{Column 3} & = &  + 1 \cdot (2 \cdot 3) \cdot [4] - 1 \cdot [2] \cdot (\ul3 \cdot \ul4) + [1] \cdot \ul2 \cdot (\ul3\cdot \ul4) \\[.2cm]
-      & = & + \sigma(\F_1,\F_3\circ\F_2,f_4)(\phi) - \sigma(\F_1,f_2,\ul k_4 \circ \ul k_3)(\phi) + \sigma(f_1,\ul k_2, \ul k_4 \circ \ul k_3)(\phi).\\[.2cm]
-      & = & + \epsilon(\F_1,\F_3 \circ \F_2)(\phi) \\[.2cm]
-      \text{Column 4} & = &  - 1 \cdot 2 \cdot [3] + 1 \cdot [2] \cdot \ul3 - [1] \cdot \ul2 \cdot \ul3 \\[.2cm]
-      & = & - \sigma(\F_1,\F_2,f_3)(\phi) + \sigma(\F_1, f_2, \ul k_3)(\phi) - \sigma(f_1,\ul k_2 ,\ul k_3)(\phi) \\[.2cm]
+      \text{Column 1} & = &  + \cancel 1\cdot 2\cdot 3\cdot [4]\cdot(1) - \cancel 1\cdot 2\cdot [3]\cdot \ul4\cdot(1) + \cancel 1\cdot [2]\cdot \ul3\cdot \ul4\cdot(1)\\ [.2cm]
+      & = & + \sigma(\F_2,\F_3,f_4)(\phi_2) - \sigma(\F_2,f_3,\ul k_4)(\phi_2) + \sigma(f_2,\ul k_3,\ul k_4)(\phi_2)\\ [.2cm]
+      & = & + \epsilon (\F_2,\F_3)(\F_1(\phi))\\ [.2cm]
+      \text{Column 2} & = &  - (1\cdot 2)\cdot 3\cdot [4] + (1\cdot 2)\cdot [3]\cdot \ul4 - [1] \cdot (\ul2\cdot \ul3)\cdot\ul4 \\ [.2cm]
+      & = & - \sigma(\F_2\circ \F_1,\F_3,f_4)(\phi) + \sigma(\F_2 \circ \F_1,f_3, \ul k_4)(\phi) - \sigma(f_1,\ul k_3 \circ \ul k_2 ,\ul k_4)(\phi)\\ [.2cm]
+      & = & - \epsilon(\F_2 \circ \F_1,\F_3)(\phi) \\ [.2cm]
+      \text{Column 3} & = &  + 1 \cdot (2 \cdot 3) \cdot [4] - 1 \cdot [2] \cdot (\ul3 \cdot \ul4) + [1] \cdot \ul2 \cdot (\ul3\cdot \ul4) \\ [.2cm]
+      & = & + \sigma(\F_1,\F_3\circ\F_2,f_4)(\phi) - \sigma(\F_1,f_2,\ul k_4 \circ \ul k_3)(\phi) + \sigma(f_1,\ul k_2, \ul k_4 \circ \ul k_3)(\phi).\\ [.2cm]
+      & = & + \epsilon(\F_1,\F_3 \circ \F_2)(\phi) \\ [.2cm]
+      \text{Column 4} & = &  - 1 \cdot 2 \cdot [3] + 1 \cdot [2] \cdot \ul3 - [1] \cdot \ul2 \cdot \ul3 \\ [.2cm]
+      & = & - \sigma(\F_1,\F_2,f_3)(\phi) + \sigma(\F_1, f_2, \ul k_3)(\phi) - \sigma(f_1,\ul k_2 ,\ul k_3)(\phi) \\ [.2cm]
       & = & - \epsilon(\F_1,\F_2)(\phi).
     \end{eqnarray*}
     Thus,
     $$
-    \text{Columns 1 + 2 + 3 + 4} = \delta\epsilon(\F_1,\F_2,\F_3).
-    $$
+      \text{Columns 1 + 2 + 3 + 4} = \delta\epsilon(\F_1,\F_2,\F_3).
+      $$
     And then:
     $$
-    \S_3 = \sigma(\F_1,\F_2,\F_3)(\phi) - \sigma(k_1,k_2,k_3)(\pi) + \delta \epsilon(\F_1,\F_2,\F_3).
-    $$
+      \S_3 = \sigma(\F_1,\F_2,\F_3)(\phi) - \sigma(k_1,k_2,k_3)(\pi) + \delta \epsilon(\F_1,\F_2,\F_3).
+      $$
     Now, if $\sigma$ is a cocycle:
     $\delta\sigma = 0$,
     then we get
     $$
-    \sigma(\F_1,\F_2,\F_3)(\phi) = \sigma(k_1,k_2,k_3)(\pi) - \delta \epsilon(\F_1,\F_2,\F_3)
-    $$
+      \sigma(\F_1,\F_2,\F_3)(\phi) = \sigma(k_1,k_2,k_3)(\pi) - \delta \epsilon(\F_1,\F_2,\F_3)
+      $$
     This particular case reveals the general computation,
     leading to the general formula above,
     which is outlined in the Figure \ref{Cech-computation}.
@@ -1230,7 +1229,7 @@ diagrams={>={Straight Barb[scale=0.8]}}
     The diagram on the right represent the sequence of elements of the monoid that occur in the evaluation of $\delta\epsilon$.
     
     \begin{figure}[htp]
-      \includegraphics[width=.95\textwidth]{Figures/Cech-computation-v2.pdf}
+      \includegraphics[width=.95\textwidth]{Cech-computation-v2.pdf}
       \vspace{-.25\baselineskip}
       \caption{Computing $\S_p$.}
       \label{Cech-computation}
@@ -1250,8 +1249,8 @@ diagrams={>={Straight Barb[scale=0.8]}}
     Let $s \in \sZ^p(\K,\RR)$, and $\phi \in \fB$.
     We define
     $$
-    \sigma(\F_1,\dots,\F_p)(\phi) = s(k_1,\dots, k_p)(\pi),
-    $$
+      \sigma(\F_1,\dots,\F_p)(\phi) = s(k_1,\dots, k_p)(\pi),
+      $$
     with $\F_i \colon \phi_i \to \phi_{i+1}$,
     $\phi_1=\phi$,
     $k_i = \kappa(\F_i)(\phi_i)$,
@@ -1303,38 +1302,38 @@ diagrams={>={Straight Barb[scale=0.8]}}
     identified with the gauge invariant $k$-forms on $\cB$,
     as it has been established in \art{Differential-forms-in-diffeology}.
     $$
-    \Omega^k(\X) = \{ \alpha \in \Omega^k(\cB) \mid f^*(\alpha) = \alpha, \forall f \in \cM \}.
-    $$
+      \Omega^k(\X) = \{ \alpha \in \Omega^k(\cB) \mid f^*(\alpha) = \alpha, \forall f \in \cM \}.
+      $$
     We define now the group of $p$-cochain of the monoid $\cM$ with values in the vector space $\Omega^q(\cB)$,
     and we denote
     $$
-    \sC^{p,q} = \sC^p(\cM,\Omega^q(\cB)) = \Maps(\cM^p,\Omega^q(\cB)).
-    $$
+      \sC^{p,q} = \sC^p(\cM,\Omega^q(\cB)) = \Maps(\cM^p,\Omega^q(\cB)).
+      $$
     And then,
     we get the bicomplex denoted by
     $$
-    \sC^{\star,\star} = \bigoplus_{p,q \in \NN} \sC^{p,q},
-    $$
+      \sC^{\star,\star} = \bigoplus_{p,q \in \NN} \sC^{p,q},
+      $$
     equipped with the differential operators $d$ and $\delta$ (see Figure \ref{bicomplex-CDR}),
     $$
-    \left\{
-    \begin{array}{lcl}
+      \left\{
+      \begin{array}{lcl}
       d   & : & \sC^{p,q}\rightarrow \sC^{p,q+1}\\
       \delta  & : & \sC^{p,q}\rightarrow \sC^{p+1,q},
-    \end{array}
-    \right.
-    $$
+      \end{array}
+      \right.
+      $$
     
     \begin{figure}[th]
       $$
-      \begin{tikzcd}[column sep=small,every label/.append style = {font = \small}]
+        \begin{tikzcd}[column sep=small,every label/.append style = {font = \small}]
         & \vdots                                            & \vdots                                          &   \vdots                                        &         \\
         (q=2) & \sC^{0,2} \arrow[u, "d"] \arrow[r, "\delta"] & \sC^{1,2} \arrow[u, "d"] \arrow[r,"\delta"] & \sC^{2,2} \arrow[u, "d"] \arrow[r,"\delta"] & \cdots  \\
         (q=1) & \sC^{0,1} \arrow[u, "d"] \arrow[r, "\delta"]  & \sC^{1,1} \arrow[u, "d"] \arrow[r,"\delta"] & \sC^{2,1} \arrow[u, "d"] \arrow[r,"\delta"] & \cdots  \\
-        (q=0) & \sC^{0,0} \arrow[u, "d"] \arrow[r, "\delta"]  & \sC^{1,0} \arrow[u, "d"] \arrow[r,"\delta"] & \sC^{2,0} \arrow[u, "d"] \arrow[r,"\delta"] & \cdots  \\[-.5cm]
+        (q=0) & \sC^{0,0} \arrow[u, "d"] \arrow[r, "\delta"]  & \sC^{1,0} \arrow[u, "d"] \arrow[r,"\delta"] & \sC^{2,0} \arrow[u, "d"] \arrow[r,"\delta"] & \cdots  \\ [-.5cm]
         & (p=0)                                             & (p=1)                                           & (p=2)                                           & \cdots
-      \end{tikzcd}
-      $$
+        \end{tikzcd}
+        $$
       \vspace{-.5cm}
       \caption{\Cech-De-Rham Bicomplex}
       \label{bicomplex-CDR}
@@ -1342,8 +1341,8 @@ diagrams={>={Straight Barb[scale=0.8]}}
     
     The operator $d$ on $\sC^{p,q}$ is defined by:
     $$
-    d\sigma(f_1,\dots,f_p) = (-1)^p d_\dR\big[\sigma(f_1,\dots,f_p)\big],
-    $$
+      d\sigma(f_1,\dots,f_p) = (-1)^p d_\dR\big[\sigma(f_1,\dots,f_p)\big],
+      $$
     where $d_\dR$ is the ordinary exterior differential.
     The operator $\delta$ has been defined above \art{Hochschild-Cohomology}.
     
@@ -1351,8 +1350,8 @@ diagrams={>={Straight Barb[scale=0.8]}}
     since the two operators $d_\dR$ and $\delta$ commute,
     we get
     $$
-    d \circ \delta + \delta \circ d = 0.
-    $$
+      d \circ \delta + \delta \circ d = 0.
+      $$
     
     \textsc{Definition.} \textit{The complex $\sC^{\star,\star}$ defined above,
     equipped with the two differential operators $d$ and $\delta$,
@@ -1373,13 +1372,13 @@ diagrams={>={Straight Barb[scale=0.8]}}
     We consider first the case $k=0$.
     Let us remind that
     $$
-    \left\{
-    \begin{array}{rcl}
-      \H^0_\dR(\X)  & = &  \{ s \in \Cinfty(\X, \RR) \mid ds = 0 \}, \\[.5ex]
+      \left\{
+      \begin{array}{rcl}
+      \H^0_\dR(\X)  & = &  \{ s \in \Cinfty(\X, \RR) \mid ds = 0 \}, \\ [.5ex]
       \vH^0(\X,\RR) & = & \{ \sigma \in \Maps(\fB,\RR) \mid \delta \sigma = 0 \}.
-    \end{array}
-    \right.
-    $$
+      \end{array}
+      \right.
+      $$
     Thus,
     any $s \in \Cinfty(\X, \RR)$ such that $ds = 0$ lifts on $\cB$ by a smooth function $\sigma$ that satisfies $d\sigma = 0$ and $\delta\sigma = 0$.
     Thus,
@@ -1394,76 +1393,76 @@ diagrams={>={Straight Barb[scale=0.8]}}
     \textsc{Proposition.} {\it The first De Rham homomorphism is an isomorphism,
     what we summarize by the exact sequence:
     $$
-    \begin{tikzcd}[column sep=small,every label/.append style = {font = \small}]
+      \begin{tikzcd}[column sep=small,every label/.append style = {font = \small}]
       0 \arrow[r] & \H_\dR^0(\X) \arrow[r,"h_0"] & \vH^0(\X,\RR) \arrow[r] & 0.
-    \end{tikzcd}
-    $$
+      \end{tikzcd}
+      $$
     }
     %
     We consider now the case $k \geq 1$,
     and we shall define the series of \emph{\v{C}ech-De-Rham Homomorphisms}
     $$
-    h_k \colon \H^k_\dR(\X) \to \vH^k(\X,\RR).
-    $$
+      h_k \colon \H^k_\dR(\X) \to \vH^k(\X,\RR).
+      $$
     Let
     $$
-    \Z^{p,q} = \ker\big(d \colon \sC^{p,q}\to \sC^{p,q+1} \big) \cap \ker\big(\delta \colon \sC^{p,q} \to \sC^{p+1,q} \big),
-    $$
+      \Z^{p,q} = \ker\big(d \colon \sC^{p,q}\to \sC^{p,q+1} \big) \cap \ker\big(\delta \colon \sC^{p,q} \to \sC^{p+1,q} \big),
+      $$
     and
     $$
-    \left\{
-    \begin{array}{rcll}
-      \B^{p,q} & = & d\big[\delta(\sC^{p-1,q-1}) \big] = \delta\big[d\big(\sC^{p-1,q-1}) \big], & p,q \geq 1 \\[.25cm]
-      \B^{0,q} & = & d\big[\ker\delta\big(\sC^{0,q-1} \to \sC^{1,q-1}) \big], & q \geq 1 \\[.25cm]
-      \B^{p,0} & = & \delta\big[\ker d\big(\sC^{p-1,0} \to \sC^{p-1,1})\big], & p \geq 1 \\[.25cm]
+      \left\{
+      \begin{array}{rcll}
+      \B^{p,q} & = & d\big[\delta(\sC^{p-1,q-1}) \big] = \delta\big[d\big(\sC^{p-1,q-1}) \big], & p,q \geq 1 \\ [.25cm]
+      \B^{0,q} & = & d\big[\ker\delta\big(\sC^{0,q-1} \to \sC^{1,q-1}) \big], & q \geq 1 \\ [.25cm]
+      \B^{p,0} & = & \delta\big[\ker d\big(\sC^{p-1,0} \to \sC^{p-1,1})\big], & p \geq 1 \\ [.25cm]
       \B^{0,0} & = & \{0\}.
-    \end{array}\right.
-    $$
+      \end{array}\right.
+      $$
     Since $\B^{p,q} \subset \Z^{p,q}$,
     we define
     $$
-    \K^{p,q} = \Z^{p,q}/\B^{p,q}.
-    $$
+      \K^{p,q} = \Z^{p,q}/\B^{p,q}.
+      $$
     We can already notice that,
     $$
-    \K^{0,q} = \H_\dR^q(\X) \quad \text{and} \quad \K^{p,0} = \vH^p(\X,\RR).
-    $$
+      \K^{0,q} = \H_\dR^q(\X) \quad \text{and} \quad \K^{p,0} = \vH^p(\X,\RR).
+      $$
     
     Now,
     the homomorphism $h_k$ will be built by using a descending staircase homomorphism.
     $$
-    h_{p,q} \colon \K^{p,q} \to \K^{p+1,q-1},
-    \quad \forall p \geq 0, \ q \geq 1.
-    $$
+      h_{p,q} \colon \K^{p,q} \to \K^{p+1,q-1},
+      \quad \forall p \geq 0, \ q \geq 1.
+      $$
     Consider an element $\kappa_{p,q} \in \K^{p,q}$,
     and let $\alpha_{p,q}$ representing $\kappa_{p,q}$,
     $$
-    \kappa_{p,q} = \class(\alpha_{p,q}), \quad \alpha_{p,q} \in \sC^{p,q}
-    \quad \text{with}\quad
-    d\alpha_{p,q} = 0
-    \quad \text{and}\quad
-    \delta\alpha_{p,q} = 0.
-    $$
+      \kappa_{p,q} = \class(\alpha_{p,q}), \quad \alpha_{p,q} \in \sC^{p,q}
+      \quad \text{with}\quad
+      d\alpha_{p,q} = 0
+      \quad \text{and}\quad
+      \delta\alpha_{p,q} = 0.
+      $$
     Let us recall that $\sC^{p,q} = \Maps(\cM^p,\Omega^q(\cB))$,
     and since every closed form on $\cB$ is exact:
     $$
-    \exists \alpha_{p,q-1} \in \sC^{p,q-1}
-    \quad \text{such that}\quad
-    \alpha_{p,q} = d \alpha_{p,q-1}.
-    $$
+      \exists \alpha_{p,q-1} \in \sC^{p,q-1}
+      \quad \text{such that}\quad
+      \alpha_{p,q} = d \alpha_{p,q-1}.
+      $$
     Then,
     the cochain
     $$
-    \alpha_{p+1,q-1} = \delta\alpha_{p,q-1}
-    $$
+      \alpha_{p+1,q-1} = \delta\alpha_{p,q-1}
+      $$
     satisfies
     $$
-    \alpha_{p+1,q-1} \in \sC^{p+1,q-1}
-    \quad \text{with}\quad
-    d\alpha_{p+1,q-1} = 0
-    \quad \text{and}\quad
-    \delta\alpha_{p+1,q-1} = 0.
-    $$
+      \alpha_{p+1,q-1} \in \sC^{p+1,q-1}
+      \quad \text{with}\quad
+      d\alpha_{p+1,q-1} = 0
+      \quad \text{and}\quad
+      \delta\alpha_{p+1,q-1} = 0.
+      $$
     \textsc{Proposition.} {\it The class $\kappa_{p+1,q-1} = \class(\alpha_{p+1,q-1}) \in \K^{p+1,q-1}$ depends only on $\kappa_{p,q}$,
     and not of the choice or the representant $\alpha_{p,q}$,
     neither on the choice of the primitive $\alpha_{p,q-1}$.}
@@ -1476,18 +1475,18 @@ diagrams={>={Straight Barb[scale=0.8]}}
     
     \begin{figure}[thb]
       $$
-      \begin{tikzcd}[column sep=small,every label/.append style = {font = \small}]
+        \begin{tikzcd}[column sep=small,every label/.append style = {font = \small}]
         \sC^{p,q+1}                                                   & \                                                   & \   \\
         \sC^{p,q} \arrow[u, "d"] \arrow[r, "\delta"]    & \sC^{p+1,q}                                     & \   \\
         \sC^{p,q-1} \arrow[u, "d"] \arrow[r, "\delta"]  & \sC^{p+1,q-1} \arrow[u, "d"] \arrow[r,"\delta"] & \sC^{p+2,q-1}
-      \end{tikzcd}
-      \quad \quad
-      \begin{tikzcd}[column sep=small,every label/.append style = {font = \small}]
+        \end{tikzcd}
+        \quad \quad
+        \begin{tikzcd}[column sep=small,every label/.append style = {font = \small}]
         0                                                  &                    \                               & \  \\
         \alpha_{p,q} \arrow[u, "d"] \arrow[r, "\delta"]  & 0                                                    & \  \\
         \alpha_{p,q-1} \arrow[u, "d"] \arrow[r, "\delta"]  & \alpha_{p+1,q-1} \arrow[u, "d"] \arrow[r,"\delta"] & 0
-      \end{tikzcd}
-      $$
+        \end{tikzcd}
+        $$
       \vspace{-.5cm}
       \caption{The Homomorphism $h_{p,q}$}
       \label{The-Homomorphism-h1}
@@ -1502,24 +1501,24 @@ diagrams={>={Straight Barb[scale=0.8]}}
     Then,
     by applying the chain of homomorphisms
     $$
-    \begin{tikzcd}[column sep=normal,every label/.append style = {font = \small}]
-      \K^{0,k} \arrow[r, "h_{0,k}"]  & \K^{1,k-1} \arrow[r, "h_{1,k-1}"] & \cdots \arrow[r, "h_{k-2,2}"] & \K^{k-1,1} \arrow[r, "h_{k-1,1}"]  & \K^{k,0} \\[-.75cm]
+      \begin{tikzcd}[column sep=normal,every label/.append style = {font = \small}]
+      \K^{0,k} \arrow[r, "h_{0,k}"]  & \K^{1,k-1} \arrow[r, "h_{1,k-1}"] & \cdots \arrow[r, "h_{k-2,2}"] & \K^{k-1,1} \arrow[r, "h_{k-1,1}"]  & \K^{k,0} \\ [-.75cm]
       \kappa_{0,k} \arrow[r,mapsto]  & \kappa_{1,k-1} \arrow[r,mapsto] & \cdots \arrow[r,mapsto] & \kappa_{k-1,1} \arrow[r,mapsto] & \kappa_{k,0}
-    \end{tikzcd}
-    $$
+      \end{tikzcd}
+      $$
     we get an element $\kappa_{0,k} \in \K^{k,0}$,
     $$
-    \kappa_{k,0} = h_{k-1,1} \circ h_{k-2,2} \circ \cdots \circ h_{1,k-1} \circ h_{0,k} \big(\kappa_{0,k}\big).
-    $$
+      \kappa_{k,0} = h_{k-1,1} \circ h_{k-2,2} \circ \cdots \circ h_{1,k-1} \circ h_{0,k} \big(\kappa_{0,k}\big).
+      $$
     \textsc{Proposition} {\it The element $\kappa_{0,k}$ depends only on the class of $\alpha$ in $\H_\dR^k(\X)$,
     and the element $\kappa_{0,k}$ belongs to $\vH^k(\X,\RR)$.}
     
     \textsc{Definition.} {\it The homomorphism defined by the construction above
     $$
-    h_k \colon \H_\dR^k(\X) \to \vH^k(\X,\RR),
-    \quad \text{with} \quad
-    h_k(\kappa_{0,k}) = \kappa_{k,0},
-    $$
+      h_k \colon \H_\dR^k(\X) \to \vH^k(\X,\RR),
+      \quad \text{with} \quad
+      h_k(\kappa_{0,k}) = \kappa_{k,0},
+      $$
     will be called the \emph{$k$-th \v{C}ech-De-Rham homomorphism} of the space $\X$.}
     
     \textsc{Note.} For higher cohomology group,
@@ -1535,10 +1534,10 @@ diagrams={>={Straight Barb[scale=0.8]}}
     Otherwise $\H^1_\dR(\T_\K) \not\simeq \vH^1(\T_K,\RR)$.
     To identify the kernel and the cokernel of the De Rham homomorphism is one important remaining question of this theory.
     $$
-    \begin{tikzcd}[column sep=small,every label/.append style = {font = \small}]
+      \begin{tikzcd}[column sep=small,every label/.append style = {font = \small}]
       0 \arrow[r] & \ker(h_k) \arrow[r] & \H_\dR^k(\X) \arrow[r,"h_k"] & \vH^k(\X,\RR) \arrow[r] & \coker(h_k) \arrow[r] & 0.
-    \end{tikzcd}
-    $$
+      \end{tikzcd}
+      $$
     That said,
     for $k=1$,
     $h_1$ is injective and we discuss a geometric interpretation of its cokernel in the next sections.
@@ -1640,795 +1639,795 @@ diagrams={>={Straight Barb[scale=0.8]}}
     \begin{equation*}
       \begin{array}{l}
         \left\{\begin{array}{llcl}
-          p \geq 1 & \H^{p,q}_{\delta} & = & \ker\big(\delta : \sC^{p,q}\rightarrow \sC^{p+1,q}\big) / \delta \big(\sC^{p-1,q}\big) \\[.3ex]
-          p=0 &  \H^{0,q}_{\delta} & = & \ker\big(\delta : \sC^{0,q}\rightarrow \sC^{1,q}\big)
-        \end{array}\right. \\[3ex]
-        \left\{\begin{array}{llcl}
-          q\geq 1 & \H^{p,q}_d & = & \ker\big(d : \sC^{p,q}\rightarrow \sC^{p,q+1} \big) / d \big(\sC^{p,q-1}\big) \\[.3ex]
-          q=0 &  \H^{p,0}_d & = & \ker\big(d : \sC^{p,0}\rightarrow \sC^{p,1}\big)
-        \end{array}\right .
-      \end{array}
-    \end{equation*}
-    %
-    Note that,
-    by definition
-    $$
-    \sC^{0,q}=\Omega^q(\cB).
-    $$
-    Then,
-    for all $\alpha \in \sC^{0,q}$ and all $f \in \cM$,
-    $\delta(\alpha)(f) = f^*(\alpha) - \alpha$.
-    Hence,
-    thanks to the Proposition in \art{Differential-forms-in-diffeology}
-    %
-    \begin{equation*}
-      \text{for all } q\in \NN \quad \H^{0,q}_\delta =\Omega^q(X).
-    \end{equation*}
-    %
-    On the other hand,
-    $\H^{p,0}_d$ is the kernel of the De Rham differential operator on $\sC^{p,0} = \Maps(\cM^p, \Omega^0(\cB))$.
-    Thus,
-    for $\sigma \colon \cM^p \to \Omega^0(\cB) = \Cinfty(\cB, \RR)$,
-    $d_\dR\sigma = 0$ means that $\sigma(f_1,\dots,f_p)$ is constant on each component of $\cB$.
-    Hence,
-    $\sigma \in \sC^p(\cM, \A)$,
-    where $\A$ is the group of locally constant real maps defined on $\cB$.
-    And that is exactly the group of \Cech $p$-cochains of $\X$ with values in $\RR$,
-    %
-    \begin{equation*}
-      \text{for all } p\in \NN\quad \H^{p,0}_d = \vC^p(X,\RR),
-    \end{equation*}
-  \end{article}
-  
-  %% MARK: • The Filtrations δ Of the Bicomplex
-  \begin{article}\artlabel[The Filtrations $\delta$ Of the Bicomplex]
-    The filtration $\delta$ is the set of sequences indexed by $q$,
-    got by projecting the differential operator $\delta$ onto the cohomological quotients of two consecutive horizontal lines,
-    in the previous diagram (Fig. \ref{bicomplex-CDR}).
-    Replacing the nodes of the diagram by the corresponding $d$-cohomological groups.
-    $$
+        p \geq 1 & \H^{p,q}_{\delta} & = & \ker\big(\delta : \sC^{p,q}\rightarrow \sC^{p+1,q}\big) / \delta \big(\sC^{p-1,q}\big) \\ [.3ex]
+        p=0 &  \H^{0,q}_{\delta} & = & \ker\big(\delta : \sC^{0,q}\rightarrow \sC^{1,q}\big)
+      \end{array}\right. \\ [3ex]
+      \left\{\begin{array}{llcl}
+      q\geq 1 & \H^{p,q}_d & = & \ker\big(d : \sC^{p,q}\rightarrow \sC^{p,q+1} \big) / d \big(\sC^{p,q-1}\big) \\ [.3ex]
+      q=0 &  \H^{p,0}_d & = & \ker\big(d : \sC^{p,0}\rightarrow \sC^{p,1}\big)
+    \end{array}\right .
+  \end{array}
+\end{equation*}
+%
+Note that,
+by definition
+$$
+  \sC^{0,q}=\Omega^q(\cB).
+  $$
+Then,
+for all $\alpha \in \sC^{0,q}$ and all $f \in \cM$,
+$\delta(\alpha)(f) = f^*(\alpha) - \alpha$.
+Hence,
+thanks to the Proposition in \art{Differential-forms-in-diffeology}
+%
+\begin{equation*}
+  \text{for all } q\in \NN \quad \H^{0,q}_\delta =\Omega^q(X).
+\end{equation*}
+%
+On the other hand,
+$\H^{p,0}_d$ is the kernel of the De Rham differential operator on $\sC^{p,0} = \Maps(\cM^p, \Omega^0(\cB))$.
+Thus,
+for $\sigma \colon \cM^p \to \Omega^0(\cB) = \Cinfty(\cB, \RR)$,
+$d_\dR\sigma = 0$ means that $\sigma(f_1,\dots,f_p)$ is constant on each component of $\cB$.
+Hence,
+$\sigma \in \sC^p(\cM, \A)$,
+where $\A$ is the group of locally constant real maps defined on $\cB$.
+And that is exactly the group of \Cech $p$-cochains of $\X$ with values in $\RR$,
+%
+\begin{equation*}
+  \text{for all } p\in \NN\quad \H^{p,0}_d = \vC^p(X,\RR),
+\end{equation*}
+\end{article}
+
+%% MARK: • The Filtrations δ Of the Bicomplex
+\begin{article}\artlabel[The Filtrations $\delta$ Of the Bicomplex]
+  The filtration $\delta$ is the set of sequences indexed by $q$,
+  got by projecting the differential operator $\delta$ onto the cohomological quotients of two consecutive horizontal lines,
+  in the previous diagram (Fig. \ref{bicomplex-CDR}).
+  Replacing the nodes of the diagram by the corresponding $d$-cohomological groups.
+  $$
     \begin{tikzcd}[column sep=small,every label/.append style = {font = \small}]
-      \text{(Line $q > 0$)} \quad \cdots \arrow[r, "\delta"] & \ker[d \colon \sC^{p,q} \to \sC^{p,q+1}]/d[\sC^{p,q-1}] \arrow[r, "\delta"] &  \cdots
+    \text{(Line $q > 0$)} \quad \cdots \arrow[r, "\delta"] & \ker[d \colon \sC^{p,q} \to \sC^{p,q+1}]/d[\sC^{p,q-1}] \arrow[r, "\delta"] &  \cdots
     \end{tikzcd}
     $$
-    beginning with $p = 0,1,2$ etc.
-    Now,
-    $\sC^{p,q} = \Maps(\cM^p,\Omega^q(\X))$ and the exterior derivative $d$ applies to the $\Omega^q(\X)$-part.
-    Since $\cB$ is the union of balls,
-    and balls are contractible,
-    every closed form is exact and all the terms of the $\delta$-sequence above vanishes except for the line indexed by $q = 0$,
-    which becomes
-    $$
+  beginning with $p = 0,1,2$ etc.
+  Now,
+  $\sC^{p,q} = \Maps(\cM^p,\Omega^q(\X))$ and the exterior derivative $d$ applies to the $\Omega^q(\X)$-part.
+  Since $\cB$ is the union of balls,
+  and balls are contractible,
+  every closed form is exact and all the terms of the $\delta$-sequence above vanishes except for the line indexed by $q = 0$,
+  which becomes
+  $$
     \begin{tikzcd}[column sep=small,every label/.append style = {font = \small}]
-      %
-      \ker[d \colon \sC^{0,0} \to \sC^{0,1}] \arrow[r, "\delta"] &  \ker[d \colon \sC^{1,0} \to \sC^{1,1}] \arrow[r,"\delta"] & \cdots
-      %
+    %
+    \ker[d \colon \sC^{0,0} \to \sC^{0,1}] \arrow[r, "\delta"] &  \ker[d \colon \sC^{1,0} \to \sC^{1,1}] \arrow[r,"\delta"] & \cdots
+    %
     \end{tikzcd}
     $$
-    Now,
-    $$
+  Now,
+  $$
     \sC^{p,0} = \Maps(\cM^p,\Omega^0(\cB))
     \quad \text{and} \quad
     \Omega^0(\cB) = \Cinfty(\cB,\RR).
     $$
-    Then,
-    $\ker[d \colon \sC^{p,0} \to \sC^{p,1}]$ is the set of locally constant maps from $\Maps(\cM^p,\Omega^0(\cB))$ to $\RR$,
-    thus $\ker[d \colon \sC^{p,0} \to \sC^{p,1}]$ is just the set $\vC^p(\X,\RR)$ as defined by ($\diamondsuit$) in \art{Cech-Cohomology-Of-A-Diffeological-Space},
-    which is also $ \H^{p,0}_d$ as stated just above.
-    Hence,
-    according to all that,
-    $$
+  Then,
+  $\ker[d \colon \sC^{p,0} \to \sC^{p,1}]$ is the set of locally constant maps from $\Maps(\cM^p,\Omega^0(\cB))$ to $\RR$,
+  thus $\ker[d \colon \sC^{p,0} \to \sC^{p,1}]$ is just the set $\vC^p(\X,\RR)$ as defined by ($\diamondsuit$) in \art{Cech-Cohomology-Of-A-Diffeological-Space},
+  which is also $ \H^{p,0}_d$ as stated just above.
+  Hence,
+  according to all that,
+  $$
     \left\{
     \begin{array}{ll}
-      q = 0 :    & \H_d^{0,0} \rfl{\delta}  \H_d^{1,0} \rfl{\delta}  \H_d^{2,0} \rfl{\delta}  \cdots \\[.25cm]
-      q \geq 1 : & \H^{p,q}_d = \{0\}.
+    q = 0 :    & \H_d^{0,0} \rfl{\delta}  \H_d^{1,0} \rfl{\delta}  \H_d^{2,0} \rfl{\delta}  \cdots \\ [.25cm]
+    q \geq 1 : & \H^{p,q}_d = \{0\}.
     \end{array}
     \right.
     $$
-    The filtration $\delta$ is summarized by the diagram of Figure \ref{delta-Subcomplex}.
-    \begin{figure}[ht]
-      $$
+  The filtration $\delta$ is summarized by the diagram of Figure \ref{delta-Subcomplex}.
+  \begin{figure}[ht]
+    $$
       \begin{tikzcd}[column sep=small,every label/.append style = {font = \small}]
-        \vdots                                             & \vdots                                            &   \vdots                                           &        \\[-.5cm]
-        \{0\} \arrow[r,"\delta"]                           & \{0\}  \arrow[r, "\delta"]                        & \{0\} \arrow[r, "\delta"]                          & \cdots \\[-.5cm]
-        \H_d^{0,1} \arrow[u ,equal] \arrow[r,"\delta"] & \H_d^{1,1} \arrow[u,equal] \arrow[r,"\delta"] & \H_d^{2,1} \arrow[u,equal] \arrow[r,"\delta"]  & \cdots \\[-.5cm]
-        \vC^0(\X,\RR) \arrow[r,"\delta"]                   & \vC^1(\X,\RR)  \arrow[r, "\delta"]                & \vC^2(\X,\RR) \arrow[r, "\delta"]                  & \cdots \\[-.5cm]
-        \H_d^{0,0} \arrow[u ,equal] \arrow[r,"\delta"] & \H_d^{1,0} \arrow[u,equal] \arrow[r,"\delta"] & \H_d^{2,0} \arrow[u,equal] \arrow[r,"\delta"]  & \cdots
+      \vdots                                             & \vdots                                            &   \vdots                                           &        \\ [-.5cm]
+      \{0\} \arrow[r,"\delta"]                           & \{0\}  \arrow[r, "\delta"]                        & \{0\} \arrow[r, "\delta"]                          & \cdots \\ [-.5cm]
+      \H_d^{0,1} \arrow[u ,equal] \arrow[r,"\delta"] & \H_d^{1,1} \arrow[u,equal] \arrow[r,"\delta"] & \H_d^{2,1} \arrow[u,equal] \arrow[r,"\delta"]  & \cdots \\ [-.5cm]
+      \vC^0(\X,\RR) \arrow[r,"\delta"]                   & \vC^1(\X,\RR)  \arrow[r, "\delta"]                & \vC^2(\X,\RR) \arrow[r, "\delta"]                  & \cdots \\ [-.5cm]
+      \H_d^{0,0} \arrow[u ,equal] \arrow[r,"\delta"] & \H_d^{1,0} \arrow[u,equal] \arrow[r,"\delta"] & \H_d^{2,0} \arrow[u,equal] \arrow[r,"\delta"]  & \cdots
       \end{tikzcd}
       $$
-      \vspace{-.5cm}
-      \caption{Subcomplex of the $\delta$-filtration.}
-      \label{delta-Subcomplex}
-    \end{figure}
-    And, the \Cech subcomplex associated to the filtration $\delta$ is then denoted by
-    $$
+    \vspace{-.5cm}
+    \caption{Subcomplex of the $\delta$-filtration.}
+    \label{delta-Subcomplex}
+  \end{figure}
+  And, the \Cech subcomplex associated to the filtration $\delta$ is then denoted by
+  $$
     \H^{\star,0}_d(X,\RR)= \bigoplus_{p\in\NN}\H^{p,0}_d
     \quad \text{with}\quad \H^{p,0}_d  = \vC^p(X,\RR).
     $$
-  \end{article}
-  
-  %% MARK: • The Filtrations d Of the Bicomplex
-  \begin{article}\artlabel[The Filtrations $d$ Of the Bicomplex]
-    The filtration $d$ is the set of sequences indexed by $p$,
-    got by projecting the differential operator $d$ onto the cohomological quotients of two consecutive vertical lines,
-    in the previous diagram (Fig. \ref{bicomplex-CDR}).
-    Replacing the nodes of the diagram by the corresponding $\delta$-cohomological groups.
-    That is,
-    for the node $(p,q)$,
-    and thanks to \art{Cohomology-Groups-Of-The-Bicomplex},
-    $$
+\end{article}
+
+%% MARK: • The Filtrations d Of the Bicomplex
+\begin{article}\artlabel[The Filtrations $d$ Of the Bicomplex]
+  The filtration $d$ is the set of sequences indexed by $p$,
+  got by projecting the differential operator $d$ onto the cohomological quotients of two consecutive vertical lines,
+  in the previous diagram (Fig. \ref{bicomplex-CDR}).
+  Replacing the nodes of the diagram by the corresponding $\delta$-cohomological groups.
+  That is,
+  for the node $(p,q)$,
+  and thanks to \art{Cohomology-Groups-Of-The-Bicomplex},
+  $$
     \left\{
     \begin{array}{ll}
-      p = 0 :    & \H_\delta^{0,q} = \ker[\delta \colon \sC^{0,q} \to \sC^{1,q}] = \Omega^q(\X). \\[.25cm]
-      p \geq 1 : & \H_\delta^{p,q} = \ker[\delta \colon \sC^{p,q} \to \sC^{p+1,q}]/\delta\big(\sC^{p-1,q}\big).
+    p = 0 :    & \H_\delta^{0,q} = \ker[\delta \colon \sC^{0,q} \to \sC^{1,q}] = \Omega^q(\X). \\ [.25cm]
+    p \geq 1 : & \H_\delta^{p,q} = \ker[\delta \colon \sC^{p,q} \to \sC^{p+1,q}]/\delta\big(\sC^{p-1,q}\big).
     \end{array}
     \right.
     $$
-    Which gives the filtration summarized by the diagram of Figure \ref{d-Subcomplex}.
-    
-    \begin{figure}[thb]
-      $$
+  Which gives the filtration summarized by the diagram of Figure \ref{d-Subcomplex}.
+  
+  \begin{figure}[thb]
+    $$
       \begin{tikzcd}[column sep=small,every label/.append style = {font = \small}]
-        \vdots                                           & \vdots                             &   \vdots                            &         \\
-        \Omega^2(\X) = \H_\delta^{0,2} \arrow[u,"d"] & \H_\delta^{1,2} \arrow[u, "d"] & \H_\delta^{2,2} \arrow[u, "d"]  & \cdots  \\
-        \Omega^1(\X) = \H_\delta^{0,1} \arrow[u,"d"] & \H_\delta^{1,1} \arrow[u, "d"] & \H_\delta^{2,1} \arrow[u, "d"]  & \cdots  \\
-        \Omega^0(\X) = \H_\delta^{0,0} \arrow[u,"d"] & \H_\delta^{1,0} \arrow[u, "d"] & \H_\delta^{2,0} \arrow[u, "d"]  & \cdots
+      \vdots                                           & \vdots                             &   \vdots                            &         \\
+      \Omega^2(\X) = \H_\delta^{0,2} \arrow[u,"d"] & \H_\delta^{1,2} \arrow[u, "d"] & \H_\delta^{2,2} \arrow[u, "d"]  & \cdots  \\
+      \Omega^1(\X) = \H_\delta^{0,1} \arrow[u,"d"] & \H_\delta^{1,1} \arrow[u, "d"] & \H_\delta^{2,1} \arrow[u, "d"]  & \cdots  \\
+      \Omega^0(\X) = \H_\delta^{0,0} \arrow[u,"d"] & \H_\delta^{1,0} \arrow[u, "d"] & \H_\delta^{2,0} \arrow[u, "d"]  & \cdots
       \end{tikzcd}
       $$
-      \vspace{-.5cm}
-      \caption{Subcomplex of the $d$-filtration.}
-      \label{d-Subcomplex}
-    \end{figure}
-    And,
-    for all integer $p$,
-    the De Rham subcomplex associated to the filtration $d$ is then denoted by
-    $$
+    \vspace{-.5cm}
+    \caption{Subcomplex of the $d$-filtration.}
+    \label{d-Subcomplex}
+  \end{figure}
+  And,
+  for all integer $p$,
+  the De Rham subcomplex associated to the filtration $d$ is then denoted by
+  $$
     \H^{p,\star}_\delta(X,\RR)= \bigoplus_{q\in\NN}\H^{p,q}_\delta
     \quad \text{with}\quad \H^{0,\star}_\delta = \Omega^\star(X).
     $$
-  \end{article}
-  
-  %% MARK: • Bigraded Cohomolgy and Spectral Sequence
-  \begin{article}\artlabel[Bigraded Cohomolgy Spectral Sequence]
-    \label{Bigraded-Cohomolgy-Spectral-Sequence}
-    The \v{C}ech-De-Rham double complex gives two bi-graded cohomology groups associated with the two filtrations $d$ and $\delta$,
-    defining the two associated first quadrant spectral sequences.
-    According to universal conventions,
-    we have
-    $$
+\end{article}
+
+%% MARK: • Bigraded Cohomolgy and Spectral Sequence
+\begin{article}\artlabel[Bigraded Cohomolgy Spectral Sequence]
+  \label{Bigraded-Cohomolgy-Spectral-Sequence}
+  The \v{C}ech-De-Rham double complex gives two bi-graded cohomology groups associated with the two filtrations $d$ and $\delta$,
+  defining the two associated first quadrant spectral sequences.
+  According to universal conventions,
+  we have
+  $$
     \E_0^{p,q} = \sC^{p,q},
     \quad ^d\E^{p,q}_1 = \H_\delta^{p,q},
     \quad ^\delta\E^{p,q}_1 = \H_d^{p,q},
     $$
-    with
-    $$
+  with
+  $$
     ^d\E^{p,q}_2 = \H^q_d(\H^{p,\star}_\delta )
     \quad \text{and} \quad
     ^\delta\E^{p,q}_2 = \H^p_\delta(\H_d^{\star,q}).
     $$
-    The \emph{De Rham bigraded group} is given by:
-    $$
+  The \emph{De Rham bigraded group} is given by:
+  $$
     \left\{
     \begin{array}{lcl}
-      ^d\E^{p,q}_2 & = & \ker[d \colon \H^{p,q}_\delta \to \H^{p,q+1}_\delta]/ d\big( \H^{p,q-1}_\delta \big), \quad q \geq 1.  \\[.3ex]
-      ^d\E^{p,0}_2 & = & \ker[d \colon \H^{p,0}_\delta \to \H^{p,1}_\delta].  \\[.3ex]
-      ^d\E^{0,q}_2 & = & \H_\dR^q(\X).
+    ^d\E^{p,q}_2 & = & \ker[d \colon \H^{p,q}_\delta \to \H^{p,q+1}_\delta]/ d\big( \H^{p,q-1}_\delta \big), \quad q \geq 1.  \\ [.3ex]
+    ^d\E^{p,0}_2 & = & \ker[d \colon \H^{p,0}_\delta \to \H^{p,1}_\delta].  \\ [.3ex]
+    ^d\E^{0,q}_2 & = & \H_\dR^q(\X).
     \end{array}
     \right .
     $$
-    And the \emph{\Cech bigraded group} reduces to $\vH^\star(\X,\RR)$.
-    Precisely,
-    $$
+  And the \emph{\Cech bigraded group} reduces to $\vH^\star(\X,\RR)$.
+  Precisely,
+  $$
     ^\delta\E^{p,q}_2 = 0
     \quad \text{for all} \quad q \geq 1,
     \quad \text{and} \quad
     ^\delta\E^{p,0}_2  =  \vH^p(\X,\RR).
     $$
-    
-    \textsc{Proposition.} {\it The total cohomology associated with the differential operator $\D = d + \delta$ converges to $\vH^\star(\X,\RR)$.
-    The exact sequence of low-degree terms writes then
-    %
-    \begin{equation}\tag{$\clubsuit$}
-      \begin{tikzcd}[column sep=1.2em,every label/.append style = {font = \small}]
-        0 \arrow[rightarrow]{r} & \H^{1}_\dR(X) \arrow[r, "h_1"] & \vH^{1}(X,\RR) \arrow[r, "\eta_\init"] & {}^dE^{1,0}_2 \arrow[r, "\eta_\exit"] & \H^{2}_\dR(X) \arrow[r, "h_2"]  & \vH^{2}(X,\RR)
-      \end{tikzcd}
-    \end{equation}
-    %
-    where
-    $$
-    {}^d\E^{1,0}_2=\ker\big(d \colon \H^{1,0}_\delta  \rightarrow \H^{1,1}_\delta \big).
-    $$
-    }
-    We shall interpret in the next articles the obstruction to the De Rham theorem represented by this term ${}^d\E^{1,0}_2$.
-  \end{article}
   
-  \begin{proof}
-    Since this is a first quadrant spectral sequence,
-    that is,
-    $\sC^{p,q} = 0$ if $p<0$ or $q<0$,
-    and since ${}^\delta\E^{p,q}_2 = 0$ for $q \geq 1$,
-    the total cohomology of the bicomplex coincides with the \Cech cohomology \cite[Thm. 4.8.1]{God64}.
-    Then,
-    the exact sequence of low-degree terms is the translation of the five-term exact sequence of the general first quadrant spectral sequence:
-    $$
-    0 \to {}^d\E^{0,1}_2 \to \H^1 \to {}^d\E_2^{1,0} \to {}^d\E_2^{0,2} \to \H^2.
-    $$
-    See Thm. 4.5.1 \emph{op. cit.}
-  \end{proof}
-  
-  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  %%
-  %% MARK: - § Obstruction In The \Cech-De-Rham Morphism
-  %%
-  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  \section{Obstruction In The \Cech-De-Rham Morphism}
-  
-  %% MARK: •  Flows over Diffeological Spaces
-  \begin{article}\artlabel[Flows over Diffeological Spaces]
-    The first obstruction of the De Rham theorem involves a special kind of fiber bundle:
-    
-    \textsc{Definition.} {\it We call a principal fiber bundle over a diffeological space $\X$ with group the additive real numbers $(\RR, +)$ a \emph{flow} over $\X$.}
-    
-    Note that,
-    if $\X$ is a manifold,
-    the flows over $\X$ are trivial,
-    since every fiber bundle on a manifold with contractible fiber has a global smooth section,
-    and,
-    every principal fiber bundle with a global smooth section is trivial.
-    
-    Now,
-    let $\pi \colon \Y \to \X$ and $\pi' \colon \Y' \to \X$ two flows.
-    The direct sum $\pi \oplus \pi'$ is the $(\RR^2,+)$ principal bundle over $\X$,
-    with total space
-    $$
-    \Y \oplus \Y' = \{ (y,y') \in \Y \times \Y' \mid \pi(y) = \pi'(y') \}.
-    $$
-    The action of $\RR^2$ is the product of the two actions:
-    for all $(t,t') \in \RR^2$ and $(y,y') \in \Y \oplus \Y'$,
-    $(t,t')_{\Y \oplus \Y'}(y,y') = (t_\Y(y),t'_{\Y'}(y'))$.
-    The subscript denotes the actions of $\RR$ or $\RR^2$ on the total spaces.
-    Now,
-    consider the anti-diagonal $\ul\Delta = \{(t,-t)\}_{t \in \RR}$.
-    It acts on $\Y \oplus \Y'$ by $(t,-t)_{\Y \oplus \Y'}(y,y') = (t_\Y(y),-t_{\Y'}(y'))$.
-    
-    The quotient of  $\Y \oplus \Y'$ by the action of the anti diagonal $\ul\Delta$ is still a $(\RR,+)$ principal bundle over $\X$.
-    We denote it by $\pi'' \colon \Y'' \to \X$,
-    with
-    $$
-    \Y'' = \Y \oplus \Y' / \ul\Delta.
-    $$
-    Its elements are the classes of pairs $(y,y')$ that project on the same point $x \in \X$,
-    that is:
-    $$
-    \pi''(\class(y,y')) = \pi(y) = \pi'(y').
-    $$
-    The action of $(\RR,+)$ on $\Y''$ is the projection of the residual action of $(\RR^2,+)$ on $\Y \oplus \Y'$,
-    that is,
-    $$
-    t_{\Y''}(\class(y,y')) = \class(t_\Y(y),y') = \class(y,t_{\Y'}(y')).
-    $$
-    
-    We denote by $\Fl(\X)$ the set of equivalence classes of flows over $\X$.
-    The sum defined above passes to the set of classes:
-    $$
-    \class(\pi) + \class(\pi') = \class(\pi'').
-    $$
-    That operation is associative and gives to the set $\Fl(\X)$ a structure of Abelian group.
-    The identity is the class of the trivial bundle $\pr_1 \colon \X \times \RR \to \X$.
-    The inverse of the class of $\pi \colon \Y \to \X$ is the class of the same bundle,
-    but with the opposite action of $\RR$ $t \colon y \mapsto {-t}_\Y(y)$.
-    
-    We comment the case of the irrational torus $\T_\alpha$ in \xart{The-First-Obstruction-To-De-Rham-Theorem}{Remark 1}.
-  \end{article} % Flows over a Diffeological Space
-  
-  \begin{proof}
-    The operation $\class(\pi) + \class(\pi')$ is obviously commutative since $\pi \oplus \pi'$ is clearly equivalent to $\pi' \oplus \pi$.
-    The class of the trivial bundle $\pr_1 \colon \X \times \RR \to \RR$ is the identity,
-    thanks to the map $(x,t,y) \mapsto t_\Y(y)$ that identifies $\class (\pr_1 \oplus \pi)$ with $\pi$.
-    Now,
-    let $\bar\pi \colon \overline\Y \to \X$ be the same principal bundle $\pi \colon \Y \to \X$,
-    but with the opposite $(\RR,+)$-action.
-    That is,
-    $\overline\Y = \Y$ and $t_{\overline\Y}(y) = -t_\Y(y)$.
-    Consider the smooth map $y \mapsto \class(y,y)$ from $\Y$ to $(\Y \oplus \overline\Y)/\ul\Delta$.
-    It satisfies $t_\Y(y) \mapsto \class(t_\Y(y),t_\Y(y)) = \class(t_\Y(y),-t_{\overline\Y}(y)) = \class(y,y)$.
-    Hence,
-    it projects on $\X$ into a smooth section of $\pi \oplus \bar\pi$,
-    which is therefore trivial.
-    The associativity of the addition is left to the reader.
-  \end{proof}
-  
-  %% MARK: • About Connections in Diffeology
-  \begin{article}\artlabel[About Connections in Diffeology]
-    The notion of connection in diffeology \cite{Igl85} is the second important construction that occurs in the identification of the first obstruction of the De Rham's theorem.
-    To clarify the context,
-    we recall in this section the main properties,
-    for more details see \cite[\textsection 8.32]{PIZ13}.
-    
-    Consider a principal fiber bundle $\pi \colon \Y \to \X$,
-    with group $\G$.
-    Then,
-    the projection $\pi_* \colon \Paths(\Y) \to \Paths(\X)$,
-    with $\pi_*(\gamma) = \pi \circ \gamma$,
-    is a principal fiber bundle with group $\Paths(\G)$.
-    The group $\G$ injects in $\Paths(\G)$ by the constant paths.
-    
-    Roughly speaking,
-    a connection $\Theta$ on the $\G$-principal fiber bundle $\pi \colon \Y \to \X$,
-    is a reduction of the $\Paths(\G)$-principal fiber bundle $\pi_* \colon \Paths(\Y) \to \Paths(\X)$ to the subgroup $\G$ of constant paths,
-    see \cite[A5.1(4) \& A5.2(1)]{Igl85}.
-    Precisely,
-    we identify the connection with a smooth projector defined from the tautological bundle of the space $\Paths_\loc(\Y)$ of local paths%
-    \footnote{A local path in a diffeological space is any plot defined on some open interval of $\RR$.}
-    in $\Y$,
-    that is,
-    the set of pairs $(\gamma,t)$ such that $\gamma \in \Paths_\loc(\Y)$ and $t \in \dom(\gamma)$,
-    into the space of local paths in $\Y$,
-    which satifies a set of natural properties:
-    \begin{enumerate}
-      \item[1.] \emph{Domain}. $\dom(\Theta(\gamma,t)) = \dom(\gamma)$.
-      \item[2.] \emph{Lifting}. $\pi \circ \Theta(\gamma,t) = \pi \circ \gamma$.
-      \item[3.] \emph{Basepoint}. $\Theta(\gamma,t)(t) = \gamma(t)$.
-      \item[4.] \emph{Reduction}. $\Theta(a \cdot \gamma)(t) = a(t)_\Y \circ \Theta(\gamma,t)$,
-      where $a \colon \dom(\gamma) \to \G$ is a smooth path and $a \cdot \gamma \colon s \mapsto a(s)_\Y(\gamma(s))$.
-      \item[5.] \emph{Locality}. $\Theta(\gamma \circ f,s) = \Theta(\gamma, f(s)) \circ f$,
-      where $f$ is any smooth local path with values in $\dom(\gamma)$.
-      \item[6.] \emph{Projector}. $\Theta(\Theta(\gamma,t),t) = \Theta(\gamma,t)$
-    \end{enumerate}
-    The paths in the image of $\Theta$ are said to be \emph{horizontal}.
-    Precisely,
-    the path $\Theta(\gamma,t)$ is the \emph{horizontal projection} of $\gamma$,
-    pointed at $t$.
-    It is also the \emph{horizontal lifting} of the path $\pi \circ \gamma \in \Paths_\loc(\X)$,
-    passing through $\gamma(t)$ at time $t$.
-    
-    Regarded roughly as a reduction of a principal fiber bundle,
-    the connection $\Theta$ can be also interpreted as a smooth section of the quotient space $\pi_\star \colon  \Paths(\Y) \to \Paths(\Y)/\G$.
-    The section $\bar\Theta \colon \Paths(\X) \to \Paths(\Y)/\G$ associates with each path $p$ in $\X$ the $\G$-orbit of horizontal liftings of $p$.
-    $$
-    \begin{tikzcd}[column sep=normal,every label/.append style = {font = \small}]
-      \Paths(\Y)  \arrow[rr, "\class"] \arrow[rd, swap, "\pi_*"] &    & \Paths(\Y)/\G \arrow[dl,swap, "\pi_\star"] \\[.75cm]
-      & \Paths(\X) \arrow[bend right=30, swap, ur, "\bar\Theta"]  &
-    \end{tikzcd}
-    $$
-    Each path $\bar p \in \bar\Theta(p)$ is completely defined giving an origin $y \in \pi^{-1}(x)$,
-    with $y = \bar p(o)$ and $x = p(o)$.
-    The origin $o$ is actually arbitrary and the path $p$ can be considered local.
-  \end{article}
-  
-  %% MARK: • Connections on Torus Bundles
-  \begin{article}\artlabel[Connections on Torus Bundles]
-    Let $\pi \colon \Y \to \X$ by a principal fiber bundle with group a torus $\T_\K = \RR/\K$,
-    where $\K \subset \RR$ is a strict subgroup.
-    Among all possible connections,
-    we consider the special class defined by a \emph{connection form} $\lambda$.
-    That is:
-    
-    \begin{enumerate}
-      \item[1.] $\lambda \in \Omega^1(\Y)$.
-      \item[2.] $\lambda$ is $\T_\K$ invariant,
-      for all $\tau \in \T_\K$,
-      $\tau^*(\lambda) = \lambda$.
-      \item[3.] $\lambda$ is \emph{calibrated}\,:
-      for all $y \in \Y$,
-      $\hat y^*(\lambda) = \theta$,
-      where $\hat y \colon \T_\K \to \Y$ is the orbit map $\hat y(\tau) = \tau(y)$,
-      and $\theta = \class_*(\dt)$.
-    \end{enumerate}
-    
-    Then,
-    the connection associated with $\lambda$ is defined,
-    according to the definition above,
-    by:
-    $$
-    \Theta_\lambda(\gamma,t) \colon t' \mapsto \class\left( - \int_t^{t'} \lambda(\gamma)_s(1) \, \ds \right)_\Y \big(\gamma(t')\big)
-    $$
-    for all $\gamma \in \Paths(\Y)$,
-    and where the $\Y$ in index denotes the action of $\T_\K$ on $\Y$,
-    and $\class$ is the projection from $\RR$ to $\T_\K$.
-    More details are given in \cite[\textsection 8.37]{PIZ13}.
-    
-    Horizontal paths are the paths $\underline\gamma$ that cancel the connection form:
-    $\lambda(\underline\gamma)_t(1) = 0$ for all $t$.
-    
-    In particular,
-    that applies to flows over diffeological spaces,
-    the $(\RR,+)$-principal fiber bundles,
-    where $\class$ in the formula above is just the identity.
-    In that case,
-    we will denote by $\Fl^\bullet(\X) \subset \Fl(\X)$ the subgroup of classes of flows that support an infinitesimal connection defined by a connection form $\lambda$.
-  \end{article}
-  
-  %% MARK: • The First Obstruction To De Rham Theorem
-  \begin{article}\artlabel[The First Obstruction To De Rham Theorem]
-    \label{The-First-Obstruction-To-De-Rham-Theorem}
-    The first obstruction to the De Rham theorem,
-    relative to the \Cech cohomology,
-    is the cokernel of the morphism $h_1$ in the exact sequence
-    $$
+  \textsc{Proposition.} {\it The total cohomology associated with the differential operator $\D = d + \delta$ converges to $\vH^\star(\X,\RR)$.
+  The exact sequence of low-degree terms writes then
+  %
+  \begin{equation}\tag{$\clubsuit$}
     \begin{tikzcd}[column sep=1.2em,every label/.append style = {font = \small}]
       0 \arrow[rightarrow]{r} & \H^{1}_\dR(X) \arrow[r, "h_1"] & \vH^{1}(X,\RR) \arrow[r, "\eta_\init"] & {}^dE^{1,0}_2 \arrow[r, "\eta_\exit"] & \H^{2}_\dR(X) \arrow[r, "h_2"]  & \vH^{2}(X,\RR)
     \end{tikzcd}
+  \end{equation}
+  %
+  where
+  $$
+    {}^d\E^{1,0}_2=\ker\big(d \colon \H^{1,0}_\delta  \rightarrow \H^{1,1}_\delta \big).
     $$
-    It identifies naturally with $\Val(\eta_\init) = \ker(\eta_\exit)$.
-    Let us recall that:
+  }
+  We shall interpret in the next articles the obstruction to the De Rham theorem represented by this term ${}^d\E^{1,0}_2$.
+\end{article}
+
+\begin{proof}
+  Since this is a first quadrant spectral sequence,
+  that is,
+  $\sC^{p,q} = 0$ if $p<0$ or $q<0$,
+  and since ${}^\delta\E^{p,q}_2 = 0$ for $q \geq 1$,
+  the total cohomology of the bicomplex coincides with the \Cech cohomology \cite[Thm. 4.8.1]{God64}.
+  Then,
+  the exact sequence of low-degree terms is the translation of the five-term exact sequence of the general first quadrant spectral sequence:
+  $$
+    0 \to {}^d\E^{0,1}_2 \to \H^1 \to {}^d\E_2^{1,0} \to {}^d\E_2^{0,2} \to \H^2.
     $$
+  See Thm. 4.5.1 \emph{op. cit.}
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: - § Obstruction In The \Cech-De-Rham Morphism
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Obstruction In The \Cech-De-Rham Morphism}
+
+%% MARK: •  Flows over Diffeological Spaces
+\begin{article}\artlabel[Flows over Diffeological Spaces]
+  The first obstruction of the De Rham theorem involves a special kind of fiber bundle:
+  
+  \textsc{Definition.} {\it We call a principal fiber bundle over a diffeological space $\X$ with group the additive real numbers $(\RR, +)$ a \emph{flow} over $\X$.}
+  
+  Note that,
+  if $\X$ is a manifold,
+  the flows over $\X$ are trivial,
+  since every fiber bundle on a manifold with contractible fiber has a global smooth section,
+  and,
+  every principal fiber bundle with a global smooth section is trivial.
+  
+  Now,
+  let $\pi \colon \Y \to \X$ and $\pi' \colon \Y' \to \X$ two flows.
+  The direct sum $\pi \oplus \pi'$ is the $(\RR^2,+)$ principal bundle over $\X$,
+  with total space
+  $$
+    \Y \oplus \Y' = \{ (y,y') \in \Y \times \Y' \mid \pi(y) = \pi'(y') \}.
+    $$
+  The action of $\RR^2$ is the product of the two actions:
+  for all $(t,t') \in \RR^2$ and $(y,y') \in \Y \oplus \Y'$,
+  $(t,t')_{\Y \oplus \Y'}(y,y') = (t_\Y(y),t'_{\Y'}(y'))$.
+  The subscript denotes the actions of $\RR$ or $\RR^2$ on the total spaces.
+  Now,
+  consider the anti-diagonal $\ul\Delta = \{(t,-t)\}_{t \in \RR}$.
+  It acts on $\Y \oplus \Y'$ by $(t,-t)_{\Y \oplus \Y'}(y,y') = (t_\Y(y),-t_{\Y'}(y'))$.
+  
+  The quotient of  $\Y \oplus \Y'$ by the action of the anti diagonal $\ul\Delta$ is still a $(\RR,+)$ principal bundle over $\X$.
+  We denote it by $\pi'' \colon \Y'' \to \X$,
+  with
+  $$
+    \Y'' = \Y \oplus \Y' / \ul\Delta.
+    $$
+  Its elements are the classes of pairs $(y,y')$ that project on the same point $x \in \X$,
+  that is:
+  $$
+    \pi''(\class(y,y')) = \pi(y) = \pi'(y').
+    $$
+  The action of $(\RR,+)$ on $\Y''$ is the projection of the residual action of $(\RR^2,+)$ on $\Y \oplus \Y'$,
+  that is,
+  $$
+    t_{\Y''}(\class(y,y')) = \class(t_\Y(y),y') = \class(y,t_{\Y'}(y')).
+    $$
+  
+  We denote by $\Fl(\X)$ the set of equivalence classes of flows over $\X$.
+  The sum defined above passes to the set of classes:
+  $$
+    \class(\pi) + \class(\pi') = \class(\pi'').
+    $$
+  That operation is associative and gives to the set $\Fl(\X)$ a structure of Abelian group.
+  The identity is the class of the trivial bundle $\pr_1 \colon \X \times \RR \to \X$.
+  The inverse of the class of $\pi \colon \Y \to \X$ is the class of the same bundle,
+  but with the opposite action of $\RR$ $t \colon y \mapsto {-t}_\Y(y)$.
+  
+  We comment the case of the irrational torus $\T_\alpha$ in \xart{The-First-Obstruction-To-De-Rham-Theorem}{Remark 1}.
+\end{article} % Flows over a Diffeological Space
+
+\begin{proof}
+  The operation $\class(\pi) + \class(\pi')$ is obviously commutative since $\pi \oplus \pi'$ is clearly equivalent to $\pi' \oplus \pi$.
+  The class of the trivial bundle $\pr_1 \colon \X \times \RR \to \RR$ is the identity,
+  thanks to the map $(x,t,y) \mapsto t_\Y(y)$ that identifies $\class (\pr_1 \oplus \pi)$ with $\pi$.
+  Now,
+  let $\bar\pi \colon \overline\Y \to \X$ be the same principal bundle $\pi \colon \Y \to \X$,
+  but with the opposite $(\RR,+)$-action.
+  That is,
+  $\overline\Y = \Y$ and $t_{\overline\Y}(y) = -t_\Y(y)$.
+  Consider the smooth map $y \mapsto \class(y,y)$ from $\Y$ to $(\Y \oplus \overline\Y)/\ul\Delta$.
+  It satisfies $t_\Y(y) \mapsto \class(t_\Y(y),t_\Y(y)) = \class(t_\Y(y),-t_{\overline\Y}(y)) = \class(y,y)$.
+  Hence,
+  it projects on $\X$ into a smooth section of $\pi \oplus \bar\pi$,
+  which is therefore trivial.
+  The associativity of the addition is left to the reader.
+\end{proof}
+
+%% MARK: • About Connections in Diffeology
+\begin{article}\artlabel[About Connections in Diffeology]
+  The notion of connection in diffeology \cite{Igl85} is the second important construction that occurs in the identification of the first obstruction of the De Rham's theorem.
+  To clarify the context,
+  we recall in this section the main properties,
+  for more details see \cite[\textsection 8.32]{PIZ13}.
+  
+  Consider a principal fiber bundle $\pi \colon \Y \to \X$,
+  with group $\G$.
+  Then,
+  the projection $\pi_* \colon \Paths(\Y) \to \Paths(\X)$,
+  with $\pi_*(\gamma) = \pi \circ \gamma$,
+  is a principal fiber bundle with group $\Paths(\G)$.
+  The group $\G$ injects in $\Paths(\G)$ by the constant paths.
+  
+  Roughly speaking,
+  a connection $\Theta$ on the $\G$-principal fiber bundle $\pi \colon \Y \to \X$,
+  is a reduction of the $\Paths(\G)$-principal fiber bundle $\pi_* \colon \Paths(\Y) \to \Paths(\X)$ to the subgroup $\G$ of constant paths,
+  see \cite[A5.1(4) \& A5.2(1)]{Igl85}.
+  Precisely,
+  we identify the connection with a smooth projector defined from the tautological bundle of the space $\Paths_\loc(\Y)$ of local paths%
+  \footnote{A local path in a diffeological space is any plot defined on some open interval of $\RR$.}
+  in $\Y$,
+  that is,
+  the set of pairs $(\gamma,t)$ such that $\gamma \in \Paths_\loc(\Y)$ and $t \in \dom(\gamma)$,
+  into the space of local paths in $\Y$,
+  which satifies a set of natural properties:
+  \begin{enumerate}
+    \item[1.] \emph{Domain}. $\dom(\Theta(\gamma,t)) = \dom(\gamma)$.
+    \item[2.] \emph{Lifting}. $\pi \circ \Theta(\gamma,t) = \pi \circ \gamma$.
+    \item[3.] \emph{Basepoint}. $\Theta(\gamma,t)(t) = \gamma(t)$.
+    \item[4.] \emph{Reduction}. $\Theta(a \cdot \gamma)(t) = a(t)_\Y \circ \Theta(\gamma,t)$,
+    where $a \colon \dom(\gamma) \to \G$ is a smooth path and $a \cdot \gamma \colon s \mapsto a(s)_\Y(\gamma(s))$.
+    \item[5.] \emph{Locality}. $\Theta(\gamma \circ f,s) = \Theta(\gamma, f(s)) \circ f$,
+    where $f$ is any smooth local path with values in $\dom(\gamma)$.
+    \item[6.] \emph{Projector}. $\Theta(\Theta(\gamma,t),t) = \Theta(\gamma,t)$
+  \end{enumerate}
+  The paths in the image of $\Theta$ are said to be \emph{horizontal}.
+  Precisely,
+  the path $\Theta(\gamma,t)$ is the \emph{horizontal projection} of $\gamma$,
+  pointed at $t$.
+  It is also the \emph{horizontal lifting} of the path $\pi \circ \gamma \in \Paths_\loc(\X)$,
+  passing through $\gamma(t)$ at time $t$.
+  
+  Regarded roughly as a reduction of a principal fiber bundle,
+  the connection $\Theta$ can be also interpreted as a smooth section of the quotient space $\pi_\star \colon  \Paths(\Y) \to \Paths(\Y)/\G$.
+  The section $\bar\Theta \colon \Paths(\X) \to \Paths(\Y)/\G$ associates with each path $p$ in $\X$ the $\G$-orbit of horizontal liftings of $p$.
+  $$
+    \begin{tikzcd}[column sep=normal,every label/.append style = {font = \small}]
+    \Paths(\Y)  \arrow[rr, "\class"] \arrow[rd, swap, "\pi_*"] &    & \Paths(\Y)/\G \arrow[dl,swap, "\pi_\star"] \\ [.75cm]
+    & \Paths(\X) \arrow[bend right=30, swap, ur, "\bar\Theta"]  &
+    \end{tikzcd}
+    $$
+  Each path $\bar p \in \bar\Theta(p)$ is completely defined giving an origin $y \in \pi^{-1}(x)$,
+  with $y = \bar p(o)$ and $x = p(o)$.
+  The origin $o$ is actually arbitrary and the path $p$ can be considered local.
+\end{article}
+
+%% MARK: • Connections on Torus Bundles
+\begin{article}\artlabel[Connections on Torus Bundles]
+  Let $\pi \colon \Y \to \X$ by a principal fiber bundle with group a torus $\T_\K = \RR/\K$,
+  where $\K \subset \RR$ is a strict subgroup.
+  Among all possible connections,
+  we consider the special class defined by a \emph{connection form} $\lambda$.
+  That is:
+  
+  \begin{enumerate}
+    \item[1.] $\lambda \in \Omega^1(\Y)$.
+    \item[2.] $\lambda$ is $\T_\K$ invariant,
+    for all $\tau \in \T_\K$,
+    $\tau^*(\lambda) = \lambda$.
+    \item[3.] $\lambda$ is \emph{calibrated}\,:
+    for all $y \in \Y$,
+    $\hat y^*(\lambda) = \theta$,
+    where $\hat y \colon \T_\K \to \Y$ is the orbit map $\hat y(\tau) = \tau(y)$,
+    and $\theta = \class_*(\dt)$.
+  \end{enumerate}
+  
+  Then,
+  the connection associated with $\lambda$ is defined,
+  according to the definition above,
+  by:
+  $$
+    \Theta_\lambda(\gamma,t) \colon t' \mapsto \class\left( - \int_t^{t'} \lambda(\gamma)_s(1) \, \ds \right)_\Y \big(\gamma(t')\big)
+    $$
+  for all $\gamma \in \Paths(\Y)$,
+  and where the $\Y$ in index denotes the action of $\T_\K$ on $\Y$,
+  and $\class$ is the projection from $\RR$ to $\T_\K$.
+  More details are given in \cite[\textsection 8.37]{PIZ13}.
+  
+  Horizontal paths are the paths $\underline\gamma$ that cancel the connection form:
+  $\lambda(\underline\gamma)_t(1) = 0$ for all $t$.
+  
+  In particular,
+  that applies to flows over diffeological spaces,
+  the $(\RR,+)$-principal fiber bundles,
+  where $\class$ in the formula above is just the identity.
+  In that case,
+  we will denote by $\Fl^\bullet(\X) \subset \Fl(\X)$ the subgroup of classes of flows that support an infinitesimal connection defined by a connection form $\lambda$.
+\end{article}
+
+%% MARK: • The First Obstruction To De Rham Theorem
+\begin{article}\artlabel[The First Obstruction To De Rham Theorem]
+  \label{The-First-Obstruction-To-De-Rham-Theorem}
+  The first obstruction to the De Rham theorem,
+  relative to the \Cech cohomology,
+  is the cokernel of the morphism $h_1$ in the exact sequence
+  $$
+    \begin{tikzcd}[column sep=1.2em,every label/.append style = {font = \small}]
+    0 \arrow[rightarrow]{r} & \H^{1}_\dR(X) \arrow[r, "h_1"] & \vH^{1}(X,\RR) \arrow[r, "\eta_\init"] & {}^dE^{1,0}_2 \arrow[r, "\eta_\exit"] & \H^{2}_\dR(X) \arrow[r, "h_2"]  & \vH^{2}(X,\RR)
+    \end{tikzcd}
+    $$
+  It identifies naturally with $\Val(\eta_\init) = \ker(\eta_\exit)$.
+  Let us recall that:
+  $$
     {}^dE^{1,0}_2 = \ker[d \colon \H_\delta^{1,0} \to \H_\delta^{1,1}]
     \text{ with }
     \left\{
     \begin{array}{l}
-      \H_\delta^{1,0} = \ker(\delta \colon \sC^{1,0} \to \sC^{2,0}) / \delta(\sC^{0,0}) \\[5pt]
-      \H_\delta^{1,1} = \ker(\delta \colon \sC^{1,1} \to \sC^{2,1}) / \delta(\sC^{0,1}).
+    \H_\delta^{1,0} = \ker(\delta \colon \sC^{1,0} \to \sC^{2,0}) / \delta(\sC^{0,0}) \\ [5pt]
+    \H_\delta^{1,1} = \ker(\delta \colon \sC^{1,1} \to \sC^{2,1}) / \delta(\sC^{0,1}).
     \end{array}
     \right.
     $$
-    In order to describe the space ${}^dE^{1,0}_2$ and the two morphisms $\eta_\init$ and $\eta_\exit$,
-    we will first interpret geometrically the space
-    $$
+  In order to describe the space ${}^dE^{1,0}_2$ and the two morphisms $\eta_\init$ and $\eta_\exit$,
+  we will first interpret geometrically the space
+  $$
     \H_\delta^{1,0} = \Z_\delta^{1,0}/\B_\delta^{1,0},
     \ \text{ with } \
     \Z_\delta^{1,0} = \ker(\delta \colon \sC^{1,0} \to \sC^{2,0})
     \ \text{ and } \
     \B_\delta^{1,0} = \delta(\sC^{0,0}).
     $$
-    %
-    Let us recall that $\sC^{1,0} = \Maps(\cM,\Omega^0(\cB))$ and $\sC^{0,0}=\Omega^0(\cB)$.
-    By definition of the operator $\delta$,
-    the space $\Z_\delta^{1,0}$ is made of maps $\tau$ from $\cM$ to $\Omega^0(\cB)$ such that,
-    $$
+  %
+  Let us recall that $\sC^{1,0} = \Maps(\cM,\Omega^0(\cB))$ and $\sC^{0,0}=\Omega^0(\cB)$.
+  By definition of the operator $\delta$,
+  the space $\Z_\delta^{1,0}$ is made of maps $\tau$ from $\cM$ to $\Omega^0(\cB)$ such that,
+  $$
     \tau(g \circ f) = f^*(\tau(g)) + \tau(f),
     \ \text{ for all $f$, $g$ in $\cM$.}
     $$
-    And $\tau$ belongs to $\B_\delta^{1,0}$ if and only if there exists $\sigma \in \Omega^0(\cB)$ such that $\tau = \delta\sigma$,
-    that is,
-    $$
+  And $\tau$ belongs to $\B_\delta^{1,0}$ if and only if there exists $\sigma \in \Omega^0(\cB)$ such that $\tau = \delta\sigma$,
+  that is,
+  $$
     \delta\sigma(f) = f^*(\sigma) - \sigma,
     \ \text{ for all $f \in \cM$}.
     $$
-    Hence,
-    $$
+  Hence,
+  $$
     \H_\delta^{1,0} = \{ \tau \mid \tau(g \circ f) = f^*(\tau(g)) + \tau(f) \} /
     \{ \tau \mid \tau(f) = f^*(\sigma) - \sigma \}.
     $$
-    Now,
-    every cocycle $\tau \in \Z_\delta^{1,0}$ defines an action of the monoid $\cM$ on $\cB \times \RR$,
-    that lifts the action of $\cM$ on $\cB$. % described in \xart{Differential-forms-Revisited}{Remark}
-    Let $f \in \cM$,
-    $b=(\phi,r) \in \cB$ and $t \in \RR$,
-    one has:
-    $$
+  Now,
+  every cocycle $\tau \in \Z_\delta^{1,0}$ defines an action of the monoid $\cM$ on $\cB \times \RR$,
+  that lifts the action of $\cM$ on $\cB$. % described in \xart{Differential-forms-Revisited}{Remark}
+  Let $f \in \cM$,
+  $b=(\phi,r) \in \cB$ and $t \in \RR$,
+  one has:
+  $$
     f_\tau(b,t) = \big(f(b), t + \tau(f)(b)\big).
     $$
-    Developed,
-    according to notation of \art{The-Gauge-Monoid-of-Round-Plots},
-    that gives:
-    $$
+  Developed,
+  according to notation of \art{The-Gauge-Monoid-of-Round-Plots},
+  that gives:
+  $$
     f_\tau(\phi,r,t) = \big(f_\fB(\phi), \phi_f(r), t + \tau(f)(\phi,r)\big).
     $$
-    This binary relation $(b',t') = f_\tau(b,t)$,
-    for some $f \in \cM$,
-    extends to the equivalence relation $\sim_\tau$,
-    generated by the symmetric closure of the action of the monoid $\cM$ on $\cB \times \RR$,
-    that lifts the equivalence relation described in \xart{Differential-forms-Revisited}{Remark}.
-    We shall denote by $\cB \times_\tau \RR$ the quotient $(\cB \times \RR)/ \sim_\tau$.
-    We have,
-    then,
-    the commutative diagram:
-    $$
+  This binary relation $(b',t') = f_\tau(b,t)$,
+  for some $f \in \cM$,
+  extends to the equivalence relation $\sim_\tau$,
+  generated by the symmetric closure of the action of the monoid $\cM$ on $\cB \times \RR$,
+  that lifts the equivalence relation described in \xart{Differential-forms-Revisited}{Remark}.
+  We shall denote by $\cB \times_\tau \RR$ the quotient $(\cB \times \RR)/ \sim_\tau$.
+  We have,
+  then,
+  the commutative diagram:
+  $$
     \begin{tikzcd}[column sep=large,every label/.append style = {font = \small}]
-      \cB \times \RR  \arrow[r, "\class"] \arrow[d, swap, "\pr_1"]  & \Y_\tau = \cB \times_\tau \RR \arrow[d, "\pi_\tau"] \\[.75cm]
-      \cB \arrow[r, swap, "\ev"]                                    & \X = \cB/\cM
+    \cB \times \RR  \arrow[r, "\class"] \arrow[d, swap, "\pr_1"]  & \Y_\tau = \cB \times_\tau \RR \arrow[d, "\pi_\tau"] \\ [.75cm]
+    \cB \arrow[r, swap, "\ev"]                                    & \X = \cB/\cM
     \end{tikzcd}
     $$
-    where the projection $\pi_\tau$ is defined by:
-    $$
+  where the projection $\pi_\tau$ is defined by:
+  $$
     \pi_\tau(\class(b,t)) = \ev(b),
     \quad\text{that is,}\quad
     \pi_\tau(\class(\phi,r,t)) = \phi(r).
     $$
-    
-    \textsc{Theorem.} \textit{The projection $\pi_\tau \colon \Y_\tau \to \X$ is a flow over $\X$,
-    with the following action of $(\RR,+)$\,:
-    $$
+  
+  \textsc{Theorem.} \textit{The projection $\pi_\tau \colon \Y_\tau \to \X$ is a flow over $\X$,
+  with the following action of $(\RR,+)$\,:
+  $$
     s_\Y\big(\class(b,t)\big) = \class(b,t+s),
     \text{ for all $s \in \RR$.}
     $$
-    %
-    \textnormal{1.} Cohomologous cocycles define equivalent principal fiber bundles.
-    That is,
-    the principal bundle defined by $\tau + \delta\sigma$ is equivalent to the principal bundle defined by $\tau$.
-    That defines a map
-    $$
+  %
+  \textnormal{1.} Cohomologous cocycles define equivalent principal fiber bundles.
+  That is,
+  the principal bundle defined by $\tau + \delta\sigma$ is equivalent to the principal bundle defined by $\tau$.
+  That defines a map
+  $$
     \Psi \colon \H_\delta^{1,0}(\X) \to \Fl(\X)
     \quad \text{by} \quad
     \class(\tau) \mapsto \class[\pi_\tau \colon \Y_\tau \to \X].
     $$
-    \textnormal{2.} The map $\Psi$ is a group isomorphism and identifies $\H_\delta^{1,0}(\X)$ with $\Fl(\X)$. \\
-    \textnormal{3.} Through this identification,
-    the subspace ${}^dE^{1,0}_2 \subset \H_\delta^{1,0}(\X)$ becomes the subset $\Fl^\bullet(\X)$ of classes of flows that admit a connexion $1$-form $\lambda$.
-    }
-    $$
+  \textnormal{2.} The map $\Psi$ is a group isomorphism and identifies $\H_\delta^{1,0}(\X)$ with $\Fl(\X)$. \\
+  \textnormal{3.} Through this identification,
+  the subspace ${}^dE^{1,0}_2 \subset \H_\delta^{1,0}(\X)$ becomes the subset $\Fl^\bullet(\X)$ of classes of flows that admit a connexion $1$-form $\lambda$.
+  }
+  $$
     \begin{tikzcd}[column sep=1.2em,row sep=1.2em, every label/.append style = {font = \small}]
-      &                                &                                        & \Fl(\X)                                        &                                 &  \\
-      0 \arrow[r,"\ "] & \H^{1}_\dR(X) \arrow[r, "h_1"] & \vH^{1}(X,\RR) \arrow[r, ""] & \Fl^\bullet(\X) \arrow[r, "c_1"] \arrow[u, ""] & \H^{2}_\dR(X) \arrow[r, "h_2"]  & \vH^{2}(X,\RR) \\
-      &                                &                                        & 0  \arrow[u, ""]                                                &                                 &
+    &                                &                                        & \Fl(\X)                                        &                                 &  \\
+    0 \arrow[r,"\ "] & \H^{1}_\dR(X) \arrow[r, "h_1"] & \vH^{1}(X,\RR) \arrow[r, ""] & \Fl^\bullet(\X) \arrow[r, "c_1"] \arrow[u, ""] & \H^{2}_\dR(X) \arrow[r, "h_2"]  & \vH^{2}(X,\RR) \\
+    &                                &                                        & 0  \arrow[u, ""]                                                &                                 &
     \end{tikzcd}
     $$
-    \textit{
-    \textnormal{4.} The morphism $\eta_\exit$ becomes the characteristic class $c_1 \colon \Fl^\bullet(\X) \to \H^{2}_\dR(X)$,
-    that associates the principal bundle with the cohomology class of the curvature of the connexion form $\lambda$. \\
-    \textnormal{5.} The obstruction of the first De Rham homomorphism identifies with the kernel of $c_1$,
-    that is,
-    the subspace of flows equipped with a flat connexion.
-    These are the various quotients of the trivial flow on the universal covering $\tilde\X$,
-    by a lifting of the action of the fundamental group $\pi_1(\X)$.
-    }
-    
-    \textsc{Remark 1.} Since the real principal fiber bundles over a manifold are trivial,
-    this obstruction vanishes in this case.
-    This shows how the surjectivity of the first De Rham homomorphism,
-    for manifolds,
-    is related to the existence of global smooth sections of bundles with contractible fiber.
-    
-    \textsc{Remark 2.}  In the case $\X=\T_\alpha$,
-    quotient of the $2$-torus $\T^2$ by the $1$-parameter subgroup of irrational slope $\alpha$,
-    the group $\Fl(\T_\alpha)$ has been directly computed in \cite{Igl86},
-    see also \cite[\textsection 8.39]{PIZ13}.
-    It shows a huge difference in behavior between Diophantine numbers (far from rational numbers) and Liouville numbers (close to rational numbers).
-    In the first case $\Fl(\T_\alpha) = \Fl^\bullet(\T_\alpha) = \RR$,
-    and in the second case $\dim(\Fl(\T_\alpha))= \infty$.
-    
-    \textsc{Remark 3.} The irrationnal torus $\T_\alpha$ is equivalent to the quotient of $\RR$ by the subgroup $\ZZ + \alpha \ZZ$.
-    It it always possible to equip any flow $\pi \colon \Y \to \T_\alpha$ with a connection.
-    Indeed,
-    we first lift any path in $\T_\alpha$ to the universal covering $\tilde\T_\alpha = \RR$,
-    which is essentially unique up to an element of $\ZZ+\alpha\ZZ$.
-    Then,
-    we remark that the pullback $\pr_1 \colon \class^*(\Y) \to \RR$ is trivial because it is a $(\RR,+)$-principal bundle over $\RR$.
-    Thus,
-    we just lift horizontally,
-    in the product $\tilde\T_\alpha \times \RR$,
-    the lifting of the path in $\tilde\T_\alpha$ and push it into $\Y$ by the second projection.
-    Now,
-    according to the above,
-    that shows that
-    
-    \textsc{Proposition.} \textit{For Liouville numbers $\alpha$,
-    there exists flows over $\T_\alpha$ equipped with connections that cannot be defined by a differential $1$-form.}
-    
-    This is the first case of this kind in diffeology,
-    and justify \emph{a posteriori} the introduction of general connections in the theory.
-    
-    \textsc{Remark 4.} In the general case,
-    the morphism
-    $$
+  \textit{
+  \textnormal{4.} The morphism $\eta_\exit$ becomes the characteristic class $c_1 \colon \Fl^\bullet(\X) \to \H^{2}_\dR(X)$,
+  that associates the principal bundle with the cohomology class of the curvature of the connexion form $\lambda$. \\
+  \textnormal{5.} The obstruction of the first De Rham homomorphism identifies with the kernel of $c_1$,
+  that is,
+  the subspace of flows equipped with a flat connexion.
+  These are the various quotients of the trivial flow on the universal covering $\tilde\X$,
+  by a lifting of the action of the fundamental group $\pi_1(\X)$.
+  }
+  
+  \textsc{Remark 1.} Since the real principal fiber bundles over a manifold are trivial,
+  this obstruction vanishes in this case.
+  This shows how the surjectivity of the first De Rham homomorphism,
+  for manifolds,
+  is related to the existence of global smooth sections of bundles with contractible fiber.
+  
+  \textsc{Remark 2.}  In the case $\X=\T_\alpha$,
+  quotient of the $2$-torus $\T^2$ by the $1$-parameter subgroup of irrational slope $\alpha$,
+  the group $\Fl(\T_\alpha)$ has been directly computed in \cite{Igl86},
+  see also \cite[\textsection 8.39]{PIZ13}.
+  It shows a huge difference in behavior between Diophantine numbers (far from rational numbers) and Liouville numbers (close to rational numbers).
+  In the first case $\Fl(\T_\alpha) = \Fl^\bullet(\T_\alpha) = \RR$,
+  and in the second case $\dim(\Fl(\T_\alpha))= \infty$.
+  
+  \textsc{Remark 3.} The irrationnal torus $\T_\alpha$ is equivalent to the quotient of $\RR$ by the subgroup $\ZZ + \alpha \ZZ$.
+  It it always possible to equip any flow $\pi \colon \Y \to \T_\alpha$ with a connection.
+  Indeed,
+  we first lift any path in $\T_\alpha$ to the universal covering $\tilde\T_\alpha = \RR$,
+  which is essentially unique up to an element of $\ZZ+\alpha\ZZ$.
+  Then,
+  we remark that the pullback $\pr_1 \colon \class^*(\Y) \to \RR$ is trivial because it is a $(\RR,+)$-principal bundle over $\RR$.
+  Thus,
+  we just lift horizontally,
+  in the product $\tilde\T_\alpha \times \RR$,
+  the lifting of the path in $\tilde\T_\alpha$ and push it into $\Y$ by the second projection.
+  Now,
+  according to the above,
+  that shows that
+  
+  \textsc{Proposition.} \textit{For Liouville numbers $\alpha$,
+  there exists flows over $\T_\alpha$ equipped with connections that cannot be defined by a differential $1$-form.}
+  
+  This is the first case of this kind in diffeology,
+  and justify \emph{a posteriori} the introduction of general connections in the theory.
+  
+  \textsc{Remark 4.} In the general case,
+  the morphism
+  $$
     c_1 \colon \Fl^\bullet(\X) \to \H^{2}_\dR(X)
     $$
-    maps the connection form $\lambda$ to the cohomology class of its curvature,
-    that is,
-    $\omega$ such that $d\lambda = \pi^*(\omega)$.
-    It is a first genuine diffeological \emph{characteristic class},
-    since it vanishes on manifolds.
-  \end{article}
-  
-  \begin{proof}
-    Let $\pi \colon \Y \to \X$ be a flow and let us consider its pullback $\pr_1 \colon \ev^*(\Y) \to \cB$ over $\cB$.
-    Because $\pr_1$ is a $(\RR,+)$-principal bundle over a sum of open balls,
-    it is trivial over each ball.
-    There exists then,
-    for each round plot $\phi \in \fB$,
-    a smooth section $\rho \colon \dom(\phi) \to \ev^*(\Y)$ of the projection $\pr_1$.
-    Let $f \in \cM$,
-    the pullback of the flow $\pi \colon \Y \to \X$ by $\ev \circ f$ is identical to the pullback by $\ev$,
-    since $\ev \circ f = \ev$.
-    The fiber over $f(\phi,r)$ coincides with the fiber over $(\phi,r)$,
-    for all $(\phi,r) \in \cB$.
-    There exists then a smooth map $\tau \colon \cM \to \Cinfty(\cB, \RR)$ such that:
-    $$
+  maps the connection form $\lambda$ to the cohomology class of its curvature,
+  that is,
+  $\omega$ such that $d\lambda = \pi^*(\omega)$.
+  It is a first genuine diffeological \emph{characteristic class},
+  since it vanishes on manifolds.
+\end{article}
+
+\begin{proof}
+  Let $\pi \colon \Y \to \X$ be a flow and let us consider its pullback $\pr_1 \colon \ev^*(\Y) \to \cB$ over $\cB$.
+  Because $\pr_1$ is a $(\RR,+)$-principal bundle over a sum of open balls,
+  it is trivial over each ball.
+  There exists then,
+  for each round plot $\phi \in \fB$,
+  a smooth section $\rho \colon \dom(\phi) \to \ev^*(\Y)$ of the projection $\pr_1$.
+  Let $f \in \cM$,
+  the pullback of the flow $\pi \colon \Y \to \X$ by $\ev \circ f$ is identical to the pullback by $\ev$,
+  since $\ev \circ f = \ev$.
+  The fiber over $f(\phi,r)$ coincides with the fiber over $(\phi,r)$,
+  for all $(\phi,r) \in \cB$.
+  There exists then a smooth map $\tau \colon \cM \to \Cinfty(\cB, \RR)$ such that:
+  $$
     \text{for all } b = (\phi,r) \in \cB, \quad \rho(f(b)) = \tau(f)(b) \cdot \rho(b),
     $$
-    where the middle dot denotes the action of $\RR$ on the principal fiber bundle.
-    It is then easy to check that $\tau$ is a Hochschild $1$-cocycle of the monoid $\cM$ with values in $\Cinfty(\cB,\RR) = \Omega^0(\cB)$.
-    One checks also that if we change the section $\rho$,
-    the cocycle $\tau$ changes by a coboundary $\sigma$,
-    which is the difference of the two sections.
-    We just defined a map $\Psi$ that associates to the class of the flow $\pi \colon \Y \to \X$,
-    the class of $\tau$ in $\H_\delta^{1,0}(\X)$.
-    $$
+  where the middle dot denotes the action of $\RR$ on the principal fiber bundle.
+  It is then easy to check that $\tau$ is a Hochschild $1$-cocycle of the monoid $\cM$ with values in $\Cinfty(\cB,\RR) = \Omega^0(\cB)$.
+  One checks also that if we change the section $\rho$,
+  the cocycle $\tau$ changes by a coboundary $\sigma$,
+  which is the difference of the two sections.
+  We just defined a map $\Psi$ that associates to the class of the flow $\pi \colon \Y \to \X$,
+  the class of $\tau$ in $\H_\delta^{1,0}(\X)$.
+  $$
     \Psi \colon \Fl(\X) \to \H_\delta^{1,0}(\X)
     \quad\text{with}\quad
     \Psi\big(\class(\pi \colon \Y \to \X)\big) = \class(\tau).
     $$
-    We showed also indirectly that $\Psi$ is injective.
-    
-    Conversely,
-    as we claim,
-    every $\tau \in \Z_\delta^{1,0}$ defines an action of $\cM$ on the product $\cB \times \RR$ that lifts the action of the monoid $\cM$ on $\cB$.
-    The group $(\RR,+)$ acts freely on the quotient $\Y_\tau = \cB \times_\tau \RR$ by $t \cdot \class(b,s) = \class(b, s+t)$.
-    That makes $\pi_\tau \colon \Y_\tau \to \X$ a $(\RR,+)$ principal bundle.
-    To test if the projection $\pi_\tau$ is indeed a fiber bundle over a diffeological space,
-    we have to check its pullbacks by the plots and verify that they are locally trivial.
-    It suffice to consider round plots.
-    So,
-    let $\phi \in \fB$,
-    $\phi^*(\Y_\tau) \simeq \{((\phi,r), \class(\phi',r',t')) \mid \phi(r) = \pi_\tau(\phi',r',t') = \phi'(r')\}$,
-    but since $\phi(r) = \phi'(r')$ then there is $t \in \RR$ such that $\class(\phi,r,t) = \class(\phi',r',t')$.
-    Thus,
-    $\phi^*(\Y_\tau) \simeq \{(\phi,r,t) \mid r \in \dom(\phi) \text{ and } t \in \RR\} \simeq \dom(\phi) \times \RR$.
-    Therefore,
-    $\pi_\tau$ is a $(\RR,+)$-principal fiber bundle.
-    
-    The class of $\tau$ in $\H_\delta^{1,0}(\X)$ is obviously associated with the class of the flow $\pi_\tau \colon \Y_\tau \to \X$,
-    by the map $\Psi$ defined above.
-    A cohomologous cocycle would have given an equivalent flow over $\X$.
-    The map $\Psi$ is then bijective,
-    and gives a geometrical interpretation of the intermediate cohomology group $\H_\delta^{1,0}(\X)$ as the group of flows over $\X$,
-    and here we get:
-    $$
+  We showed also indirectly that $\Psi$ is injective.
+  
+  Conversely,
+  as we claim,
+  every $\tau \in \Z_\delta^{1,0}$ defines an action of $\cM$ on the product $\cB \times \RR$ that lifts the action of the monoid $\cM$ on $\cB$.
+  The group $(\RR,+)$ acts freely on the quotient $\Y_\tau = \cB \times_\tau \RR$ by $t \cdot \class(b,s) = \class(b, s+t)$.
+  That makes $\pi_\tau \colon \Y_\tau \to \X$ a $(\RR,+)$ principal bundle.
+  To test if the projection $\pi_\tau$ is indeed a fiber bundle over a diffeological space,
+  we have to check its pullbacks by the plots and verify that they are locally trivial.
+  It suffice to consider round plots.
+  So,
+  let $\phi \in \fB$,
+  $\phi^*(\Y_\tau) \simeq \{((\phi,r), \class(\phi',r',t')) \mid \phi(r) = \pi_\tau(\phi',r',t') = \phi'(r')\}$,
+  but since $\phi(r) = \phi'(r')$ then there is $t \in \RR$ such that $\class(\phi,r,t) = \class(\phi',r',t')$.
+  Thus,
+  $\phi^*(\Y_\tau) \simeq \{(\phi,r,t) \mid r \in \dom(\phi) \text{ and } t \in \RR\} \simeq \dom(\phi) \times \RR$.
+  Therefore,
+  $\pi_\tau$ is a $(\RR,+)$-principal fiber bundle.
+  
+  The class of $\tau$ in $\H_\delta^{1,0}(\X)$ is obviously associated with the class of the flow $\pi_\tau \colon \Y_\tau \to \X$,
+  by the map $\Psi$ defined above.
+  A cohomologous cocycle would have given an equivalent flow over $\X$.
+  The map $\Psi$ is then bijective,
+  and gives a geometrical interpretation of the intermediate cohomology group $\H_\delta^{1,0}(\X)$ as the group of flows over $\X$,
+  and here we get:
+  $$
     \H_\delta^{1,0}(\X) \simeq \Fl(\X).
     $$
-    It remains to identify now ${}^dE^{1,0}_2 = \ker[d \colon \H_\delta^{1,0} \to \H_\delta^{1,1}]$,
-    among $\Fl(\X)$.
-    That is,
-    $\class(\tau)$ in $\H_\delta^{1,0}$ such that $d(\class(\tau))=0$.
-    Let $\pi \colon \Y \to \X$ be a flow represented by $\tau$.
-    Let $\rho$ be a section of $\pr_1 \colon \ev^*(\Y) \to \cB$ over some $b \in \fB$,
-    as above.
-    We know that,
-    for all $f \in \cM$,
-    $\rho(f(b)) = \tau(f)(b) \cdot \rho(b)$.
-    Now,
-    for every round plot $\P$ in $\Y$ is associated a round plot $\pi \circ \P$ in $\X$.
-    For all $r \in \dom(\P)$,
-    $\rho(\pi \circ \P,r)$ and $\P(r)$ belong to the same fiber.
-    Therefore,
-    there exists a smooth map $\nu(\P) \colon \dom(\P) \to \RR$ such that
-    $$
+  It remains to identify now ${}^dE^{1,0}_2 = \ker[d \colon \H_\delta^{1,0} \to \H_\delta^{1,1}]$,
+  among $\Fl(\X)$.
+  That is,
+  $\class(\tau)$ in $\H_\delta^{1,0}$ such that $d(\class(\tau))=0$.
+  Let $\pi \colon \Y \to \X$ be a flow represented by $\tau$.
+  Let $\rho$ be a section of $\pr_1 \colon \ev^*(\Y) \to \cB$ over some $b \in \fB$,
+  as above.
+  We know that,
+  for all $f \in \cM$,
+  $\rho(f(b)) = \tau(f)(b) \cdot \rho(b)$.
+  Now,
+  for every round plot $\P$ in $\Y$ is associated a round plot $\pi \circ \P$ in $\X$.
+  For all $r \in \dom(\P)$,
+  $\rho(\pi \circ \P,r)$ and $\P(r)$ belong to the same fiber.
+  Therefore,
+  there exists a smooth map $\nu(\P) \colon \dom(\P) \to \RR$ such that
+  $$
     \text{for all } r \in \dom(P), \quad \rho(\pi \circ \P,r) = \nu(\P)(r) \cdot \P(r).
     $$
-    On the other hand,
-    the condition $d(\class(\tau))=0$ means $\class_\delta(d\tau)=0$,
-    that is,
-    there exists $\alpha \in \Omega^1(\cB)$ such that
-    $$
+  On the other hand,
+  the condition $d(\class(\tau))=0$ means $\class_\delta(d\tau)=0$,
+  that is,
+  there exists $\alpha \in \Omega^1(\cB)$ such that
+  $$
     \text{for all } f \in \cM, \quad d\tau(f) = f^*(\alpha) - \alpha.
     $$
-    We define then the mapping $\lambda$,
-    that associates with very round plot $\P$ in $\Y$,
-    the $1$-form
-    $$
+  We define then the mapping $\lambda$,
+  that associates with very round plot $\P$ in $\Y$,
+  the $1$-form
+  $$
     \lambda(\P) = \alpha(\pi \circ \P) - d\nu(\P)
     $$
-    on $\dom(\P)$.
-    One can check that $\lambda$ defines on $\Y$ a differential $1$-form,
-    and moreover that this $1$-form is a connection form.
-    
-    Conversely,
-    on can verify that if $\pi \colon \Y \to \X$ can be equiped with a connection $1$-form,
-    then $d(\class(\tau))=0$.
-    Thus,
-    the connecting space ${}^dE^{1,0}_2$ identies with the subset of flows over $\X$ that can be equipped with a connection $1$-form.
-    In summary:
-    $$
+  on $\dom(\P)$.
+  One can check that $\lambda$ defines on $\Y$ a differential $1$-form,
+  and moreover that this $1$-form is a connection form.
+  
+  Conversely,
+  on can verify that if $\pi \colon \Y \to \X$ can be equiped with a connection $1$-form,
+  then $d(\class(\tau))=0$.
+  Thus,
+  the connecting space ${}^dE^{1,0}_2$ identies with the subset of flows over $\X$ that can be equipped with a connection $1$-form.
+  In summary:
+  $$
     \H_\delta^{1,0} \simeq \Fl(\X)
     \quad \text{and} \quad
     {}^dE^{1,0}_2 \simeq \Fl^\bullet(\X).
     $$
-    As an application of this constructions,
-    we consider the irrational torus $\T_\alpha = \RR/\ZZ + \alpha \ZZ$ \cite{DonIgl83}.
-    In that case we compute directly
-    $$
+  As an application of this constructions,
+  we consider the irrational torus $\T_\alpha = \RR/\ZZ + \alpha \ZZ$ \cite{DonIgl83}.
+  In that case we compute directly
+  $$
     \H_\dR^1(\T_\alpha) = \RR,
     \quad \vH^1(\T_\alpha,\RR) = \RR^2
     \quad\text{and}\quad
     \H_\dR^2(\T_\alpha) = 0.
     $$
-    The exact sequence gives then $0 \to \RR \to \RR^2 \to \Fl^\bullet(\X) \to 0$.
-    We deduce then that $\Fl^\bullet(\X) = \RR$.
-  \end{proof}
+  The exact sequence gives then $0 \to \RR \to \RR^2 \to \Fl^\bullet(\X) \to 0$.
+  We deduce then that $\Fl^\bullet(\X) = \RR$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: - Bibliography
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{thebibliography}{DonIgl83}
   
-  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  %%
-  %% MARK: - Bibliography
-  %%
-  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \bibitem[Che77]{Che77}
+  Kuo-Tsai Chen.
+  \newblock \emph{Iterated path integral}.
+  \newblock {\em Bull. of Am. Math. Soc.}, 83(5):831--879, 1977.
   
-  \begin{thebibliography}{DonIgl83}
-    
-    \bibitem[Che77]{Che77}
-    Kuo-Tsai Chen.
-    \newblock \emph{Iterated path integral}.
-    \newblock {\em Bull. of Am. Math. Soc.}, 83(5):831--879, 1977.
-    
-    \bibitem[Don84]{Don84}
-    Paul Donato.
-    \newblock \emph{Rev\^etement et groupe fondamental des espaces diff\'e\-rentiels homog\`enes},
-    \newblock {Th\`ese de doctorat d'\'etat, Universit\'e de Provence, Marseille, 1984}.
-    
-    \bibitem[DonIgl83]{DonIgl83}
-    \newblock{Paul Donato and Patrick Iglesias.}
-    \newblock\emph{Exemple de groupes différentiels : flots irrationnels sur le tore.}
-    \newblock{Preprint CPT-83/P.1524, Centre de Physique Théorique, Marseille Luminy, July 1983.}
-    %\newline
-    \newblock{\scriptsize\verb!http://math.huji.ac.il/~piz/documents/EDGDFISLT.pdf!}
-    
-    \bibitem[DonIgl85]{DonIgl85}
-    \bysame
-    \newblock\emph{Exemple de groupes différentiels : flots irrationnels sur le tore.}
-    \newblock{\em Comptes Rendus de l'Acad{\'e}mie des Sciences}, 301(4), Paris, 1985.
-    
-    \bibitem[God64]{God64}
-    Roger Godement.
-    \newblock \emph{Topologie alg\'ebrique et th\'eorie des faisceaux}.
-    \newblock Hermann, Paris, 1964.
-    
-    \bibitem[Gur14]{Gur14}
-    Serap Gürer
-    \newblock \emph{Topologie algébrique des espaces difféologiques}.
-    \newblock PhD Th\`ese Université Lille 1, 2014.
-    
-    \bibitem[Hoch45]{Hoch45}
-    \emph{On the Cohomology Groups of an Associative Algebra}
-    Gerhard Hochschild
-    \newblock Annals of Mathematics, Second Series, Vol. 46, No. 1 (1945), pp. 58-67.
-    
-    \bibitem[Igl85]{Igl85}
-    Patrick Iglesias.
-    \newblock \emph{Fibr\'es diff\'eologiques et homotopie}.
-    \newblock Th\`ese de doctorat d'\'etat, Universit\'e de Provence, F.~Marseille, 1985.
-    
-    \bibitem[Igl86]{Igl86}
-    Patrick Iglesias.
-    \newblock \emph{Diff\'eologie d'espace singulier et petits diviseurs}.
-    \newblock {\em C.R.A.S.}, 302:519--522, Paris, 1986.
-    
-    \bibitem[PI88-91]{PI88-91}
-    \bysame
-    \newblock\emph{Bi-complexe cohomologique des espaces diff\'erentiables} \newline
-    \newblock{\scriptsize\verb!http://math.huji.ac.il/~piz/documents/BCCED.pdf!}
-    \newline
-    \newblock{A revision of \emph{Une cohomologie de \Cech pour les espaces diff\'erentiables et sa relation à la cohomologie de De Rham}}
-    \newblock{Preprint CPT -Marseille. CNRS CPT-88/P.2193.}
-    \newline
-    \newblock{\scriptsize\verb!http://math.huji.ac.il/~piz/documents/UCDCPLEDESRALCDDR.pdf!}
-    
-    \bibitem[PIZ13]{PIZ13}
-    Patrick Iglesias-Zemmour
-    \newblock\emph{Diffeology.}
-    \newblock{Mathematical Surveys and Monographs. The American Mathematical Society, vol. 185, USA R.I. 2013.}
-    
-    \bibitem[Kur19]{Kur19}
-    Katsuhiko Kuribayashi;
-    \newblock \emph{Simplicial cochain algebras for diffeological spaces.}
-    \newblock{preprint, arXiv:1902.10937.}
-    
-    \bibitem[Mac67]{Mac67}
-    Saunders MacLane.
-    \newblock \emph{Homology}.
-    \newblock Springer Verlag, New-York Heidelberg Berlin, 1967.
-    
-    \bibitem[Sou80]{Sou80}
-    Jean-Marie Souriau.
-    \newblock \emph{Groupes diff\'erentiels}.
-    \newblock Lecture notes in mathematics, 836:91--128, 1980.
-    
-    \bibitem[Sou84-a]{Sou84-a}
-    \bysame
-    \newblock \emph{Groupes diff\'erentiels et physique math\'e\-ma\-tique}.
-    \newblock Collection travaux en cours, pp.75--79, 1984.
-    
-    \bibitem[Sou84-b]{Sou84-b}
-    \bysame
-    \newblock \emph{Un algorithme g{\'e}n{\'e}rateur de structures quantiques}.
-    \newblock in Élie Cartan et les mathématiques d'aujourd'hui - Lyon, 25-29 juin 1984, Astérisque, no. S131 (1985), pp. 341-399.
-    
-    \bibitem[Wei52]{Wei52}
-    André Weil
-    \newblock \emph{Sur les théorèmes de De Rham.}
-    \newblock{Comment. Math. Helv. 26(1952), pp. 119--145.}
-    
-  \end{thebibliography}
+  \bibitem[Don84]{Don84}
+  Paul Donato.
+  \newblock \emph{Rev\^etement et groupe fondamental des espaces diff\'e\-rentiels homog\`enes},
+  \newblock {Th\`ese de doctorat d'\'etat, Universit\'e de Provence, Marseille, 1984}.
   
+  \bibitem[DonIgl83]{DonIgl83}
+  \newblock{Paul Donato and Patrick Iglesias.}
+  \newblock\emph{Exemple de groupes différentiels : flots irrationnels sur le tore.}
+  \newblock{Preprint CPT-83/P.1524, Centre de Physique Théorique, Marseille Luminy, July 1983.}
+  %\newline
+  \newblock{\scriptsize\verb!http://math.huji.ac.il/~piz/documents/EDGDFISLT.pdf!}
+  
+  \bibitem[DonIgl85]{DonIgl85}
+  \bysame
+  \newblock\emph{Exemple de groupes différentiels : flots irrationnels sur le tore.}
+  \newblock{\em Comptes Rendus de l'Acad{\'e}mie des Sciences}, 301(4), Paris, 1985.
+  
+  \bibitem[God64]{God64}
+  Roger Godement.
+  \newblock \emph{Topologie alg\'ebrique et th\'eorie des faisceaux}.
+  \newblock Hermann, Paris, 1964.
+  
+  \bibitem[Gur14]{Gur14}
+  Serap Gürer
+  \newblock \emph{Topologie algébrique des espaces difféologiques}.
+  \newblock PhD Th\`ese Université Lille 1, 2014.
+  
+  \bibitem[Hoch45]{Hoch45}
+  \emph{On the Cohomology Groups of an Associative Algebra}
+  Gerhard Hochschild
+  \newblock Annals of Mathematics, Second Series, Vol. 46, No. 1 (1945), pp. 58-67.
+  
+  \bibitem[Igl85]{Igl85}
+  Patrick Iglesias.
+  \newblock \emph{Fibr\'es diff\'eologiques et homotopie}.
+  \newblock Th\`ese de doctorat d'\'etat, Universit\'e de Provence, F.~Marseille, 1985.
+  
+  \bibitem[Igl86]{Igl86}
+  Patrick Iglesias.
+  \newblock \emph{Diff\'eologie d'espace singulier et petits diviseurs}.
+  \newblock {\em C.R.A.S.}, 302:519--522, Paris, 1986.
+  
+  \bibitem[PI88-91]{PI88-91}
+  \bysame
+  \newblock\emph{Bi-complexe cohomologique des espaces diff\'erentiables} \newline
+  \newblock{\scriptsize\verb!http://math.huji.ac.il/~piz/documents/BCCED.pdf!}
+  \newline
+  \newblock{A revision of \emph{Une cohomologie de \Cech pour les espaces diff\'erentiables et sa relation à la cohomologie de De Rham}}
+  \newblock{Preprint CPT -Marseille. CNRS CPT-88/P.2193.}
+  \newline
+  \newblock{\scriptsize\verb!http://math.huji.ac.il/~piz/documents/UCDCPLEDESRALCDDR.pdf!}
+  
+  \bibitem[PIZ13]{PIZ13}
+  Patrick Iglesias-Zemmour
+  \newblock\emph{Diffeology.}
+  \newblock{Mathematical Surveys and Monographs. The American Mathematical Society, vol. 185, USA R.I. 2013.}
+  
+  \bibitem[Kur19]{Kur19}
+  Katsuhiko Kuribayashi;
+  \newblock \emph{Simplicial cochain algebras for diffeological spaces.}
+  \newblock{preprint, arXiv:1902.10937.}
+  
+  \bibitem[Mac67]{Mac67}
+  Saunders MacLane.
+  \newblock \emph{Homology}.
+  \newblock Springer Verlag, New-York Heidelberg Berlin, 1967.
+  
+  \bibitem[Sou80]{Sou80}
+  Jean-Marie Souriau.
+  \newblock \emph{Groupes diff\'erentiels}.
+  \newblock Lecture notes in mathematics, 836:91--128, 1980.
+  
+  \bibitem[Sou84-a]{Sou84-a}
+  \bysame
+  \newblock \emph{Groupes diff\'erentiels et physique math\'e\-ma\-tique}.
+  \newblock Collection travaux en cours, pp.75--79, 1984.
+  
+  \bibitem[Sou84-b]{Sou84-b}
+  \bysame
+  \newblock \emph{Un algorithme g{\'e}n{\'e}rateur de structures quantiques}.
+  \newblock in Élie Cartan et les mathématiques d'aujourd'hui - Lyon, 25-29 juin 1984, Astérisque, no. S131 (1985), pp. 341-399.
+  
+  \bibitem[Wei52]{Wei52}
+  André Weil
+  \newblock \emph{Sur les théorèmes de De Rham.}
+  \newblock{Comment. Math. Helv. 26(1952), pp. 119--145.}
+  
+\end{thebibliography}
+
 \end{document}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -2436,3 +2435,4 @@ diagrams={>={Straight Barb[scale=0.8]}}
 %% MARK: - Extra Text to Process
 %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
