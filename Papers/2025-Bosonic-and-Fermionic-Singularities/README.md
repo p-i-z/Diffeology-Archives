@@ -46,3 +46,4 @@ This is a born-digital LaTeX document, archived directly from the author's revis
 ## Files in this Directory
 
 * `BAFSID.tex`: The complete LaTeX source file.
+* `BAFSID.pdf`: The PDF file.
