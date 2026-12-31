@@ -1,80 +1,62 @@
-name: Update Publications Tree
-
+name: Validate and Modernize Diffeology Archive
 on:
   push:
-    branches: [main]
+    branches: [ main ]
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
-  update-publications:
+  validate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install dos2unix
+        run: sudo apt-get install -y dos2unix
+
+      - name: Clean and Modernize Source Code
+        run: |
+          # 1. Fix legacy line endings
+          find . -name "*.tex" -exec dos2unix {} +
+          
+          # 2. Transmute Garamond to Utopia in mathdesign calls
+          find . -name "*.tex" -exec sed -i 's/\[\(.*\)garamond\(.*\)\]{mathdesign}/[\1utopia\2]{mathdesign}/g' {} +
+          find . -name "*.tex" -exec sed -i 's/{garamond}{mathdesign}/{utopia}{mathdesign}/g' {} +
+
+      - name: Commit Modernized Files
+        uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          fetch-depth: 0  # Needed so git log knows each folder's real last-update date
+          commit_message: "style: modernize fonts (Garamond -> Utopia) and fix line endings"
+          file_pattern: "*.tex"
 
-      - name: Generate tree in PUBLICATIONS.md
+      - name: Find and Compile Master Files
         run: |
-          python3 - << 'EOF'
-          import os, re, subprocess, urllib.parse
+          MASTERS=$(grep -rl --exclude-dir=Project-Log "\\documentclass" . --include="*.tex" | sed 's|^\./||')
+          
+          for file in $MASTERS; do
+            echo "--------------------------------------------------"
+            echo "Compiling: $file"
+            echo "--------------------------------------------------"
+            
+            dir=$(dirname "$file")
+            base=$(basename "$file")
+            
+            docker run --rm \
+              -v "$(pwd):/workdir" \
+              -w "/workdir/$dir" \
+              ghcr.io/xu-cheng/texlive-full \
+              /bin/sh -c "pdflatex -interaction=nonstopmode $base; true"
+            
+            if [ -f "$dir/${base%.tex}.pdf" ]; then
+              echo "✓ Successfully compiled: $file"
+            else
+              echo "!!! ERROR: PDF not created for $file !!!"
+              exit 1
+            fi
+          done
 
-          IGNORE = {'.git', '.github', '.DS_Store', 'Common', 'Figures', 'PDF'}
-          MAX_DEPTH = 2  # Top folders (Monographs, Papers, ...) + each item folder
-
-          def last_updated(rel_path):
-              out = subprocess.check_output(
-                  ['git', 'log', '-1', '--format=%cs', '--', rel_path],
-                  text=True
-              ).strip()
-              return out
-
-          lines = []
-          def walk(path, depth=0):
-              if depth >= MAX_DEPTH:
-                  return
-              entries = sorted(
-                  e for e in os.listdir(path)
-                  if e not in IGNORE and not e.startswith('.')
-              )
-              dirs = [e for e in entries if os.path.isdir(os.path.join(path, e))]
-              for d in dirs:
-                  rel = os.path.relpath(os.path.join(path, d), '.')
-                  url = urllib.parse.quote(rel)
-                  indent = '  ' * depth
-                  if depth == 0:
-                      lines.append(f"{indent}- [**{d}/**]({url}/)")
-                  else:
-                      date = last_updated(rel)
-                      suffix = f" — *updated {date}*" if date else ""
-                      lines.append(f"{indent}- [{d}]({url}/){suffix}")
-                  walk(os.path.join(path, d), depth + 1)
-
-          walk('.')
-          block = "<!-- TREE:START -->\n" + "\n".join(lines) + "\n<!-- TREE:END -->"
-
-          with open('PUBLICATIONS.md', 'r', encoding='utf-8') as f:
-              content = f.read()
-
-          new_content = re.sub(
-              r'<!-- TREE:START -->.*?<!-- TREE:END -->',
-              lambda _: block,
-              content,
-              flags=re.DOTALL,
-          )
-
-          with open('PUBLICATIONS.md', 'w', encoding='utf-8') as f:
-              f.write(new_content)
-          EOF
-
-      - name: Commit updated PUBLICATIONS.md
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet PUBLICATIONS.md; then
-            git add PUBLICATIONS.md
-            git commit -m "Auto-update PUBLICATIONS.md"
-            git push
-          fi
+      - name: Quality Report
+        run: echo "Archive modernized to Utopia and verified."
