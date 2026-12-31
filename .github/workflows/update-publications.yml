@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Generate tree in Publications.md
+      - name: Generate tree in PUBLICATIONS.md
         run: |
           python3 - << 'EOF'
           import os, re, urllib.parse
@@ -42,7 +42,7 @@ jobs:
           walk('.')
           block = "<!-- TREE:START -->\n" + "\n".join(lines) + "\n<!-- TREE:END -->"
 
-          with open('Publications.md', 'r', encoding='utf-8') as f:
+          with open('PUBLICATIONS.md', 'r', encoding='utf-8') as f:
               content = f.read()
 
           new_content = re.sub(
@@ -52,16 +52,16 @@ jobs:
               flags=re.DOTALL,
           )
 
-          with open('Publications.md', 'w', encoding='utf-8') as f:
+          with open('PUBLICATIONS.md', 'w', encoding='utf-8') as f:
               f.write(new_content)
           EOF
 
-      - name: Commit updated Publications.md
+      - name: Commit updated PUBLICATIONS.md
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet Publications.md; then
-            git add Publications.md
-            git commit -m "Auto-update Publications.md"
+          if ! git diff --quiet PUBLICATIONS.md; then
+            git add PUBLICATIONS.md
+            git commit -m "Auto-update PUBLICATIONS.md"
             git push
           fi
