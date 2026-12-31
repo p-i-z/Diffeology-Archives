@@ -29,7 +29,7 @@
   - [2025-Brain-Power-Law](Papers/2025-Brain-Power-Law/) — *updated 2026-05-05*
   - [2025-Conformal-Co-Symplectic-Geodesics](Papers/2025-Conformal-Co-Symplectic-Geodesics/) — *updated 2026-01-02*
   - [2025-Diffeology-and-Arithmetic-of-Irrational-Tori](Papers/2025-Diffeology-and-Arithmetic-of-Irrational-Tori/) — *updated 2026-02-05*
-  - [2025-Geometric-Quantization-by-Paths-Part-I](Papers/2025-Geometric-Quantization-by-Paths-Part-I/) — *updated 2026-01-02*
+  - [2025-Geometric-Quantization-by-Paths-Part-I](Papers/2025-Geometric-Quantization-by-Paths-Part-I/) — *updated 2026-12-31*
   - [2025-Groupoids-in-Diffeology](Papers/2025-Groupoids-in-Diffeology/) — *updated 2026-03-17*
   - [2025-On-The-Diffeology-of-Orbit-Spaces](Papers/2025-On-The-Diffeology-of-Orbit-Spaces/) — *updated 2026-05-08*
   - [2025-The-Boman-Paradox](Papers/2025-The-Boman-Paradox/) — *updated 2026-04-10*
