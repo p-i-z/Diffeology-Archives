@@ -1,5 +1,5 @@
 # Publications
-
+[![Update Publications Tree](https://github.com/p-i-z/Diffeology-Archives/actions/workflows/update-publications.yml/badge.svg)](https://github.com/p-i-z/Diffeology-Archives/actions/workflows/update-publications.yml)
 <!-- TREE:START -->
 - [**CV-2026/**](CV-2026/)
 - [**Monographs/**](Monographs/)
