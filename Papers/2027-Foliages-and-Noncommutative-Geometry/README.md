@@ -9,13 +9,13 @@
 
 This paper introduces the category of **foliages**, a full subcategory $\{\text{Foliages}\}$ of $\{\text{Diffeology}\}$ sitting strictly above second countable quasifolds, and proves that its objects are precisely, up to diffeomorphism, the spaces of leaves of regular foliations on nonempty second countable Hausdorff manifolds.
 
-The work establishes an **unconditional descent theorem** for differential forms on any foliage via a Baire-category argument on the nebula $\mathcal{N}$:
+The work establishes an **unconditional descent theorem** for differential forms on any foliage $X$ with foliage atlas $(\mathcal{F}, \mathcal{P})$ and nebula $\mathcal{N}$ via a Baire-category argument: pullback along evaluation $\operatorname{ev} : \mathcal{N} \to X$ yields an isomorphism of cochain complexes
 
 $$
-\Omega^*(X) \cong \Omega^*(\mathcal{N})^{\mathcal{P}},
+\Omega^*(X) \cong \Omega^*(\mathcal{N})^{\mathcal{P}}
 $$
 
-identifying the diffeological de Rham complex with the basic complex of a regular foliation without requiring Hausdorffness, quasi-analyticity, or an ambient foliated manifold, and characterizing symplectically generated parasymplectic leaf spaces (such as spaces of Reeb characteristics and oriented geodesic trajectories).
+between the diffeological de Rham complex of $X$ and the complex of $\mathcal{P}$-invariant forms on $\mathcal{N}$. This identifies $\Omega^*(X)$ with the basic complex of a regular foliation without requiring Hausdorffness, quasi-analyticity, or an ambient foliated manifold, and characterizes symplectically generated parasymplectic leaf spaces (such as spaces of Reeb characteristics and oriented geodesic trajectories).
 
 Passing to the étale structure groupoid $\mathbf{G}$ of a **quasi-analytic** foliage atlas, the paper extends the $\mathbf{C}^*$-algebra and Muhly–Renault–Williams Morita-equivalence framework from orbifolds and quasifolds to foliages. For oriented quasi-analytic $n$-foliages—and automatically for symplectically generated $2m$-foliages—the convolution differential graded algebra $(\Omega_c^*(\mathbf{G}), *, \mathrm{d})$ pairs directly with diffeological forms to produce:
 
