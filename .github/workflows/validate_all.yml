@@ -1,0 +1,80 @@
+name: Update Publications Tree
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-publications:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Needed so git log knows each folder's real last-update date
+
+      - name: Generate tree in PUBLICATIONS.md
+        run: |
+          python3 - << 'EOF'
+          import os, re, subprocess, urllib.parse
+
+          IGNORE = {'.git', '.github', '.DS_Store', 'Common', 'Figures', 'PDF'}
+          MAX_DEPTH = 2  # Top folders (Monographs, Papers, ...) + each item folder
+
+          def last_updated(rel_path):
+              out = subprocess.check_output(
+                  ['git', 'log', '-1', '--format=%cs', '--', rel_path],
+                  text=True
+              ).strip()
+              return out
+
+          lines = []
+          def walk(path, depth=0):
+              if depth >= MAX_DEPTH:
+                  return
+              entries = sorted(
+                  e for e in os.listdir(path)
+                  if e not in IGNORE and not e.startswith('.')
+              )
+              dirs = [e for e in entries if os.path.isdir(os.path.join(path, e))]
+              for d in dirs:
+                  rel = os.path.relpath(os.path.join(path, d), '.')
+                  url = urllib.parse.quote(rel)
+                  indent = '  ' * depth
+                  if depth == 0:
+                      lines.append(f"{indent}- [**{d}/**]({url}/)")
+                  else:
+                      date = last_updated(rel)
+                      suffix = f" — *updated {date}*" if date else ""
+                      lines.append(f"{indent}- [{d}]({url}/){suffix}")
+                  walk(os.path.join(path, d), depth + 1)
+
+          walk('.')
+          block = "<!-- TREE:START -->\n" + "\n".join(lines) + "\n<!-- TREE:END -->"
+
+          with open('PUBLICATIONS.md', 'r', encoding='utf-8') as f:
+              content = f.read()
+
+          new_content = re.sub(
+              r'<!-- TREE:START -->.*?<!-- TREE:END -->',
+              lambda _: block,
+              content,
+              flags=re.DOTALL,
+          )
+
+          with open('PUBLICATIONS.md', 'w', encoding='utf-8') as f:
+              f.write(new_content)
+          EOF
+
+      - name: Commit updated PUBLICATIONS.md
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet PUBLICATIONS.md; then
+            git add PUBLICATIONS.md
+            git commit -m "Auto-update PUBLICATIONS.md"
+            git push
+          fi
