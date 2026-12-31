@@ -1,0 +1,769 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: - Introduction
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter*{Introduction}
+
+For nearly a century,
+quantum mechanics has rested upon two distinct conceptual pillars.
+The first,
+erected by Dirac and refined geometrically by Kostant and Souriau,
+is the pillar of operators acting on a Hilbert space.
+The second,
+envisioned by Feynman,
+is the pillar of the ``sum-over-histories,''
+where the quantum amplitude is distilled from the space of all paths in configuration space.
+
+While both approaches have achieved unparalleled empirical success,
+the geometric bridge between them has remained elusive.
+Standard geometric quantization has largely followed the Dirac program,
+constructing principal bundles and line bundles over the classical space of motions.
+Yet these bundles often feel like external additions to the classical geometry,
+their connection forms chosen by gauge choice rather than emerging intrinsically from the physics.
+On the other hand,
+the Feynman path integral,
+despite its profound physical intuition,
+has remained a mathematical ghost,
+trapped by the impossibility of defining a translation-invariant Lebesgue measure
+on the infinite-dimensional space of all paths.
+
+This Memoir proposes a fundamental shift of perspective.
+We do not sum over paths in configuration space;
+we filter the space of \emph{finite fluctuations between classical motions}.
+In the lineage of Lagrange's 1811 method of the variation of arbitrary constants,
+and in the modern language of Souriau,
+a classical dynamical system is described not by instantaneous snapshots in time
+---the phase spaces---
+but by the symplectic manifold $(M, \omega)$ of its entire unfolded trajectories \cite{Sou70}.
+This space of motions is generally constructed as a reduction of a presymplectic manifold,
+and it may fail to be Hausdorff,
+for instance when the dynamics has shocks or singularities.
+
+In the framework of diffeology,
+we extend this concept to any diffeological space $X$ equipped with a closed $2$-form $\omega$,
+which we call \emph{parasymplectic}.
+The pair $(X, \omega)$ is regarded as a potential space of motions,
+but no special condition on the nature of $\omega$,
+nor any manifold structure on $X$,
+is assumed a priori.%
+\footnote{%
+The definitions of presymplectic and symplectic diffeological spaces are given in \cite{PIZ15}.
+A parasymplectic form $\omega$ is \emph{presymplectic} if the local automorphism group $\Diff_\loc(X, \omega)$ acts transitively on $X$;
+this is the \emph{Darboux condition} in reference to the Darboux theorem.
+A presymplectic space is \emph{symplectic} if the universal moment map is injective
+(or, more generally, has discrete preimages in the diffeological sense).
+This definition is motivated by the theorem,
+valid for manifolds,
+that these two conditions are equivalent to non-degeneracy \cite{PIZ10}.}
+This generalization is essential to encompass singular spaces
+(such as quotients by non-free group actions,
+or leaf spaces of foliations)
+as well as infinite-dimensional spaces
+(such as loop spaces and spaces of field configurations),
+all of which are handled smoothly and uniformly within diffeology.
+
+A point in $X$ is not a state at an isolated instant;
+it is a complete,
+unbroken classical motion.
+Our ``paths'' are therefore not the trajectories of a particle through space or configuration space;
+they are \emph{virtual deformations},
+\emph{fluctuations},
+from one classical dynamical history,
+to borrow Feynman's vocabulary,
+to another.
+A path $\gamma \in \Paths(X)$ with endpoints $\gamma(0) = x$ and $\gamma(1) = x'$
+represents a finite fluctuation from the motion $x$ to the motion $x'$.
+
+\medskip
+\noindent\textbf{The Quantum Broth.}
+The foundational arena of all quantum geometry is the space of these fluctuations.
+By working within the framework of \emph{Diffeology},
+we treat the infinite-dimensional functional space $\Paths(X)$ of smooth fluctuations as a geometrically sound object.
+Diffeology allows us to take quotients without losing smoothness,
+and to handle singular spaces---such as irrational tori,
+orbifolds,
+or leaf spaces of foliations---that lie far beyond the reach of traditional manifolds.
+
+The core of our approach,
+which we call \emph{Geometric Quantization by Paths} (GQbP),
+consists of a rigorous geometric filtration of this space of fluctuations.
+We call $\Paths(X)$ the \emph{Primordial Quantum Broth}.
+It is a primary geometric object,
+equipped with a canonical $1$-form,
+the \emph{Action Form} $\CHO\omega$,
+defined via the chain-homotopy operator on paths,
+also called the \emph{Path Integrator}.
+This form serves as a universal,
+intrinsic Lagrangian.
+Even when the classical parasymplectic form $\omega$ is not exact on $X$
+---as on the $2$-sphere $\Sph^2$,
+for instance---
+the endpoint difference $\1^*\omega - \0^*\omega$ is always exact on the space of fluctuations,
+precisely:
+$\der\CHO\omega = \1^*\omega - \0^*\omega$.%
+\footnote{More precisely,
+the pullback $\1^*\omega$ is exact on each source slice $\Paths(X, x, \ast)$,
+with canonical primitive $\CHO\omega \restriction \Paths(X, x, \ast)$.}
+The Action Form is its canonical primitive,
+requiring no arbitrary gauge choice.
+
+\medskip
+\noindent\textbf{The Physical Origin of the Filtration: Quantum Indistinguishability.}
+A central question at the foundation of our construction is
+how to extract the physical quantum system from this infinite-dimensional broth.
+Why do we not simply evaluate the relative parasymplectic action between two fluctuations
+as a plain real number in $\fieldR$?
+The answer lies at the very heart of the quantum principle of superposition.
+
+In the foundational formulation of quantum mechanics envisioned by Feynman,
+the transition between physical states is governed not by the classical action $S$ as an absolute real quantity,
+but by the phase factor $\exp(iS/\hbar)$.
+The real-valued action is an auxiliary mathematical variable;
+the physically operative quantity that governs all observable interference is the phase.
+Consequently,
+the true physical arena of quantum mechanics is inherently periodic:
+any two dynamical histories whose action difference is an integer multiple of Planck's quantum of action,
+$\Delta S \in h\ringZ$,
+acquire the exact same phase factor:
+\[
+  e^{2\pi i (\Delta S / h)} = 1.
+  \]
+
+Now,
+translated into our space of motions,
+consider two fluctuations $\gamma$ and $\gamma'$ in the Quantum Broth
+connecting the exact same classical motions $x$ and $x'$.
+The relative parasymplectic action between them,
+evaluated by the Action Form $\CHO\omega$ along a deformation homotopy,
+measures the phase shift acquired by deforming one fluctuation into the other.
+If this relative action belongs to the total group of periods $\Periods_\omega$,
+the relative phase factor between $\gamma$ and $\gamma'$ is identically unity.
+The total group of periods is the intrinsic carrier of the quantum phase,
+and it is not imposed from outside.
+It is read off from the geometry of the parasymplectic form.
+
+This equality has an immediate and decisive physical meaning:
+in any conceivable interference phenomenon,
+the fluctuations $\gamma$ and $\gamma'$ interfere completely constructively across all observables.
+They are physically indistinguishable.
+They do not represent two competing physical alternatives that nature must weigh against each other;
+they represent two degenerate representations of the \emph{exact same quantum transition channel}.
+
+Traditional path integration attempts to process this infinite redundancy
+by integrating over the entire functional space of paths,
+hoping that destructive interference will statistically wash away the noise.
+Geometric Quantization by Paths reveals that integration is the wrong mathematical operation:
+\begin{center}
+  \emph{Nature does not sum over identical phases; geometry quotients them out.}
+\end{center}
+
+\medskip
+\noindent\textbf{The Granularity of the Periods.}
+The periods of the parasymplectic form seem to be responsible for the interference pattern
+characteristic of quantum mechanics.
+Interference occurs when fluctuations with the same endpoints acquire different phases,
+and this requires that the periods---the action differences invisible to the phase---leave some room between them.
+We say that a system is \emph{grainy} when its period group $\Pomega$ is a strict subgroup of $\fieldR$,
+so that the residual phase group
+\[
+  \Tomega = \fieldR / \Pomega
+  \]
+is non-trivial.
+The grain may be coarse (a topologically discrete subgroup $a\ringZ$)
+or fine (a strict diffeologically discrete subgroup like $\ringZ + \alpha\ringZ$).
+In both cases the system provides its own intrinsic scale of action,
+and interference can be defined modulo the periods.
+
+If $\Pomega = \fieldR$,
+there is no room left between the periods:
+the quotient collapses to a point,
+and no residual phase survives.
+Such a system is \emph{grainless}.
+It admits no non-trivial quantum phase and no interference pattern.
+The canonical example is $\fieldR^3$ equipped with the $2$-lamellar diffeology,
+whose periods $\int_{\Sph^2_\rho} \omega = 4\pi \rho^3$
+generate all of $\fieldR$ as $\rho$ varies (see Article~\ref{art:group-of-periods}).
+Whether such grainless systems occur in nature is an open question,
+and the $2$-lamellar example shows only that the condition is not vacuous.
+If such systems do occur,
+they would lie outside the quantum description:
+not because quantum mechanics forbids them,
+but because there is no grain of action to resolve.
+Could gravitation be such a grainless system?
+
+\medskip
+\noindent\textbf{The Prequantum Groupoid.}
+Instead of attempting an impossible measure-theoretic integral over the Quantum Broth,
+we perform an exact geometric distillation.
+The central mathematical contribution of this Memoir is the construction
+of the \emph{Prequantum Groupoid} as the quotient:
+\[
+  \Groupoid{T}_\omega = \Paths(X)/\!\sim_\omega,
+  \]
+where the equivalence relation $\sim_\omega$ identifies precisely
+those physically indistinguishable fluctuations:
+\[
+  \gamma \sim_\omega \gamma'
+  \QuadText{if and only if}
+  \EndsMap(\gamma) = \EndsMap(\gamma')
+  \QuadText{and}
+  \int_{\gamma'}^\gamma \CHO\omega \in \Periods_\omega,
+  \]
+for a simply connected space,
+where the integral is taken along a homotopy with fixed ends.
+
+When $X$ is not simply connected,
+the construction is refined by a cochain $c$ on the fundamental group,
+resolving the coboundary of the surfacic cocycle $\tau$.
+The choice of $c$ is not unique:
+it is determined only up to a character of $\FundamentalGroup(X)$
+with values in the torus of periods $\Torus_\omega$.
+Each choice of $c$ produces a coherence relation $\sim_c$ on $\Paths(X)$,
+and the quotient $\Groupoid{T}_c = \Paths(X)/\!\sim_c$ is a prequantum groupoid.
+The family $\{\Groupoid{T}_c\}_c$ is an affine space directed by
+the character group
+\[
+  \cM(X, \omega) = \Hom(\FundamentalGroup(X), \Torus_\omega).
+  \]
+We call each member of this family a \emph{quantum sector},
+and we call $\cM(X, \omega)$ the \emph{moduli space of quantum sectors}.
+In the general case,
+the intrinsic quantum object is the family,
+not a single groupoid.
+
+We systematically discard the unobservable phase redundancy.
+The quotient collapses the infinitely degenerate fluctuations that share the same quantum phase modulo periods
+into a single morphism of the groupoid.
+
+The space of morphisms $\cY = \Mor(\Groupoid{T}_\omega)$ carries a canonical $1$-form,
+the \emph{Prequantum $1$-Form} $\blambda$,
+descended from the Action Form on the Quantum Broth:
+it is the unique $1$-form on $\cY$ whose pullback to $\Paths(X)$
+along the quotient projection $\Class_\omega$
+is $\CHO\omega$.
+Its exterior derivative satisfies the structure equation
+\[
+  \der\blambda = \Trg^*\omega - \Src^*\omega,
+  \]
+where $\Src, \Trg \colon \cY \to X$ are the source and target maps of the groupoid.
+
+A critical feature of this construction is its absolute canonicity.
+From the classical parasymplectic form $\omega$ on $X$,
+to the Action Form $\CHO\omega$ on the Quantum Broth,
+and finally to the prequantum $1$-form $\blambda$ on the groupoid
+(or on each member of the affine family of sectors in the non-simply connected case),
+every single step is geometrically determined.
+There is no arbitrary choice of local gauge primitive;
+the prequantum structure is an inherent property of the parasymplectic geometry,
+not a structure assembled through local coordinate charts and transitional cocycles.
+
+\medskip
+\noindent\textbf{The Space of Quantum Motions.}
+We interpret the prequantum groupoid,
+the pair $(\cY, \blambda)$ where $\cY = \Mor(\Groupoid{T}_\omega)$,
+as the \emph{Space of Quantum Motions}.
+In this relational geometry,
+the classical space $X$ survives as the \emph{Skeleton} of identity morphisms,
+representing the null fluctuations.
+Surrounding this classical skeleton is the \emph{Quantum Fog} of non-unit morphisms,
+which constitute the pure,
+open channels of \emph{Quantum Transition}.
+These morphisms encode the physically meaningful fluctuations.
+They unify the two earliest intuitions of quantum mechanics:
+they are the geometric reification of Feynman's interfering paths,
+structured entirely as the pure,
+relational transition channels of Heisenberg's matrix mechanics.
+
+This construction establishes a rigorous parallel between classical and quantum mechanics:
+\begin{center}
+  \begin{tabular}{rcc}
+    \textbf{Classical Mechanics} & $\longrightarrow$ & $(X, \omega)$ \\
+    \textbf{Quantum Mechanics} & $\longrightarrow$ & $(\cY, \blambda)$
+  \end{tabular}
+\end{center}
+The prequantum $1$-form $\blambda$ is the quantum counterpart to the parasymplectic form $\omega$,
+encoding the transition phases between complete classical histories via the structural curvature identity $\der\blambda = \Trg^*\omega - \Src^*\omega$.
+This exact symmetry reveals that quantization is not an ad hoc departure from the geometry of motions,
+but its natural extension into the relational domain of the groupoid.
+In the general case,
+the same statement holds sector by sector,
+with $\blambda_c$ on $\cY_c$ for each member of the family.
+
+The construction yields three fundamental structural principles:
+\begin{enumerate}
+  \item \emph{The Intrinsic Quantum Phase}:
+  The quantum phase does not need to be adjoined as an external $\U(1)$ gauge artifact.
+  It emerges intrinsically as the connected isotropy group of the groupoid at every object,
+  isomorphic to the \emph{Quantum Torus of Periods} $\Torus_\omega = \fieldR/\Periods_\omega$.
+  This torus captures the three-tiered hierarchy of spherical,
+  toric,
+  and surfacic periods across the homotopy of $X$:
+  the spherical periods integrate $\omega$ over smooth $2$-spheres mapped into $X$,
+  the toric periods over smooth $2$-tori mapped into $X$,
+  and the surfacic periods accumulate the cocycle over balanced algebraic relations in $\mathcal{R} \cap [F(\cI), F(\cI)]$,
+  corresponding to closed orientable surfaces of higher genus mapped into $X$.
+  
+  \item \emph{Faithful Symmetries}:
+  The classical symmetry group lifts to the quantum groupoid
+  with zero central extension at the groupoid level.
+  For each sector $c$,
+  the group of quantum automorphisms is
+  \[
+    \Aut(\Groupoid{T}_c, \blambda_c) \simeq \Diff_c(X, \omega) = \ker \chi_c,
+    \]
+  the group of parasymplectomorphisms of $(X, \omega)$
+  whose flux character in the sector vanishes.
+  On the identity component,
+  this group coincides with the intrinsic Hamiltonian group,
+  $\Diff_c^0(X, \omega) = \Ham^0(X, \omega)$.
+  Symplectomorphisms with non-vanishing flux do not act on a single sector;
+  they act on the moduli space $\cM(X, \omega)$ of quantum sectors,
+  moving between them.
+  The central extension of the classical Kostant--Souriau theory
+  is absorbed into the isotropy of the prequantum groupoid.
+  
+  \item \emph{Infinite-Dimensional and Singular Universality}:
+  Because diffeology imposes no dimensionality restrictions,
+  the framework applies verbatim to non-mani\-fold spaces
+  (such as irrational tori and quotients $X/G$)
+  and to infinite-dimen\-sional field theories
+  (such as the $\O(3)$ non-linear sigma model on loop space and the Wess--Zumino--Witten model).
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Architecture of this Memoir.}
+This Memoir is organized into seven chapters establishing the complete geometric foundations
+of quantization by paths.
+
+\medskip
+\noindent
+\textbf{Chapter~I} develops the foundations of diffeology:
+the fabric of plots,
+the four operations (sum, product, subset, quotient),
+functional diffeology,
+paths and loop spaces,
+Cartan--de Rham differential calculus,
+the descent criterion,
+the chain-homotopy operator,
+diffeological groups,
+the diffeological KKS descent theorem,
+groupoids in diffeology,
+principal fibrations,
+and connections on torus principal bundles.
+
+\medskip
+\noindent
+\textbf{Chapter~II} develops the closed $1$-form prototype,
+the simplest instance of the GQbP mechanism.
+The path-primitive of a closed $1$-form is a real-valued function on the path space,
+the period group is a subgroup of $\fieldR$,
+and the quotient is a fibrating diffeological groupoid (the integration groupoid) whose isotropy is the period group.
+This chapter is the best entry point for a mathematical reader:
+every step of the general construction is visible,
+in a setting where nothing can hide.
+
+\medskip
+\noindent
+\textbf{Chapter~III} constructs the Prequantum Groupoid
+for simply connected parasymplectic spaces
+($\FundamentalGroup(X) = \{1\}$),
+establishing the canonicity of the prequantum $1$-form $\blambda$,
+the torus of periods,
+and the exact quantum symmetry isomorphism
+$\Aut(\Groupoid{T}_\omega, \blambda) \simeq \Diff(X, \omega)$.
+It concludes with immediate foundational examples,
+including the symplectic $2$-sphere and the composite irrational torus
+coming from two incommensurable spheres.
+
+\medskip
+\noindent
+\textbf{Chapter~IV} extends the construction to arbitrary connected spaces.
+It unveils the three-tiered genus filtration
+($\Periods_\sph \subset \Periods_\tor \subset \Periods_\omega$),
+the surfacic $2$-cocycle $\tau$ on $\FundamentalGroup(X)$,%
+\footnote{From French \emph{surfacique}.}
+and the rectified Chasles cocycles $\phi_c$ and $\Phi_c$
+associated with the cochain $c$ resolving the surfacic coboundary.
+The chapter constructs the family $\{\Groupoid{T}_c\}_c$ of prequantum groupoids,
+indexed by the moduli space of quantum sectors
+$\cM(X, \omega) = \Hom(\FundamentalGroup(X), \Torus_\omega)$,
+and proves the sector symmetry theorem
+$\Aut(\Groupoid{T}_c, \blambda_c) \simeq \Diff_c(X, \omega) = \ker \chi_c$,
+with $\Diff_c^0(X, \omega) = \Ham^0(X, \omega)$ on the identity component.
+These mechanisms are illustrated through non-simply connected archetypes:
+the open surface,
+the symplectic torus,
+the symplectic quasifold $\Torus_\alpha \times \Torus_\beta$,
+and the Aharonov--Bohm effect.
+
+\medskip
+\noindent
+\textbf{Chapter~V} analyzes two infinite-dimensional field-theoretic benchmarks,
+which define the range of the framework.
+The first is the $\O(3)$ Non-Linear Sigma Model on the loop space $\Loops(\Sph^2)$,
+where the natural symmetry group preserves the parasymplectic form strictly,
+the holonomy vanishes,
+and the prequantum groupoid is constructed natively with no central extension:
+infinite dimension does not,
+by itself,
+force an anomaly.
+The second is the Wess--Zumino--Witten model on the loop group $\Loops(\SU(2))$,
+where the pointwise action of the loop group on itself
+shifts the parasymplectic form by an exact differential,
+measured by the mixed Polyakov--Wiegmann $1$-form $\theta(\ell)$.
+The obstruction is resolved natively within GQbP:
+the source fiber at the identity of the naive prequantum groupoid $\Groupoid{T}_\omega$,
+endowed with the group law induced by integrating $\theta(\ell_1)$ along based paths,
+\emph{is} the Kac--Moody central extension $\widehat{\Loops(\SU(2))}$,
+without any bounding $3$-manifold or external physical input.
+Its coadjoint orbit $\cO_{\,\widehat{A}} \simeq \Omega\SU(2) \times \Sph^2$ carries the resolved symplectic form $\omega_\cO$ with explicit two-generator period group
+$\Periods_{\omega_\cO} = 4\pi^2 k\,\ringZ + 4\pi\lambda\,\ringZ$,
+recovering both the irrational-torus regime and the quantized WZW alcove.
+
+\medskip
+\noindent
+\textbf{Chapter~VI} crosses the \emph{Threshold of Analysis}
+to calibrate the Dirac quantization program.
+It proposes the intrinsic groupoid algebra of half-densities
+and validates the framework by deriving the exact spectrum of the harmonic oscillator,
+proving that the zero-point energy and the metaplectic anomaly
+are strict geometric consequences of polarization acting on the prequantum groupoid.
+
+\medskip
+\noindent
+\textbf{Chapter~VII} concludes with a foundational discussion
+on the topological blind spot of smooth manifold theory,
+geometric quantization as the non-statistical sequel to Lagrange's 1811 mechanics,
+where quantization is understood as a generalized method of the variation of constants
+(when the specific nature of the perturbation is ignored),
+the intrinsic quantization of reduced spaces $X/G$,
+elementary versus composite systems,
+the structural duality between the Quantum Source and the Observational Screen,
+and the position of GQbP relative to adjacent frameworks.
+
+\medskip
+Why this geometric filtration of the fluctuations of a classical space of motions should recover the structure of quantum mechanics
+is a question geometry alone cannot answer.
+What geometry provides is the canonical mechanism:
+given the classical space of motions and its parasymplectic form,
+the prequantum groupoid is the unique relational object that emerges
+from identifying fluctuations whose relative quantum phase belongs to the period group.
+When the space is not simply connected,
+the mechanism yields a canonical family of such groupoids,
+the quantum sectors,
+indexed by the moduli space $\cM(X, \omega)$.
+That this family coincides with the Kostant--Souriau framework on standard manifolds,
+and extends it faithfully to singular and infinite-dimensional spaces,
+is the mathematical content of this Memoir.
+
+Ultimately,
+this work demonstrates that geometric quantization
+is the geometric realization of the Feynman vision
+---when that vision is lifted from configuration space to the space of motions
+and expressed in the language of diffeology.
+The prequantum groupoid stands as the bridge,
+poised exactly at the threshold where the geometry of fluctuations
+yields the analysis of quantum observables.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: - Vocabulary and Terminology
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section*{Vocabulary and Terminology}
+
+For the reader's convenience,
+we collect here the non-standard terminology introduced in this Memoir,
+together with its precise geometric meaning.
+
+\smallskip
+\noindent
+\textbf{Parasymplectic Space.}
+A pair $(X, \omega)$ where $X$ is a diffeological space
+and $\omega \in \DForms^2(X)$ is a closed $2$-form,
+with no non-degeneracy condition assumed.
+The form $\omega$ is called a \emph{parasymplectic form}.
+This generalizes the notion of symplectic manifold to include degenerate,
+singular,
+and infinite-dimensional cases,
+such as loop spaces and singular quotients.
+
+\smallskip
+\noindent
+\textbf{Klein Stratum.}
+A maximal subspace of a diffeological space $X$ on which the local diffeological type is constant.
+Two points $x, x' \in X$ belong to the same Klein stratum if there exists a local automorphism of $X$ carrying a neighborhood of $x$ onto a neighborhood of $x'$.
+The local automorphism group $\Diff_\loc(X)$ preserves the Klein strata,
+and therefore each stratum is invariant under its action.
+The name honors Felix Klein,
+whose Erlangen program defines a geometry as the study of a space together with its group of symmetries.
+
+\smallskip
+\noindent
+\textbf{Klein Stratification.}
+The partition of a diffeological space $X$ into its Klein strata.
+When $X$ is a smooth manifold,
+the Klein stratification is trivial:
+there is a single stratum,
+because the local diffeological type is the same at every point.
+When $X$ carries singularities,
+the Klein stratification is the canonical decomposition of $X$ into its smooth and singular parts.
+For instance,
+the cone orbifold $\cQ_m$
+has two Klein strata:
+the singular origin,
+and the regular part $\cQ_m - \{[0]\}$.
+The Klein stratification is the geometric refinement of the naive distinction between regular and singular points that is native to diffeology,
+and it does not require any external notion of smooth structure.
+
+\smallskip
+\noindent
+\textbf{Affine Space Directed by a Group.}
+Let $A$ be an abelian group.
+An \emph{affine space directed by $A$}
+is a set $E$ equipped with a free and transitive action of $A$.
+The choice of an origin in $E$ identifies $E$ with $A$,
+but no such choice is intrinsic.
+This is the French terminology;
+the same object is called a \emph{torsor} in more recent usage.
+
+\smallskip
+\noindent
+\textbf{Quantum Broth.}
+The functional space $\Paths(X)$ of smooth paths in the classical space of motions $X$,
+equipped with the functional diffeology.
+It is the primordial geometric arena from which quantum structures are distilled.
+
+\smallskip
+\noindent
+\textbf{Finite Fluctuation.}
+A smooth path $\gamma \in \Paths(X)$ between two complete classical motions $\gamma(0) = x$ and $\gamma(1) = x'$.
+It represents a deformation of one dynamical history into another.
+
+\smallskip
+\noindent
+\textbf{Path Integrator.}
+The chain-homotopy operator $\CHO \colon \DForms^k(X) \to \DForms^{k-1}(\Paths(X))$,
+which sends differential forms on $X$ to their canonical path-primitives on $\Paths(X)$.
+
+\smallskip
+\noindent
+\textbf{Action Form.}
+The path-primitive $\CHO\omega \in \DForms^1(\Paths(X))$ of the classical parasymplectic form $\omega$.
+It is the universal,
+intrinsic Lagrangian on the Quantum Broth,
+satisfying the exact structural relation $\der\CHO\omega = \1^*\omega - \0^*\omega$.
+
+\smallskip
+\noindent
+\textbf{Group of Periods.}
+The subgroup $\Periods_\omega \subset \fieldR$ of the real line
+generated by the values of the Action Form on closed fluctuations.
+In the simply connected case,
+it is generated by the integrals of $\omega$ over smooth $2$-spheres;
+in the general case,
+it is generated by the three-tiered hierarchy of spherical,
+toric,
+and surfacic periods.
+Its quotient $\Torus_\omega = \fieldR/\Periods_\omega$ is the torus of periods.
+
+\smallskip
+\noindent
+\textbf{Torus of Periods.}
+The quotient group $\Torus_\omega = \fieldR/\Periods_\omega$,
+where $\Periods_\omega \subset \fieldR$ is the total group of periods (combining spherical,
+toric,
+and surfacic contributions).
+It constitutes the connected isotropy group of the prequantum groupoid at every object.
+
+\smallskip
+\noindent
+\textbf{Quantum Phase.}
+The relative action $\Phi_c(\gamma, \gamma') = \phi_c(\gamma \vee \bar\gamma') \in \Torus_\omega$ of two fluctuations with the same endpoints,
+measured modulo the total group of periods $\Periods_\omega$
+(reducing in the simply connected case to the parasymplectic area swept out by any fixed-ends homotopy between them).
+It is the geometric invariant that governs constructive quantum interference.
+In the general case,
+the phase is framed by the sector:
+the relative phase between two fluctuations in the same fixed-ends homotopy class is intrinsic,
+while the relative phase between distinct homotopy classes shifts by the character separating two sectors.
+
+\smallskip
+\noindent
+\textbf{Coherent Fluctuations.}
+Two finite fluctuations $\gamma, \gamma' \in \Paths(X)$ with the same endpoints
+are said to be \emph{coherent}
+when their relative quantum phase vanishes modulo the period group:
+they represent the same quantum transition channel.
+The relation $\sim_c$ (or $\sim_\omega$ in the simply connected case)
+is the \emph{Coherence Relation}%
+\footnote{In optics,
+two waves are called \emph{coherent}
+when their phase difference is constant in time;
+that difference need not vanish.
+The coherence of fluctuations defined here is stronger:
+the relative phase is exactly zero modulo the periods,
+so that coherent fluctuations are perfectly in phase,
+the limiting case of optical coherence.
+The author would have preferred the term \emph{concordance},
+closer to the French \emph{ondes concordantes} of his training;
+but \emph{concordance} in English has been captured by other fields,
+and does not evoke the physics of phase.
+The word \emph{coherence} is therefore used throughout the Memoir
+in its strongest sense.}
+of the parasymplectic space $(X, \omega)$,
+and its quotient is the prequantum groupoid.
+
+\smallskip
+\noindent
+\textbf{Filtration (Distillation).}
+The process of quotienting the Quantum Broth by the equivalence relation $\sim_c$
+(or $\sim_\omega$ in the simply connected case),
+which identifies fluctuations whose relative quantum phase vanishes modulo the period group.
+The result is a prequantum groupoid,
+one member of the family $\{\Groupoid{T}_c\}_c$ in the general case.
+
+\smallskip
+\noindent
+\textbf{Prequantum Groupoid.}
+The diffeological groupoid $\Groupoid{T}_c$ obtained as the quotient $\Paths(X)/\!\sim_c$
+for a cochain $c$ resolving the surfacic coboundary.
+In the simply connected case,
+the subscript is suppressed
+and the groupoid is denoted $\Groupoid{T}_\omega$.
+Its objects are the classical motions $x \in X$,
+and its morphisms are the filtered equivalence classes of fluctuations.
+
+\smallskip
+\noindent
+\textbf{Quantum Sector.}
+A member of the affine family $\{\Groupoid{T}_c\}_c$ of prequantum groupoids,
+indexed by the moduli space
+$\cM(X, \omega) = \Hom(\FundamentalGroup(X), \Torus_\omega)$.
+In the simply connected case,
+the family reduces to a single groupoid.
+In the general case,
+the sector $c$ is a frame
+against which the quantum phase is defined;
+the intrinsic quantum object is the family itself.
+
+\smallskip
+\noindent
+\textbf{Prequantum $\mathbf 1$-Form (Prequantum Form).}
+The unique left- and right-invariant $1$-form $\blambda_c$ on the space of morphisms $\cY_c = \Mor(\Groupoid{T}_c)$,
+whose exterior derivative satisfies $\der\blambda_c = \Trg^*\omega - \Src^*\omega$.
+In the simply connected case,
+the subscript is suppressed.
+
+\smallskip
+\noindent
+\textbf{Space of Quantum Motions.}
+The pair $(\cY_c, \blambda_c)$,
+where $\cY_c = \Mor(\Groupoid{T}_c)$ is the space of morphisms of the prequantum groupoid of the sector $c$.
+It is the relational quantum counterpart to the classical space of motions $(X, \omega)$.
+In the simply connected case,
+the pair is denoted $(\cY, \blambda)$.
+
+\smallskip
+\noindent
+\textbf{Skeleton.}
+The subspace of identity morphisms in $\cY_c$,
+naturally identified with the classical space of motions $X$.
+It represents the null fluctuations.
+
+\smallskip
+\noindent
+\textbf{Quantum Fog.}
+The space of non-identity morphisms in $\cY_c$,
+surrounding the classical skeleton.
+It represents the active channels of quantum transition between distinct classical histories.
+
+\smallskip
+\noindent
+\textbf{Quantum Transition.}
+A morphism of the prequantum groupoid $\Groupoid{T}_c$
+(or $\Groupoid{T}_\omega$ in the simply connected case),
+that is,
+an equivalence class of fluctuations in the Quantum Broth
+modulo the period group.
+It represents a physical channel of transition from one classical motion to another.
+The identity morphisms are the null transitions (the classical skeleton);
+the non-identity morphisms are the open channels of the Quantum Fog.
+
+\smallskip
+\noindent
+\textbf{Grainy System.}
+A parasymplectic space $(X,\omega)$ whose period group $\Periods_\omega$ is a strict subgroup of $\fieldR$.
+The grain is not the period group itself,
+but the residual phase group $\Torus_\omega = \fieldR/\Periods_\omega$ that survives the quotient by the periods.
+A grainy system admits a quantum level of investigation:
+its residual phase is non-trivial,
+and quantum interference measures it.
+
+\smallskip
+\noindent
+\textbf{Grainless System.}
+A parasymplectic space with $\Periods_\omega = \fieldR$.
+The periods absorb every action difference,
+so the residual phase group is trivial,
+$\Torus_\omega = \{0\}$.
+The equivalence relation $\sim_c$ identifies all fluctuations with the same endpoints,
+the prequantum groupoid reduces to the pair groupoid $X \times X$,
+and no interference can be observed.
+No quantum level of investigation is possible.
+
+\smallskip
+\noindent
+\textbf{Grain of Action.}
+The residual phase group $\Torus_\omega = \fieldR/\Periods_\omega$ of a grainy system,
+which sets the scale of quantum interference.
+In the standard case $\Periods_\omega = h\ringZ$,
+the grain is the circle $\fieldR/h\ringZ$,
+and $h$ is Planck's constant.
+
+\smallskip
+\noindent
+\textbf{Geometric Quantization by Paths (GQbP).}
+The geometric framework developed in this Memoir,
+in which quantum structures are distilled directly from the geometry of fluctuations of classical motions without intermediate gauge choices.
+
+\smallskip
+\noindent
+\textbf{Elementary Conformal Fields.}
+In field-theoretic models on loop space,
+the coadjoint orbits of the loop group extended by the torus of periods,
+which constitute the elementary dynamical systems in the sense of Souriau.
+They represent the field-theoretic analog of elementary particles classified by the coadjoint orbits of the Poincar\'e or Galilean groups.
+
+\smallskip
+\noindent
+\textbf{Intrinsic Algebra of Observables.}
+The non-commutative $*$-algebra $\cA_\omega$ constructed from symplectic half-densities on the space of morphisms $\cY_c$.
+It is equipped with a canonical convolution product that requires no arbitrary external measure,
+deriving its integration volume natively from the groupoid composition and the Haar measure of the period torus.
+
+\smallskip
+\noindent
+\textbf{Observational Screen (Polarization).}
+A real Lagrangian foliation or complex Lagrangian subbundle $P \subset T^{\fieldC}X$ of the space of motions,
+representing the physical act of measurement.
+It halves the degrees of freedom to extract physical spectra,
+inevitably breaking the full parasymplectic covariance of the prequantum groupoid and generating caustics or metaplectic phase shifts.
+
+\smallskip
+\noindent
+\textbf{Metaplectic Anomaly.}
+The geometric phase shift (manifesting physically as zero-point energy) acquired by a polarized quantum state when the dynamical symmetry flow drags the half-form across an observational screen.
+It is a native geometric divergence,
+not an ad hoc quantum correction.
+
+\smallskip
+\noindent
+\textbf{Souriau Group Cocycle.}
+The exact geometric obstruction to the equivariance of a moment map,
+measuring the failure of equivariance of the $1$-point moment map.
+It generates the affine coadjoint action on the space of momenta
+(as in the Galilean group, where its cohomology class is the total mass, or in the Heisenberg extension of phase-space translations).

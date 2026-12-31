@@ -1,0 +1,311 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%      Geometric Quantization by Paths --- Memoir
+%%
+%%      Patrick Iglesias-Zemmour --- Feb. 2026
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[10pt,reqno,letterpaper,twoside]{amsbook}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Semantic Macros and Override
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\input{../../Common/Diffeology-macros.tex}
+\input{../../Common/Environments.tex}
+\input{../../Common/Packages.tex}
+
+%%% Override or specific macros used here
+
+%% The fraktur letter f used in the article "The Automorphism Group"
+\newcommand{\ef}{ \mathfrak{f}}
+
+%% For cursive lowercase letter
+%% Use \mathdutchcal{a b c d etc.}
+\DeclareMathAlphabet{\mathdutchcal}{U}{dutchcal}{m}{n}
+\SetMathAlphabet{\mathdutchcal}{bold}{U}{dutchcal}{b}{n}
+\DeclareMathAlphabet{\mathdutchbcal}{U}{dutchcal}{b}{n}
+
+% Override \setminus because I do not like this notation: A \ B
+\renewcommand{\setminus}{\mathbin{-}}
+
+%% The space of periodic loops of a group G
+\newcommand{\LG}{\mathrm{LG}}
+
+%% A symbol for an isomorphism
+\newcommand{\iso}{\mathrel{\overset{\raisebox{-1ex}{$\textstyle\sim$}}{\longrightarrow}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Title Page Metadata
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title{Geometric Quantization by Paths}
+
+\author{Patrick Iglesias-Zemmour \\ \today}
+
+\author{\Huge \textcolor{gray}{Draft Version -- \pdfcreationdate}} %% <- to activate for putting on Google Drive
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% Author Info (macro definition, used at the end)
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\authorinfo}{%
+\begin{center}
+  \rule{0.9\textwidth}{0.4pt} \\ [1em]
+  {\large \textbf{About the Author}} \\ [0.5em]
+  \begin{tabular}{c}
+    Patrick Iglesias-Zemmour\\
+    Einstein Institute of Mathematics \\
+    The Hebrew University of Jerusalem \\
+    Givat Ram, 9190401 Jerusalem, Israel\\
+    \url{mailto:piz@math.huji.ac.il}\\
+    \url{http://math.huji.ac.il/~piz}
+  \end{tabular}
+\end{center}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: AMS Classification
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subjclass[2020]{Prim. 53D50, 58A05; Second. 22A22, 81S10}
+\keywords{Diffeology, Geometric Quantization, Feynman Path Integrals, Prequantum Groupoid, Closed 2-forms, Line Bundles, Paths, Loops}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Display specific
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Document-specific numbering
+\renewcommand \thechapter{\Roman{chapter}}
+\renewcommand \thesection{\thechapter-\arabic{section}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Begin Document
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+  
+  \frontmatter
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% Make Title
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \maketitle
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% Dedicatory
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \clearpage
+  
+  \null
+  \vfill
+  
+  \begin{flushright}
+    To the memory of Jean-Marie Souriau, \\
+    who once asked me: \\
+    \textit{``Quoi de neuf en diffeolog'y\,?''}
+  \end{flushright}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Front Matter
+  %%
+  %%   Preface and Introduction: the problem, the idea, the Main Theorem
+  %%   stated in full generality, the reading guide.
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \tableofcontents
+
+  %% Preface
+  \include{GQbP-Memo-Preface.tex}
+    
+  %% Introduction
+  \include{GQbP-Memo-Introduction.tex}
+    
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Chapter I --- A Primer on Diffeology
+  %%
+  %%   Plots, diffeologies, the four operations, functional diffeology,
+  %%   paths and loop spaces, Cartan--de Rham calculus,
+  %%   the chain-homotopy operator, diffeological groups,
+  %%   groupoids in diffeology, principal fibrations, connections.
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \mainmatter
+  
+  \include{GQbP-Memo-Chap-I.tex}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Chapter II --- The Closed 1-Form Prototype
+  %%
+  %%   The simplest instance of the GQbP mechanism:
+  %%   integration of a closed 1-form, period group,
+  %%   integration function, Chasles cocycle, groupoid,
+  %%   isotropy, prequantum form, symmetries.
+  %%   The pedagogical entry point for a mathematical reader.
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \include{GQbP-Memo-Chap-II.tex}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Chapter III --- Simply Connected Case
+  %%
+  %%   The main construction, stated and proved in the case
+  %%   where the fundamental group is trivial.
+  %%   Quantum Broth, Action Form, periods, Chasles cocycle,
+  %%   equivalence relation, Prequantum Groupoid,
+  %%   Isotropy Isomorphism, Prequantum 1-Form, curvature,
+  %%   symmetries, basic examples.
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \include{GQbP-Memo-Chap-III.tex}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Chapter IV --- The General Case
+  %%
+  %%   Extension to arbitrary connected spaces.
+  %%   Three-tiered period hierarchy (spherical, toric, surfacic),
+  %%   surfacic cocycle, Total Group of Periods,
+  %%   rectified Chasles cocycle, general prequantum groupoid,
+  %%   automorphism theorem, moduli space of twisted groupoids,
+  %%   examples (open surfaces, torus, quasifold torus,
+  %%   Aharonov--Bohm).
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \include{GQbP-Memo-Chap-IV.tex}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Chapter V --- Infinite-Dimensional Benchmarks
+  %%
+  %%   Two field-theoretic benchmarks in one chapter,
+  %%   with one section each.
+  %%   Section 1: the O(3) Non-Linear Sigma Model on Loops(S^2),
+  %%              anomaly-free, exact moment map.
+  %%   Section 2: the Wess--Zumino--Witten Model on Loops(SU(2)),
+  %%              the Polyakov--Wiegmann cocycle derived natively,
+  %%              the central extension, the coadjoint orbit.
+  %%   Closing articles: Historical and Methodological Remarks,
+  %%   Contrast with the O(3) Model, Conclusion and Outlook.
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \include{GQbP-Memo-Chap-V.tex}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Chapter VI --- The Threshold of Analysis
+  %%
+  %%   The intrinsic algebra of half-densities on the groupoid,
+  %%   the convolution product, the involution,
+  %%   the holomorphic polarization,
+  %%   the harmonic oscillator spectrum,
+  %%   the zero-point energy as the geometric cost of polarization,
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \include{GQbP-Memo-Chap-VI.tex}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Chapter VII --- Discussion
+  %%
+  %%   Reconstruction of the Dirac program,
+  %%   quantization as the sequel to Lagrange's variation of constants,
+  %%   the topological blind spot,
+  %%   intrinsic quantization of reduced spaces,
+  %%   elementary vs. composite systems,
+  %%   the Source and the Screen,
+  %%   the intrinsic action principle,
+  %%   mutual relativity and the groupoid,
+  %%   relation to other frameworks.
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \include{GQbP-Memo-Chap-VII.tex}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Back Matter
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \backmatter
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Postface --- A Note on the Philosophy of the Construction
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \include{GQbP-Memo-Postface.tex}
+  
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Method --- A Note on the method used in this memoir
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \include{GQbP-Memo-Method.tex}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Bibliography
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \include{GQbP-Memo-Bbl.tex}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Author Info
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  % Place the author information at the end
+  \clearpage  % Ensure it starts on a new page
+  \thispagestyle{empty}
+  
+  \null
+  \vfill
+  
+  \authorinfo
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: End of Document
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+\end{document}
+

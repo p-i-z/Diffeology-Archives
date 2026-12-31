@@ -1,0 +1,1236 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Chapter 7 — Discussion
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\setcounter{chapter}{6} % Tells LaTeX the last chapter was VI
+\chapter{Discussion}
+\label{chap:Discussion}
+
+% Restore standard chapter-section numbering
+\renewcommand{\thesection}{\thechapter-\arabic{section}}
+\setcounter{section}{0}
+
+In the preceding chapters,
+we have developed the Geometric Quantization by Paths framework.
+We have seen it operate natively on simply connected spaces,
+general spaces with complex period groups,
+infinite-dimensional conformal field theories,
+and the analytical threshold of the harmonic oscillator.
+Having secured the mathematical foundation,
+we now step back to examine the broader implications of this construction.
+
+This chapter discusses the epistemological shift required by the groupoid formulation,
+the reconciliation of the historical Dirac and Feynman quantization programs,
+and the profound covariant philosophy of diffeology.
+By abandoning the classical reliance on instantaneous states and tangent vectors,
+we reveal a quantum architecture that is entirely intrinsic to the space of classical motions extended to any parasymplectic diffeological space.
+
+The structural rigidity of the prequantum groupoid dictates a radical reorientation of the geometric quantization program.
+Classically,
+the quantization of symmetries is treated as a reconstruction problem:
+given a symmetry group $G$ acting on a space of motions $(X, \omega)$,
+one seeks to synthesize a unitary representation of $G$ on an abstract Hilbert space.
+This process is notoriously plagued by algebraic obstructions,
+often requiring the ad hoc insertion of central extensions or metaplectic corrections at the very outset.
+
+The Geometric Quantization by Paths framework offers a fundamentally different paradigm.
+For a sector $c$ of the parasymplectic space $(X, \omega)$,
+the group of automorphisms of the prequantum groupoid is exactly the group of parasymplectomorphisms whose flux character in the sector vanishes:
+$\Aut(\Groupoid{T}_c, \blambda_c) \simeq \Diff_c(X, \omega) = \ker \chi_c$.
+On the identity component,
+this group coincides with the intrinsic Hamiltonian group,
+$\Diff_c^0(X, \omega) = \Ham^0(X, \omega)$.
+The framework therefore provides \emph{ab initio} a canonical,
+faithful representation of the sector symmetries directly on the geometric space of quantum transitions,
+without central extension.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Quantum System
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[The Quantum System]
+  \label{art:The Quantum System}
+  
+  We define the \emph{Quantum System} natively as the pair $(\Groupoid{T}_\omega, \blambda)$.
+  In the simply connected case,
+  this pair is uniquely determined as the geometric distillation of the Quantum Broth $(\Paths(X), \CHO\omega)$ by the period group of the parasymplectic form.
+  In the general case,
+  it is one member of the family of quantum sectors of Chapter~\ref{chap:The Prequantum Groupoid for the General Case}.
+  
+  In this structure,
+  the classical space of motions $X$ is embedded exactly as the Skeleton of units:
+  $\Obj(\Groupoid{T}_\omega) \subset \Mor(\Groupoid{T}_\omega)$.
+  The non-identity morphisms constitute the Quantum Fog surrounding this Skeleton,
+  representing the quantum transitions between classical histories.
+  A profound consequence of this path-based construction is that the sector symmetries of the classical space of motions become,
+  without any modification or extension,
+  the exact symmetries of the Quantum System.
+  In the simply connected case,
+  the sector group coincides with the full group of parasymplectomorphisms;
+  in the general case,
+  it is the subgroup defined by the vanishing of the flux character in the sector.
+  On the identity component,
+  it coincides with the Hamiltonian group.
+  There is no schism between the classical and the quantum symmetries;
+  we are dealing with a single,
+  unified geometric entity.
+  
+  In this perspective,
+  quantization is not a process of \emph{synthesis}
+  (building a representation space from scratch).
+  It is a process of \emph{selection},
+  or \emph{polarization}.
+  To extract physical states,
+  we select a specific subspace of multiplicative functions on the groupoid $\Groupoid{T}_\omega$.
+  The phenomena traditionally labeled as ``quantum anomalies'' arise solely because the sector group of the groupoid does not necessarily preserve this restricted selection.
+  They are not structural defects of the prequantum geometry.
+  Rather,
+  they measure the exact geometric cost of projecting the universal,
+  anomaly-free quantum symmetry onto a specific observational screen.
+  
+  \medskip
+  \noindent
+  \textbf{Remark (Dirac via Feynman).}
+  This construction executes the Dirac quantization program in conformity with Feynman's ontological perspective.
+  The prequantum groupoid $\Groupoid{T}_\omega$ must be viewed as a condensed space of paths that rigorously preserves the Action Form and the symmetries of the classical system.
+  The projection subduction $\Class_\omega \colon \Paths(X) \to \Groupoid{T}_\omega$ is equivariant,
+  intertwining the raw action of the symmetries on the classical motions with the quantum action on the morphisms,
+  and pulling back the prequantum $1$-form $\blambda$ exactly to the path-integrator $\CHO\omega$.
+  Thus,
+  the infinite-dimensional space of histories still stands continuously over the groupoid;
+  it is mathematically distilled,
+  not physically discarded.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Derivation of the Dirac Axioms
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[Derivation of the Dirac Axioms]
+  \label{art:Derivation of the Dirac Axioms}
+  
+  When $X$ is a standard smooth symplectic manifold,
+  we verify how the historical Dirac axioms for prequantization emerge from our geometric structure.
+  
+  Here the distinction between the global groupoid $\Groupoid{T}_\omega$ and its localized source fiber $\cY_x \to X$
+  (Chapter~\ref{chap:The Prequantum Groupoid for Simply Connected Spaces}, Article~\ref{art:no-central-extensions})
+  becomes decisive.
+  At the level of the groupoid $\Groupoid{T}_\omega$,
+  the automorphism group $\Aut(\Groupoid{T}_\omega, \blambda) \simeq \Ham(X, \omega)$ carries no central phase extension:
+  the constant function $u = \mathbf{1}$ generates the zero vector field $\xi_{\mathbf{1}} = 0$,
+  which lifts to the zero vector field on $\cY$.
+  To represent the full Poisson algebra $\Cinfty(X, \fieldR)$
+  ---including the constants---
+  one passes to the source fiber $\pi_x \colon \cY_x \to X$ equipped with its connection $1$-form $\lambda_x = \blambda \restriction \cY_x$,
+  where the isotropy torus $\Torus_\omega$ supplies the fundamental vertical vector field $E$
+  (calibrated by $\lambda_x(E) = 1$).
+  
+  With the convention $i_{\xi_u}\omega = -\der u$ and $\{u, v\} = \xi_v(u) = -\omega(\xi_u, \xi_v)$,
+  each classical observable $u \in \Cinfty(X, \fieldR)$ lifts uniquely to the $\lambda_x$-preserving vector field on $\cY_x$:
+  \[
+    \tilde{\xi}_u = \xi_u^{\mathrm{hor}} + (u \circ \pi_x)\, E,
+    \]
+  where $\xi_u^{\mathrm{hor}}$ denotes the $\lambda_x$-horizontal lift of $\xi_u$.
+  The prequantum operator acting on equivariant functions $\psi$ on $\cY_x$
+  (satisfying $E(\psi) = \frac{i}{\hbar}\psi$)
+  is defined by $\hat{u} = -i\hbar \tilde{\xi}_u$.
+  
+  \medskip
+  \noindent
+  \textbf{1. The Identity.}
+  For the constant function $u = \mathbf{1}$,
+  the Hamiltonian vector field vanishes,
+  $\xi_{\mathbf{1}} = 0$,
+  so its horizontal lift is zero and $\tilde{\xi}_{\mathbf{1}} = E$ is the fundamental vertical generator of the phase torus $\Torus_\omega$.
+  Acting on equivariant prequantum functions gives:
+  \[
+    \hat{\mathbf{1}}(\psi)
+    = -i\hbar\, E(\psi)
+    = -i\hbar \left( \frac{i}{\hbar}\psi \right)
+    = \psi.
+    \]
+  Consequently,
+  the prequantum operator associated with the constant function $\mathbf{1}$ is exactly the identity operator.
+  
+  \medskip
+  \noindent
+  \textbf{2. The Commutator.}
+  Let $u, v \in \Cinfty(X, \fieldR)$ be two classical observables.
+  Since $u \mapsto \xi_u$ is a Lie algebra anti-homomorphism,
+  $[\xi_u, \xi_v] = -\xi_{\{u, v\}}$,
+  the horizontal component of $[\tilde{\xi}_u, \tilde{\xi}_v]$ is $-\xi_{\{u, v\}}^{\mathrm{hor}}$.
+  For the vertical component,
+  evaluating $\lambda_x$ on $[\tilde{\xi}_u, \tilde{\xi}_v]$ using $\der\lambda_x = \pi_x^*\omega$ and $\lambda_x(\tilde{\xi}_u) = u \circ \pi_x$ yields:
+  \[
+    \lambda_x\bigl([\tilde{\xi}_u, \tilde{\xi}_v]\bigr)
+    = \tilde{\xi}_u(\lambda_x(\tilde{\xi}_v)) - \tilde{\xi}_v(\lambda_x(\tilde{\xi}_u)) - \der\lambda_x(\tilde{\xi}_u, \tilde{\xi}_v)
+    = \bigl( \xi_u(v) - \xi_v(u) - \omega(\xi_u, \xi_v) \bigr) \circ \pi_x
+    = -\{u, v\} \circ \pi_x.
+    \]
+  Hence $[\tilde{\xi}_u, \tilde{\xi}_v] = -\tilde{\xi}_{\{u, v\}}$.
+  Computing the operator commutator directly gives:
+  \[
+    [\hat{u}, \hat{v}]
+    = [-i\hbar \tilde{\xi}_u, -i\hbar \tilde{\xi}_v]
+    = -\hbar^2 [\tilde{\xi}_u, \tilde{\xi}_v]
+    = \hbar^2 \tilde{\xi}_{\{u, v\}}
+    = i\hbar \bigl( -i\hbar \tilde{\xi}_{\{u, v\}} \bigr)
+    = i\hbar \widehat{\{u, v\}}.
+    \]
+  The fundamental Dirac axioms are thus recovered directly from the localized prequantum bundle $\cY_x \subset \cY$,
+  with the central term of the Heisenberg algebra arising from the vertical phase generator $E$ of the isotropy torus.
+  
+  \medskip
+  \noindent
+  \textbf{Remark (The General Case).}
+  For general diffeological spaces,
+  the concept of a tangent space may be ill-defined,
+  and the standard Poisson algebra of functions is generally unavailable.
+  As recently demonstrated by Taho \cite{Tah25},
+  there exist infinitely many non-isomorphic tangent functors on the category of diffeological spaces that extend the classical definition for manifolds.
+  This lack of a unique canonical tangent structure reinforces the absolute necessity of a covariant approach that avoids reliance on vector fields.
+  
+  In diffeology,
+  the Poisson structure is understood covariantly.
+  As detailed in \cite{PIZ26}
+  (Lecture B33, \emph{Poisson Bracket in Diffeology}),
+  the Poisson bracket is defined via the orbit map of the symmetry group into the space of $2$-momenta
+  (the space of left-invariant $2$-forms).
+  The isomorphism $\Aut(\Groupoid{T}_c, \blambda_c) \simeq \Diff_c(X, \omega)$ of the general case ensures that this covariant Poisson structure is faithfully represented by the quantum system,
+  extending the correspondence principle beyond the restrictive scope of manifolds.
+  
+  \medskip
+  \noindent
+  \textbf{Remark (The Scope of the Hamiltonian Group).}
+  In this Memoir,
+  we adopt a broader definition of the group of Hamiltonian diffeomorphisms $\Ham(X, \omega)$ than the one traditionally found in the literature.
+  Let $G_\omega^0$ be the identity component of $\Diff(X, \omega)$,
+  and let $\pi \colon \tilde{G}_\omega^0 \to G_\omega^0$ be its universal covering.
+  The universal holonomy $\Gamma_\omega$ defines a family of homomorphisms $\kappa(\gamma) \colon \tilde{G}_\omega^0 \to \fieldR$.
+  The kernel of this flux is the intersection $\widehat{\mathcal{H}}_\omega = \bigcap_{\gamma \in \Gamma_\omega} \ker(\kappa(\gamma))$.
+  In classical symplectic geometry,
+  the Hamiltonian group is connected by construction.
+  It coincides with the projection of the identity component:
+  $\pi(\widehat{\mathcal{H}}_\omega^0)$ \cite[\textsection 9.15]{PIZ13}.
+  This restriction to path-connected components was historically adopted to align with the dynamical generation by time-dependent vector fields \cite[\textsection 9.16]{PIZ13},
+  a convention often maintained to satisfy the expectations of the classical literature and its referees.
+  However,
+  structurally,
+  the Hamiltonian nature of an action depends only on the triviality of its holonomy.
+  Already inside the identity component $G_\omega^0$,
+  the full projection $\pi(\widehat{\mathcal{H}}_\omega)$ is a perfectly valid,
+  potentially disconnected Hamiltonian subgroup.
+  More generally,
+  in the context of the prequantum groupoid,
+  there is no objective geometric reason to restrict symmetries to path-connected components or even to $G_\omega^0$.
+  Therefore,
+  throughout this work,
+  we defined $\Ham(X, \omega)$ as the largest subgroup of the full group $\Diff(X, \omega)$ whose holonomy vanishes
+  (Chapter~\ref{chap:A Primer on Diffeology}, Article~\ref{art:Hamiltonian Diffeomorphisms}),
+  so that $\Ham(X, \omega) \cap G_\omega^0 = \pi(\widehat{\mathcal{H}}_\omega)$ and $\Ham^0(X, \omega) = \pi(\widehat{\mathcal{H}}_\omega^0)$,
+  embracing the full scope of Hamiltonian symmetries.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Topological Blind Spot
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[The Topological Blind Spot]
+  \label{art:The Topological Blind Spot}
+  
+  The construction of the prequantum groupoid $\Groupoid{T}_\omega$ presented in this work is valid for any connected parasymplectic space,
+  regardless of the rationality of its periods or the categorical nature of the underlying diffeological space.
+  It applies seamlessly to smooth manifolds,
+  orbifolds,
+  quasifolds \cite{IZP21},
+  and infinite-dimensional spaces such as loop spaces or spaces of connections.
+  This absolute generality invites a profound re-evaluation of several standard concepts in geometric quantization.
+  
+  This construction highlights a fundamental epistemological rupture with standard geometric quantization.
+  Historically,
+  quantization relied heavily on Chern--Weil theory,
+  which is governed by topological invariants such as Chern classes.
+  This reliance created a severe ``blind spot'':
+  for quotient spaces with coarse or pathological topology
+  (such as the irrational torus or the leaf spaces of dense foliations),
+  standard topological tools detect no structure,
+  leading to the premature conclusion that such systems are non-quantizable.
+  
+  Our result demonstrates that the obstruction resides entirely in the category used,
+  not in the physical geometry.
+  Diffeology succeeds where topology fails because it defines the fundamental group and the periods natively via smooth probes
+  (plots),
+  rather than relying on open sets.
+  For the irrational torus,
+  standard topology sees an inseparable space with the trivial topology,
+  but diffeology natively sees the dense winding
+  ($\pi_1 \simeq \ringZ^2$),
+  allowing the construction of a non-trivial prequantum groupoid.
+  Thus,
+  the fundamental condition for quantization is not topological non-triviality,
+  but the diffeological discreteness of the total group of periods.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Quantization as the Sequel to Lagrange's Variation of Constants
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[Quantization as the Sequel to Lagrange's Variation of Constants]
+  \label{art:Quantization as the Sequel to Lagrange's Variation of Constants}
+  
+  To understand the physical nature of the morphisms in our groupoid,
+  we must recognize that Geometric Quantization by Paths is the direct geometric sequel to Lagrange's method of the variation of constants \cite{Sou86, PIZ98}.
+  Lagrange's foundational insight was to describe a perturbed dynamical system not as a trajectory in spacetime,
+  but as a curve in the space of unperturbed motions,
+  which is exactly the parasymplectic space $X$.
+  
+  In the classical regime,
+  when a system is subjected to a known macroscopic perturbation,
+  integrating the symplectic gradient of the perturbation potential produces a finite,
+  deterministic transition along its integral curve in $X$.
+  
+  At the microscopic quantum level,
+  this single-trajectory determinism ceases to be available.
+  The system is subjected to unmodeled microscopic transitions,
+  forcing us to consider the space of all possible virtual variations $\Paths(X)$ in the space of motions.
+  
+  It is crucial to emphasize that this transition to the space of paths is geometric,
+  not statistical.
+  Because the path integrator $\CHO \colon \DForms^2(X) \to \DForms^1(\Paths(X))$ is injective on closed $2$-forms
+  (as governed by the chain-homotopy identity $\der\CHO\omega = \1^*\omega - \0^*\omega$),
+  the lift of the parasymplectic form to the Action Form $\CHO\omega$ suffers no loss of geometric information.
+  
+  The prequantum groupoid $\Groupoid{T}_\omega = \Paths(X)/\!\sim_\omega$ does not compute a probabilistic average over paths.
+  Rather,
+  it performs an exact geometric filtration,
+  gathering all virtual variations into precise equivalence classes of transitions modulo the total group of periods $\Periods_\omega$.
+  Quantization is thus revealed as the exact,
+  non-infinitesimal sequel to Lagrange's calculus:
+  the replacement of a single classical integral curve by the intrinsic geometric distillation of the space of fluctuations.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Intrinsic Decomposition of Periods
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[The Intrinsic Decomposition of Periods]
+  \label{art:The Intrinsic Decomposition of Periods}
+  
+  The definition of the Total Group of Periods $\Periods_\omega$ offers an intrinsic decomposition of the parasymplectic action,
+  independent of external homological machinery.
+  Standard geometric quantization often imports the second homology group $H_2(X, \ringZ)$ as an external topological datum to define periods.
+  Our construction disarticulates the period group into a canonical three-tiered geometric hierarchy,
+  entirely internal to the diffeological homotopy of the space of fluctuations:
+  \begin{enumerate}
+    \item \textbf{Spherical Periods} ($\Periods_\sph$):
+    Arising from contractible loops
+    (genus $0$ spheres).
+    \item \textbf{Toric Periods} ($\Periods_\tor$):
+    Arising from the connected components of the loop space
+    (genus $1$ tori).
+    \item \textbf{Surfacic Periods} ($\tau$):
+    Arising from the surfacic cocycle $\tau$ evaluated on balanced algebraic relations in $\mathcal{R} \cap [F(\cI), F(\cI)]$
+    (higher-genus closed orientable surfaces mapped into $X$).
+  \end{enumerate}
+  By generating $\Periods_\omega$ from these three sources,
+  the space of fluctuations reveals the full geometric constraints of the system without ever leaving the realm of smooth paths,
+  adhering to the diffeological principle of minimal external construction.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Universality of the Quantum Unit
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[The Universality of the Quantum Unit]
+  \label{art:The Universality of the Quantum Unit}
+  
+  The geometric formulation of the quantum phase extends naturally to the interaction between distinct physical systems.
+  If we accept as a fundamental physical principle that any two quantum systems can interact to form a composite system,
+  then their respective period groups must be commensurable.
+  Indeed,
+  in the composite system,
+  the phase of a transition is defined modulo the periods of both subsystems,
+  and for the assignment to be consistent the two period groups must generate a common discrete subgroup of $\fieldR$.
+  This physical requirement demands the existence of a universal quantum unit of action,
+  $h$
+  (Planck's constant),
+  such that $\Periods_\omega \subset h\ringZ$ for all physically realizable systems.
+  
+  In this view,
+  the universal quantum torus is $\Torus_{\text{quant}} = \fieldR / h\ringZ$.
+  The isomorphism between the geometric isotropy group $\Torus_\omega = \fieldR/\Periods_\omega$ and the physical phase group $\U(1)$ is canonically mediated by the reduced Planck constant $\hbar = h/2\pi$.
+  This principle justifies the reduction by fusion applied to simply connected spaces,
+  ensuring that even when the intrinsic geometric periods vanish,
+  the system couples correctly to the universal quantum fabric.
+  
+  \medskip
+  \noindent
+  \textbf{Remark (The Grain of the Symplectic Area).}
+  The discreteness of the total group of periods,
+  identified with the universal quantum unit $h$,
+  suggests a geometric image worth recording.
+  If a quantum fluctuation is visualized as a closed cycle in the space of motions,
+  then the smallest such cycle that is non-trivial in the prequantum groupoid encloses a symplectic area of order $h$.
+  Modelling this minimal excursion as a symplectic $2$-sphere of radius $r$,
+  the condition
+  \[
+    \int_{\Sph^2} \omega = 4\pi r^2 = h
+    \]
+  gives a characteristic radius $r = \sqrt{\hbar/2}$,
+  which coincides with the position uncertainty of the ground state of the quantum harmonic oscillator.
+  The coincidence is not a derivation of the uncertainty principle,
+  and we do not present it as one.
+  It is a geometric image of the incompressibility of the Quantum Fog:
+  the symplectic volume of a fluctuation cannot be compressed below the fundamental unit $h$ determined by the period group.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — From Geometry to Algebra
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[From Geometry to Algebra]
+  \label{art:From Geometry to Algebra}
+  
+  The prequantum groupoid $\Groupoid{T}_\omega$ constitutes the objective geometric reality of the quantum system.
+  However,
+  as demonstrated in Chapter~\ref{chap:The Threshold of Analysis},
+  connecting this geometry with the analytical machinery of quantum mechanics requires transitioning from the points of the space to the algebra of observables defined upon it.
+  
+  The proper arena for this mechanics is the intrinsic prequantum algebra $\cA_\omega$,
+  constructed from symplectic half-densities on the space of morphisms $\cY$.
+  Beyond the convolution product,
+  the groupoid inversion natively equips this space with an involution:
+  \[
+    \Psi^*(y) = \overline{\Psi(y^{-1})}.
+    \]
+  This operation transforms the geometry of the groupoid into an autonomous non-commutative $*$-algebra.
+  In this framework,
+  the multiplicative functions play a distinguished role:
+  they are the elementary characters of this algebra,
+  representing the one-dimensional representations of the quantum geometry.
+  
+  This prequantum algebra retains the full covariance of the classical system,
+  as the sector group $\Diff_c(X, \omega)$ acts by automorphisms on $\cA_\omega$,
+  and,
+  on the identity component,
+  so does the Hamiltonian group $\Ham^0(X, \omega)$.
+  The transition to standard quantum mechanics consists of selecting a specific polarized representation of this algebra on a Hilbert space.
+  By isolating the prequantum algebra $\cA_\omega$ before polarization,
+  we preserve the purity of the geometric signal,
+  providing a universal,
+  covariant container for the physics before the breaking of symmetry occurs.
+  
+  It must be acknowledged,
+  however,
+  that crossing this analytical threshold constitutes the most challenging frontier of the quantization program.
+  While the geometric construction of the prequantum groupoid $\Groupoid{T}_\omega$ is universal and applies without obstruction to any parasymplectic space,
+  constructing explicit polarized representations of the algebra $\cA_\omega$ and extracting exact spectra is currently mastered only for specific,
+  highly symmetric systems
+  (such as the harmonic oscillator).
+  Extending this analytical machinery to generic,
+  non-linear,
+  or strongly interacting physical systems remains an open and fertile mathematical challenge.
+  
+  \medskip
+  \noindent
+  \textbf{Remark (Why the Calibration Works).}
+  The harmonic oscillator calibration of Chapter~\ref{chap:The Threshold of Analysis} produced the exact spectrum,
+  including the zero-point energy $\hbar n/2$.
+  The computation rests on three geometric ingredients:
+  the K\"ahler structure of $\fieldC^n$,
+  the holomorphic polarization,
+  and the Lie derivative of the holomorphic half-form along the Hamiltonian vector field of the rotation flow.
+  Each of these ingredients is available,
+  and each enters the computation in a controlled way.
+  But the fact that they fit together so exactly is not something the geometric framework explains by itself.
+  It is a fact about this particular system,
+  not a general theorem about parasymplectic spaces.
+  Why the quadratic Hamiltonian of the oscillator is compatible with the holomorphic polarization,
+  in such a way that the Lie derivative of the half-form yields the metaplectic correction directly,
+  is a question that geometry alone cannot answer.
+  It is a question about the physics of the oscillator,
+  expressed in geometric terms.
+  We record it here because the reader may be tempted to read the calibration as a general result of the framework,
+  and it is not.
+  The framework produces the prequantum groupoid universally;
+  it produces the exact spectrum only where the analytical machinery is available,
+  and where the analytical machinery is available,
+  the reason it works is not always geometric.
+  
+  \medskip
+  \noindent
+  \textbf{Remark (What Is Automatic and What Is Not).}
+  Quantum mechanics asks for a representation of a Lie group of symmetries acting by Hamiltonian symplectomorphisms;
+  the framework of this Memoir provides one canonically,
+  faithfully,
+  and without central extension.
+  The chain of identifications
+  \[
+    G \hookrightarrow \Diff_c(X, \omega)
+    \simeq \Aut(\Groupoid{T}_c, \blambda_c)
+    \]
+  is faithful,
+  and it acts on the prequantum algebra $\cA_\omega$ by algebra automorphisms whenever $\cA_\omega$ exists.
+  On the identity component,
+  this group coincides with the Hamiltonian group,
+  $\Diff_c^0(X, \omega) = \Ham^0(X, \omega)$.
+  The representation is canonical,
+  it requires no central extension,
+  and it is faithful by construction.
+  This is exactly what the Dirac program asks for at the level of the symmetry group.
+  
+  What is \emph{not} automatic is the passage from a representation of $G$ on the algebra $\cA_\omega$ by automorphisms to a representation of $G$ on a Hilbert space of states by unitary operators.
+  The passage requires a polarization,
+  a choice of representation of $\cA_\omega$ on a Hilbert space,
+  and a verification that the automorphisms of the algebra become unitary operators on that space.
+  It is here,
+  and only here,
+  that the phenomena traditionally called quantum anomalies appear
+  ---the metaplectic correction of the harmonic oscillator,
+  for example.
+  They are not defects of the group-level representation.
+  They are the geometric cost of unitizing that representation on a polarized screen.
+  The central extension of the Wess--Zumino--Witten model is not an anomaly of the same kind.
+  It arises because the pointwise action of the loop group does not preserve the parasymplectic form on the loop group itself,
+  and it is resolved by passing to the coadjoint orbit of the extended group,
+  which is the correct space of motions.
+  It is a consequence of having chosen the wrong space,
+  not a cost of the screen.
+  
+  Whether the automorphism representation of $G$ on $\cA_\omega$ unitizes on the polarized Hilbert space in the general case,
+  and under what conditions,
+  is a question of analysis,
+  not of geometry.
+  It is settled affirmatively for the harmonic oscillator.
+  Beyond that case,
+  it is the work that remains.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Intrinsic Quantization of Reduced Spaces
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[Intrinsic Quantization of Reduced Spaces]
+  \label{art:Intrinsic Quantization of Reduced Spaces}
+  
+  The diffeological framework offers a method that resolves the historical question regarding whether ``quantization commutes with reduction'' \cite{GS84, MW74}:
+  it grants any reduced space an autonomous geometric status.
+  Once a reduction is performed,
+  the quotient space $Q$ is a fully defined,
+  legitimate diffeological space.
+  If the parasymplectic form descends to a closed $2$-form $\omega_Q$ on $Q$,
+  we can apply the GQbP construction directly to the pair $(Q, \omega_Q)$.
+  
+  The reduced system is thus immediately clothed in its own intrinsic prequantum structure.
+  The unit map $x \mapsto \Id_x$ embeds the classical reduced space $Q$ as the Skeleton of units inside the space of morphisms of $\Groupoid{T}_{\omega_Q}$,
+  surrounded by its own Quantum Fog.
+  In this view,
+  quantization does not need to commute with reduction to bypass singularities.
+  Rather,
+  \emph{reduction defines the classical physical system,
+  and quantization renders it quantum}.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Elementary Systems and the Geometry of Singularities
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[Elementary Systems and the Geometry of Singularities]
+  \label{art:Elementary Systems and the Geometry of Singularities}
+  
+  The construction of the prequantum groupoid invites a geometric re-evaluation of what constitutes an elementary system.
+  Following the historical program of Souriau and Kostant,
+  an elementary particle is traditionally defined as a symplectic manifold upon which a specific symmetry Lie group acts transitively.
+  Indeed,
+  Souriau's classical requirement that the moment map takes values globally in the dual of the Lie algebra $\mathfrak{g}^*$ \cite{Sou70} implicitly assumes that the symmetry action is Hamiltonian
+  ($\Gamma_\omega = \{0\}$).
+  However,
+  as established in \cite{DIZ22},
+  every connected symplectic manifold is already a coadjoint orbit of its own group of quantomorphisms
+  (a central extension of the Hamiltonian group).
+  Thus,
+  transitivity under an arbitrarily chosen external group is not a sufficient discriminator.
+  
+  The diffeological framework,
+  through the lens of the prequantum groupoid,
+  suggests an intrinsic definition based on the exact quantum symmetries of the system.
+  As established in Chapter~\ref{chap:The Prequantum Groupoid for the General Case}
+  (Article~\ref{art:Quantum Symmetries}),
+  the group of automorphisms of the prequantum structure of a sector $c$ is isomorphic to the kernel of the flux character:
+  $\Aut(\Groupoid{T}_c, \blambda_c) \simeq \Diff_c(X, \omega) = \ker \chi_c$.
+  On the identity component,
+  this group coincides with the intrinsic Hamiltonian group,
+  $\Diff_c^0(X, \omega) = \Ham^0(X, \omega)$.
+  We propose the following intrinsic classification:
+  
+  \begin{enumerate}
+    \item \textbf{Elementary Systems:}
+    A parasymplectic space $(X, \omega)$ is elementary if the identity component $\Ham^0(X, \omega)$ of the Hamiltonian group acts transitively on $X$.
+    In the language of the groupoid,
+    because $\Diff_c^0(X, \omega) = \Ham^0(X, \omega)$,
+    the subspace of units
+    (the classical Skeleton)
+    constitutes a single orbit under the action of the quantum automorphism group of every sector.
+    This implies that the space $X$ consists of a single Klein stratum with respect to local Hamiltonian automorphisms,
+    meaning it is locally homogeneous.
+    Examples include the sphere $\Sph^2$,
+    the projective spaces $\CP^n$,
+    and affine symplectic spaces.
+    
+    \item \textbf{Composite Systems:}
+    A system is composite if the action of $\Ham^0(X, \omega)$ is not transitive.
+    This occurs when $X$ possesses a non-trivial Klein stratification.
+    Because Hamiltonian diffeomorphisms must preserve the local diffeological type,
+    they cannot map points from one stratum to another.
+    The Skeleton of the quantum system is thus partitioned into disjoint invariant sectors.
+  \end{enumerate}
+  
+  \medskip
+  \noindent
+  \textbf{The Deuteron and the Physical Choice.}
+  The paradigm of this distinction is the deuteron,
+  modeled as two indistinguishable spins.
+  The symplectic space of distinguishable spins is $M = \Sph^2 \times \Sph^2$;
+  for indistinguishable spins,
+  one passes to the quotient $\Sigma_4 = M / \mathfrak{S}_2$.
+  Topologically,
+  $\Sigma_4$ is homeomorphic to $\CP^2$,
+  and since $\CP^2$ carries a standard smooth structure,
+  one might identify the system with $\CP^2$,
+  describing the deuteron as a single spin-$1$ particle.
+  In diffeology,
+  this identification fails:
+  the quotient $\Sigma_4$ is not diffeomorphic to $\CP^2$,
+  because the projection of the diagonal is a singular stratum whose local diffeological type differs from that of the regular part.
+  Near a diagonal point,
+  the quotient looks like a cone,
+  whereas $\CP^2$ is a smooth manifold everywhere,
+  and the diffeological structure records this distinction even when the underlying topological space does not.
+  The choice is not between two smooth structures on the same system,
+  but between two physical hypotheses:
+  the elementary hypothesis
+  ($\CP^2$)
+  and the composite hypothesis
+  ($\Sigma_4$),
+  whose singular diagonal retains the memory of the exchange symmetry.
+  The GQbP construction applies to both,
+  but the prequantum groupoids are distinct.
+  
+  This intrinsic construction also clarifies the geometric treatment of these singularities in quantum mechanics.
+  Alternative frameworks often attempt to model geometric quantization on stratified or singular spaces by allowing the fiber
+  (the quantum phase)
+  to degenerate over singular strata.
+  In our diffeological framework,
+  even for quotient spaces with dense singular leaves---which are native quasifolds \cite{IZP21}---the prequantum isotropy group $\Torus_\omega$ remains constant everywhere.
+  This respects the fundamental physical principle that the quantum phase degree of freedom is a universal constant of nature,
+  not a local variable that can collapse to zero.
+  The singularity of the reduced space of motions is entirely and rigorously encoded in the global structure of the morphisms
+  (the virtual paths connecting strata),
+  never in the degeneration of the quantum phase.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Source and the Screen
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[The Source and the Screen]
+  \label{art:The Source and the Screen}
+  
+  We propose that the prequantum groupoid $\Groupoid{T}_\omega$ constitutes the quantum system in its objective geometric reality:
+  it is the unpolarized \emph{Quantum Source}.
+  
+  In this perspective,
+  choosing a polarization is analogous to placing an optical screen or lens in front of this source.
+  The ``quantum anomalies''
+  ---central extensions upon localizing to a source fiber,
+  and metaplectic signs or zero-point energy shifts upon projecting onto a polarization---
+  are artifacts of localization and of the screen,
+  not defects of the source.
+  The prequantum groupoid supports the sector group $\Diff_c(X, \omega)$ faithfully and without modification.
+  On the identity component,
+  this group coincides with the Hamiltonian group.
+  An observational screen,
+  however,
+  inevitably breaks this universal symmetry to render specific observables accessible to measurement.
+  
+  As demonstrated in Chapter~\ref{chap:The Threshold of Analysis},
+  the projection of the symmetry flow onto this screen generates geometric caustics,
+  which manifest physically as the zero-point energy.
+  The anomaly is thus the exact geometric cost of observation.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: art: Positive-Type Functions on the Prequantum Groupoid
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[Positive-Type Functions on the Prequantum Groupoid]
+  \label{art:Positive-Type Functions on the Prequantum Groupoid}
+  
+  The harmonic oscillator calibration of Chapter~\ref{chap:The Threshold of Analysis} illustrates both the validity and the structural limitation of classical polarization.
+  Passing to a polarized Hilbert space required complexifying the tangent bundle,
+  selecting an involutive Lagrangian subbundle $P \subset T^{\fieldC}X$,
+  extracting a square root $K_P^{1/2}$ of its canonical bundle,
+  and integrating against the Liouville volume form.
+  None of these contravariant or measure-theoretic tools generalizes naturally to an arbitrary parasymplectic diffeological space.
+  
+  In his late work on geometric quantization,
+  Souriau explored an alternative route that bypasses polarizations altogether,
+  encoding a quantum representation in a \emph{function of positive type} (a reproducing kernel) defined directly on the prequantum bundle \cite{Sou04}.%
+  %% TODO: add references to Souriau's late papers on positive-type functions
+  On a principal bundle $\cY_x \to X$,
+  such a kernel must live on the product $\cY_x \times \cY_x$,
+  subject to separate equivariance constraints in each variable and invariance under the diagonal action of the structure group.
+  On the prequantum groupoid $\Groupoid{T}_\omega$,
+  this redundancy disappears.
+  Because the morphism space is canonically the gauge groupoid $\cY \simeq (\cY_x \times \cY_x)/\Torus_\omega$ via $(y, y') \mapsto y^{-1} \cdot y'$
+  (Chapter~\ref{chap:The Prequantum Groupoid for Simply Connected Spaces}, Article~\ref{art:Structure of the Space of Morphisms}),
+  Souriau's two-variable reproducing kernel collapses into a single smooth function directly on the space of morphisms.
+  
+  \medskip
+  \noindent
+  \textbf{Functions of Positive Type on $\Groupoid{T}_\omega$.}
+  Let $(X, \omega)$ be a connected parasymplectic diffeological space,
+  and let $\Groupoid{T}_\omega$ be a prequantum groupoid (or a reduced prequantum groupoid with phase torus $\Torus$),
+  with morphism space $\cY$.
+  A smooth function $\varphi \colon \cY \to \fieldC$ is of \emph{positive type} if,
+  for every basepoint $x \in X$,
+  every finite family of transitions $y_1, \dots, y_N \in \cY_x = \Src^{-1}(x)$,
+  and all complex scalars $c_1, \dots, c_N \in \fieldC$:
+  \[
+    \sum_{j, k = 1}^{N} \bar{c}_j c_k \, \varphi\bigl( y_j^{-1} \cdot y_k \bigr) \ge 0.
+    \]
+  Because $\Groupoid{T}_\omega$ is transitive,
+  replacing each $y_j$ by $g \cdot y_j$ for any arrow $g \in \Mor_{\Groupoid{T}_\omega}(x', x)$ leaves the composite $y_j^{-1} \cdot y_k$ unchanged:
+  the positivity condition is therefore independent of the basepoint $x \in X$.
+  It requires no tangent bundle,
+  no complex structure,
+  and no measure on $X$.
+  
+  \medskip
+  \noindent
+  \textbf{The Intrinsic GNS Hilbert Space.}
+  Given a smooth function $\varphi \colon \cY \to \fieldC$ of positive type and a basepoint $x \in X$,
+  equip the complex vector space $\fieldC[\cY_x]$ of formal finite linear combinations $\sum_j c_j \delta_{y_j}$ with the positive semi-definite Hermitian form:
+  \[
+    \langle \delta_{y_1}, \delta_{y_2} \rangle_\varphi = \varphi\bigl( y_1^{-1} \cdot y_2 \bigr).
+    \]
+  Quotienting by the null space $\cN_\varphi = \{ v \in \fieldC[\cY_x] \mid \langle v, v \rangle_\varphi = 0 \}$ and completing yields a Hilbert space $\cH_\varphi$,
+  constructed purely from the groupoid law.
+  If $\varphi$ transforms under the central phase action of $\Torus$ by a smooth unitary character $\chi \colon \Torus \to \U(1)$,
+  that is,
+  $\varphi(y \cdot \tau) = \chi(\tau)\,\varphi(y)$,
+  then a direct norm computation gives $\|\delta_{y \cdot \tau} - \chi(\tau)\delta_y\|_\varphi = 0$,
+  so the phase equivariance $[\delta_{y \cdot \tau}] = \chi(\tau)[\delta_y]$ holds automatically in $\cH_\varphi$.
+  Changing the basepoint $x$ to $x'$ via an arrow $g \in \Mor_{\Groupoid{T}_\omega}(x', x)$ induces a unitary isomorphism $\cH_{\varphi, x} \iso \cH_{\varphi, x'}$,
+  determined up to the global phase $\chi(\tau)$.
+  
+  \medskip
+  \noindent
+  \textbf{The Harmonic Oscillator Revisited.}
+  In the calibration of Chapter~\ref{chap:The Threshold of Analysis},
+  stripping the volume factor and normalization constant from the Bargmann--Fock projector $\Pi_\hol$
+  (Article~\ref{art:The Polarized Subalgebra and Representation})
+  leaves the scalar function on $\cY$:
+  \[
+    \varphi\bigl([\gamma]_\omega\bigr)
+    = \exp\!\left( \frac{i}{\hbar}\int_{\gamma_{z, z'}}^{\gamma}\CHO\omega - \frac{|z - z'|^2}{4\hbar} \right)
+    = e^{-i\tau/\hbar}\exp\!\left( \frac{\bar{z} \cdot z'}{2\hbar} - \frac{|z|^2 + |z'|^2}{4\hbar} \right).
+    \]
+  This function is of positive type on $\Groupoid{T}_\omega$,
+  transforms by the fundamental character $\chi(\tau) = e^{-i\tau/\hbar}$,
+  and its GNS completion $\cH_\varphi$ is canonically isometric to the Bargmann--Fock Hilbert space,
+  with the classes $[\delta_{(0, 0, z)}]$ realizing the coherent states.
+  
+  Symmetries act in a remarkably transparent way.
+  Any automorphism $\Phi \in \Aut(\Groupoid{T}_\omega, \blambda)$ that preserves $\varphi$ maps $\cY_x$ to $\cY_{\phi(x)}$;
+  returning to the fixed fiber $\cY_x$ via a connecting arrow $\gamma_\Phi \in \Mor_{\Groupoid{T}_\omega}(x, \phi(x))$ produces a unitary operator on $\cH_\varphi$,
+  recovering the Heisenberg central extension for translations directly from the basepoint-fixing mechanism of Chapter~\ref{chap:The Prequantum Groupoid for Simply Connected Spaces}
+  (Article~\ref{art:no-central-extensions}).
+  At the same time,
+  the lifted rotation $\hat{R}_t$ fixes the origin and preserves $\varphi$ strictly,
+  giving a $2\pi$-periodic unitary action on $\cH_\varphi$ without the zero-point shift $\hbar n/2$.
+  The metaplectic correction re-emerges as soon as one demands a unitary representation of the full linear symplectic group $\Sp(2n, \fieldR)$:
+  transformations that do not preserve the Gaussian $\varphi$ deform it into unitarily equivalent positive-type functions $\Phi^*\varphi$,
+  and the intertwining operators lift only to the double cover $\Mp(2n, \fieldR)$,
+  whose restriction to the rotation circle restores the phase $e^{-int/2}$ and the zero-point energy $\hbar n/2$.
+  
+  \medskip
+  \noindent
+  \textbf{The Irrational Torus Obstruction.}
+  This covariant viewpoint also exposes a sharp boundary between geometric prequantization and scalar Hilbert-space representations.
+  Suppose the period group $\Periods_\omega \subset \fieldR$ is dense and strict,
+  so that the phase group $\Torus_\omega = \fieldR/\Periods_\omega$ is an irrational diffeological torus
+  (as in the incommensurate spheres of Chapter~\ref{chap:The Prequantum Groupoid for Simply Connected Spaces} or the generic WZW coadjoint orbits of Chapter~\ref{chap:Infinite-Dimensional Field-Theoretic Benchmarks}).
+  Because $\fieldC$ is a Hausdorff manifold,
+  every smooth map $\Torus_\omega \to \fieldC$ lifts locally to $\fieldR$ as a smooth function invariant under a dense subgroup of translations,
+  and is therefore constant.
+  Consequently,
+  every smooth function $\varphi \colon \cY \to \fieldC$ is constant along every fiber $\Mor_{\Groupoid{T}_\omega}(x, x') \simeq \Torus_\omega$,
+  factors through $\EndsMap \colon \cY \to X \times X$,
+  and is completely blind to the quantum phase.
+  
+  Far from being a defect,
+  this obstruction explains from pure diffeology why scalar Hilbert-space quantization requires quantization by fusion onto a rational circle $\fieldR / h\ringZ$:
+  to resolve the quantum phase of an irrational prequantum groupoid without fusing its periods,
+  one must move beyond $\fieldC$-valued functions of positive type toward genuinely noncommutative operator algebras.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Intrinsic Action Principle
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[The Intrinsic Action Principle]
+  \label{art:The Intrinsic Action Principle}
+  
+  Souriau famously emphasized that not all dynamical systems admit a global Lagrangian or action functional on their space of motions;
+  the sphere $\Sph^2$ is the archetypal example where the symplectic area form is closed but globally non-exact.
+  Standard geometric quantization circumvents this by postulating an external prequantum principal bundle where a connection $1$-form exists.
+  
+  Our framework reveals that the ``missing'' action is intrinsically present from the beginning,
+  provided one looks in the correct space.
+  While $\omega$ may not admit a global primitive on the base space of motions $X$,
+  the Action Form $\CHO\omega$ is always globally and canonically defined on the space of fluctuations $\Paths(X)$.
+  It serves as the universal,
+  intrinsic action functional for any parasymplectic space.
+  
+  Thus,
+  the Quantum Broth $(\Paths(X), \CHO\omega)$ recovers the universal action principle without needing to invent external structures.
+  This reconciles Souriau's primacy of the symplectic form with the physicist's need for a global action,
+  proving that the action principle is a native property of the space of transitions.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Mutual Relativity and the Groupoid
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[Mutual Relativity and the Groupoid]
+  \label{art:Mutual Relativity and the Groupoid}
+  
+  Ultimately,
+  the groupoid construction over the pair space $X \times X$ embodies the physical principle of \emph{mutual relativity}.
+  Fundamental quantum quantities
+  ---such as action,
+  phase difference,
+  and transition amplitudes---
+  are intrinsically relational:
+  they connect a pair of physical motions $(x, x')$,
+  rather than being absolute attributes of an isolated state.
+  
+  The traditional approach of fixing an arbitrary reference basepoint $x_0$ artificially breaks this relational covariance,
+  introducing spurious cohomological artifacts.
+  The prequantum groupoid $\Groupoid{T}_\omega$ avoids this by being purely relational,
+  additive,
+  and covariant.
+  It faithfully preserves the sector group $\Diff_c(X, \omega)$,
+  and on the identity component the Hamiltonian group $\Ham^0(X, \omega)$,
+  with zero central extension at the groupoid level.
+  It is the pure geometry of transition.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Relation to Other Frameworks
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[Relation to Other Frameworks]
+  \label{art:Relation to Other Frameworks}
+  
+  The thesis of this Memoir can be stated in one sentence:
+  \emph{Feynman's intuition is not about the path integral,
+  but about the path};
+  and the geometric structure that gives this intuition its full content is the prequantum groupoid.
+  
+  This sentence deserves unpacking,
+  because it distinguishes the program of this Memoir from other approaches to quantization in the literature,
+  and because it fixes what is claimed and what is not.
+  The purpose of the following comparison is to localize the difference between Geometric Quantization by Paths and each of the adjacent frameworks,
+  not to argue for the superiority of one over another.
+  The differences are structural,
+  not merely notational,
+  and each framework has its own domain of validity.
+  
+  \medskip
+  \noindent
+  \textbf{What Feynman Said and What He Did Not Say.}
+  Feynman's 1948 paper introduced the ``sum over histories'' as a heuristic device,
+  and the heuristic has never been made rigorous in the naive measure-theoretic form in which Feynman proposed it.
+  There is no translation-invariant Lebesgue measure on an infinite-dimensional space of paths,
+  and no such measure can exist.
+  Every rigorous version of the path integral replaces the formal integral by a different analytical object:
+  the Gaussian measure of the Feynman--Kac formula,
+  the time-slicing construction of Faddeev and Garrod,
+  the oscillatory integrals of H\"ormander,
+  the probabilistic sums over lattice approximations,
+  or Wiener-regularized phase-space path integrals.
+  In particular,
+  Daubechies and Klauder \cite{DK85},
+  Klauder and Onofri \cite{KO89},
+  and Charles \cite{Cha99} established rigorous analytical bridges between coherent-state or K\"ahler path integrals and geometric or Berezin--Toeplitz quantization,
+  by introducing an auxiliary Riemannian or K\"ahler metric on an already-given prequantum line bundle.
+  More recently,
+  Lackman \cite{Lac24} proposed a derivation of both Kostant--Souriau and groupoid quantization from Feynman's phase-space path integral,
+  working at the formal level of phase-space sums.
+  Each of these is a distinct and valuable line of work,
+  yet none of them constructs the prequantum geometry directly from the smooth structure of path space without auxiliary metrics,
+  measures,
+  or formal sums.
+  
+  The program of this Memoir is not to make the Feynman measure rigorous.
+  It is to take the part of Feynman's intuition that is geometrically well-defined
+  ---the role of paths as the carriers of phase---
+  and to develop it without ever invoking a measure.
+  The path space $\Paths(X)$ is a diffeological space;
+  the Action Form $\CHO\omega$ is a genuine $1$-form on it;
+  the period group $\Periods_\omega$ is a genuine subgroup of $\fieldR$.
+  These three objects carry the entire geometric content of the phase,
+  and they require no measure theory.
+  
+  The idea that prequantization should be recoverable from a path-integral viewpoint is not new.
+  It goes back to Horv\'athy's 1980 studies \cite{Hor80, Hor24}
+  (see also \cite{HMS89}),
+  which put the admissible definitions of the Feynman phase factor $\exp\bigl(\frac{i}{\hbar}S(\gamma)\bigr)$ along paths in bijection with classical Kostant--Souriau prequantizations.
+  The Clausthal proceedings paper \cite{Hor24} has only recently been made available on arXiv;
+  it is not as well known as its historical priority would warrant.
+  The question it raised is closely related to the one this Memoir addresses,
+  but the geometric mechanism is different.
+  Horv\'athy works on smooth manifolds with integral periods,
+  relying on local action primitives,
+  charts,
+  and classical principal $\U(1)$-bundles over configuration space.
+  The framework of this Memoir proceeds directly in diffeology:
+  no local primitives,
+  charts,
+  measures,
+  or external bundles are postulated;
+  the basepoint-free prequantum groupoid $\Groupoid{T}_c$ is distilled canonically from $(\Paths(X), \CHO\omega)$.
+  On smooth symplectic manifolds with integral periods,
+  both frameworks recover the same Kostant--Souriau prequantizations
+  (realized here as the source fibers $\cY_{c, x}$);
+  GQbP extends the construction natively to non-integral periods,
+  singular spaces,
+  and infinite-dimensional loop spaces.
+  
+  \medskip
+  \noindent
+  \textbf{Standard Geometric Quantization.}
+  The Kostant--Souriau program constructs,
+  for a symplectic manifold $(M, \omega)$ whose cohomology class is integral,
+  a principal $\U(1)$-bundle $P \to M$ equipped with a connection whose curvature is $\omega$.
+  The prequantum Hilbert space is the space of sections of the associated line bundle,
+  and quantization proper is obtained by selecting a polarization and restricting to polarized sections.
+  
+  The difference from GQbP is structural.
+  The prequantum line bundle is \emph{external}:
+  it is chosen,
+  not derived,
+  and different choices of bundle over the same $(M, \omega)$ give equivalent quantizations only after a nontrivial isomorphism.
+  The connection form is a gauge choice;
+  there is no canonical primitive of $\omega$ on $M$,
+  and the program proceeds by fixing one.
+  In GQbP,
+  the prequantum groupoid $\Groupoid{T}_\omega$
+  (or, in the non-simply connected case, the affine family of quantum sectors $\{\Groupoid{T}_c\}_c$)
+  is \emph{derived} from $\omega$ alone,
+  the prequantum $1$-form $\blambda$ is \emph{unique},
+  and there is no local gauge choice to fix.
+  The classical Kostant--Souriau theory is recovered when the prequantum bundle is taken to be the source fiber $\cY_x$ of the groupoid
+  (Article~\ref{art:Prequantum Bundles and Connections}),
+  but this identification is a theorem of the framework,
+  not its starting point.
+  
+  The difference becomes decisive when the cohomology class of $\omega$ is not integral.
+  In that case,
+  no prequantum line bundle exists,
+  and the Kostant--Souriau program is obstructed.
+  In GQbP,
+  the same situation is governed by the period group:
+  if $\Periods_\omega$ is a strict subgroup of $\fieldR$,
+  the torus $\Torus_\omega = \fieldR/\Periods_\omega$ is a well-defined diffeological group,
+  and the prequantum groupoid exists.
+  If $\Periods_\omega$ is dense in $\fieldR$ but not equal to $\fieldR$,
+  the torus is the irrational torus,
+  a perfectly good diffeological object,
+  and the framework proceeds unchanged
+  (Article~\ref{art:Incommensurate Spheres and the Irrational Torus}).
+  The obstruction of integrality is replaced by the geometric condition of graininess.
+  
+  \medskip
+  \noindent
+  \textbf{Symplectic Groupoids, Prequantum Groupoids, and Genus Integration.}
+  Weinstein and Karasev introduced symplectic groupoids as the global objects integrating Poisson manifolds \cite{Wei87, Kar87}.
+  Building on this program,
+  Weinstein and Xu \cite{WX91} introduced \emph{prequantum groupoids} as $\Sph^1$-extensions of symplectic groupoids,
+  and Hawkins \cite{Haw08} developed a groupoid-based program for geometric quantization via twisted groupoid algebras.
+  At the level of path-space constructions,
+  Crainic and Fernandes \cite{CF03} integrated Lie algebroids as quotients of Banach manifolds of $A$-paths modulo $A$-homotopies,
+  and Crainic and Zhu \cite{CZ07} applied this path-space machinery to contact groupoids and to the prequantization of symplectic groupoids.
+  Most closely related to Chapter~\ref{chap:The Prequantum Groupoid for the General Case} of this Memoir is the work of Contreras and Fernandes \cite{CF21},
+  who constructed an abelian path-space integration groupoid using homotopies supported on surfaces of arbitrary genus
+  (\emph{genus integration})
+  and showed that,
+  for a possibly non-simply connected manifold,
+  the classical prequantization condition is equivalent to the smoothness of this abelian integration.
+  
+  GQbP shares the geometric intuition that paths and higher-genus surfaces control prequantization,
+  yet it differs from the Lie-algebroid integration school in both category and scope.
+  First,
+  GQbP does not integrate a Poisson bracket or a Lie algebroid via Banach manifolds of $A$-paths;
+  it integrates an arbitrary closed $2$-form $\omega$ directly via the canonical Cartan--de Rham path integrator $\CHO$ on the diffeological space $\Paths(X)$.
+  Second,
+  and most decisively,
+  in the smooth-manifold framework of Crainic--Zhu and Contreras--Fernandes,
+  a dense period group
+  (non-integral cohomology class $[\omega]$)
+  destroys the manifold structure of the quotient and appears as an \emph{obstruction to smoothness}.
+  In diffeology,
+  that obstruction disappears:
+  every strict period group $\Periods_\omega \neq \fieldR$ yields a genuinely smooth diffeological prequantum groupoid whose isotropy is the
+  (possibly irrational)
+  torus $\Torus_\omega = \fieldR/\Periods_\omega$,
+  and the exact same construction applies without change to singular quotients
+  (orbifolds, quasifolds)
+  and to infinite-dimensional loop spaces.
+  
+  \medskip
+  \noindent
+  \textbf{Gerbes, Stacks, and Higher Categories.}
+  Brylinski,
+  Murray,
+  and more recently Gaw\k{e}dzki and Waldorf,
+  have developed the framework of bundle gerbes as a categorical extension of line bundles that accommodates non-integral periods and $3$-form curvatures \cite{Bry93, Mur96, GW09}.
+  A gerbe with connection provides a geometric realization of a cohomology class in degree $3$,
+  and its holonomy is defined on closed surfaces.
+  This machinery is powerful and has resolved a number of subtle problems in string theory and conformal field theory,
+  including the classification of Wess--Zumino--Witten models.
+  
+  GQbP stays within differential geometry.
+  It does not ascend to a higher categorical structure.
+  The price paid is that some obstructions are treated as geometric features rather than as categorical data:
+  the non-integrality of the cohomology class of $\omega$ becomes the irrationality of the torus of periods,
+  not the nontriviality of a gerbe class.
+  The advantage is that the framework is uniform:
+  the same construction applies to smooth manifolds,
+  to singular quotients,
+  to irrational tori,
+  and to infinite-dimensional loop spaces,
+  with no categorical machinery and no change of language between cases.
+  
+  Whether the gerbe-theoretic and the diffeological treatments of non-integral periods are equivalent,
+  and in what precise sense,
+  is a question we do not settle.
+  The two frameworks are likely related by a comparison functor that has not yet been constructed.
+  We record the question.
+  
+  \medskip
+  \noindent
+  \textbf{Deformation Quantization.}
+  The program of deformation quantization,
+  initiated by Bayen, Flato, Fr{\o}nsdal, Lichnerowicz, and Sternheimer,
+  and completed on the formal level by Kontsevich and on the geometric level by Fedosov,
+  replaces the search for a Hilbert space by the construction of a formal deformation of the algebra of smooth functions on a Poisson manifold:
+  \[
+    f \star g = fg + \frac{i\hbar}{2}\{f, g\} + O(\hbar^2).
+    \]
+  The resulting star-product is associative,
+  its classical limit is the pointwise product of functions,
+  and its first-order term is the Poisson bracket.
+  The framework is algebraic:
+  it produces an algebra,
+  not a space of states.
+  
+  GQbP is not a deformation quantization,
+  and does not produce a star-product in the sense of Kontsevich.
+  The prequantum algebra $\cA_\omega$ of half-densities on the groupoid
+  (Chapter~\ref{chap:The Threshold of Analysis}),
+  when it exists,
+  is an associative convolution algebra,
+  but it is not a formal deformation of $\Cinfty(X)$:
+  it is the algebra of the groupoid,
+  constructed from the geometry of $\cY$ alone.
+  The classical commutative algebra $\Cinfty(X)$ lives natively on the Skeleton of units $X \subset \cY$,
+  while the multiplicative functions on the groupoid play the role of characters of the prequantum geometry.
+  The two programs are complementary:
+  deformation quantization produces a deformed algebra without a space of transitions,
+  and GQbP produces the space of transitions without a formal deformation.
+  Whether they agree when both apply is an open problem.
+  
+  \medskip
+  \noindent
+  \textbf{Berezin--Toeplitz Quantization and the Analytical Gap.}
+  On a K\"ahler manifold $(M, \omega)$,
+  the Berezin--Toeplitz program associates to a smooth function $f$ a Toeplitz operator on the Hardy space of holomorphic sections of a suitable line bundle,
+  with symbol $f$.
+  The construction is naturally geometric,
+  closely related to K\"ahler quantization in the Kostant--Souriau framework,
+  and linked to rigorous phase-space path integrals in the work of Charles \cite{Cha99}.
+  More importantly for the present comparison,
+  the Berezin--Toeplitz program provides a quantization map $f \longmapsto \hat{f}$ for smooth observables,
+  together with an asymptotic expansion in the quantum parameter and explicit remainder estimates.
+  This analytical control is one of the most significant achievements of the Berezin--Toeplitz approach,
+  and it is what makes the program applicable beyond symmetric systems.
+  
+  Geometric Quantization by Paths does not yet provide such a map.
+  The prequantum algebra $\cA_\omega$ of half-densities on the groupoid
+  (Chapter~\ref{chap:The Threshold of Analysis})
+  is exact and canonical,
+  and its convolution product is defined without external measure.
+  The holomorphic polarization selects a representation,
+  and for the harmonic oscillator the Lie derivative of the polarized half-form yields the exact spectrum,
+  including the zero-point energy.
+  But no general quantization map for smooth observables has been constructed within the framework,
+  and no remainder estimates are available.
+  Whether such a map exists,
+  and what its analytical properties are,
+  is an open problem.
+  We record it here because it is the question that separates a geometric reformulation from an analytical method,
+  and because the comparison with Berezin--Toeplitz makes the separation precise.
+  Berezin--Toeplitz quantization is therefore,
+  in the language of this Memoir,
+  the specific form taken by the analytical side of quantization when the space of motions is K\"ahler and the holomorphic polarization is chosen.
+  The geometric side,
+  which is the side developed here,
+  applies more generally,
+  but it stops at the prequantum groupoid and does not cross into the analysis except in the simplest case.
+  
+  \medskip
+  \noindent
+  \textbf{Geometric Quantization by Paths in Perspective.}
+  The landscape we have surveyed contains at least six distinct strategies for quantizing a classical system:
+  the prequantum bundle of Kostant--Souriau,
+  the path integral in its various rigorous or formal forms,
+  the symplectic and prequantum groupoids of Weinstein--Karasev--Xu and the path/genus integrations of Crainic--Fernandes--Zhu--Contreras,
+  the bundle gerbe of Brylinski and Murray,
+  the star-product of deformation quantization,
+  and the Toeplitz operator of Berezin.
+  Each has its domain of validity,
+  its technical apparatus,
+  and its historical lineage.
+  
+  Geometric Quantization by Paths occupies a distinct position in this landscape.
+  Its distinguishing feature is that it begins with the space of paths
+  ---Feynman's datum---
+  in the category of diffeological spaces,
+  and derives the prequantum structure directly from it,
+  rather than postulating the structure,
+  imposing integrality,
+  or invoking an auxiliary metric or measure.
+  The chain-homotopy operator $\CHO$ is the technical heart of the construction,
+  and it is what makes the derivation possible.
+  It converts the closed $2$-form $\omega$ on $X$ into the canonical Action Form $\CHO\omega$ on $\Paths(X)$,
+  and its key property
+  ---the chain-homotopy identity $\der\CHO\omega = \1^*\omega - \0^*\omega$---
+  is what ensures that the phases of Feynman's paths are not an ad hoc addition to the classical geometry,
+  but its exact differential shadow.
+  
+  What the framework does not do is to compute anything.
+  It does not evaluate a path integral,
+  it does not produce a partition function,
+  it does not predict a scattering amplitude,
+  and it does not solve the Schr\"odinger equation for a system other than the harmonic oscillator.
+  It is a geometric framework,
+  not an analytical method,
+  and its contribution is to show that the Feynman intuition about paths can be given a rigorous and canonical geometric form,
+  and that from this form the whole of geometric quantization
+  ---prequantum structure,
+  quantum phase,
+  symmetries,
+  moduli of quantum sectors---
+  can be recovered universally across manifolds,
+  singular spaces,
+  non-integral periods,
+  and infinite-dimensional loop spaces.
+  
+  The analytical consequences of the framework
+  ---spectra,
+  amplitudes,
+  operator algebras on physical Hilbert spaces---
+  are obtained by crossing the threshold of analysis
+  (Chapter~\ref{chap:The Threshold of Analysis}),
+  and the crossing is achieved in full only for the harmonic oscillator.
+  Beyond that case,
+  the framework stops at the prequantum groupoid,
+  which is a complete geometric object but not yet a complete quantum theory.
+  
+  This is the honest state of the program.
+  It is a geometric reformulation of the foundations of quantization,
+  motivated by Feynman's intuition about paths,
+  and complete at the level of geometry.
+  Its analytical extension is the work that remains.
+  
+  \medskip
+  \noindent
+  \textbf{Remark (The Quantum Broth Is Not Consumed).}
+  The construction of the prequantum groupoid $\Groupoid{T}_\omega$ does not destroy the space of paths.
+  The projection $\Class_\omega \colon \Paths(X) \to \cY$ is a subduction,
+  and it is \emph{not} an isomorphism.
+  The Primordial Quantum Broth $(\Paths(X), \CHO\omega)$ remains a structured diffeological space,
+  equipped with its Action Form,
+  and it remains available for further construction.
+  The prequantum groupoid is a distillate of the broth,
+  not a replacement for it.
+  
+  This observation carries a consequence that we state plainly.
+  Geometric Quantization by Paths,
+  as developed in this Memoir,
+  is not necessarily the last word on quantization by paths.
+  The chain-homotopy operator $\CHO$,
+  the Action Form $\CHO\omega$,
+  the period group $\Periods_\omega$,
+  and the coherence relation $\sim_\omega$ are the structures we have identified and the constructions we have carried out.
+  Other structures on $\Paths(X)$,
+  other forms derived from $\CHO\omega$,
+  and other quotients of the path space may exist,
+  and may yield quantum frameworks that this Memoir has not anticipated.
+  We have not attempted to enumerate them,
+  and we do not claim that the prequantum groupoid exhausts the geometric content of the broth.
+  
+  What we do claim is that the prequantum groupoid is the unique distillation of the broth by the period group,
+  and that it carries the prequantum $1$-form $\blambda$ as the canonical reduction of the Action Form.
+  That claim is a theorem.
+  The further possibilities are open.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Closing Remarks
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[Closing Remarks]
+  \label{art:Closing Remarks}
+  
+  The construction of this Memoir is now complete.
+  From the classical space of motions $(X, \omega)$,
+  through the space of fluctuations $\Paths(X)$ and the Action Form $\CHO\omega$,
+  to the prequantum groupoid $\Groupoid{T}_\omega$
+  (and, in the non-simply connected case, the affine family of quantum sectors $\{\Groupoid{T}_c\}_c$)
+  and its prequantum $1$-form $\blambda$,
+  every step has been canonical.
+  No choice of gauge was made;
+  no external bundle was postulated;
+  no measure was invoked.
+  The quantum phase is the connected isotropy group of the groupoid;
+  the symmetries are the sector symplectomorphisms of the classical space,
+  acting faithfully and without central extension;
+  the moduli space of quantum sectors is the character group of the fundamental group.
+  These are theorems,
+  not constructions.
+  
+  The quantum anomalies
+  ---central extensions when localizing to a fiber,
+  metaplectic corrections and zero-point energies when projecting onto a polarization---
+  do not appear in this global geometric object.
+  They appear only when the source is localized or projected onto a screen.
+  The projection is the act of measurement;
+  it is necessary for extracting observable spectra;
+  it inevitably breaks the universal symmetry of the source.
+  The anomaly is the geometric cost of the screen.
+  
+  Whether this geometric picture extends to a full analytical reconstruction of quantum mechanics is the question of the next stage.
+  The harmonic oscillator has been calibrated.
+  Beyond it,
+  the prequantum groupoid stands,
+  complete as geometry,
+  waiting for analysis.
+  This is the honest state of the program:
+  complete at the level of the source,
+  open at the level of the screen.
+\end{article}

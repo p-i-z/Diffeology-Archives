@@ -1,0 +1,500 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Chapter 2 — The Closed 1-Form Prototype
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{The Closed 1-Form Prototype}
+\label{chap:The Closed 1-Form Prototype}
+
+The construction of the prequantum groupoid begins with the simplest
+instance of its mechanism:
+the integration of a closed $1$-form along paths.
+This chapter treats that prototype.
+
+Let $X$ be a connected diffeological space,
+and let $\alpha \in \DForms^1(X)$ be a closed $1$-form.
+When $X$ is a smooth manifold whose period group is cyclic ($\Periods_\alpha = a\ringZ$),
+the classical integration of $\alpha$ produces a function on the universal cover of $X$,
+or equivalently a function on $X$ with values in the one-dimensional torus $\fieldR/\Periods_\alpha$.
+This familiar construction has a canonical diffeological generalization,
+which uses the chain-homotopy operator $\CHO$ introduced in the Primer.
+In diffeology,
+the sole condition required is that the period group $\Periods_\alpha$ be \emph{discrete} in the diffeological sense
+--- equivalently, a strict subgroup of $\fieldR$ ($\Periods_\alpha \neq \fieldR$) ---
+a standing assumption we adopt throughout this chapter
+(apart from a remark illustrating the degenerate case $\Periods_\alpha = \fieldR$).
+When applied to a closed form,
+the chain-homotopy identity collapses to an exactness relation
+that makes the path-primitive a canonical primitive of the endpoint difference.
+
+The case $k = 1$ is the simplest,
+and this chapter is devoted to it.
+The path-primitive $\CHO\alpha$ is then a real-valued function on $\Paths(X)$,
+the period group $\Periods_\alpha$ is a strict subgroup of the real line,
+and the equivalence relation on paths
+--- two paths with the same endpoints are identified when their integrals of $\alpha$ coincide ---
+is transparent.
+The quotient is a fibrating diffeological groupoid over $X$
+(the \emph{integration groupoid}),
+whose isotropy is smoothly isomorphic to $\Periods_\alpha$ itself.
+The construction produces,
+in addition,
+a Chasles cocycle $\phi \colon X \times X \to \Torus_\alpha$,
+which associates to each pair of points the phase of a path between them modulo the periods.
+This cocycle is the operational output of the prototype:
+it is the object that carries over,
+in the following chapters,
+to the $2$-form case and then to the general case,
+where the path-primitive is a $1$-form,
+the period group defines a torus,
+and the isotropy of the groupoid is a genuine torus rather than a discrete subgroup of the line.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Section — Integration of a Closed 1-Form
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Integration of a Closed $\boldsymbol 1$-Form}
+\label{sec:Integration of a Closed 1-Form}
+
+Every closed differential form has a primitive on the space of paths,
+by the chain-homotopy operator of the Primer.
+This space is vast,
+however,
+and it is natural to seek the smallest quotient of it
+on which the primitive still descends.
+Under our standing assumption that the period group is discrete
+(equivalently, $\Periods_\alpha \neq \fieldR$),
+this quotient is a fibrating diffeological groupoid over $X$
+whose isotropy is smoothly isomorphic to the period group.
+The construction serves as the prototype
+of the reduction that will be applied
+to closed $2$-forms in the following chapters.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The path-primitives
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Path-Primitives]
+  \label{art:path-primitives}
+  
+  Recall from the Primer (Chapter~\ref{chap:A Primer on Diffeology}, \textsection\ref{subsec:The Chain-Homotopy Operator})
+  the chain-homotopy operator:
+  \[
+    \CHO \colon \DForms^k(X) \to \DForms^{k-1}(\Paths(X))
+    \qquad (k \geq 1).
+    \]%
+  This operator is \emph{canonical}:
+  it requires no arbitrary choices.
+  It is defined purely in terms of the native smooth structures of $X$ and $\Paths(X)$.
+  
+  Let $\beta \in \DForms^k(X)$ be a closed $k$-form with $k \geq 1$.
+  Applying the chain-homotopy identity $\der \circ \CHO + \CHO \circ \der = \1^* - \0^*$,
+  and using the fact that $\der\beta = 0$,
+  we obtain the $(k-1)$-form:
+  \[
+    \CHO\beta \in \DForms^{k-1}(\Paths(X)),
+    \QuadText{satisfying:}
+    \der[\CHO\beta] = \1^*\beta - \0^*\beta.
+    \]%
+  The maps $\0, \1 \colon \Paths(X) \to X$ are the source and target evaluation maps,
+  defined by $\0(\gamma) = \gamma(0)$ and $\1(\gamma) = \gamma(1)$.
+  
+  \begin{definition}[(Path Primitive)]
+    We call $\CHO\beta$ the \emph{path-primitive} of $\beta$,
+    and we refer to the chain-homotopy operator $\CHO$ as the \emph{Path Integrator}.
+  \end{definition}
+  
+  This terminology distinguishes $\CHO\beta$ from the classical notion of \emph{transgression},
+  which operates formally on cohomology classes and requires gauge choices at every step.
+  The path-primitive is a genuine,
+  explicit differential form on the infinite-dimensional space $\Paths(X)$,
+  well-defined strictly within the diffeological framework.
+  
+  We recall from Chapter~\ref{chap:A Primer on Diffeology} (Article~\ref{art:Injectivity on Closed Forms})
+  that the chain-homotopy operator $\CHO$ is strictly injective on closed forms of degree $k \geq 1$.
+  That is,
+  $\ker(\CHO \restriction \ZDR^k(X)) = \{0\}$ for all $k \geq 1$.
+  This injectivity guarantees that the passage from the closed form $\beta$ to $\CHO\beta$ loses no information:
+  the path-primitive faithfully encodes the original closed form.
+  This property is crucial for Geometric Quantization by Paths,
+  which is the subject of this Memoir.
+  It ensures that the distillation of the classical parasymplectic form $\omega \in \ZDR^2(X)$ into its path-primitive $\CHO\omega \in \DForms^1(\Paths(X))$ retains all the physical and geometric information initially encoded in $\omega$.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Integration of Closed 1-forms
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Integration of Closed $1$-forms]
+  \label{art:Integration of Closed 1-forms}
+  
+  The first application of the chain-homotopy operator $\CHO$ is the \emph{integration of a closed $1$-form}.
+  We recall the classical case of a manifold $M$ and a closed $1$-form $\alpha$ on $M$ with cyclic periods $\Periods_\alpha = a \ringZ \subset \fieldR$,
+  the group of integrals of $\alpha$ over loops in $M$.
+  For such a form,
+  there exists a function $f$,
+  defined up to an additive constant,
+  by:
+  \[
+    f(x) = \int_\gamma \alpha \pmod a,
+    \QuadText{or equivalently, if } a \neq 0, \quad
+    f(x) = e^{\frac{2\pi i}{a}\int_\gamma \alpha},
+    \]%
+  where $\gamma$ is any path in $M$ from a fixed origin $x_0$ to $x$,
+  that is,
+  $\gamma(0) = x_0$ and $\gamma(1) = x$.
+  For the reader used to the classical formulation,
+  when $a \neq 0$ and $f$ is the $\Sph^1$-valued function of the second formula,
+  this reads $\alpha = \frac{a}{2\pi i}\frac{\der f}{f}$.
+  The intrinsic statement is $\alpha = f^*(\theta)$,
+  where $\theta$ is the canonical invariant $1$-form on the torus of periods.
+  When $a = 0$,
+  the torus of periods is the real line,
+  $\theta = \dt$,
+  and the identity reduces to $\alpha = f^*(\dt) = \der f$.
+  Choosing a different path changes the integral by an element of $\Periods_\alpha$,
+  which is absorbed by the quotient or by periodicity.
+  
+  This familiar construction is a particular case of a more general diffeological statement.
+  Let $X$ be any connected diffeological space and let $\alpha \in \DForms^1(X)$ be a closed $1$-form ($\der\alpha = 0$).
+  The chain-homotopy operator applied to $\alpha$ yields a $0$-form $\CHO\alpha \in \DForms^0(\Paths(X))$,
+  which is the \emph{path-primitive} of $\alpha$:
+  \[
+    \CHO\alpha \in \Cinfty(\Paths(X), \fieldR),
+    \QuadText{with}
+    \CHO\alpha(\gamma) = \int_\gamma \alpha := \int_0^1 \alpha(\gamma)_t(1)\, \dt.
+    \]%
+  
+  \begin{definition}[(Group of Periods)]
+    Let $\alpha$ be a closed $1$-form on a connected diffeological space $X$.
+    The \emph{group of periods} of $\alpha$ is:
+    \[
+      \Periods_\alpha = \left\{ \int_\ell \alpha \;\middle|\; \ell \in \Loops(X) \right\}.
+      \]%
+  \end{definition}
+  
+  \begin{proposition}[(Torus of Periods)]
+    The set $\Periods_\alpha$ is a subgroup of $\fieldR$.
+    If $\Periods_\alpha$ is discrete in the diffeological sense,%
+    \footnote{A subgroup of a diffeological group is discrete if it inherits the discrete diffeology by restriction,
+    which for a subgroup of $\fieldR$ is equivalent to $\Periods_\alpha \neq \fieldR$.
+    See Chapter~\ref{chap:A Primer on Diffeology},
+    \textsection\ref{art:One-Dimensional Tori}.}
+    then the \emph{torus of periods}:
+    \[
+      \Torus_\alpha = \fieldR/\Periods_\alpha
+      \]%
+    is a one-dimensional diffeological group.
+    It carries a canonical invariant $1$-form $\theta$,
+    defined by $\Proj_\alpha^*(\theta) = \dt$,
+    where $\Proj_\alpha \colon \fieldR \to \Torus_\alpha$ is the canonical projection.
+  \end{proposition}
+  
+  \textbf{Standing Assumption.}
+  Throughout the remainder of this chapter,
+  we assume that the period group $\Periods_\alpha$ is discrete in the diffeological sense
+  (equivalently, $\Periods_\alpha \neq \fieldR$),
+  so that $\Torus_\alpha = \fieldR/\Periods_\alpha$ is a one-dimensional diffeological torus equipped with its canonical invariant $1$-form $\theta$.
+  (The degenerate case $\Periods_\alpha = \fieldR$ is discussed in the Remark at the end of this article.)
+  
+  Consider now the smooth function $\CHO\alpha \in \Cinfty(\Paths(X), \fieldR)$.
+  
+  \begin{proposition}[(The Chasles Cocycle)]
+    The function $\CHO\alpha$ projects onto a smooth map $\phi \colon X \times X \to \Torus_\alpha$,
+    called the \emph{Chasles cocycle}:%
+    \footnote{By analogy with the relation of vector geometry
+    $\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}$
+    due to Michel Chasles (1793--1880).}
+    \[
+      \phi(x, x') = \Proj_\alpha(\CHO\alpha(\gamma))
+      \QuadText{with}
+      \EndsMap(\gamma) = (x, x'),
+      \]%
+    such that the following diagram commutes:
+    \begin{center}
+      \begin{tikzcd}[column sep=large, row sep=large]
+        \Paths(X) \arrow[r, "\CHO\alpha"] \arrow[d, swap, "\EndsMap"] & \fieldR \arrow[d, "\Proj_\alpha"] \\
+        X \times X \arrow[r, swap, "\phi"] & \Torus_\alpha
+      \end{tikzcd}
+    \end{center}
+    It satisfies the following properties:
+    \begin{enumerate}
+      \item It is a \emph{Chasles cocycle}:
+      for every three points $x, x', x'' \in X$,
+      \[
+        \phi(x, x') + \phi(x', x'') = \phi(x, x'').
+        \]%
+      \item It integrates the closed form $\alpha$ in the sense that:
+      \[
+        \phi^*(\theta) + \alpha \ominus \alpha = 0,
+        \QuadText{with}
+        \alpha \ominus \alpha = \Proj_1^*(\alpha) - \Proj_2^*(\alpha) \in \DForms^1(X \times X).
+        \]%
+      Precisely,
+      for every plot $(P, Q)$ in $X \times X$:
+      $(\alpha \ominus \alpha)(P, Q) = \alpha(P) - \alpha(Q)$.
+    \end{enumerate}
+  \end{proposition}
+  
+  The solutions $f \in \Cinfty(X, \Torus_\alpha)$ of the equation
+  \[
+    \phi(x, x') = f(x') - f(x)
+    \]
+  form a one-parameter family,
+  depending on a constant $\tau \in \Torus_\alpha$.
+  Choosing a basepoint $x_0 \in X$,
+  they all write:
+  \[
+    f(x) = \phi(x_0, x) + \tau.
+    \]
+  Every such solution satisfies $f^*(\theta) = \alpha$,
+  and conversely,
+  because $X$ is connected and $\Periods_\alpha$ is discrete,
+  every smooth map $f \colon X \to \Torus_\alpha$ satisfying $f^*(\theta) = \alpha$ is of this form
+  --- unique up to an additive constant in $\Torus_\alpha$.
+  
+  \begin{definition}[(The Integration Functions)]
+    An \emph{integration function} of $\alpha$
+    is a smooth function $f \colon X \to \Torus_\alpha$ such that
+    \[
+      \phi(x, x') = f(x') - f(x),
+      \QuadText{equivalently,}
+      f^*(\theta) = \alpha,
+      \]
+    where $\theta$ is the canonical invariant $1$-form on the torus of periods $\Torus_\alpha$.
+  \end{definition}
+  
+  This construction generalizes the classical integration of a closed $1$-form on a manifold to the diffeological setting.
+  The sole necessary condition is that the group of periods be diffeologically discrete.
+  
+  \textbf{Remark (Degenerate case).}
+  For a second-countable Hausdorff manifold $X$,
+  the period group $\Periods_\alpha$ of a closed $1$-form $\alpha$ is always a strict subgroup of $\fieldR$,
+  and the integration functions of $\alpha$ are always defined.
+  This is no longer the case in diffeology.
+  Consider the \emph{Wire Plane} $\cW$,
+  the space $\fieldR^2$ equipped with the diffeology generated by the smooth curves $\Cinfty(\fieldR, \fieldR^2)$
+  (Chapter~\ref{chap:A Primer on Diffeology},
+  \textsection\ref{subsec:The Diffeological Dimension}).
+  Its diffeological dimension is $1$,
+  so every $2$-form on $\cW$ vanishes,
+  and every $1$-form on $\cW$ is closed.
+  In particular,
+  the angular form:
+  \[
+    \alpha = \rho^2 \der\theta = x \, \dy - y \, \dx
+    \]
+  is closed.
+  Its integral on the circle of radius $\rho$ centred at the origin is $2\pi \rho^2$.
+  As $\rho$ varies over $(0, \infty)$,
+  these values generate $\fieldR$,
+  forcing $\Periods_\alpha = \fieldR$.
+  The two concentric circles of distinct radii are not smoothly homotopic in $\cW$,
+  because a smooth homotopy between them would sweep a $2$-dimensional region,
+  which the Wire diffeology forbids.
+  The period group is therefore the full real line,
+  and there is no integration function.
+  This is the \emph{grainless} case of a closed $1$-form.
+  The periods absorb every action difference.
+  The grainless condition for a closed $2$-form extends this notion
+  to the path-primitive of the $2$-form on the loop space.
+  
+\end{article}
+
+%%----------
+\begin{proof}
+  All loops and concatenations below are taken in the stationary sense,
+  which does not affect the values of the integrals because $\alpha$ is closed and the de Rham integral is homotopy invariant.
+  
+  Let us begin by verifying that the set of periods $\Periods_\alpha$ is indeed a subgroup of $\fieldR$.
+  The constant loop integrates to zero,
+  so $0 \in \Periods_\alpha$.
+  If $a, b \in \Periods_\alpha$ are the integrals of loops $\ell_a$ and $\ell_b$,
+  conjugating $\ell_b$ to the basepoint of $\ell_a$ and concatenating the two stationary loops gives a new loop whose integral is $a + b$.
+  Reversing a loop changes the sign of the integral,
+  so $-a \in \Periods_\alpha$.
+  Hence $\Periods_\alpha$ is a subgroup of $\fieldR$.
+  
+  Under our standing assumption that $\Periods_\alpha$ is discrete,
+  we construct $\phi$ and establish the properties of the integration functions in four steps.
+  
+  \textit{Step 1: Descent to the quotient.}
+  Let $\gamma, \gamma' \in \Paths(X)$ be two paths with the same endpoints:
+  $\EndsMap(\gamma) = \EndsMap(\gamma') = (x, x')$.
+  The concatenation $\gamma' \vee \bar \gamma$ is a loop based at $x$,
+  and:
+  \[
+    \int_{\gamma' \vee \bar \gamma} \alpha = \int_{\gamma'} \alpha - \int_\gamma \alpha = \CHO\alpha(\gamma') - \CHO\alpha(\gamma).
+    \]%
+  By definition of the period group,
+  this difference belongs to $\Periods_\alpha$.
+  Hence $\Proj_\alpha(\CHO\alpha(\gamma)) = \Proj_\alpha(\CHO\alpha(\gamma'))$.
+  The map $\Proj_\alpha \circ \CHO\alpha \colon \Paths(X) \to \Torus_\alpha$ is therefore constant on the fibers of $\EndsMap$.
+  Since $\EndsMap \colon \Paths(X) \to X \times X$ is a subduction (Chapter~\ref{chap:A Primer on Diffeology}, \textsection\ref{sec:Paths and Space of Paths}),
+  there exists a unique smooth map $\phi \colon X \times X \to \Torus_\alpha$ making the diagram commute.
+  Explicitly,
+  for any $(x, x') \in X \times X$,
+  choose a path $\gamma$ from $x$ to $x'$ and set:
+  \[
+    \phi(x, x') = \Proj_\alpha(\CHO\alpha(\gamma)).
+    \]%
+  The value is independent of the choice of $\gamma$.
+  
+  \textit{Step 2: The Chasles cocycle property.}
+  Let $x, x', x'' \in X$.
+  Choose a path $\gamma$ from $x$ to $x'$ and a path $\gamma'$ from $x'$ to $x''$.
+  Their concatenation $\gamma \vee \gamma'$ runs from $x$ to $x''$.
+  The integral of a $1$-form along a concatenated path is additive:
+  \[
+    \CHO\alpha(\gamma \vee \gamma') = \int_{\gamma \vee \gamma'} \alpha = \int_\gamma \alpha + \int_{\gamma'} \alpha = \CHO\alpha(\gamma) + \CHO\alpha(\gamma').
+    \]%
+  Projecting to $\Torus_\alpha$ yields $\phi(x, x'') = \phi(x, x') + \phi(x', x'')$.
+  
+  \textit{Step 3: Integration of $\alpha$.}
+  Let $(P, Q) \colon U \to X \times X$ be a plot.
+  Since $\EndsMap$ is a subduction,
+  there exist locally an open neighborhood $V \subset U$ and a plot $R \colon V \to \Paths(X)$ such that $\EndsMap \circ R = (P, Q)\restriction V$.
+  Then $\phi \circ (P, Q)\restriction V = \Proj_\alpha \circ \CHO\alpha \circ R$.
+  Pulling back $\theta$,
+  we compute:
+  \begin{align*}
+    (\phi^*\theta)((P, Q)\restriction V) &= R^*(\CHO\alpha^*(\Proj_\alpha^*\theta)) \\
+    &= R^*(\CHO\alpha^*(\dt)) \\
+    &= R^*(\der\CHO\alpha).
+  \end{align*}
+  Since $\alpha$ is closed,
+  the chain-homotopy identity gives $\der\CHO\alpha = \1^*\alpha - \0^*\alpha$.
+  Hence:
+  \begin{align*}
+    (\phi^*\theta)((P, Q)\restriction V) &= R^*(\1^*\alpha - \0^*\alpha) \\
+    &= (\1 \circ R)^*\alpha - (\0 \circ R)^*\alpha \\
+    &= (Q\restriction V)^*\alpha - (P\restriction V)^*\alpha \\
+    &= -(\alpha(P) - \alpha(Q))\restriction V \\
+    &= -(\alpha \ominus \alpha)((P, Q)\restriction V).
+  \end{align*}
+  This identity holds locally on every plot,
+  and since both sides are differential forms,
+  it holds globally:
+  $\phi^*\theta + \alpha \ominus \alpha = 0$.
+  
+  \textit{Step 4: Integration functions and uniqueness.}
+  Fix a basepoint $x_0 \in X$ and set $f_0(x) = \phi(x_0, x)$.
+  By the Chasles identity,
+  $f_0(x') - f_0(x) = \phi(x, x')$,
+  and pulling back $\phi^*\theta = \Proj_2^*\alpha - \Proj_1^*\alpha$ along $\iota_{x_0} \colon x \mapsto (x_0, x)$ yields $f_0^*(\theta) = \alpha$.
+  Now let $f \colon X \to \Torus_\alpha$ be any smooth map satisfying $f^*(\theta) = \alpha$,
+  and consider the smooth difference $g = f - f_0 \colon X \to \Torus_\alpha$.
+  Since $\theta$ is invariant on the abelian group $\Torus_\alpha$ and changes sign under inversion,
+  the Product Plot Lemma (Chapter~\ref{chap:A Primer on Diffeology}, Article~\ref{art:The Product Plot Lemma}) yields:
+  \[
+    g^*(\theta) = f^*(\theta) - f_0^*(\theta) = \alpha - \alpha = 0.
+    \]%
+  For any smooth path $\gamma \in \Paths(X)$,
+  we have $(g \circ \gamma)^*(\theta) = \gamma^*(g^*(\theta)) = 0$.
+  Because $\Proj_\alpha \colon \fieldR \to \Torus_\alpha$ is a subduction,
+  every point of $\fieldR$ has an open interval neighborhood $I$ on which $g \circ \gamma$ lifts to a smooth map $\tilde{h} \colon I \to \fieldR$ with $\Proj_\alpha \circ \tilde{h} = (g \circ \gamma)\restriction I$.
+  Then $\der\tilde{h} = \tilde{h}^*(\dt) = \tilde{h}^*(\Proj_\alpha^*\theta) = ((g \circ \gamma)\restriction I)^*(\theta) = 0$,
+  so $\tilde{h}$ is constant on $I$.
+  Hence $g \circ \gamma$ is locally constant on $\fieldR$,
+  therefore constant.
+  Since $X$ is connected,
+  $g$ is constant on $X$:
+  there exists a unique $\tau \in \Torus_\alpha$ such that $f(x) = \phi(x_0, x) + \tau$,
+  which also implies $f(x') - f(x) = \phi(x, x')$.
+\end{proof}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Groupoid of a Closed 1-Form
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Groupoid of a Closed $\boldsymbol 1$-Form]
+  \label{art:groupoid-closed-1-form}
+  
+  The integration theorem just proved admits a structural reformulation that prefigures the central construction of this Memoir.
+  We present it briefly.
+  
+  On the functional space $\Paths(X)$,
+  define the equivalence relation:
+  \[
+    \gamma \sim_\alpha \gamma'
+    \QuadText{if}
+    \EndsMap(\gamma) = \EndsMap(\gamma')
+    \QuadText{and}
+    \CHO\alpha(\gamma) = \CHO\alpha(\gamma').
+    \]%
+  Two paths are equivalent if they share the same endpoints and their integrals of $\alpha$ coincide.
+  
+  \begin{proposition}[(The Integration Groupoid)]
+    The quotient space:
+    \[
+      \Groupoid{P}_\alpha = \Paths(X)/\!\sim_\alpha
+      \]%
+    is a fibrating diffeological groupoid over $X$.
+    Its objects are the points of $X$,
+    its morphisms are the equivalence classes of paths,
+    and the composition is induced by concatenation:
+    $[\gamma]_\alpha \cdot [\gamma']_\alpha = [\gamma \vee \gamma']_\alpha$.
+    Under our standing assumption that $\Periods_\alpha$ is discrete,
+    the isotropy group at any point $x \in X$ is smoothly isomorphic to the period group $\Periods_\alpha$.
+  \end{proposition}
+  
+  The source fiber $(\Groupoid{P}_\alpha)_x = \{ [\gamma]_\alpha \mid \gamma(0) = x \}$ is a principal $\Periods_\alpha$-bundle over $X$,
+  with projection $\1 \colon [\gamma]_\alpha \mapsto \gamma(1)$:
+  since $\Periods_\alpha$ is discrete,
+  this bundle is a diffeological covering of $X$ with structure group $\Periods_\alpha$.
+  By definition of $\sim_\alpha$,
+  the path-primitive $\CHO\alpha$ descends to a canonical additive $0$-form (smooth real-valued function)
+  $\overline{\CHO\alpha} \in \DForms^0(\Mor(\Groupoid{P}_\alpha))$ satisfying
+  $\der(\overline{\CHO\alpha}) = \Trg^*\alpha - \Src^*\alpha$.
+  Its projection $\Proj_\alpha \circ \overline{\CHO\alpha} \colon \Mor(\Groupoid{P}_\alpha) \to \Torus_\alpha$ factors through $\EndsMap$ to yield precisely the Chasles cocycle $\phi \colon X \times X \to \Torus_\alpha$ constructed in the previous article,
+  and the integration functions $f \colon X \to \Torus_\alpha$ serve as its global phase functions,
+  satisfying $f^*\theta = \alpha$.
+  
+  \medskip
+  \noindent
+  \textbf{Why this matters.}
+  This groupoid is the $k=1$ prototype of the \emph{prequantum groupoid} $\Groupoid{T}_\omega$ that will be constructed in Chapter~\ref{chap:The Prequantum Groupoid for Simply Connected Spaces} for a closed $2$-form $\omega$.
+  The pattern is identical:
+  \begin{enumerate}
+    \item A closed $k$-form ($\alpha$ for $k = 1$, or $\omega$ for $k = 2$) produces a path-primitive ($\CHO\alpha$ or $\CHO\omega$),
+    which is a $(k-1)$-form on $\Paths(X)$.
+    \item The path-primitive defines an equivalence relation identifying paths with the same endpoints whose relative action vanishes
+    (here $\CHO\alpha(\gamma) = \CHO\alpha(\gamma')$, later modulo $\Periods_\omega$).
+    \item The quotient is a fibrating groupoid whose isotropy is governed by the periods.
+    \item The path-primitive descends to a canonical $(k-1)$-form on the space of morphisms
+    (here the additive function $\overline{\CHO\alpha} \in \DForms^0(\Mor(\Groupoid{P}_\alpha))$, later the prequantum $1$-form $\blambda \in \DForms^1(\Mor(\Groupoid{T}_\omega))$),
+    whose exterior derivative encodes the classical form on the endpoints:
+    $\der(\overline{\CHO\alpha}) = \Trg^*\alpha - \Src^*\alpha$ and $\der\blambda = \Trg^*\omega - \Src^*\omega$.
+  \end{enumerate}
+  The only difference is that for a $1$-form,
+  the path-primitive is a function and the period group forms a $0$-dimensional isotropy group (a discrete subgroup of $\fieldR$);
+  while for a $2$-form,
+  the path-primitive is a $1$-form and the period group yields a $1$-dimensional torus of isotropy.
+  The two cases differ not only in dimension but in the nature of the isotropy group:
+  a diffeologically discrete subgroup of $\fieldR$ in the $1$-form case,
+  a diffeological torus in the $2$-form case.
+  The pattern (1)--(4) is nevertheless the same in both cases.
+\end{article}
+
+%%----------
+\begin{proof}
+  The equivalence relation $\sim_\alpha$ respects concatenation and reversal because $\CHO\alpha(\gamma \vee \gamma') = \CHO\alpha(\gamma) + \CHO\alpha(\gamma')$ and $\CHO\alpha(\bar\gamma) = -\CHO\alpha(\gamma)$.
+  Smoothness of composition follows because $\Class_\alpha \times_X \Class_\alpha$ is a subduction on composable pairs of stationary paths,
+  and the unit map $x \mapsto [\ConstPath{x}]_\alpha$ is an induction with smooth left inverse $\Src$.
+  Since $X$ is connected,
+  the ends map $\EndsMap \colon \Paths(X) \to X \times X$ is a subduction \cite[\textsection 5.6]{PIZ13},
+  so its factorization through $\Groupoid{P}_\alpha$ is also a subduction,
+  making $\Groupoid{P}_\alpha$ fibrating.
+  
+  For the isotropy at $x \in X$,
+  the descended function $\overline{\CHO\alpha} \colon \Mor_{\Groupoid{P}_\alpha}(x, x) \to \Periods_\alpha$ is an injective smooth group homomorphism.
+  It is surjective onto $\Periods_\alpha$ because $X$ is connected:
+  any free loop $\ell \in \Loops(X)$ can be conjugated to $x$ by a path $\delta$ from $x$ to $\ell(0)$ without changing its integral.
+  Moreover,
+  any plot $Q \colon U \to \Mor_{\Groupoid{P}_\alpha}(x, x)$ lifts locally to a plot $R \colon V \to \Paths(X)$ with $\0 \circ R = \1 \circ R = x$;
+  by the chain-homotopy identity,
+  $\der(\CHO\alpha \circ R) = R^*(\1^*\alpha - \0^*\alpha) = 0$,
+  so $\CHO\alpha \circ R$ and hence $Q$ are locally constant.
+  Thus $\Mor_{\Groupoid{P}_\alpha}(x, x)$ always carries the discrete diffeology,
+  and because $\Periods_\alpha$ is discrete by our standing assumption,
+  $\overline{\CHO\alpha}$ is an isomorphism of diffeological groups onto $\Periods_\alpha$.
+\end{proof}

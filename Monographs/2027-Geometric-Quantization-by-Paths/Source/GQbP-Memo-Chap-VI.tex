@@ -1,0 +1,1525 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Chapter 6 — The Threshold of Analysis
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\setcounter{chapter}{5} % Tells LaTeX the last chapter was V
+\chapter{The Threshold of Analysis}
+\label{chap:The Threshold of Analysis}
+
+% Restore standard chapter-section numbering
+\renewcommand{\thesection}{\thechapter-\arabic{section}}
+\setcounter{section}{0}
+
+In the preceding chapters,
+we constructed the prequantum groupoid $\Groupoid{T}_\omega$ as the universal geometric container for quantum mechanics,
+distilled directly from the space of fluctuations $\Paths(X)$.
+This object $\Groupoid{T}_\omega$ captures the complete parasymplectic geometry of the system,
+including its Hamiltonian symmetries and its quantum phase structure.
+However,
+geometry alone does not compute spectral lines.
+To extract energy levels and physical observable spectra,
+such as that of the harmonic oscillator,
+we must cross from the purely geometric picture into the analytical domain.
+
+This transition occurs at the \emph{Threshold of Analysis},
+where we construct the intrinsic $*$-algebra of observables $\cA_\omega$ on the prequantum groupoid.
+A naive approach,
+representing the polarized system on a space of scalar functions alone,
+fails to reproduce the correct physical spectrum.
+Specifically,
+it misses the zero-point energy,
+the $\hbar/2$ vacuum shift characteristic of the harmonic oscillator.
+This discrepancy is a well-known feature of geometric quantization,
+traditionally addressed by introducing a ``metaplectic correction'' \cite{Kos70, Sou75} or by modifying the pairing of polarizations \cite{Woo92}.
+
+The purpose of treating the harmonic oscillator here is not to propose a new method for solving an elementary textbook system.
+Instead,
+it serves as an indispensable \emph{calibration} of the GQbP framework.
+It demonstrates how the standard analytical derivation using complex polarization and half-forms is accommodated naturally within the groupoid structure,
+and how the intrinsic groupoid algebra connects explicitly to its polarized Hilbert-space representation.
+This validation confirms that the prequantum groupoid is an operative geometric container that remains faithful to the physical results of the Dirac--Souriau program.
+
+We show that this metaplectic correction is not an arbitrary patch.
+At the level of the prequantum groupoid and its intrinsic convolution $*$-algebra $\cA_\omega$ of symplectic half-densities,
+the symplectic symmetry acts strictly and without anomaly.
+Once a polarization is chosen,
+however,
+the real Liouville half-density factors into holomorphic and anti-holomorphic half-forms,
+and the Maslov correction emerges natively from the Lie derivative of the holomorphic half-form factor.
+What this chapter adds to the classical Kostant--Souriau strategy is a diffeological formulation:
+$\cA_\omega$ is built directly on the prequantum groupoid,
+its polarized subalgebra is carved out by an explicit gauge-invariant Bargmann--Fock projector $\Pi_\hol$,
+and the spectrum is read off in the resulting half-form representation.
+
+\medskip
+\noindent
+\textbf{A Word on the Groupoid.}
+The prequantum groupoid $\Groupoid{T}_\omega$ is the central object of this Memoir.
+It is constructed in Chapter~\ref{chap:The Prequantum Groupoid for Simply Connected Spaces} and Chapter~\ref{chap:The Prequantum Groupoid for the General Case},
+analyzed in the field-theoretic benchmarks of Chapter~\ref{chap:Infinite-Dimensional Field-Theoretic Benchmarks},
+and it is the source of the algebra of observables constructed in this chapter.
+The reader may therefore notice that the spectral articles in the second half of the chapter work primarily with polarized sections and operators on the base space $X$,
+and no longer mention the groupoid explicitly.
+This is not an abandonment.
+It is the consequence of passing from an algebra to a representation:
+the groupoid defines the intrinsic $*$-algebra $\cA_\omega$,
+the holomorphic polarization selects a corner subalgebra $\cA_P \subset \cA_\omega$ via an explicit Bargmann--Fock projector $\Pi_{\hol}$,
+and the spectral computation is conducted inside the resulting Hilbert-space representation $\cH_P$.
+The states that appear in the spectral articles are elements of this representation,
+that is,
+polarized half-form sections over the base space,
+not morphisms of the groupoid.
+The groupoid has not been left behind;
+it has been represented.
+
+\medskip
+\noindent
+\textbf{Scope and Limits.}
+The analytical machinery developed in this chapter is calibrated on the harmonic oscillator in $\fieldC^n$,
+and it recovers the expected physical spectrum.
+This is a calibration,
+not a universal method,
+and the reader should be warned that the boundary of the method is structural,
+not merely practical.
+
+While the real half-density algebra $\cA_\omega$ requires only a canonical volume density on the space of motions,
+defining the holomorphic polarization and its half-form bundle requires complexifying the tangent structure of the base space.
+This complexification is available on $\fieldC^n$ because $\fieldC^n$ is a complex manifold.
+It is not available on a general parasymplectic diffeological space,
+and there is no general procedure to produce one.
+This is the first limit of the method.
+
+Even when a complexification is available,
+the notion of holomorphicity is not.
+The classical definition via the Cauchy--Riemann equation presupposes tangent vectors,
+and tangent vectors are not primitive objects of diffeology.
+A genuinely complex diffeology would have to define holomorphicity otherwise,
+and the question has not yet been settled.
+This is the second limit of the method.
+
+Beyond these two structural limits,
+there is a practical condition:
+the polarized algebra must admit a tractable representation for the spectrum to be computed.
+When it does not,
+the analytical threshold is not crossed,
+and the framework stops at the prequantum groupoid.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Section — The Complexified Groupoid and the Base Space
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Complexified Groupoid and the Base Space}
+\label{sec:The Complexified Groupoid}
+
+To calibrate the analytical machinery of the prequantum groupoid,
+we apply it to the quintessential benchmark of quantum mechanics:
+the multidimensional harmonic oscillator,
+whose space of motions is isomorphic to the standard symplectic vector space $(\fieldR^{2n}, \omega_\can)$.
+We equip this space of motions with its standard complex structure,
+which natively accommodates the holomorphic polarization required to extract the physical spectrum.
+
+In this section,
+we define the classical symplectic geometry of this complex space,
+identify its rotational symmetries,
+and construct the reduced prequantum groupoid.
+By quotienting the intrinsic action line by the universal quantum of action $h\ringZ$,
+we obtain a compact phase circle carrying a finite Haar measure,
+setting the exact geometric stage required to build the intrinsic $*$-algebra of half-densities.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: art: The Base Space and Rotational Symmetry
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[The Base Space and Rotational Symmetry]
+  \label{art:The Base Space and Rotational Symmetry}
+  
+  We establish the geometric arena for the multidimensional harmonic oscillator.
+  To accommodate the quantum phase and the polarization natively,
+  we identify the space of motions $(\fieldR^{2n}, \omega_\can)$ with $X = \fieldC^n$,
+  equipped with complex coordinates $z = (z_1, \dots, z_n)$ and conjugate coordinates $\bar{z} = (\bar{z}_1, \dots, \bar{z}_n)$,
+  related to the canonical real position and momentum coordinates $(q_k, p_k)$ by:
+  \[
+    z_k = q_k - i p_k,
+    \quad
+    \bar{z}_k = q_k + i p_k,
+    \quad
+    k = 1, \dots, n.
+    \]
+  With this Bargmann--Fock convention,
+  the standard symplectic form $\omega_\can = \sum_{k=1}^n \der p_k \wedge \der q_k$
+  (matching the sign convention of Chapter~\ref{chap:The Prequantum Groupoid for Simply Connected Spaces}, Article~\ref{art:The Source of the Anomaly: The Heisenberg Group})
+  reads:
+  \[
+    \omega = \frac{i}{2} \sum_{k=1}^n \der z_k \wedge \der\bar{z}_k.
+    \]
+  Because $\omega$ is exact on $\fieldC^n$,
+  we choose the symmetric primitive $1$-form:
+  \[
+    \alpha = \frac{i}{4} \sum_{k=1}^n (z_k \, \der\bar{z}_k - \bar{z}_k \, \der z_k)
+    = \frac{1}{2} \sum_{k=1}^n (p_k \, \der q_k - q_k \, \der p_k),
+    \]
+  which satisfies $\der\alpha = \omega$.
+  The primitive $\alpha$ is invariant under the unitary group $\U(n)$,
+  but it is not invariant under translations of $\fieldC^n$.
+  Indeed,
+  under $z_k \mapsto z_k + c_k$,
+  the primitive transforms as:
+  \[
+    \alpha \longmapsto \alpha
+    + \frac{i}{4}\sum_{k=1}^n (c_k \, \der\bar{z}_k - \bar{c}_k \, \der z_k).
+    \]
+  The additional term is non-zero
+  (though exact on $\fieldC^n$, equal to $\der\bigl(\frac{i}{4}\sum_{k=1}^n (c_k\bar{z}_k - \bar{c}_k z_k)\bigr)$),
+  and the primitive is therefore shifted by a non-trivial gauge term.
+  This reflects the fact that the choice of primitive singles out the origin of $\fieldC^n$,
+  which is not a translation-invariant datum.
+  
+  The choice of primitive is thus adapted to a specific choice of mechanics.
+  The symplectic form $\omega$ is invariant under the Galilean group,
+  but the primitive $\alpha$ is not.
+  The origin of $\fieldC^n$ is a preferred point in the model
+  (the equilibrium of the harmonic oscillator),
+  and the primitive encodes this preference.
+  This is the sense in which the gauge chosen here is tailored to the harmonic oscillator and does not extend automatically to a Galilean-invariant setting.%
+  \footnote{The distinction between the Aristotelian, Galilean, and Einsteinian notions of mechanics is in particular discussed in \cite{PIZ27}.}
+  
+  \medskip
+  \noindent
+  \textbf{The Symmetry Action.}
+  The symplectic arena $(X, \omega_\can)$ is common to many distinct dynamical systems.
+  On the same symplectic space,
+  for instance,
+  one may define both the free particle and the isotropic harmonic oscillator:
+  the symplectic form is the same,
+  only the dynamics differs.
+  What distinguishes them at the level of symmetries is the subgroup of symplectomorphisms whose action one chooses to represent:
+  the full Galilean group exposes the dynamics of the free particle,
+  while the rotation subgroup $\U(n)$ exposes the dynamics of the isotropic harmonic oscillator.
+  The symplectic form alone does not single out one dynamical system from another;
+  the choice of subgroup does.
+  
+  The symplectic space $(X, \omega)$ is an affine coadjoint orbit of the affine symplectic group $\ASp(2n, \fieldR)$.
+  For the isotropic harmonic oscillator,
+  we focus on the one-parameter rotation subgroup:
+  \[
+    R_t \in \U(n) \subset \ASp(2n, \fieldR),
+    \quad
+    R_t(z) = e^{it} z,
+    \quad
+    t \in \fieldR,
+    \]
+  which corresponds in real coordinates to the standard oscillator flow $\dot{q}_k = p_k$,
+  $\dot{p}_k = -q_k$.
+  Because the symmetric primitive $\alpha$ is invariant under rotations
+  ($R_t^* \alpha = \alpha$),
+  the strict lift of the flow to the groupoid space of morphisms $\cY$ is trivial on the action variable $\tau$:
+  \[
+    \hat{R}_t(z, \tau, z') = (R_t z, \; \tau, \; R_t z').
+    \]
+  This choice of gauge simplifies the analysis:
+  the quantum dynamics is generated entirely by the transport of the sections over the base space,
+  without any additional phase shift in the action coordinate.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: art: The Reduced Quantum Groupoid
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[The Reduced Quantum Groupoid]
+  \label{art:The Reduced Quantum Groupoid}
+  
+  Because $X = \fieldC^n$ is simply connected,
+  the parasymplectic form $\omega$ is exact on $X$.
+  Consequently,
+  the intrinsic period group of $\omega$ is trivial:
+  \[
+    \Periods_\omega = \{0\},
+    \quad
+    \Torus_\omega = \fieldR.
+    \]
+  The GQbP construction
+  (Chapter~\ref{chap:The Prequantum Groupoid for Simply Connected Spaces}, Article~\ref{art:Exact Case})
+  produces the additive prequantum groupoid over $X = \fieldC^n$ with structure group $\fieldR$:
+  \[
+    \Mor(\Groupoid{T}_\omega) \simeq \fieldC^n \times \fieldR \times \fieldC^n,
+    \quad
+    \Class_\omega(\gamma) = \left( \gamma(0), \; \int_\gamma \alpha, \; \gamma(1) \right).
+    \]
+  This is the intrinsic prequantum groupoid of the harmonic oscillator,
+  and it is well-defined.
+  It encodes the relative action between any two states as a real number.
+  
+  \medskip
+  \noindent
+  \textbf{The Reduction by Fusion.}
+  In physical quantum mechanics,
+  the phase is not a real number but a phase on the circle:
+  two actions differing by an integer multiple of Planck's constant $h = 2\pi\hbar$ give the same phase factor.
+  The framework accommodates this by reducing the intrinsic structure group $\fieldR$ by the cyclic subgroup $h\ringZ$:
+  \[
+    \Torus_\quant = \fieldR / h\ringZ.
+    \]
+  This reduction corresponds to Souriau's ``quantization by fusion'' \cite{Sou70}.
+  It is a choice,
+  not a consequence of the geometry of $\fieldC^n$.
+  The GQbP construction produces the intrinsic torus of periods,
+  which in this case is the full real line $\fieldR$,
+  because $\omega$ is exact on $\fieldC^n$.
+  The reduction of this torus by the universal quantum unit $h\ringZ$ is a separate operation,
+  motivated by the physical requirement that the quantum phase be quantized in units of $h$.
+  At the geometric level,
+  diffeology accommodates any reduction $\Torus_\omega \to \Torus_\omega/\Gamma$ by a strict subgroup $\Gamma \subset \fieldR$;
+  at the analytical threshold,
+  choosing the cyclic discrete subgroup $\Gamma = h\ringZ$ selects the standard circle $\fieldR/h\ringZ \simeq \Sph^1$,
+  which carries a finite Haar measure $h$ for the convolution integral of Section~\ref{sec:IntrinsicAlgebra}.
+  
+  \medskip
+  \noindent
+  \textbf{The Reduced Groupoid.}
+  The reduced prequantum groupoid $\Groupoid{T}_\omega$ is the additive groupoid over $X = \fieldC^n$ with structure group $\Torus_\quant = \fieldR / h\ringZ$.
+  Its space of morphisms is:
+  \[
+    \cY = \Mor(\Groupoid{T}_\omega) \simeq X \times (\fieldR / h\ringZ) \times X
+    \simeq \fieldC^n \times \Sph^1 \times \fieldC^n.
+    \]
+  An arrow is a triple $y = (z, \tau, z')$,
+  representing a quantum transition from the state $z$ to $z'$,
+  with relative action $\tau \in \fieldR / h\ringZ$
+  (we reserve the letter $t$ for the rotation time parameter throughout this chapter).
+  The composition is additive in $\tau$:
+  \[
+    (z, \tau, z') \cdot (z', \tau', z'') = (z, \tau + \tau', z''),
+    \]
+  with identity $(z, 0, z)$ and inverse $(z, \tau, z')^{-1} = (z', -\tau, z)$.
+  The canonical prequantum $1$-form $\blambda \in \DForms^1(\cY)$ is:
+  \[
+    \blambda = \Proj_3^*(\alpha) - \Proj_1^*(\alpha) - \Proj_2^*(\der\tau),
+    \]
+  where $\alpha$ is the $\U(n)$-invariant primitive of $\omega$ chosen in Article~\ref{art:The Base Space and Rotational Symmetry},
+  and $\der\tau$ denotes the canonical invariant $1$-form on $\fieldR / h\ringZ$.
+  
+  \medskip
+  \noindent
+  \textbf{The Phase Decomposition.}
+  Because $\tau$ lives on $\Torus_\quant = \fieldR / h\ringZ$,
+  every smooth scalar amplitude $\psi(z, \tau, z')$ on $\cY$ is $h$-periodic in $\tau$ and decomposes into Fourier modes $e^{2\pi i m \tau / h}\,\psi_m(z, z')$ ($m \in \ringZ$).
+  On the source fiber $\cY_0 = \{(0, \tau, z')\}$ at the origin,
+  the connection $1$-form $\lambda_0 = \alpha - \der\tau$ lifts $v \in T_{z'}X$ horizontally to $\alpha(v)\partial_\tau + v$,
+  which acts on a mode-$m = -1$ function $e^{-i\tau/\hbar} f(z')$ by $e^{-i\tau/\hbar}\bigl(\der f(v) - \frac{i}{\hbar}\alpha(v)f(z')\bigr)$.
+  To match the covariant derivative $\nabla_v = \der_v - \frac{i}{\hbar}\alpha(v)$ of Article~\ref{art:The Ground State},
+  we select the fundamental mode $m = -1$:
+  \[
+    \psi(z, \tau, z') = e^{-2\pi i \tau / h} \, K(z, z') = e^{-i \tau / \hbar} \, K(z, z').
+    \]
+  As shown in Section~\ref{sec:IntrinsicAlgebra},
+  these amplitudes form a closed two-sided ideal $\cA_\omega^{(-1)} \subset \cA_\omega$.
+  
+  \medskip
+  \noindent
+  \textbf{The Reduced Structure Group as a Choice.}
+  To summarize the situation:
+  \begin{itemize}
+    \item The \emph{intrinsic} prequantum groupoid of $\fieldC^n$ has structure group $\fieldR$.
+    It is determined by the parasymplectic form alone,
+    and it does not depend on any external scale.
+    \item The \emph{reduced} prequantum groupoid has structure group $\fieldR / \Gamma$,
+    for any strict subgroup $\Gamma \subset \fieldR$ chosen by the model.
+    The framework accommodates any such choice.
+    \item For the harmonic oscillator,
+    the physical choice is the cyclic subgroup $\Gamma = h\ringZ$,
+    which introduces the quantum unit $h$,
+    provides a finite Haar measure on the phase circle,
+    and aligns the phase with the universal quantum torus of Chapter~\ref{chap:Discussion}.
+  \end{itemize}
+  The reduction is not a geometric consequence of the harmonic oscillator;
+  it is the operation by which the framework connects to the physical quantum unit.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Section — The Intrinsic Algebra
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Intrinsic Algebra}
+\label{sec:IntrinsicAlgebra}
+
+We now construct the $*$-algebra of observables directly on the prequantum groupoid $\Groupoid{T}_\omega$.
+Before introducing any symmetry-breaking observational screens,
+the fundamental requirement of the geometric quantization program is that the convolution product and involution must be defined intrinsically,
+without relying on an arbitrary external measure on the space of motions $X$.
+This ensures that the algebra initially retains the full symplectic covariance of the classical system.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: art: Symplectic Half-Densities
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[Symplectic Half-Densities]
+  \label{art:Symplectic Half-Densities}
+  
+  Following the standard construction for groupoid algebras and coordinate-independent kernels \cite{Con94, Hor71},
+  we define the elements of the quantum algebra $\cA_\omega$ as smooth,
+  rapidly decaying (Schwartz-class in the base variables $z, z'$, hence containing both compactly supported smooth sections and Gaussian kernels on $\fieldC^n$)
+  sections of the pullback half-density bundle over the space of morphisms $\cY$:
+  \[
+    \cA_\omega = \cS\bigl(\cY, \; \Src^*(\Vol^{1/2}(X)) \otimes \Trg^*(\Vol^{1/2}(X))\bigr).
+    \]
+  Here $\Vol^{1/2}(X) = |\Lambda^{2n}T^*X|^{1/2}$ denotes the real line bundle of half-densities on $X$,
+  which on the symplectic space $(X, \omega)$ is canonically trivialized by the square root $\sqrt{\Vol_\omega}$ of the Liouville volume density
+  \[
+    \Vol_\omega = \frac{\omega^n}{n!}
+    = \left(\frac{i}{2}\right)^n \der z_1 \wedge \der\bar{z}_1 \wedge \dots \wedge \der z_n \wedge \der\bar{z}_n
+    = \der p_1 \wedge \der q_1 \wedge \dots \wedge \der p_n \wedge \der q_n.
+    \]
+  An element $\Psi \in \cA_\omega$ evaluated at an arrow $y = (z, \tau, z')$ is written as:
+  \[
+    \Psi(z, \tau, z') = \psi(z, \tau, z') \, \sqrt{\Vol_\omega}\big|_z \otimes \sqrt{\Vol_\omega}\big|_{z'}.
+    \]
+  Because the action variable $\tau$ lives in the torus $\Torus_\quant = \fieldR / h\ringZ$,
+  the scalar function $\psi$ is $h$-periodic in $\tau$.
+  In the fundamental two-sided ideal $\cA_\omega^{(-1)}$ selected in Article~\ref{art:The Reduced Quantum Groupoid},
+  $\psi$ transforms by the character $m = -1$:
+  \[
+    \psi(z, \tau, z') = e^{-i \tau / \hbar} K(z, z'),
+    \]
+  where $K(z, z')$ is a Schwartz-class transition kernel on $X \times X$.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: art: The Explicit Convolution Formula
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[The Explicit Convolution Formula]
+  \label{art:The Explicit Convolution Formula}
+  
+  The multiplication in the algebra $\cA_\omega$ is given by the groupoid convolution product,
+  and the involution is induced by groupoid inversion.
+  Let $\Psi_1$ and $\Psi_2$ be two elements of $\cA_\omega$:
+  \[
+    \Psi_1(z, \tau_1, w) = \psi_1(z, \tau_1, w)\,\sqrt{\Vol_\omega}\big|_z \otimes \sqrt{\Vol_\omega}\big|_w,
+    \QuadText{and}
+    \Psi_2(w, \tau_2, z') = \psi_2(w, \tau_2, z')\,\sqrt{\Vol_\omega}\big|_w \otimes \sqrt{\Vol_\omega}\big|_{z'}.
+    \]
+  The convolution $\Psi_1 * \Psi_2$ evaluated at an arrow $y = (z, \tau, z')$ sums over all factorizations $y = y_1 \cdot y_2$ of $y$ into a product of two composable arrows.
+  A factorization is determined by an intermediate classical motion $w \in X$ and a pair of phases $(\tau_1, \tau_2) \in (\fieldR / h\ringZ)^2$ lying on the affine fiber:
+  \[
+    F_\tau = \{ (\tau_1, \tau_2) \in (\fieldR / h\ringZ)^2 \mid \tau_1 + \tau_2 = \tau \}.
+    \]
+  
+  At the junction point $w$,
+  the tensor product of the two half-densities produces the canonical symplectic $1$-density:
+  \[
+    \sqrt{\Vol_\omega}\big|_w \otimes \sqrt{\Vol_\omega}\big|_w \cong \Vol_\omega(w),
+    \]
+  which provides the exact measure for the integration over $X$ without any external choice.
+  Integrating simultaneously over $w \in X$ and over the phase fiber $F_\tau$ equipped with the canonical translation-invariant measure $\der\tau_1$ of total volume $h$,
+  we obtain:
+  \[
+    (\Psi_1 * \Psi_2)(z, \tau, z')
+    = \left( \int_{w \in X} \int_{\fieldR / h\ringZ} \psi_1(z, \tau_1, w)\,\psi_2(w, \tau - \tau_1, z')\,\der\tau_1\,\Vol_\omega(w) \right)
+    \sqrt{\Vol_\omega}\big|_z \otimes \sqrt{\Vol_\omega}\big|_{z'}.
+    \]
+  
+  \medskip
+  \noindent
+  \textbf{Orthogonality of Modes and the Fundamental Ideal.}
+  Consider two pure modes $\psi_1(z, \tau_1, w) = e^{2\pi i m_1 \tau_1 / h} K_1(z, w)$ and $\psi_2(w, \tau_2, z') = e^{2\pi i m_2 \tau_2 / h} K_2(w, z')$.
+  The fiber integral over $F_\tau$ evaluates to:
+  \[
+    \int_{\fieldR / h\ringZ} e^{2\pi i m_1 \tau_1 / h}\, e^{2\pi i m_2 (\tau - \tau_1) / h}\,\der\tau_1
+    = e^{2\pi i m_2 \tau / h} \int_{\fieldR / h\ringZ} e^{2\pi i (m_1 - m_2) \tau_1 / h}\,\der\tau_1
+    = h\,\delta_{m_1, m_2}\, e^{2\pi i m_1 \tau / h}.
+    \]
+  Distinct Fourier modes therefore annihilate each other under convolution,
+  and each mode space $\cA_\omega^{(m)}$ is a closed two-sided ideal of $\cA_\omega$.
+  In the fundamental ideal $\cA_\omega^{(-1)}$
+  ($m_1 = m_2 = -1$),
+  the factor $h = \int_{\fieldR / h\ringZ} \der\tau_1$ is the geometric volume of the phase fiber,
+  and the explicit convolution formula reads:
+  \[
+    (\Psi_1 * \Psi_2)(z, \tau, z') =
+    h \, e^{-i\tau/\hbar} \left( \int_{w \in X} K_1(z, w) K_2(w, z') \, \Vol_\omega(w) \right)
+    \sqrt{\Vol_\omega}\big|_z \otimes \sqrt{\Vol_\omega}\big|_{z'}.
+    \]
+  
+  \medskip
+  \noindent
+  \textbf{The Involution.}
+  Groupoid inversion $y \mapsto y^{-1}$ induces a canonical conjugate-linear involution on $\cA_\omega$,
+  defined by $\Psi^*(y) = \overline{\Psi(y^{-1})}$,
+  that is:
+  \[
+    \Psi^*(z, \tau, z')
+    = \overline{\psi(z', -\tau, z)}\,\sqrt{\Vol_\omega}\big|_z \otimes \sqrt{\Vol_\omega}\big|_{z'}.
+    \]
+  This involution preserves every mode ideal $\cA_\omega^{(m)}$,
+  reduces on the kernels of $\cA_\omega^{(-1)}$ to the Hermitian adjoint $K^*(z, z') = \overline{K(z', z)}$,
+  and satisfies $(\Psi_1 * \Psi_2)^* = \Psi_2^* * \Psi_1^*$.
+  Thus $(\cA_\omega, *, {}^*)$ is an intrinsic associative $*$-algebra derived strictly from the geometry of the prequantum groupoid,
+  on which $\Aut(\Groupoid{T}_\omega, \blambda) \simeq \Diff(X, \omega)$ acts strictly by $*$-algebra automorphisms via pullback.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Section — The Polarization Step
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Polarization Step}
+\label{sec:Polarization}
+
+The intrinsic algebra $\cA_\omega$ constructed in the previous section is too large for quantum mechanics.
+It acts on functions over the full space of motions,
+and it carries the entire symplectic symmetry of the classical system without anomaly.
+To obtain the physical spectrum,
+we must select an \emph{observational screen},
+which in geometric quantization is called a \emph{polarization}.
+This section is devoted to defining this notion carefully,
+justifying the choice of the holomorphic polarization for the harmonic oscillator,
+exhibiting the explicit projector inside $\cA_\omega^{(-1)}$ that carves out the polarized subalgebra and its Hilbert-space representation,
+and identifying the geometric source of the metaplectic anomaly that arises when the screen is imposed.
+
+In geometric optics,
+the space of light rays forms a native symplectic manifold.
+A coherent optical beam is represented by a Lagrangian submanifold of rays,
+and when this manifold is projected onto a physical screen,
+the singularities of this projection draw caustics.
+In geometric quantization,
+polarization plays exactly this geometric role:
+it is a Lagrangian submanifold,
+a Lagrangian foliation,
+or a Lagrangian subbundle of the complexified tangent bundle,
+that halves the degrees of freedom,
+imposed to satisfy the physicist's demand that a wave function depends on half of the phase-space variables.%
+\footnote{See the discussion in Article~\ref{art:Real Polarization and the Laboratory}.}
+
+This abstract requirement possesses a concrete geometric manifestation in the space of motions.
+If we consider a classical motion parametrized by its initial position and momentum,
+fixing the initial position defines a Lagrangian subspace:
+a sheaf of all classical motions radiating from that spatial origin.
+When a one-parameter symmetry flow drags this sheaf across the symplectic space,
+its projection back onto the fixed positional screen inevitably folds.
+These folds are the exact dynamical analogue of optical caustics.
+
+Traversing these caustics leaves a permanent geometric trace on the polarized quantum states.
+As we will demonstrate in the calculation of the harmonic oscillator,
+the phase accumulated through this folding is the Maslov index,
+and it is precisely this geometric scar that manifests physically as the zero-point energy.
+While polarization may eventually be superseded by a more profound geometric formulation,
+it remains the necessary analytical lens through which we project the Quantum Fog to recover physical spectra.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Real Polarization and the Laboratory
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[Real Polarization and the Laboratory]
+  \label{art:Real Polarization and the Laboratory}
+  
+  We begin with the real case,
+  which is the natural setting for measurements.
+  A \emph{real polarization} of $(X, \omega)$ is a Lagrangian foliation of $X$ by real Lagrangian submanifolds.
+  Its leaves are real submanifolds,
+  and the wave functions of the quantum system are functions on the space of leaves.
+  This is the natural setting for measurements:
+  a laboratory measures real numbers,
+  and the values of a function on the space of leaves are real numbers.
+  
+  The physical meaning of a real polarization is that it identifies the quantities the laboratory can measure.
+  In the vertical polarization of $\fieldR^{2n}$,
+  for instance,
+  the leaves are the momentum fibers $\{q = \Const\}$,
+  and the wave functions are functions of position.
+  The laboratory that corresponds to this polarization measures positions and not momenta.
+  In the horizontal polarization,
+  the leaves are the position fibers $\{p = \Const\}$,
+  and the wave functions are functions of momentum.
+  Different real polarizations correspond to different laboratories,
+  measuring different quantities,
+  and the choice among them is dictated by the physical situation,
+  not by the symplectic geometry of $X$.
+  
+  A real polarization need not be compatible with a given symmetry flow.
+  In the harmonic oscillator,
+  the rotation flow $R_t$ is a one-parameter group of symplectomorphisms,
+  but it does not preserve any real Lagrangian foliation of $\fieldC^n$.
+  When the flow is dragged across the leaves of a real polarization,
+  its projection onto the space of leaves becomes singular at the points where the flow is tangent to the leaves,
+  and these singularities are the caustics of geometric optics.
+  The phase accumulated by the wave function as it crosses a caustic is the \emph{Maslov index},
+  computed in the real polarization framework by Souriau \cite{Sou75}.
+  
+  This is the situation that the metaplectic correction addresses.
+  The Maslov index is the geometric obstruction to the existence of a single-valued lift of the symmetry flow to the space of polarized wave functions.
+  While the caustics themselves are specific to the real polarization and disappear when a flow-compatible complex polarization is chosen,
+  the underlying metaplectic phase $(-1)^n$ persists,
+  reappearing smoothly as the phase acquired by the holomorphic half-form (Article~\ref{art:The Maslov Phase}).
+  
+  The laboratory is a localized subsystem of the universe,
+  not an absolute frame in the Aristotelian sense.
+  It has no privileged status except that it is the location where the measurement is performed,
+  and its choice of measured quantities is dictated by its physical construction,
+  not by any a priori structure of space and time.
+  The distinction between the Aristotelian,
+  Galilean,
+  and Einsteinian notions of mechanics is discussed in \emph{The Geometry of Motion} \cite{PIZ27}.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Holomorphic Polarization
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[The Holomorphic Polarization]
+  \label{art:The Holomorphic Polarization}
+  
+  A \emph{polarization} of the symplectic manifold $(X, \omega)$ is a complex subbundle:
+  \[
+    P \subset T^{\fieldC}X
+    \]
+  of the complexified tangent bundle of $X$,
+  satisfying three conditions \cite{Woo92}:
+  \begin{enumerate}
+    \item $P$ is \emph{Lagrangian}:
+    the complexified symplectic form $\omega^{\fieldC}$ vanishes on $P$,
+    and $P$ has the maximal dimension for which this is possible:
+    \[
+      \dim_{\fieldC} P = \frac{1}{2}\dim_{\fieldC} T^{\fieldC}X.
+      \]
+    \item $P$ is \emph{involutive}:
+    the space of sections of $P$ is closed under the Lie bracket of vector fields.
+    \item \emph{Constant rank of the real intersection:}
+    the intersection $P \cap \overline{P}$ has constant rank on $X$,
+    and $P + \overline{P}$ is involutive.
+  \end{enumerate}
+  
+  Two extreme cases stand out.
+  \emph{Real polarizations} are those for which $P = \overline{P}$
+  (so $P \cap \overline{P} = P$),
+  meaning $P$ is the complexification of a real Lagrangian subbundle of $TX$;
+  for these,
+  the framework of Article~\ref{art:Real Polarization and the Laboratory} applies,
+  and the Maslov index measures the failure of a symmetry flow to preserve the leaves.
+  At the opposite extreme,
+  a polarization is \emph{purely complex}
+  (or \emph{K\"ahler})
+  when it is transversal to its conjugate:
+  \[
+    P \cap \overline{P} = \{0\},
+    \QuadText{so that}
+    T^{\fieldC}X = P \oplus \overline{P}.
+    \]
+  
+  \medskip
+  \noindent
+  \textbf{Systems Without Real Polarization.}
+  Some systems admit no real polarization at all.
+  The $2$-sphere with its standard area form is the simplest example.
+  Since the Euler characteristic of $\Sph^2$ is $2$,
+  every vector field on $\Sph^2$ vanishes somewhere,
+  and hence there is no non-vanishing real Lagrangian distribution,
+  let alone a foliation.
+  For such systems,
+  the geometric quantization framework must be extended to complex polarizations,
+  and the real picture is abandoned.
+  This is not a mathematical convenience;
+  it is a necessary extension of the framework to cover systems where the real picture does not suffice.
+  
+  When the space $X$ carries a compatible complex structure
+  (the K\"ahler case),
+  the natural purely complex polarization is the subbundle $T^{0,1}X$ spanned by the anti-holomorphic directions,
+  and the polarized states are the holomorphic sections of the prequantum bundle.
+  For the $2$-sphere equipped with its Fubini--Study structure,
+  the holomorphic sections reproduce the representations of $\SU(2)$,
+  in accordance with the Borel--Weil theorem.
+  
+  \medskip
+  \noindent
+  \textbf{The Holomorphic Polarization for the Harmonic Oscillator.}
+  For the harmonic oscillator,
+  the situation is different.
+  The space $X = \fieldC^n$ does admit smooth global real polarizations,
+  such as the vertical ($\{q = \Const\}$) and horizontal ($\{p = \Const\}$) linear Lagrangian foliations.
+  However,
+  none of these linear real polarizations is preserved by the rotation flow $R_t$
+  (and the $R_t$-invariant Lagrangian action-angle tori $\{|z_k| = r_k\}$ become singular along the coordinate hyperplanes $z_k = 0$).
+  In the real picture,
+  the rotation would cross the caustics of any chosen real foliation and accumulate a Maslov index.
+  
+  The holomorphic polarization $P = T^{0,1}\fieldC^n$ is compatible with $R_t$,
+  because the rotation acts within the polarization:
+  it preserves the subbundle $T^{0,1}$,
+  and it acts on the anti-holomorphic directions by multiplication by a phase.
+  The Maslov index,
+  which in a real polarization would appear as the phase accumulated when the flow crosses a caustic,
+  is absorbed into the holomorphic slice.
+  What remains is the transformation of the holomorphic half-form under the rotation,
+  which is the metaplectic correction analyzed in Article~\ref{art:The Origin of the Anomaly}.
+  
+  In coordinates $z = (z_1, \dots, z_n)$ on $\fieldC^n$,
+  the holomorphic polarization is spanned at each point by the anti-holomorphic directions $\partial/\partial\bar{z}_k$.
+  It is Lagrangian with respect to the complexified symplectic form:
+  \[
+    \omega^{\fieldC} = \frac{i}{2}\sum_{k=1}^n \der z_k \wedge \der\bar{z}_k,
+    \]
+  because the only non-vanishing contractions are between $\der z_k$ and $\der\bar{z}_k$,
+  and $P$ contains only the anti-holomorphic half.
+  It is involutive,
+  since the anti-holomorphic vector fields commute.
+  And it satisfies $P \cap \overline{P} = \{0\}$,
+  because $P = T^{0,1}$ and $\overline{P} = T^{1,0}$ are complementary.
+  The polarized states correspond to holomorphic representatives:
+  \[
+    \frac{\partial\psi}{\partial\bar{z}_k} = 0,
+    \quad
+    k = 1, \dots, n.
+    \]
+  
+  \medskip
+  \noindent
+  \textbf{Polarization as a Choice.}
+  The success of the holomorphic polarization for the harmonic oscillator is not a universal property of the framework.
+  It is a consequence of a conjunction of particular features of this case:
+  the K\"ahler structure of $\fieldC^n$,
+  the quadratic form of the Hamiltonian,
+  the holomorphic character of the rotation flow,
+  and the controlled transformation of the holomorphic half-form.
+  Whether analogous features hold in other systems,
+  and whether the framework extends beyond the K\"ahler case,
+  is an open question.
+  We record it as part of the boundary of the framework.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Factorization of the Density
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[The Factorization of the Density]
+  \label{art:The Factorization of the Density}
+  
+  Once the holomorphic polarization $P = T^{0,1}\fieldC^n$ is chosen,
+  we construct the polarized half-form bundle and its Hilbert space by factoring the complexified Liouville half-density bundle.
+  
+  Recall that the full Liouville volume form on $X = \fieldC^n$ is:
+  \[
+    \Vol_\omega = \frac{\omega^n}{n!}
+    = \left(\frac{i}{2}\right)^n \der z_1 \wedge \der\bar{z}_1 \wedge \dots \wedge \der z_n \wedge \der\bar{z}_n
+    = \left(\frac{i}{2}\right)^n (-1)^{n(n-1)/2}\,\Vol_\hol \wedge \Vol_\antihol,
+    \]
+  where the holomorphic and anti-holomorphic volume forms are:
+  \[
+    \Vol_\hol = \der z_1 \wedge \dots \wedge \der z_n,
+    \quad
+    \Vol_\antihol = \der\bar{z}_1 \wedge \dots \wedge \der\bar{z}_n.
+    \]
+  The canonical bundle of the polarization $P$ is the complex line bundle $K_P = \Lambda^{n,0}T^*X$ generated by $\Vol_\hol$.
+  Because $\fieldC^n$ is contractible,
+  $K_P$ admits a global square root,
+  the \emph{holomorphic half-form bundle} $K_P^{1/2}$,
+  generated by the basis section $\sqrt{\Vol_\hol}$.
+  The complexified real half-density bundle $\Vol^{1/2}(X) \otimes \fieldC$ is a complex line bundle that factors as the tensor product:
+  \[
+    \Vol^{1/2}(X) \otimes \fieldC \;\cong\; K_P^{1/2} \otimes \overline{K}_P^{1/2},
+    \]
+  identifying $\sqrt{\Vol_\omega}$ (up to a constant phase) with $\sqrt{\Vol_\hol} \otimes \sqrt{\Vol_\antihol}$.
+  
+  Unlike a direct sum decomposition,
+  $K_P^{1/2}$ is not a subbundle of $\Vol^{1/2}(X) \otimes \fieldC$,
+  but one of the two tensor factors into which the polarization splits it.
+  Polarized quantum states are smooth sections of the tensor product $L \otimes K_P^{1/2}$
+  (where $L$ is the prequantum line bundle associated with the source fiber $\cY_0$ in mode $m = -1$)
+  that are covariantly constant along $P$.
+  As derived in Article~\ref{art:The Ground State},
+  such sections take the explicit form:
+  \[
+    \sigma = e^{-\sum_{k=1}^n |z_k|^2/4\hbar}\,\psi(z)\,\sqrt{\Vol_\hol},
+    \]
+  where $\psi$ is a holomorphic function on $\fieldC^n$,
+  the Gaussian factor arises from the prequantum connection $\alpha$,
+  and $\sqrt{\Vol_\hol}$ is the holomorphic half-form.
+  
+  \medskip
+  \noindent
+  \textbf{The Canonical Pairing and Hilbert Space.}
+  Because $\Vol_\hol \wedge \overline{\Vol_\hol}$ is a fixed non-zero constant multiple of the real volume form $\Vol_\omega$,
+  the Liouville volume equips $K_P$
+  ---and hence its square root $K_P^{1/2}$---
+  with a canonical positive-definite Hermitian structure normalized by $\|\sqrt{\Vol_\hol}\| = 1$.
+  Integrating this pointwise pairing against $\Vol_\omega$,
+  the \emph{Hilbert space of the polarized theory} $\cH_P$ is the completion of the space of square-integrable polarized sections equipped with the inner product:
+  \[
+    \langle \sigma_1, \sigma_2 \rangle
+    = \int_X \overline{\psi_1(z)}\,\psi_2(z)\, e^{-\sum_{k=1}^n |z_k|^2/2\hbar} \, \Vol_\omega(z),
+    \]
+  where the Gaussian weight $e^{-\sum_k |z_k|^2/2\hbar}$ comes from the product of the two Gaussian factors of $\sigma_1$ and $\sigma_2$.
+  
+  The choice of the holomorphic polarization $T^{0,1}$,
+  rather than the anti-holomorphic polarization $T^{1,0}$,
+  is again a choice:
+  polarizing along $T^{0,1}$ yields the holomorphic Bargmann--Fock representation
+  (functions of $z = q - ip$),
+  whereas polarizing along $T^{1,0}$ yields the conjugate anti-holomorphic Bargmann--Fock representation
+  (functions of $\bar{z} = q + ip$).
+  These two complex representations are related by complex conjugation
+  (just as the two real polarizations $\{q = \Const\}$ and $\{p = \Const\}$ give the position and momentum representations, related by Fourier transform).
+  The physical spectrum is the same in every representation,
+  while the specific form of the metaplectic phase depends on the chosen screen.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Polarized Subalgebra and Representation
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[The Polarized Subalgebra and Representation]
+  \label{art:The Polarized Subalgebra and Representation}
+  
+  We now exhibit the explicit bridge connecting the intrinsic groupoid $*$-algebra $\cA_\omega$ of Section~\ref{sec:IntrinsicAlgebra} to the polarized Hilbert space $\cH_P$ of Article~\ref{art:The Factorization of the Density}.
+  
+  \medskip
+  \noindent
+  \textbf{The Bargmann--Fock Projector.}
+  Consider the smooth half-density section $\Pi_\hol$ on $\cY$ defined on $y = [\gamma]_\omega = (z, \tau, z')$ by:
+  \[
+    \Pi_\hol(z, \tau, z')
+    = e^{-i\tau/\hbar}\,P_\hol(z, z')\,\sqrt{\Vol_\omega}\big|_z \otimes \sqrt{\Vol_\omega}\big|_{z'},
+    \qquad
+    P_\hol(z, z')
+    = \frac{1}{h^{n+1}} \exp\!\left( \frac{\bar{z}\cdot z'}{2\hbar} - \frac{|z|^2 + |z'|^2}{4\hbar} \right).
+    \]
+  Along the straight segment $\gamma_{z, z'}$ from $z$ to $z'$,
+  we have $\int_{\gamma_{z, z'}}\alpha = \frac{i}{4}(z\cdot\bar{z}' - \bar{z}\cdot z')$,
+  so using $\int_{\gamma_{z, z'}}^\gamma \CHO\omega = \int_{\gamma_{z, z'}}\alpha - \tau$
+  (Chapter~\ref{chap:The Prequantum Groupoid for Simply Connected Spaces}, Article~\ref{art:Exact Case})
+  gives the gauge-independent expression:
+  \[
+    \Pi_\hol\bigl([\gamma]_\omega\bigr)
+    = \frac{1}{h^{n+1}} \exp\!\left( \frac{i}{\hbar}\int_{\gamma_{z, z'}}^{\gamma}\CHO\omega - \frac{|z - z'|^2}{4\hbar} \right)
+    \sqrt{\Vol_\omega}\big|_z \otimes \sqrt{\Vol_\omega}\big|_{z'},
+    \]
+  manifestly invariant under $\fieldC^n \rtimes \U(n)$ (and in particular under $\hat{R}_t$).
+  
+  Because $|P_\hol(z, z')| = h^{-(n+1)} e^{-|z - z'|^2 / 4\hbar}$ is constant along the diagonal $z' = z$,
+  $\Pi_\hol$ does not itself lie in the Schwartz algebra $\cA_\omega^{(-1)}$;
+  however,
+  its rapid Gaussian decay off the diagonal makes it a smooth self-adjoint idempotent \emph{multiplier} on $\cA_\omega^{(-1)}$:
+  by the Gaussian reproducing integral $h \int_X f(w)\,P_\hol(w, z')\,\Vol_\omega(w) = f(z')$ for every Bargmann--Fock function $f(w) = e^{-|w|^2/4\hbar}\psi(w)$,
+  we have $\Pi_\hol * \Pi_\hol = \Pi_\hol$,
+  $\Pi_\hol^* = \Pi_\hol$,
+  and $\Pi_\hol * \Psi * \Pi_\hol \in \cA_\omega^{(-1)}$ for all $\Psi \in \cA_\omega^{(-1)}$.
+  
+  \medskip
+  \noindent
+  \textbf{The Polarized Subalgebra and Representation on $\cH_P$.}
+  The projector $\Pi_\hol$ carves out the \emph{polarized $*$-subalgebra}:
+  \[
+    \cA_P = \Pi_\hol * \cA_\omega^{(-1)} * \Pi_\hol \subset \cA_\omega^{(-1)},
+    \]
+  consisting of Schwartz kernels $K(z, z') = e^{-(|z|^2 + |z'|^2)/4\hbar}\,\tilde{K}(\bar{z}, z')$ that are anti-holomorphic in $z$ and holomorphic in $z'$.
+  
+  Because groupoid composition in this Memoir is written in path order,
+  the source fiber $\cY_0 = \{(0, \tau, w)\}$ is a right $\Groupoid{T}_\omega$-space via $(0, \tau_1, w) \cdot (w, \tau_2, z') = (0, \tau_1 + \tau_2, z')$.
+  Groupoid convolution therefore defines a gauge-invariant right $*$-representation $\rho$ of $\cA_P$ on the polarized Hilbert space $\cH_P$:
+  for $\Psi \in \cA_P$ with kernel $K$ and $\sigma = f\sqrt{\Vol_\hol} \in \cH_P$,
+  \[
+    \bigl(\rho(\Psi)\sigma\bigr)(z')
+    = h \left( \int_X f(w)\,K(w, z')\,\Vol_\omega(w) \right) \sqrt{\Vol_\hol}\big|_{z'}.
+    \]
+  By construction,
+  $\rho(\Pi_\hol) = \Id_{\cH_P}$,
+  $\rho(\Psi_1 * \Psi_2) = \rho(\Psi_2)\rho(\Psi_1)$,
+  and $\langle \rho(\Psi)\sigma_1, \sigma_2 \rangle = \langle \sigma_1, \rho(\Psi^*)\sigma_2 \rangle$.
+  
+  \medskip
+  \noindent
+  \textbf{Intertwining the Rotation Flow.}
+  The strict groupoid automorphism $\hat{R}_t \in \Aut(\Groupoid{T}_\omega, \blambda)$ preserves $\Pi_\hol$
+  ($\hat{R}_{-t}^*\Pi_\hol = \Pi_\hol$)
+  and therefore acts by $*$-algebra automorphisms on $\cA_P$.
+  On the polarized Hilbert space $\cH_P$,
+  the unitary operator $U(t) = R_{-t}^*$ acting on half-form sections
+  (Article~\ref{art:The Maslov Phase})
+  implements this automorphism via the exact intertwining identity:
+  \[
+    \rho\bigl(\hat{R}_{-t}^*\Psi\bigr) = U(t)\,\rho(\Psi)\,U(t)^{-1},
+    \qquad
+    \Psi \in \cA_P.
+    \]
+  Indeed,
+  changing variables $u = e^{-it}w$ inside the integral shows that the phase factor $e^{-int/2}$ carried by $R_{-t}^*(\sqrt{\Vol_\hol})$ commutes past the kernel integral and cancels out of the conjugation $U(t)\,\rho(\Psi)\,U(t)^{-1}$.
+  This makes the separation of roles completely transparent:
+  the groupoid algebra $\cA_P$ sees no metaplectic sign because conjugation erases any global phase,
+  whereas the implementing operators $U(t)$ on the polarized half-form space $\cH_P$ carry the exact metaplectic phase $e^{-int/2}$ whose infinitesimal generator is the Hamiltonian $\hat{H}$.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Origin of the Anomaly
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[The Origin of the Anomaly]
+  \label{art:The Origin of the Anomaly}
+  
+  The phenomenon known as the \emph{metaplectic anomaly} arises directly from the action of the symmetry group on the polarized half-form factor $K_P^{1/2}$.
+  We can see its origin before computing it explicitly.
+  
+  Let $\phi \in \Diff(X, \omega)$ be a symplectic symmetry,
+  such as a rotation in $\U(n)$.
+  Because $\phi$ preserves the symplectic form $\omega$,
+  it strictly preserves the total symplectic volume form:
+  \[
+    \phi^*(\Vol_\omega) = \Vol_\omega.
+    \]
+  Since real half-densities transform by the positive factor $|\det(\Der\phi)|^{1/2} = 1$,
+  the total real Liouville half-density $\sqrt{\Vol_\omega}$ is strictly invariant under $\phi$,
+  with no sign ambiguity:
+  \[
+    \phi^*(\sqrt{\Vol_\omega}) = \sqrt{\Vol_\omega}.
+    \]
+  This is why the intrinsic half-density algebra $\cA_\omega$ carries no metaplectic anomaly of its own.
+  
+  Now consider the holomorphic and anti-holomorphic factors separately.
+  The rotation $\phi = R_t$ acts on the holomorphic $n$-form by multiplication by a phase:
+  \[
+    R_t^*(\Vol_\hol) = e^{int}\,\Vol_\hol.
+    \]
+  This is because $R_t$ multiplies each $z_k$ by $e^{it}$,
+  and $\Vol_\hol$ is the wedge product of $n$ such factors.
+  Its action on the anti-holomorphic $n$-form is by the conjugate phase:
+  \[
+    R_t^*(\Vol_\antihol) = e^{-int}\,\Vol_\antihol.
+    \]
+  The product is invariant:
+  \[
+    R_t^*(\Vol_\hol \wedge \Vol_\antihol) = \Vol_\hol \wedge \Vol_\antihol.
+    \]
+  This is consistent with the strict invariance of $\Vol_\omega$.
+  
+  The polarized half-form $\sqrt{\Vol_\hol}$ transforms,
+  on the other hand,
+  by the square root of the phase:
+  \[
+    R_t^*(\sqrt{\Vol_\hol}) = e^{int/2}\,\sqrt{\Vol_\hol}.
+    \]
+  After a full period $t = 2\pi$,
+  the phase is $e^{in\pi} = (-1)^n$.
+  For odd $n$,
+  this is $-1$,
+  and the polarized half-form does not return to itself.
+  It returns to its negative.
+  
+  The anomaly is therefore the geometric divergence picked up by the specific polarized half-form under the action of the symmetry group.
+  The symmetry group $\U(n)$ preserves the total volume form strictly,
+  and preserves the holomorphic and anti-holomorphic forms up to conjugate phases,
+  but the polarized half-form alone carries a residual phase of $e^{int/2}$ that does not cancel.
+  This residual phase is the metaplectic correction.
+  
+  As we will show in the next section,
+  the Lie derivative of the polarized half-form along the Hamiltonian vector field of the oscillator has a purely imaginary constant term,
+  which translates into the zero-point energy $\hbar n/2$.
+  The metaplectic anomaly and the zero-point energy are two faces of the same geometric phenomenon:
+  the failure of the polarized half-form to be invariant under the symmetry flow.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Section — The Spectral Derivation
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Spectral Derivation}
+\label{sec:Spectrum}
+
+With the polarized screen and its representation $\cH_P$ in place,
+we compute the physical spectrum of the multidimensional harmonic oscillator.
+The quantum Hamiltonian is realized natively as the infinitesimal generator of the unitary flow $U(t) = R_{-t}^*$ on $\cH_P$,
+which in our $\U(n)$-invariant gauge reduces purely to the Lie derivative of the polarized half-form sections.
+The ensuing calculation demonstrates that the zero-point energy is not an algebraic patch.
+It is the exact geometric divergence generated by the symmetry flow as it drags the half-form across the polarized screen.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: art: The Hamiltonian Moment Map
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[The Hamiltonian Moment Map]
+  \label{art:The Hamiltonian Moment Map}
+  
+  The classical Hamiltonian of the isotropic harmonic oscillator on the symplectic space $\fieldR^{2n}$ is,
+  in suitable units,
+  $H = \frac{1}{2}\sum_{k=1}^n (q_k^2 + p_k^2)$,
+  where $(q_k, p_k)$ are the position and momentum coordinates.
+  In the complex coordinates introduced in Article~\ref{art:The Base Space and Rotational Symmetry}:
+  \[
+    z_k = q_k - i p_k,
+    \quad
+    \bar{z}_k = q_k + i p_k,
+    \]
+  the Hamiltonian becomes:
+  \[
+    H = \frac{1}{2}\sum_{k=1}^n z_k\bar{z}_k.
+    \]
+  These complex coordinates are not merely a notational convenience:
+  they encode the complex structure that the holomorphic polarization selects,
+  and they are the natural coordinates for the K\"ahler geometry of $\fieldC^n$.
+  
+  The Hamiltonian $H$ is the moment map of the $\U(1)$ rotation flow:
+  \[
+    R_t(z) = e^{it}z.
+    \]
+  The corresponding Hamiltonian vector field $\xi_H$ is defined by Souriau's convention:
+  \[
+    \iota_{\xi_H}\omega = -\der H,
+    \]
+  where $\omega = (i/2)\sum_{k=1}^n \der z_k \wedge \der\bar{z}_k = \sum_{k=1}^n \der p_k \wedge \der q_k$ is the symplectic form.
+  Solving this equation in complex coordinates gives:
+  \[
+    \xi_H = i \sum_{k=1}^n \left( z_k \frac{\partial}{\partial z_k} - \bar{z}_k \frac{\partial}{\partial \bar{z}_k} \right),
+    \]
+  which in real coordinates reads $\xi_H = \sum_{k=1}^n (p_k \partial_{q_k} - q_k \partial_{p_k})$.
+  This vector field generates the rotation $R_t$,
+  which is the flow whose geometric properties we analyze in this section.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: art: The Lie Derivative Calculation
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[The Lie Derivative Calculation]
+  \label{art:The Lie Derivative Calculation}
+  
+  Because the rotation flow $R_t$ preserves the holomorphic polarization $P = T^{0,1}\fieldC^n$
+  (equivalently, $[\xi_H, P] \subset P$),
+  the Lie derivative $\mathcal{L}_{\xi_H}$ preserves the canonical bundle $K_P$ and lifts canonically to the half-form bundle $K_P^{1/2}$.
+  In the Kostant--Souriau prescription,
+  the prequantum operator associated with $H$ acting on polarized sections of $L \otimes K_P^{1/2}$ is $\hat{H} = -i\hbar \nabla_{\xi_H} + H$,
+  where $\nabla_{\xi_H} = \mathcal{L}_{\xi_H} - \frac{i}{\hbar}\alpha(\xi_H)$ is the covariant Lie derivative associated with the prequantum connection $\alpha$
+  (Article~\ref{art:The Ground State}).
+  Evaluating the symmetric primitive $\alpha = \frac{i}{4}\sum_{k=1}^n (z_k\,\der\bar{z}_k - \bar{z}_k\,\der z_k)$ on $\xi_H = i\sum_{k=1}^n (z_k\partial_{z_k} - \bar{z}_k\partial_{\bar{z}_k})$ gives:
+  \[
+    \alpha(\xi_H)
+    = \frac{i}{4}\sum_{k=1}^n \bigl( z_k(-i\bar{z}_k) - \bar{z}_k(iz_k) \bigr)
+    = \frac{1}{2}\sum_{k=1}^n z_k\bar{z}_k
+    = H.
+    \]
+  Consequently,
+  in this $\U(n)$-invariant gauge,
+  the connection contribution and the potential term cancel identically:
+  \[
+    \hat{H}
+    = -i\hbar\left( \mathcal{L}_{\xi_H} - \frac{i}{\hbar}\alpha(\xi_H) \right) + H
+    = -i\hbar\mathcal{L}_{\xi_H} - H + H
+    = -i\hbar \mathcal{L}_{\xi_H}.
+    \]
+  The quantum operator $\hat{H}$ therefore reduces purely to the Lie derivative acting on the sections of the half-form bundle,
+  scaled by the quantum factor $-i\hbar$
+  (which also coincides with the infinitesimal generator $i\hbar\frac{\der}{\dt} U(t)\big|_{t=0}$ of the unitary flow $U(t) = R_{-t}^*$ on $\cH_P$, ensuring a positive spectrum on polarized states and the canonical commutation relations $[\hat{q}_k, \hat{p}_k] = i\hbar$).
+  
+  We apply the Lie derivative to the canonical polarized basis section $\sqrt{\Vol_\hol}$.
+  First,
+  we compute the action of the Lie derivative on the holomorphic volume form $\Vol_\hol = \der z_1 \wedge \dots \wedge \der z_n$.
+  Since $\xi_H(z_k) = i z_k$,
+  we have:
+  \[
+    \mathcal{L}_{\xi_H}(\der z_k) = \der(\xi_H(z_k)) = i\,\der z_k,
+    \]
+  and therefore:
+  \[
+    \mathcal{L}_{\xi_H} \Vol_\hol
+    = \sum_{k=1}^n \der z_1 \wedge \dots \wedge (i\,\der z_k) \wedge \dots \wedge \der z_n
+    = in \, \Vol_\hol.
+    \]
+  The divergence of the Hamiltonian vector field with respect to the holomorphic volume is therefore $\mathrm{Div}_{\Vol_\hol}(\xi_H) = in$.
+  
+  Now,
+  we apply the standard geometric formula for the Lie derivative of half-forms \cite{GS77, Woo92}:
+  \[
+    \mathcal{L}_{\xi_H} \sqrt{\Vol_\hol} = \frac{1}{2} \mathrm{Div}_{\Vol_\hol}(\xi_H) \sqrt{\Vol_\hol} = \frac{in}{2} \sqrt{\Vol_\hol}.
+    \]
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: art: The Spectrum
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[The Spectrum]
+  \label{art:The Spectrum}
+  
+  We act with the quantum operator $\hat{H} = -i\hbar \mathcal{L}_{\xi_H}$ on a generic polarized state
+  \[
+    \Psi = e^{-\sum_{k=1}^n |z_k|^2/4\hbar} \, \psi(z) \, \sqrt{\Vol_\hol},
+    \]
+  where $\psi$ is a holomorphic function on $\fieldC^n$.
+  Because $|z_k|^2 = z_k\bar{z}_k$ is invariant under the rotation flow
+  ($\xi_H(|z_k|^2) = 0$),
+  the Gaussian factor $e^{-\sum_k |z_k|^2/4\hbar}$ is annihilated by $\mathcal{L}_{\xi_H}$ and passes unchanged through the operator.
+  Writing the action directly on the holomorphic representative $\psi(z)\sqrt{\Vol_\hol}$ and using the Leibniz rule gives:
+  \[
+    \hat{H} \bigl( \psi \sqrt{\Vol_\hol} \bigr)
+    = -i\hbar \mathcal{L}_{\xi_H} \bigl( \psi \sqrt{\Vol_\hol} \bigr)
+    = -i\hbar \left( \xi_H(\psi) \sqrt{\Vol_\hol}
+    + \psi \mathcal{L}_{\xi_H} \sqrt{\Vol_\hol} \right).
+    \]
+  We have computed in the previous article:
+  \[
+    \mathcal{L}_{\xi_H} \sqrt{\Vol_\hol} = \frac{in}{2} \sqrt{\Vol_\hol}.
+    \]
+  And since $\xi_H(z_k) = i z_k$,
+  the action of $\xi_H$ on the holomorphic function $\psi$ is:
+  \[
+    \xi_H(\psi) = i \sum_{k=1}^n z_k \frac{\partial\psi}{\partial z_k}.
+    \]
+  Substituting:
+  \begin{align*}
+    \hat{H} \bigl( \psi \sqrt{\Vol_\hol} \bigr)
+    &= -i\hbar \left( i \sum_{k=1}^n z_k \frac{\partial\psi}{\partial z_k} \sqrt{\Vol_\hol}
+    + \psi \cdot \frac{in}{2} \sqrt{\Vol_\hol} \right) \\
+    &= \hbar \left( \sum_{k=1}^n z_k \frac{\partial\psi}{\partial z_k}
+    + \frac{n}{2} \psi \right) \sqrt{\Vol_\hol}.
+  \end{align*}
+  The first term applies the Euler operator to the holomorphic polynomial $\psi(z)$,
+  yielding the classical integer energy levels,
+  and the second term is the purely geometric correction.
+  
+  For a monomial:
+  \[
+    \psi(z) = z_1^{n_1} \cdots z_n^{n_n},
+    \]
+  the Euler operator gives:
+  \[
+    \sum_{k=1}^n z_k \frac{\partial\psi}{\partial z_k} = \left( \sum_{k=1}^n n_k \right) \psi,
+    \]
+  and therefore:
+  \[
+    \hat{H} \Psi = \hbar \left( \sum_{k=1}^n n_k + \frac{n}{2} \right) \Psi.
+    \]
+  The total energy spectrum is therefore:
+  \[
+    E = \hbar \left( \sum_{k=1}^n n_k + \frac{n}{2} \right).
+    \]
+  This is the exact quantum spectrum of the isotropic $n$-dimensional harmonic oscillator.
+  The first term,
+  $\hbar\sum_k n_k$,
+  is the classical contribution,
+  obtained by quantization of the integer energy levels of the classical oscillator.
+  The second term,
+  $\hbar n/2$,
+  is the zero-point energy,
+  and it is a direct consequence of the Lie derivative of the holomorphic half-form,
+  that is,
+  of the metaplectic correction analyzed in the previous articles.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: art: The Multidimensional Scaling
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[The Multidimensional Scaling]
+  \label{art:The Multidimensional Scaling}
+  
+  The exact derivation of the previous article confirms that the zero-point energy is an extensive geometric property of the quantum system.
+  It scales linearly with the number of degrees of freedom $n$:
+  each degree of freedom contributes a fixed amount $\hbar/2$ to the total spectrum.
+  In the language of the prequantum groupoid,
+  the Quantum Fog projected onto the holomorphic screen carries a fixed energy of $\hbar/2$ per fundamental mode,
+  independently of the dimension.
+  
+  This scaling is a direct consequence of the additive nature of the divergence acting on the multidimensional holomorphic volume form.
+  The holomorphic volume form $\Vol_\hol$ is the wedge product of $n$ independent factors $\der z_k$,
+  and the Lie derivative along the rotation flow acts on each factor independently:
+  \[
+    \mathcal{L}_{\xi_H}(\der z_k) = i\,\der z_k,
+    \quad
+    k = 1, \dots, n.
+    \]
+  The divergence $\mathrm{Div}_{\Vol_\hol}(\xi_H) = in$ is therefore the sum of $n$ contributions,
+  each equal to $i$,
+  and its contribution to the half-form is $in/2$.
+  This additive structure is what produces the term $n\hbar/2$ in the spectrum of the isotropic oscillator
+  (and more generally, for an anisotropic harmonic oscillator $H = \frac{1}{2}\sum_{k=1}^n \omega_k |z_k|^2$ compatible with the holomorphic polarization,
+  each mode contributes $\hbar\omega_k/2$,
+  yielding the zero-point energy $\frac{\hbar}{2}\sum_{k=1}^n \omega_k$).
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Section — The Ground State and the Maslov Phase
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Ground State and the Maslov Phase}
+\label{sec:GroundState}
+
+The discrete energy spectrum of the previous articles is a statement about a single time slice:
+it gives the possible energies of the harmonic oscillator when the polarization has been fixed,
+but it does not yet describe the global dynamics of the quantum state.
+We now analyze this dynamics,
+deriving the polarized ground state explicitly from the covariant polarization condition,
+computing its evolution under the rotation flow,
+and identifying the geometric phase it acquires over a full period.
+
+The analysis is conducted in the representation $\cH_P$ selected by the holomorphic polarization.
+The states are polarized sections over the base space $X$,
+with holomorphic representatives $\psi(z)$ as in Article~\ref{art:The Ground State}.
+The evolution is generated by the Hamiltonian vector field $\xi_H$,
+lifted to the half-form bundle by the Lie derivative.
+At the end of the section,
+we identify the Maslov phase as the geometric signature of the metaplectic structure on the half-form bundle:
+the classical rotation flow closes after a period,
+but its lift to the polarized states closes only up to a sign $(-1)^n$,
+which is the nontrivial element in the kernel of the double cover $\Mp(2n, \fieldR) \to \Sp(2n, \fieldR)$.
+This is the sense in which the quantum system operates as a double cover of the classical dynamics:
+not of the classical space of motions itself,
+but of its group of symplectomorphisms,
+on the polarized half-form bundle.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Ground State
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[The Ground State]
+  \label{art:The Ground State}
+  
+  Once the holomorphic polarization is chosen,
+  the polarized quantum states are the sections of $L \otimes K_P^{1/2}$ that are annihilated by the covariant derivative in the anti-holomorphic directions.
+  In this article,
+  we solve this condition explicitly and identify the ground state of the harmonic oscillator.
+  
+  \medskip
+  \noindent
+  \textbf{Notation for the Complex Directions.}
+  In the complexified tangent space $T^{\fieldC}_z\fieldC^n$
+  (with $z_k = q_k - i p_k$ and $\bar{z}_k = q_k + i p_k$),
+  we denote by $\bar{e}_k$ the complex basis vector in the $k$-th anti-holomorphic direction,
+  defined in terms of the real basis vectors $e_{q_k}$ and $e_{p_k}$ by:
+  \[
+    \bar{e}_k = \frac{1}{2}\left( e_{q_k} - i\, e_{p_k} \right),
+    \QuadText{and similarly}
+    e_k = \frac{1}{2}\left( e_{q_k} + i\, e_{p_k} \right),
+    \quad
+    k = 1, \dots, n.
+    \]
+  These two families together form a basis of $T^{\fieldC}_z\fieldC^n$,
+  dual to $(\der z_k, \der\bar{z}_k)$.
+  The derivative of a smooth function $f$ in the direction of a vector $v$ is written $\der f(v)$.
+  With this notation,
+  the coordinate partial derivatives are recovered by:
+  \[
+    \frac{\partial f}{\partial\bar{z}_k} = \der f(\bar{e}_k),
+    \quad
+    \frac{\partial f}{\partial z_k} = \der f(e_k).
+    \]
+  The holomorphic polarization $P = T^{0,1}\fieldC^n$ is spanned by the vectors $\bar{e}_1, \dots, \bar{e}_n$.
+  
+  \medskip
+  \noindent
+  \textbf{The Polarization Condition.}
+  The prequantum connection on the line bundle $L$ over $X$ has connection form $\alpha$,
+  the symmetric primitive of $\omega$ chosen in Article~\ref{art:The Base Space and Rotational Symmetry},
+  inducing the covariant derivative:
+  \[
+    \nabla_v \psi = \der\psi(v) - \frac{i}{\hbar} \, \alpha(v) \, \psi.
+    \]
+  Along the involutive bundle $P = T^{0,1}\fieldC^n$,
+  the canonical bundle $K_P$ carries the flat partial connection $\nabla_v \Omega = \mathcal{L}_v \Omega$ ($v \in P$),
+  which annihilates $\Vol_\hol$ (since $\der\Vol_\hol = 0$) and hence annihilates $\sqrt{\Vol_\hol}$.
+  The polarization condition $\nabla_{\bar{e}_k}(\psi_0\sqrt{\Vol_\hol}) = 0$ therefore reduces directly to:
+  \[
+    \nabla_{\bar{e}_k} \psi_0 = 0,
+    \quad
+    k = 1, \dots, n.
+    \]
+  
+  \medskip
+  \noindent
+  \textbf{The Differential Equation.}
+  To evaluate this condition,
+  we compute the contraction of the primitive $\alpha$ with the anti-holomorphic vector.
+  Since:
+  \[
+    \alpha = \frac{i}{4} \sum_{j=1}^n (z_j\, \der\bar{z}_j - \bar{z}_j\, \der z_j),
+    \]
+  the contraction with $\bar{e}_k$ is:
+  \[
+    \alpha(\bar{e}_k) = \frac{i}{4}\, z_k.
+    \]
+  Hence:
+  \[
+    \frac{i}{\hbar}\, \alpha(\bar{e}_k) = -\frac{z_k}{4\hbar},
+    \]
+  and the polarization condition on $\psi_0$ becomes:
+  \[
+    \der\psi_0(\bar{e}_k) + \frac{z_k}{4\hbar}\, \psi_0 = 0,
+    \quad
+    k = 1, \dots, n.
+    \]
+  In coordinate form,
+  this is:
+  \[
+    \frac{\partial \psi_0}{\partial\bar{z}_k} + \frac{z_k}{4\hbar}\, \psi_0 = 0,
+    \quad
+    k = 1, \dots, n,
+    \]
+  with the understanding that $\partial\psi_0/\partial\bar{z}_k = \der\psi_0(\bar{e}_k)$.
+  This is a system of first-order linear differential equations,
+  one for each anti-holomorphic direction.
+  
+  \medskip
+  \noindent
+  \textbf{The Gaussian Solution.}
+  The system is solved by the Gaussian function:
+  \[
+    \psi_0(z) = e^{-\sum_{k=1}^n |z_k|^2 / 4\hbar}.
+    \]
+  Indeed,
+  since $|z_k|^2 = z_k \bar{z}_k$,
+  we have:
+  \[
+    \der\psi_0(\bar{e}_k) = -\frac{z_k}{4\hbar}\, \psi_0,
+    \]
+  which is exactly the differential equation above.
+  The full polarized ground-state section is therefore:
+  \[
+    \Psi_0 = e^{-\sum_{k=1}^n |z_k|^2 / 4\hbar} \sqrt{\Vol_\hol}.
+    \]
+  This state carries the fundamental energy:
+  \[
+    E_0 = \frac{n\hbar}{2},
+    \]
+  as follows from the spectral computation of Article~\ref{art:The Spectrum} applied to the constant holomorphic representative $\psi = 1$.
+  This energy is the internal geometric cost of maintaining the exact Gaussian profile against the continuous rotation of the polarized frame.
+  
+  \medskip
+  \noindent
+  \textbf{The Representative and the Section.}
+  In the holomorphic polarization,
+  the polarized sections are of the form:
+  \[
+    \Psi = e^{-\sum_{k=1}^n |z_k|^2/4\hbar} \, \psi(z) \, \sqrt{\Vol_\hol},
+    \]
+  where $\psi$ is a holomorphic function.
+  The Gaussian factor is the contribution of the prequantum connection to the polarization condition,
+  and $\psi$ is the holomorphic \emph{representative} of the section.
+  When we write a polarized state as $\psi(z)\sqrt{\Vol_\hol}$,
+  we refer to the holomorphic representative,
+  and the Gaussian factor is understood.
+  The energy computed by applying the quantum operator to $\psi(z)\sqrt{\Vol_\hol}$ is the energy of the polarized section $\Psi$.
+  The ground state corresponds to the constant representative $\psi = 1$,
+  whose full section is the Gaussian $\Psi_0$ written above.
+  
+  \medskip
+  \noindent
+  \textbf{Note on Notation.}
+  In the standard treatment of complex geometry,
+  tangent vectors are often identified with derivations,
+  and one writes $\partial/\partial\bar{z}_k$ for the derivation associated with the $k$-th anti-holomorphic direction.
+  In this Memoir,
+  we follow the covariant convention of diffeology,
+  and we treat $\bar{e}_k$ as a vector in the complexified tangent space,
+  not as an operator.
+  The directional derivative of a function $f$ along $\bar{e}_k$ is written $\der f(\bar{e}_k)$,
+  and it is equal to the coordinate partial derivative $\partial f/\partial\bar{z}_k$.
+  The two notations refer to the same quantity,
+  and the reader may freely translate between them.
+  We use the component notation because it makes the polarization a subbundle of the complexified tangent bundle rather than a family of derivations,
+  which is consistent with the diffeological convention followed throughout this Memoir.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Maslov Phase
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[The Maslov Phase]
+  \label{art:The Maslov Phase}
+  
+  We now compute the global evolution of the ground state under the rotation flow,
+  and identify the geometric phase it acquires over a full period.
+  
+  \medskip
+  \noindent
+  \textbf{The Time-Evolved State.}
+  The quantum evolution is generated by the Schr\"odinger equation:
+  \[
+    i\hbar\frac{\der}{\dt}\Psi = \hat{H}\Psi,
+    \]
+  with $\hat{H} = -i\hbar\mathcal{L}_{\xi_H}$.
+  Since $\xi_H$ is the Hamiltonian vector field of the rotation flow $R_t(z) = e^{it}z$,
+  the solution is the pullback of the initial state by the inverse flow:
+  \[
+    \Psi(t) = U(t)\Psi_0 = R_{-t}^*(\Psi_0).
+    \]
+  Applying this to the ground state $\Psi_0 = e^{-|z|^2/4\hbar}\sqrt{\Vol_\hol}$,
+  and using the transformation of the holomorphic half-form computed in Article~\ref{art:The Origin of the Anomaly},
+  we obtain:
+  \[
+    \Psi(z, t) = e^{-int/2} \, \psi_0(e^{-it}z) \, \sqrt{\Vol_\hol} = e^{-int/2}\,\Psi_0(z),
+    \]
+  where $\psi_0(z) = e^{-|z|^2/4\hbar}$ is the rotation-invariant Gaussian factor.
+  
+  \medskip
+  \noindent
+  \textbf{The Phase After a Full Period.}
+  After a full physical period $t = 2\pi$,
+  the argument of $\psi_0$ returns to itself,
+  since $e^{-2\pi i} = 1$.
+  But the half-form factor becomes:
+  \[
+    e^{-in\cdot 2\pi/2} = e^{-in\pi} = (-1)^n.
+    \]
+  Therefore:
+  \[
+    \Psi(z, 2\pi) = (-1)^n \Psi(z, 0).
+    \]
+  The quantum state returns to itself up to the global sign $(-1)^n$.
+  Because every eigenstate $\Psi_{n_1, \dots, n_n}$ of the isotropic oscillator acquires the same factor $e^{-i(\sum n_k + n/2)2\pi} = (-1)^n$ over a full period,
+  this overall sign cancels out of internal superpositions of isotropic oscillator states alone.
+  Physically,
+  it manifests directly through the zero-point energy shift $n\hbar/2$,
+  and as an observable interferometric phase whenever the oscillator is coherently compared against an unrotated reference or coupled to a subsystem of opposite parity in $n$
+  (much as the $-1$ phase of a $2\pi$ rotation for a spin-$1/2$ particle).
+  For odd $n$,
+  the state does not return to itself after a full period:
+  it returns to its negative.
+  For even $n$,
+  the sign is $+1$,
+  and the state returns to itself exactly.
+  
+  \medskip
+  \noindent
+  \textbf{The Geometric Origin and the Double Cover.}
+  The phase $(-1)^n$ is the Maslov phase.
+  It is the global macroscopic manifestation of the metaplectic anomaly identified in Article~\ref{art:The Origin of the Anomaly}.
+  The classical rotation flow returns to itself after a full period:
+  $R_{2\pi}(z) = z$.
+  But its lift to the polarized half-form bundle returns to $(-1)^n$,
+  not to the identity.
+  
+  The reason is that the half-form bundle $K_P^{1/2}$ is defined only up to sign:
+  if $\sqrt{\Vol_\hol}$ is a local section,
+  so is $-\sqrt{\Vol_\hol}$.
+  The classical action of the symplectic group $\Sp(2n, \fieldR)$ therefore induces an action on $K_P^{1/2}$ only up to sign,
+  not an honest action.
+  At the level of the prequantum groupoid $\Groupoid{T}_\omega$ and its algebra $\cA_\omega$,
+  there is no anomaly:
+  the action of $\Sp(2n, \fieldR)$ on the groupoid is strict,
+  and as shown in Article~\ref{art:The Polarized Subalgebra and Representation},
+  the phase $e^{-int/2}$ cancels out of the conjugation action on $\cA_P$.
+  The anomaly appears only when we pass to the quantum states,
+  which are sections of $L \otimes K_P^{1/2}$.
+  The group that acts genuinely on $K_P^{1/2}$ is the metaplectic group:
+  \[
+    \Mp(2n, \fieldR) \longrightarrow \Sp(2n, \fieldR),
+    \]
+  the double cover of the symplectic group.
+  The covering is $2$-to-$1$,
+  and the nontrivial element in its kernel acts on $K_P^{1/2}$ by multiplication by $-1$.
+  
+  The classical loop $t \mapsto R_t$ of period $2\pi$ closes at the identity in $\Sp(2n, \fieldR)$,
+  but its lift to $\Mp(2n, \fieldR)$ closes at $(-1)^n$,
+  the central element in the kernel of the covering when $n$ is odd,
+  and at the identity when $n$ is even.
+  This is the sense in which the quantum system operates as a double cover of the classical symmetry group:
+  the classical loop closes,
+  but its lift to the half-form bundle closes only up to the sign $(-1)^n$.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: art: The Synthesis of Feynman and Dirac
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[The Synthesis of Feynman and Dirac]
+  \label{art:The Synthesis of Feynman and Dirac}
+  
+  The harmonic oscillator calibration of this chapter illustrates how the prequantum groupoid articulates the two historical pillars of quantum mechanics.
+  
+  On the Feynman side,
+  the construction begins with the space of paths $\Paths(X)$,
+  the Quantum Broth,
+  and distills it into the prequantum groupoid by identifying the fluctuations whose relative action is trivial.
+  The Action Form $\CHO\omega$ plays the role of the phase weighting,
+  and the groupoid morphisms are the equivalence classes of fluctuations that survive the filtration.
+  In this sense,
+  the geometric distillation of the path space is the incarnation of the Feynman sum-over-histories,
+  with the groupoid replacing the measure-theoretic integral that the infinite-dimensional path space cannot support.
+  
+  On the Dirac side,
+  the prequantum groupoid carries the intrinsic $*$-algebra $\cA_\omega$ of half-densities,
+  whose polarized corner subalgebra $\cA_P = \Pi_\hol * \cA_\omega^{(-1)} * \Pi_\hol$ is represented on the half-form Hilbert space $\cH_P$,
+  where the Lie derivative on the holomorphic half-form yields the exact spectrum of the harmonic oscillator.
+  The zero-point energy and the Maslov phase,
+  which in the Dirac program appear as the metaplectic correction,
+  are recovered here as geometric consequences of representing the anomaly-free groupoid algebra on a polarized half-form screen.
+  
+  In the case of the harmonic oscillator,
+  the two programs are therefore two geometric incarnations of the same object:
+  the Feynman side sees the filtration of the path space,
+  the Dirac side sees the $*$-algebra of half-densities on the resulting groupoid and its polarized representation.
+  Whether this articulation extends beyond the calibration is the open question recorded in the ``Scope and Limits'' of this chapter.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Section — Conclusion of the Analytical Threshold
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusion of the Analytical Threshold}
+\label{sec:Conclusion_Chapter6}
+
+The harmonic oscillator of this chapter has served as the calibration of the analytical machinery of Geometric Quantization by Paths.
+It has shown that the prequantum groupoid is not merely a reformulation of the geometric phase;
+it is an operative geometric container from which the physical spectrum can be extracted.
+
+The path that has been followed in this chapter is the following.
+Starting from the reduced prequantum groupoid of the harmonic oscillator,
+we constructed the intrinsic $*$-algebra $\cA_\omega$ of half-densities,
+computed its convolution product and involution,
+and decomposed it into orthogonal Fourier ideals.
+We then introduced the holomorphic polarization,
+factored the complexified half-density bundle to form the half-form Hilbert space $\cH_P$,
+carved out the polarized corner subalgebra $\cA_P = \Pi_\hol * \cA_\omega^{(-1)} * \Pi_\hol$ via the gauge-invariant Bargmann--Fock projector $\Pi_\hol$,
+and derived the metaplectic correction from the Lie derivative of the holomorphic half-form.
+The spectrum obtained,
+\[
+  E = \hbar\left( \sum_{k=1}^n n_k + \frac{n}{2} \right),
+  \]
+matches the expected physical result,
+including the zero-point energy $\hbar n/2$.
+
+The metaplectic correction has thus been recovered as a geometric consequence of the polarization,
+not as an ad hoc insertion.
+It is the cost,
+in energy,
+of projecting the anomaly-free groupoid system onto an observational half-form screen.
+The zero-point energy is not a quantum postulate;
+it is a geometric invariant of the screen.
+
+This calibration establishes the following.
+First,
+the intrinsic $*$-algebra of half-densities on the groupoid is the correct algebraic structure of the quantum system;
+its convolution product and involution are defined without external measure,
+and the Bargmann--Fock projector $\Pi_\hol$ (a self-adjoint idempotent multiplier on $\cA_\omega^{(-1)}$) reduces it explicitly to the polarized subalgebra $\cA_P$ acting on $\cH_P$.
+Second,
+the holomorphic polarization is the analytical lens through which the prequantum groupoid yields the physical spectrum;
+it is a choice,
+guided by the model,
+and its consequences are computable.
+Third,
+the metaplectic correction is native to the representation on the half-form bundle $K_P^{1/2}$,
+while the underlying groupoid and its algebra remain strictly anomaly-free.
+
+The scope and limits of the chapter have been stated in the header.
+The analytical threshold is crossed here because the harmonic oscillator is smooth,
+K\"ahler,
+and simply connected,
+and because the holomorphic polarization is available.
+For a general parasymplectic diffeological space,
+the complexification of the tangent structure,
+the definition of holomorphicity,
+and the existence of a tractable polarized representation are not guaranteed.
+The framework stops at the prequantum groupoid when these conditions fail.
+
+With the analytical threshold crossed in the clean case,
+the mathematical foundation of the program is complete.
+The prequantum groupoid has been constructed for parasymplectic spaces of arbitrary dimension,
+for singular quotients,
+and for infinite-dimensional field theories.
+The analytical machinery has been calibrated on the harmonic oscillator.
+What remains is to step back and examine the epistemological consequences of this geometric construction.
+This is the purpose of Chapter~\ref{chap:Discussion},
+where we reconstruct the Dirac program,
+discuss the topological blind spot of smooth manifold theory,
+examine the relation between elementary and composite systems,
+and locate the whole within the broader landscape of geometric quantization.

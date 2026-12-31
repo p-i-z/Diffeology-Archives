@@ -1,0 +1,2687 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Chapter 3 — The Prequantum Groupoid for Simply Connected Spaces
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{The Prequantum Groupoid for Simply Connected Spaces}
+\label{chap:The Prequantum Groupoid for Simply Connected Spaces}
+
+In this chapter,
+we construct the \emph{prequantum groupoid} $\Groupoid{T}_\omega$ for a connected and simply connected parasymplectic space $(X, \omega)$.
+The construction proceeds by distilling the \emph{Quantum Broth} $\Paths(X)$
+--- equipped with its canonical \emph{Action Form},
+the \emph{path-primitive} $1$-form $\CHO\omega$ carrying the differential of the classical action ---
+into a diffeological groupoid $\Groupoid{T}_\omega$ whose space of morphisms is the quotient $\cY = \Paths(X)/\!\sim_\omega$.
+We call this groupoid the \emph{Quantum System},
+as it captures the entire quantum geometry recovered directly from the dynamical parasymplectic structure $(X, \omega)$.
+
+The equivalence relation $\sim_\omega$ identifies paths with the same endpoints whose relative parasymplectic action belongs to the group of periods $\Periods_\omega$.
+The resulting groupoid carries a canonical left- and right-invariant $1$-form $\blambda$,
+called the \emph{prequantum $1$-form},
+whose curvature encodes the classical form $\omega$.
+We show that the isotropy group of $\Groupoid{T}_\omega$ at any point is smoothly isomorphic to the torus of periods $\Torus_\omega = \fieldR/\Periods_\omega$,
+and that the full symmetry group $\Diff(X, \omega)$ lifts faithfully to automorphisms of $(\Groupoid{T}_\omega, \blambda)$.
+
+We deliberately treat this simply connected case first to expose the internal logic and canonicity of the construction in its purest form,
+free from the homotopic technicalities arising from non-trivial fundamental groups.
+This chapter thus establishes the geometric foundations of the Geometric Quantization by Paths (GQbP) framework,
+paving the way for the general topological distillation to follow.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Section — Closed Forms and Periods
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Closed Forms and Periods}
+\label{sec:Closed Forms and Periods}
+
+We introduce in this section the classical data of the system:
+a connected and simply connected diffeological space $X$ equipped with a closed $2$-form $\omega$.
+That is,
+a simply connected parasymplectic space $(X,\omega)$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Classical Data
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Classical Data]
+  \label{art:classical-data}
+  
+  Let $X$ be a diffeological space.
+  We assume that $X$ is \emph{connected} and \emph{simply connected}:
+  any two points can be joined by a smooth path,
+  and every smooth loop is homotopic to a constant path.
+  These assumptions simplify the construction that follows,
+  and will be removed in the next chapter.
+  
+  Let $\omega \in \DForms^2(X)$ be a closed $2$-form,
+  \ie,
+  $\der\omega = 0$.
+  We call the pair $(X,\omega)$ a \emph{parasymplectic space}
+  (Chapter~\ref{chap:A Primer on Diffeology},
+  Article~\ref{art:Parasymplectic Spaces}).
+  The term emphasizes that we impose no non-degeneracy condition on $\omega$.
+  As we shall see,
+  geometric quantization by paths requires no such regularity.
+  It works for any closed $2$-form,
+  regardless of degeneracies or singularities of the underlying space.
+  
+  The case $\omega = 0$ is not excluded,
+  but we will momentarily set it aside.
+  It leads to the pair groupoid $X \times X$ with vanishing prequantum $1$-form,
+  which will later appear as the neutral element in the abelian group structure
+  of isomorphism classes of prequantum groupoids
+  (a structure to be discussed in a later chapter).
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Section — Quantum Broth and Action Form
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Quantum Broth and Action Form}
+\label{sec:Quantum Broth and Action Form}
+
+Having established the general mechanism of closed $1$-forms and their period group,
+we now return to our primary classical object:
+the connected and simply connected parasymplectic space $(X, \omega)$.
+In this section,
+we define the \emph{Action Form} $\CHO\omega$ on the space $\Paths(X)$,
+which we call the \emph{Quantum Broth}.
+This form represents the universal potential of our prequantum geometry,
+and its restriction to the loop space will give rise to the period group of the classical system.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Action Form of a Parasymplectic Space
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Action Form of a Parasymplectic Space]
+  \label{art:The Action Form of a Parasymplectic Space}
+  
+  Returning to the case at hand,
+  we now apply the path-primitive construction to the closed $2$-form $\omega$ of a diffeological space $X$.
+  This differential $1$-form will play a central role in the whole construction presented in this Memoir.
+  
+  \begin{definition}[(Action Form)]
+    We call \emph{Action Form},
+    or \emph{Generalized Lagrangian},
+    of the parasymplectic space $(X, \omega)$ the $1$-form:
+    \[
+      \CHO\omega \in \DForms^1(\Paths(X)).
+      \]%
+  \end{definition}
+  
+  We call it Action Form or Generalized Lagrangian because it plays the exact role of a Lagrangian density natively on the path space:
+  it is the canonical primitive of the pullback of $\omega$,
+  and its integral along a path in $\Paths(X)$
+  ---that is, along a smooth homotopy between two paths in $X$---
+  gives the parasymplectic area swept out by the deformation.
+  
+  The chain-homotopy identity gives its exterior derivative:
+  \[
+    \der\CHO\omega = \1^*\omega - \0^*\omega.
+    \]%
+  This identity is the infinitesimal expression of the fact that the integral of $\CHO\omega$ along a path in $\Paths(X)$ measures the parasymplectic area between the two paths in $X$ that form its endpoints.
+  
+  We now restrict the Action Form to the subspace of loops.
+  Recall from the Primer (\textsection\ref{sec:Paths and Space of Paths}) that:
+  \[
+    \Loops(X) = \{ \ell \in \Paths(X) \mid \1(\ell) = \0(\ell) \}
+    \]%
+  is the space of smooth loops in $X$,
+  equipped with the subset diffeology inherited from $\Paths(X)$.
+  For a based loop space,
+  we fix $x \in X$ and write:
+  \[
+    \Loops(X, x) = \{ \ell \in \Loops(X) \mid \0(\ell) = x \}.
+    \]%
+  
+  Since $\Loops(X)$ carries the subset diffeology,
+  a plot $P \colon U \to \Loops(X)$ is also a plot in $\Paths(X)$,
+  and the restriction of $\CHO\omega$ to $\Loops(X)$ is simply defined by evaluation:
+  \[
+    P \in \Plots(\Loops(X)) \QuadText{implies} [\CHO\omega \restriction \Loops(X)](P) = \CHO\omega(P).
+    \]%
+  
+  Now,
+  on $\Loops(X)$ the source and target maps coincide:
+  $\0 \restriction \Loops(X) = \1 \restriction \Loops(X)$.
+  The chain-homotopy identity,
+  restricted to $\Loops(X)$,
+  therefore yields:
+  \[
+    \der[\CHO\omega \restriction \Loops(X)]
+    = (\1 \restriction \Loops(X))^*\omega
+    - (\0 \restriction \Loops(X))^*\omega
+    = 0.
+    \]%
+  
+  \begin{proposition}
+    Let $X$ be a connected diffeological space and let $\omega \in \DForms^2(X)$ be a closed $2$-form.
+    Then the restriction of the Action Form to the loop space is a closed $1$-form:
+    \[
+      \der[\CHO\omega \restriction \Loops(X)] = 0,
+      \QuadText{\ie}
+      \CHO\omega \restriction \Loops(X) \in \ZDR^1(\Loops(X)).
+      \]%
+  \end{proposition}
+  %
+  This closedness is the geometric origin of the period group of $\omega$ and,
+  ultimately,
+  of the quantum phase of the prequantum groupoid.
+  The construction involves no arbitrary choice:
+  the injectivity of the mapping $\omega \mapsto \CHO\omega$ (Article~\ref{art:Injectivity on Closed Forms}) ensures that the Action Form is uniquely determined by $\omega$ alone.
+  
+  The space $\Loops(X)$ is not connected in general.
+  Its connected components are indexed by the conjugacy classes of the fundamental group $\FundamentalGroup(X)$.
+  Each component is a diffeological space in its own right,
+  equipped with the subset diffeology,
+  and the restriction of the Action Form to each component is again closed.
+  In Chapter~\ref{chap:The Prequantum Groupoid for the General Case},
+  we will see how the periods arising from distinct components are assembled into the total period group.
+  For now,
+  we impose a simplifying hypothesis that makes the entire loop space accessible to the integration theorem in a single step.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Group of Periods --- Simply Connected Case
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Group of Periods --- Simply Connected Case]
+  \label{art:group-of-periods}
+  
+  Under this hypothesis the fundamental group $\FundamentalGroup(X)$ is trivial,
+  so the loop space $\Loops(X)$ is connected,
+  since its components are the conjugacy classes of $\FundamentalGroup(X)$.
+  The integration theorem for closed $1$-forms (Article~\ref{art:Integration of Closed 1-forms}) therefore applies directly to $\CHO\omega \restriction \Loops(X)$.
+  This allows us to isolate the core mechanism before confronting the homotopic refinements of Chapter~\ref{chap:The Prequantum Groupoid for the General Case}.
+  
+  Since $\CHO\omega \restriction \Loops(X)$ is a closed $1$-form on the connected space $\Loops(X)$,
+  we may integrate it over smooth loops in $\Loops(X)$.
+  A loop in $\Loops(X)$ is a smooth map $\sigma \colon \fieldR \to \Loops(X)$ with $\sigma(0) = \sigma(1)$,
+  or equivalently a smooth one-parameter family of loops $(\ell_s)_{s \in \fieldR}$ in $X$ with $\ell_0 = \ell_1$.
+  Via the evaluation map,
+  such a $\sigma$ corresponds to a smooth map denoted with the same letter $\sigma \colon \fieldR \times \fieldR \to X$ with $\sigma(s)(0) = \sigma(s)(1)$ for all $s$ and $\sigma(0)(t) = \sigma(1)(t)$ for all $t$,
+  equivalent to a smooth $2$-torus in $X$.
+  
+  \begin{definition}
+    Let $X$ be a connected and simply connected diffeological space ($\FundamentalGroup(X) = 0$) equipped with a closed $2$-form $\omega$.
+    The \emph{group of periods} of $\omega$ is the subgroup of $\fieldR$ defined by:
+    \[
+      \Periods_\omega = \left\{
+      \int_\sigma \CHO\omega \restriction \Loops(X)
+      \;\middle|\;
+      \sigma \in \Loops(\Loops(X))
+      \right\}.
+      \]%
+  \end{definition}
+  
+  \begin{proposition}
+    The set $\Periods_\omega$ is a subgroup of $\fieldR$.
+  \end{proposition}
+  
+  This is a direct consequence of Proposition~1 in Article~\ref{art:Integration of Closed 1-forms},
+  applied to the closed $1$-form $\CHO\omega \restriction \Loops(X)$ on the connected diffeological space $\Loops(X)$.
+  
+  \begin{definition}
+    In the case where the period group $\Periods_\omega$ is discrete,
+    which is equivalent to being a strict subgroup of $\fieldR$,
+    the quotient:
+    \[
+      \Torus_\omega = \fieldR/\Periods_\omega
+      \]%
+    is a one-dimensional diffeological torus,
+    called the \emph{torus of periods} of $\omega$.
+    It carries the canonical invariant $1$-form $\theta_\omega$ defined by $\Proj_\omega^*(\theta_\omega) = \dt$,
+    where $\Proj_\omega \colon \fieldR \to \Torus_\omega$ is the canonical projection.
+  \end{definition}
+  
+  \textbf{Remark (Canonicity).}
+  The path-primitive $\CHO\omega$ is constructed from $\omega$ by the chain-homotopy operator,
+  with no auxiliary choice of primitive,
+  connection,
+  or gauge.
+  In this sense the construction is canonical:
+  the classical dynamical system is specified by the form $\omega$ itself,
+  not by a cohomology class,
+  and the reduction to the space of paths involves no arbitrariness.%
+  \footnote{This is not a pedantic distinction.
+  In mechanics,
+  the parasymplectic (symplectic or presymplectic),
+  form is given explicitly,
+  not modulo an exact term.
+  The dynamics of a system can change qualitatively by adjunction of an exact term but have the same group of periods.}
+  
+  \textbf{Remark (Degenerate case).}
+  For a second-countable Hausdorff manifold $X$,
+  the period group $\Periods_\omega$ is always a strict subgroup of $\fieldR$.
+  In the general diffeological setting it is possible that $\Periods_\omega = \fieldR$.
+  An example where $\Periods_\omega = \fieldR$ is the space $\fieldR^3$ equipped with the diffeology generated by all smooth $2$-plots (the \emph{$2$-lamellar diffeology}).%
+  \footnote{An analogue of the $1$-dimensional wire plane,
+  see \cite{PIZ26b}.}
+  Its diffeological dimension is $2$,
+  so the pullback of every standard $2$-form on $\fieldR^3$ is closed in this diffeology.
+  A concrete example of a $2$-form whose periods fill $\fieldR$ is:
+  \[
+    \omega = r^3 \, \omega_{\mathrm{rad}} = x \, \dy \wedge \dz + y \, \dz \wedge \dx + z \, \dx \wedge \dy,
+    \]
+  where $\omega_{\mathrm{rad}}$ is the solid angle $2$-form on $\fieldR^3 \setminus \{0\}$ (and $r^3 \omega_{\mathrm{rad}}$ extends smoothly to $\fieldR^3$).
+  On the sphere $\Sph^2_\rho$ of radius $\rho$,
+  the integral is $\int_{\Sph^2_\rho} \omega = 4\pi \rho^3$.
+  As $\rho$ varies over $(0, \infty)$,
+  these values generate $\fieldR$,
+  forcing $\Periods_\omega = \fieldR$.
+  This is a degenerate case that we exclude:
+  throughout this Memoir,
+  the period group $\Periods_\omega$ is assumed discrete.
+    
+  \end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Section — The Chasles Cocycle and the Equivalence Relation
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Chasles Cocycle and the Equivalence Relation}
+\label{sec:The Chasles Cocycle and the Equivalence Relation}
+
+With the period group $\Periods_\omega$ and the torus of periods $\Torus_\omega$ now defined,
+we return to the space of paths in $X$ and its Action Form $\CHO\omega$.
+Consider the projection by fixed endpoints:
+\[
+  \EndsMap \colon \Paths(X) \to X \times X,
+  \quad
+  \EndsMap(\gamma) = (\gamma(0), \gamma(1)).
+  \]%
+For each pair $(x, x') \in X \times X$,
+the slice:
+\[
+  \Paths(X, x, x') = \{ \gamma \in \Paths(X) \mid \gamma(0) = x,\; \gamma(1) = x' \}
+  \]%
+  is homotopy equivalent to $\Loops(X, x)$
+  (Article~\ref{art:The Chasles Cocycle for a Closed 2-Form} below),
+  hence connected under our assumption that $X$ is simply connected.
+  The restriction of the Action Form to this subspace,
+\[
+  \CHO\omega_{x, x'} = \CHO\omega \restriction \Paths(X, x, x'),
+  \]%
+is closed.
+Each slice therefore behaves like the loop space:
+it carries a closed $1$-form,
+and the integration theorem (Article~\ref{art:Integration of Closed 1-forms}) yields a local integration function:
+\[
+  f_{x, x'} \colon \Paths(X, x, x') \to \Torus_\omega,
+  \]%
+analogous to the integration functions constructed for a closed $1$-form.
+In this section we assemble these local integration functions into a global object on the space of paths.
+Their smooth assembly will give rise,
+in the next section,
+to the prequantum groupoid.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Integrating concatenations over homotopies
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Integrating Concatenations over Homotopies]
+  \label{art:Integrating Concatenations over Homotopies}
+  
+  Let $X$ be a connected diffeological space,
+  and let $\omega$ be a closed $2$-form on $X$.
+  All paths in the following are assumed to be stationary.
+  Let $\gamma_0$ and $\gamma'_0$ be two paths such that $\gamma_0(1) = \gamma'_0(0)$.
+  Then let:
+  \[
+    \sigma \colon s \mapsto \gamma_s,
+    \quad
+    \sigma' \colon s \mapsto \gamma'_s,
+    \quad\text{and}\quad
+    \sigma * \sigma' \colon s \mapsto \gamma_s \vee \gamma'_s,
+    \]%
+  where $\sigma$ is a homotopy from $\gamma_0$ to $\gamma_1$ and $\sigma'$ a homotopy from $\gamma'_0$ to $\gamma'_1$,
+  such that $\gamma_s(1) = \gamma'_s(0)$ for all $s$.
+  The homotopy $\sigma * \sigma'$ is the resulting homotopy from $\gamma_0 \vee \gamma'_0$ to $\gamma_1 \vee \gamma'_1$.
+  Now,
+  let $\CHO$ be the chain-homotopy operator,
+  then:
+  \[
+    \CHO\omega(\sigma * \sigma') = \CHO\omega(\sigma) + \CHO\omega(\sigma'),
+    \QuadText{and}
+    \int_{\sigma * \sigma'} \CHO\omega = \int_\sigma \CHO\omega + \int_{\sigma'} \CHO\omega.
+    \]%
+\end{article}
+
+\begin{figure}[tb]
+  \centering
+  \vspace{.5\baselineskip}
+  \includegraphics[width=.5\textwidth]{Figures/fig-concatenation-homotopy.pdf}
+  \caption{Integrating concatenations over homotopies.}
+  \label{fig:Integrating concatenations over homotopies}
+\end{figure}
+
+%%----------
+\begin{proof}
+  By definition,
+  $\int_{\sigma * \sigma'} \CHO\omega = \int_0^1 \CHO\omega(\sigma * \sigma')_t(1) \, \dt$.
+  Let us show the additivity:
+  \[
+    \CHO\omega(\sigma * \sigma')_t(1) = \CHO\omega(\sigma)_t(1) + \CHO\omega(\sigma')_t(1),
+    \]%
+  which will give,
+  by integration,
+  the identity we are looking for.
+  From the definition of the chain-homotopy operator \cite[\textsection 6.83]{PIZ13},
+  we have:
+  \begin{align*}
+    \CHO\omega(\sigma * \sigma')_t(1)
+    &= \int_0^1 \omega \left(\Vector{s \\ t} \mapsto [(\sigma * \sigma')(t)](s) \right)_{s \choose t} \Vector{1 \\ 0} \Vector{0 \\ 1} \ds \\
+    &= \int_0^1 \omega \left(\Vector{s \\ t} \mapsto [\gamma_t \vee \gamma'_t](s) \right)_{s \choose t} \Vector{1 \\ 0} \Vector{0 \\ 1} \ds \\
+    &= \int_0^{1/2} \omega \left(\Vector{s \\ t} \mapsto \gamma_t(2s) \right)_{s \choose t} \Vector{1 \\ 0} \Vector{0 \\ 1} \ds \\
+    &\quad + \int_{1/2}^1 \omega \left(\Vector{s \\ t} \mapsto \gamma'_t(2s-1) \right)_{s \choose t} \Vector{1 \\ 0} \Vector{0 \\ 1} \ds,
+  \end{align*}
+  and after the change of variables $s' = 2s$ and $s'' = 2s-1$,
+  we get:
+  \begin{align*}
+    \CHO\omega(\sigma * \sigma')_t(1)
+    &= \int_0^1 \omega \left(\Vector{s' \\ t} \mapsto \gamma_t(s') \right)_{s' \choose t} \Vector{1 \\ 0} \Vector{0 \\ 1} \ds' \\
+    &\quad + \int_0^1 \omega \left(\Vector{s'' \\ t} \mapsto \gamma'_t(s'') \right)_{s'' \choose t} \Vector{1 \\ 0} \Vector{0 \\ 1} \ds'' \\
+    &= \CHO\omega(\sigma)_t(1) + \CHO\omega(\sigma')_t(1).
+  \end{align*}
+  This proves the first identity,
+  and integrating both sides with respect to $t \in [0, 1]$ yields the second identity.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Chasles Cocycle for a Closed 2-Form
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Chasles Cocycle for a Closed $2$-Form]
+  \label{art:The Chasles Cocycle for a Closed 2-Form}
+  
+  We now assemble the local integration functions on the slices $\Paths(X, x, x')$ into a single global object.
+  Consider the space of pairs of paths with common endpoints,
+  introduced in the section header:
+  \[
+    \Paths_2(X) = \{ (\gamma, \gamma') \in \Paths(X) \times \Paths(X) \mid \EndsMap(\gamma) = \EndsMap(\gamma') \},
+    \]%
+  equipped with the subset diffeology of the product.
+  The space $\Paths_2(X)$ is the fiber product of $\Paths(X)$ with itself over $X \times X$,
+  denoted $\Paths(X) \times_{X \times X} \Paths(X)$.
+  In categorical terms,
+  it is the \emph{kernel pair} of the projection $\EndsMap$,
+  acting as its self-pullback according to the following commutative diagram:
+  
+  \begin{center}
+    \begin{tikzcd}[column sep=large, row sep=large, every label/.append style = {font = \small}]
+      \Paths_2(X) = \EndsMap^*(\Paths(X)) \arrow[r, "\Proj_2"] \arrow[d, swap, "\Proj_1"] & \Paths(X) \arrow[d, "\EndsMap"] \\
+      \Paths(X) \arrow[r, swap, "\EndsMap"] & X \times X
+    \end{tikzcd}
+  \end{center}
+  
+  It projects over $X \times X$ via the map $(\gamma, \gamma') \mapsto \EndsMap(\gamma) = \EndsMap(\gamma')$,
+  and the inverse-image over $(x, x')$ is precisely $\Paths(X, x, x') \times \Paths(X, x, x')$.
+  
+  \begin{proposition}[(Homotopy Equivalence)]
+    The space $\Paths_2(X)$ is homotopy equivalent to $\Loops(X)$.
+    In particular,
+    under the hypothesis that $X$ is simply connected,
+    $\Paths_2(X)$ is connected.
+  \end{proposition}
+  
+  Now consider the Action Form $\CHO\omega$ on $\Paths(X)$.
+  Pull it back to $\Paths_2(X)$ via the two canonical projections $\Proj_1, \Proj_2 \colon \Paths_2(X) \to \Paths(X)$,
+  where $\Proj_1(\gamma, \gamma') = \gamma$ and $\Proj_2(\gamma, \gamma') = \gamma'$.
+  The difference:
+  \[
+    \CHO\omega \ominus \CHO\omega = \Proj_1^*\CHO\omega - \Proj_2^*\CHO\omega \in \DForms^1(\Paths_2(X))
+    \]%
+  is a closed $1$-form on $\Paths_2(X)$.
+  Indeed,
+  its exterior derivative is:
+  \[
+    \der(\Proj_1^*\CHO\omega - \Proj_2^*\CHO\omega)
+    = \Proj_1^*(\der\CHO\omega) - \Proj_2^*(\der\CHO\omega)
+    = \Proj_1^*(\1^*\omega - \0^*\omega) - \Proj_2^*(\1^*\omega - \0^*\omega).
+    \]%
+  On $\Paths_2(X)$ we have $\0 \circ \Proj_1 = \0 \circ \Proj_2$ and $\1 \circ \Proj_1 = \1 \circ \Proj_2$,
+  so the terms cancel and the form is closed.
+  
+  \begin{proposition}[2]
+    The closed $1$-form $\CHO\omega \ominus \CHO\omega$ on $\Paths_2(X)$ has the same periods as the closed $1$-form $\CHO\omega \restriction \Loops(X)$ on $\Loops(X)$.
+  \end{proposition}
+  
+  Because $\Paths_2(X)$ is connected and carries a closed $1$-form whose period group is exactly $\Periods_\omega$,
+  the integration theorem for closed $1$-forms (Article~\ref{art:Integration of Closed 1-forms}) applies directly.
+  We obtain an integration function:
+  \[
+    \phi \colon \Paths_2(X) \to \Torus_\omega,
+    \]%
+  unique up to an additive constant,
+  satisfying:
+  \[
+    \phi^*(\theta_\omega) = \CHO\omega \ominus \CHO\omega,
+    \]%
+  where $\theta_\omega$ is the canonical $1$-form on $\Torus_\omega$.
+  We normalize it by requiring that $\phi(\gamma, \gamma) = 0$ for every path $\gamma \in \Paths(X)$.
+  
+  \begin{definition}[(Chasles Cocycle)]
+    The normalized map $\phi \colon \Paths_2(X) \to \Torus_\omega$ is called the \emph{Chasles Cocycle} of the parasymplectic space $(X, \omega)$.
+  \end{definition}
+  
+  With this normalization,
+  $\phi$ admits an explicit description.
+  For any pair $(\gamma, \gamma') \in \Paths_2(X)$ with $\EndsMap(\gamma) = \EndsMap(\gamma') = (x, x')$,
+  choose a path $\sigma$ in the slice $\Paths(X, x, x')$ from $\gamma'$ to $\gamma$.
+  Then:
+  \begin{equation}\tag{$\diamondsuit$}
+    \phi(\gamma, \gamma') = \Proj_\omega\left(\int_\sigma \CHO\omega_{x, x'}\right).
+  \end{equation}
+  Equivalently,
+  $\phi(\gamma, \gamma')$ is the projection to $\Torus_\omega$ of the integral of the Action Form along any path in $\Paths(X, x, x')$ connecting $\gamma'$ to $\gamma$.
+  
+  \begin{proposition}[(Chasles Identity)]
+    The Chasles Cocycle satisfies the additive property:
+    \[
+      \phi(\gamma, \gamma') + \phi(\gamma', \gamma'') = \phi(\gamma, \gamma''),
+      \]%
+    for any $\gamma, \gamma', \gamma'' \in \Paths(X)$ with $\EndsMap(\gamma) = \EndsMap(\gamma') = \EndsMap(\gamma'')$.
+  \end{proposition}
+  
+  The Chasles Cocycle is the device that assembles the local integration functions $f_{x, x'}$ on each slice $\Paths(X, x, x')$ into a single global object on $\Paths_2(X)$.
+  Its cocycle property is the algebraic signature of the fact that the parasymplectic action is additive under concatenation of paths.
+  In the next article,
+  we will see how this cocycle defines an equivalence relation on the space of paths,
+  and how the quotient by this relation yields the Prequantum Groupoid.
+  
+  \textbf{Remark (Change of domain).}
+  In Chapter~\ref{chap:The Closed 1-Form Prototype},
+  the Chasles cocycle of a closed $1$-form $\alpha$ is a map on $X \times X$,
+  because the integral of $\alpha$ between two paths with the same endpoints
+  depends only on the endpoints.
+  For a $2$-form, this is no longer the case:
+  the relative action $\int_{\gamma'}^{\gamma} \CHO\omega$
+  depends on the homotopy class of the deformation between the paths,
+  and the cocycle is therefore defined on $\Paths_2(X)$.
+  
+\end{article}
+
+%%----------
+\begin{proof}
+  Let us recall that $\Paths(X)$ and $\Loops(X)$ are homotopy equivalent to the spaces of strongly stationary paths and loops,
+  see \cite[\textsection 5.5]{PIZ13}.
+  Therefore,
+  we work directly with stationary paths and loops without explicitly recalling this hypothesis at every step.
+  
+  \textbf{Homotopy equivalence.}~Let us begin by proving that $\Paths_2(X)$ is homotopy equivalent to $\Loops(X)$.
+  We consider the subspace $\Loops_{1/2}(X)$ of loops that are stationary at $t = 1/2$,
+  that is,
+  constant on an open interval $\mathopen]1/2 -\varepsilon, 1/2+\varepsilon\mathclose[$.
+  The proof in \cite[Ex.~84]{PIZ13} can be easily adapted to show that $\Loops(X)$ and $\Loops_{1/2}(X)$ are homotopy equivalent.
+  Now,
+  define the map:
+  \[
+    \Phi \colon \Paths_2(X) \to \Loops_{1/2}(X),
+    \quad
+    \Phi(\gamma, \gamma') = \gamma \vee \bar \gamma',
+    \]%
+  where $\bar \gamma'$ is the reversed path $\bar \gamma'(t) = \gamma'(1-t)$.
+  Next,
+  define the reverse map:
+  \[
+    \bar \Phi \colon \Loops_{1/2}(X) \to \Paths_2(X),
+    \quad
+    \bar \Phi(\ell) = (\gamma, \gamma'),
+    \]%
+  with the components given by:
+  \[
+    \gamma(t) =
+    \begin{cases}
+    \ell(t/2) & \text{if } 0 \leq t \leq 1, \\
+    \ell(0)   & \text{if } t \leq 0, \\
+    \ell(1/2) & \text{if } t \geq 1,
+    \end{cases}
+    \QuadText{and}
+    \gamma'(t) =
+    \begin{cases}
+    \ell(1-t/2) & \text{if } 0 \leq t \leq 1, \\
+    \ell(1)     & \text{if } t \leq 0, \\
+    \ell(1/2)   & \text{if } t \geq 1.
+    \end{cases}
+    \]%
+  These two maps,
+  $\Phi$ and $\bar \Phi$,
+  are smooth and are homotopy inverses of each other.
+  Therefore,
+  $\Paths_2(X)$ is homotopy equivalent to $\Loops(X)$.
+  
+  Since $X$ is simply connected,
+  $\FundamentalGroup(X, x) = \pi_0(\Loops(X, x)) = \{0\}$.
+  Because $\pi_0(\Loops(X))$ is a quotient of $\pi_0(\Loops(X, x))$ \cite[Ex.~87]{PIZ13},
+  it follows that $\Loops(X)$ is connected.
+  Consequently,
+  $\Paths_2(X)$ is also connected.
+  
+  \textbf{Pullback of $\CHO\omega$ by $\Phi$.}~We now show that the map $\Phi$ satisfies the crucial identity:
+  \[
+    \Phi^*(\CHO\omega \restriction \Loops(X)) = \CHO\omega \ominus \CHO\omega.
+    \]%
+  Because a $1$-form in diffeology is entirely determined by its evaluation on $1$-plots \cite[\textsection 6.37]{PIZ13},
+  it suffices to check this identity on paths.
+  Let $s \mapsto (\gamma_s, \gamma'_s)$ be any $1$-plot (a smooth path) in $\Paths_2(X)$.
+  Applying $\Phi$ yields the $1$-plot $s \mapsto \gamma_s \vee \bar \gamma'_s$ in $\Loops_{1/2}(X)$.
+  By the additivity of $\CHO\omega$ over concatenations of homotopies established in Article~\ref{art:Integrating Concatenations over Homotopies},
+  we have:
+  \[
+    \CHO\omega(s \mapsto \gamma_s \vee \bar \gamma'_s) = \CHO\omega(s \mapsto \gamma_s) + \CHO\omega(s \mapsto \bar \gamma'_s).
+    \]%
+  By the change of integration parameter $t \mapsto 1-t$ in the definition of the chain-homotopy operator,
+  reversing the path yields a minus sign:
+  $\CHO\omega(s \mapsto \bar \gamma'_s) = - \CHO\omega(s \mapsto \gamma'_s)$.
+  Therefore,
+  evaluated on any $1$-plot,
+  we find $\Phi^*(\CHO\omega) = \Proj_1^*(\CHO\omega) - \Proj_2^*(\CHO\omega)$.
+  Because $\Phi$ is a homotopy equivalence,
+  it induces an isomorphism in de Rham cohomology \cite[\textsection 6.88]{PIZ13},
+  ensuring that the $1$-form $\Proj_1^*(\CHO\omega) - \Proj_2^*(\CHO\omega)$ shares the exact same periods $\Periods_\omega$ as $\CHO\omega \restriction \Loops(X)$.
+  
+  \textbf{The Function $\pmb{\phi}$.}~We have assumed that the periods $\Periods_\omega$ of $\CHO\omega \restriction \Loops(X)$ form a strict subgroup of $\fieldR$,
+  and are therefore discrete in the diffeological sense.
+  Since $\Loops(X)$ is connected,
+  fix a basepoint $x_0 \in X$ and let $f \in \Cinfty(\Loops(X), \Torus_\omega)$ be the integration function (Article~\ref{art:Integration of Closed 1-forms}) normalized such that $f(\ConstPath{x_0}) = 0$.
+  It satisfies $f^*(\theta_\omega) = \CHO\omega \restriction \Loops(X)$.
+  For any $x \in X$,
+  joining $x_0$ to $x$ by a smooth path $\delta$ gives a path $s \mapsto \ConstPath{\delta(s)}$ of constant loops along which $\CHO\omega$ vanishes identically;
+  hence $f(\ConstPath{x}) = 0$ for every $x \in X$.
+  
+  We define the Chasles cocycle by pulling back this integration function:
+  \[
+    \phi = f \circ \Phi \in \Cinfty(\Paths_2(X), \Torus_\omega).
+    \]%
+  This construction automatically guarantees that:
+  \[
+    \phi^*(\theta_\omega) = \Phi^*(f^*(\theta_\omega)) = \Phi^*(\CHO\omega) = \CHO\omega \ominus \CHO\omega.
+    \]%
+  Furthermore,
+  for any path $\gamma$ starting at $x$,
+  $\Phi(\gamma, \gamma) = \gamma \vee \bar \gamma$ contracts to $\ConstPath{x}$ via a homotopy factoring through the $1$-plot $\gamma$,
+  along which the pullback of $\omega$ vanishes;
+  hence $\phi(\gamma, \gamma) = f(\ConstPath{x}) = 0$.
+  
+  We now verify the explicit formula ($\diamondsuit$).
+  Fix a pair $(\gamma, \gamma') \in \Paths_2(X)$ with endpoints $(x, x')$.
+  By definition of $f$,
+  we have:
+  \[
+    \phi(\gamma, \gamma') = f(\gamma \vee \bar \gamma') = \Proj_\omega \left( \int_{\ConstPath{x}}^{\gamma \vee \bar \gamma'} \CHO\omega \restriction \Loops(X, x) \right),
+    \]%
+  where the integral is computed along any smooth path in $\Loops(X, x)$ connecting the constant loop $\ConstPath{x}$ to $\gamma \vee \bar \gamma'$.
+  
+  Let $\sigma \colon s \mapsto \eta_s$ be a path in the slice $\Paths(X, x, x')$ from $\gamma'$ to $\gamma$.
+  Consider the smooth map:
+  \[
+    \nu \colon \Paths(X, x, x') \to \Loops(X, x),
+    \quad
+    \nu(\eta) = \gamma \vee \bar \eta.
+    \]%
+  \textbf{Lemma.}~We have $\nu^*(\CHO\omega \restriction \Loops(X, x)) = - \CHO\omega_{x, x'}$.
+  
+  \textit{Proof of Lemma.}~Applying the concatenation identity from Article~\ref{art:Integrating Concatenations over Homotopies} to the constant plot $s \mapsto \gamma$ and the varying plot $s \mapsto \bar \eta_s$,
+  we evaluate the form on the $1$-plot $s \mapsto \eta_s$:
+  \[
+    \nu^*(\CHO\omega)(s \mapsto \eta_s) = \CHO\omega(s \mapsto \gamma \vee \bar \eta_s) = \CHO\omega(s \mapsto \gamma) + \CHO\omega(s \mapsto \bar \eta_s).
+    \]%
+  Since $s \mapsto \gamma$ is constant,
+  its variation is zero,
+  so the first term vanishes.
+  The second term yields $- \CHO\omega(s \mapsto \eta_s)$.
+  Thus,
+  evaluated on any $1$-plot,
+  the forms are equal.~$\square$
+  
+  We now apply the invariance of integration on chains \cite[\textsection 6.67]{PIZ13}.
+  The pushed-forward path $\nu \circ \sigma$ in $\Loops(X, x)$ runs from $\nu(\gamma') = \gamma \vee \bar \gamma'$ to $\nu(\gamma) = \gamma \vee \bar \gamma$.
+  Therefore:
+  \[
+    \int_{\nu \circ \sigma} \CHO\omega \restriction \Loops(X, x) = \int_\sigma \nu^*(\CHO\omega \restriction \Loops(X, x)) = - \int_\sigma \CHO\omega_{x, x'} = - \int_{\gamma'}^\gamma \CHO\omega_{x, x'}.
+    \]%
+  Note that,
+  when we write $\int_\gamma^{\gamma'} \CHO\omega_{x, x'}$,
+  the integral is understood to be computed along some path from $\gamma$ to $\gamma'$ in $\Paths(X, x, x')$,
+  and because $\CHO\omega_{x, x'}$ is a closed $1$-form on $\Paths(X, x, x')$,
+  it is defined only modulo a period of $\CHO\omega_{x, x'}$,
+  that is,
+  an element of $\Periods_\omega$.
+  Thus,
+  this writing must always be understood modulo $\Periods_\omega$.
+  All equalities involving such integrals are understood modulo periods unless otherwise stated.
+  
+  On the other hand,
+  evaluating the integral directly in $\Loops(X, x)$ yields:
+  \[
+    \int_{\nu \circ \sigma} \CHO\omega = \int_{\gamma \vee \bar \gamma'}^{\gamma \vee \bar \gamma} \CHO\omega
+    = \int_{\gamma \vee \bar \gamma'}^{\ConstPath{x}} \CHO\omega + \underbrace{\int_{\ConstPath{x}}^{\gamma \vee \bar \gamma} \CHO\omega}_{\displaystyle = 0}
+    = - \int_{\ConstPath{x}}^{\gamma \vee \bar \gamma'} \CHO\omega.
+    \]%
+  Equating the two results gives:
+  \[
+    \int_{\ConstPath{x}}^{\gamma \vee \bar \gamma'} \CHO\omega = \int_{\gamma'}^\gamma \CHO\omega_{x, x'}.
+    \]%
+  Projected on the torus of periods $\Torus_\omega$,
+  this is formula ($\diamondsuit$).
+  
+  \textbf{The Additive Cocycle Property.}~With the explicit formula established,
+  the Chasles identity becomes a direct consequence of the additivity of the standard integral.
+  For any triple of paths $\gamma, \gamma', \gamma''$ sharing the same endpoints $(x, x')$,
+  we have:
+  \begin{align*}
+    \phi(\gamma, \gamma') + \phi(\gamma', \gamma'') &= \Proj_\omega \left( \int_{\gamma'}^{\gamma} \CHO\omega_{x, x'} + \int_{\gamma''}^{\gamma'} \CHO\omega_{x, x'} \right) \\
+    &= \Proj_\omega \left( \int_{\gamma''}^{\gamma} \CHO\omega_{x, x'} \right) \\
+    &= \phi(\gamma, \gamma'').
+  \end{align*}
+  This completes the proof.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Equivalence Relation
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Equivalence Relation]
+  \label{art:equivalence-relation}
+  
+  The Chasles Cocycle $\phi \colon \Paths_2(X) \to \Torus_\omega$ constructed in the previous article defines an equivalence relation on the space of paths.
+  
+  \begin{definition}[(Coherence Relation)]
+    Two paths $\gamma, \gamma' \in \Paths(X)$ are \emph{equivalent},
+    denoted $\gamma \sim_\omega \gamma'$,
+    if and only if they have the same endpoints and their relative parasymplectic action vanishes modulo the periods:
+    \[
+      \gamma \sim_\omega \gamma'
+      \QuadText{if}
+      \EndsMap(\gamma) = \EndsMap(\gamma')
+      \QuadText{and}
+      \phi(\gamma, \gamma') = 0.
+      \]%
+    The equivalence relation $\sim_\omega$ is called the \emph{Coherence Relation} of $(X, \omega)$.
+  \end{definition}
+  
+  Using the explicit formula ($\diamondsuit$) for $\phi$ established in Article~\ref{art:The Chasles Cocycle for a Closed 2-Form},
+  the condition $\phi(\gamma, \gamma') = 0$ admits an equivalent formulation.
+  Let $(x, x') = \EndsMap(\gamma) = \EndsMap(\gamma')$.
+  Under our hypothesis that $X$ is simply connected,
+  the slice of paths $\Paths(X, x, x')$ is connected
+  (Article~\ref{art:The Chasles Cocycle for a Closed 2-Form}).
+  Thus,
+  there always exists a fixed-ends path $\sigma$ in the slice from $\gamma'$ to $\gamma$,
+  and:
+  \[
+    \gamma \sim_\omega \gamma'
+    \QuadText{if}
+    \EndsMap(\gamma) = \EndsMap(\gamma')
+    \QuadText{and}
+    \int_{\gamma'}^\gamma \CHO\omega_{x, x'} \in \Periods_\omega.
+    \]%
+  In words,
+  two paths are equivalent if they share the same endpoints and the integral of the Action Form along any fixed-ends homotopy between them belongs to the Group of Periods.
+  
+  The choice of homotopy $\sigma$ is completely irrelevant.
+  Indeed,
+  if $\sigma_1$ and $\sigma_2$ are two homotopies from $\gamma'$ to $\gamma$ in $\Paths(X, x, x')$,
+  their concatenation $\sigma_1 \vee \bar{\sigma}_2$ is a loop of paths,
+  which evaluates to a period in $\Periods_\omega$ (Article~\ref{art:group-of-periods}).
+  Consequently:
+  \[
+    \int_{\sigma_1} \CHO\omega_{x, x'} - \int_{\sigma_2} \CHO\omega_{x, x'} = \int_{\sigma_1 \vee \bar{\sigma}_2} \CHO\omega \in \Periods_\omega.
+    \]%
+\end{article}
+
+%%----------
+\begin{proof}
+  We verify that the relation $\sim_\omega$ satisfies the axioms of an equivalence relation.
+  
+  \textbf{Reflexivity.}
+  For any path $\gamma \in \Paths(X)$,
+  the normalization of the Chasles cocycle gives $\phi(\gamma, \gamma) = 0$.
+  Thus,
+  $\gamma \sim_\omega \gamma$.
+  
+  \textbf{Symmetry.}
+  Assume $\gamma \sim_\omega \gamma'$,
+  so $\EndsMap(\gamma) = \EndsMap(\gamma')$ and $\phi(\gamma, \gamma') = 0$.
+  Applying the Chasles identity (Article~\ref{art:The Chasles Cocycle for a Closed 2-Form},
+  Prop.~3) to the triple $(\gamma', \gamma, \gamma')$ yields:
+  \[
+    \phi(\gamma', \gamma) + \phi(\gamma, \gamma') = \phi(\gamma', \gamma') = 0.
+    \]%
+  Since $\phi(\gamma, \gamma') = 0$,
+  we immediately obtain $\phi(\gamma', \gamma) = 0$.
+  Therefore,
+  $\gamma' \sim_\omega \gamma$.
+  
+  \textbf{Transitivity.}
+  Assume $\gamma \sim_\omega \gamma'$ and $\gamma' \sim_\omega \gamma''$.
+  Thus,
+  we have $\EndsMap(\gamma) = \EndsMap(\gamma') = \EndsMap(\gamma'')$,
+  as well as $\phi(\gamma, \gamma') = 0$ and $\phi(\gamma', \gamma'') = 0$.
+  The additive property of the Chasles identity yields:
+  \[
+    \phi(\gamma, \gamma'') = \phi(\gamma, \gamma') + \phi(\gamma', \gamma'') = 0 + 0 = 0.
+    \]%
+  Since the endpoints also match,
+  we conclude $\gamma \sim_\omega \gamma''$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Section — The Prequantum Groupoid
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Prequantum Groupoid}
+\label{sec:The Prequantum Groupoid}
+
+All the ingredients are now in place.
+The space $\Paths(X)$,
+equipped with its Action Form $\CHO\omega$,
+carries an equivalence relation $\sim_\omega$ defined by the Chasles Cocycle.
+We now take the quotient.
+The result is a diffeological groupoid $\Groupoid{T}_\omega$,
+the \emph{Prequantum Groupoid} of the parasymplectic space $(X, \omega)$.
+Its objects are the points of the classical space $X$,
+embedded as the identity morphisms.
+Its morphisms are the equivalence classes of paths,
+which we interpret as the \emph{Quantum Transitions} between classical states.
+The groupoid structure
+---composition,
+inverses,
+identities---
+is induced by the concatenation of paths and is compatible with the quotient.
+
+We state the main theorem in full,
+then prove that the quotient $\cY = \Paths(X)/\!\sim_\omega$ satisfies the axioms of a fibrating diffeological groupoid with a rich geometric structure.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Groupoid of Quantum Transitions
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Groupoid of Quantum Transitions]
+  \label{art:groupoid-quantum-transitions}
+  
+  Let $(X, \omega)$ be a connected and simply connected parasymplectic space with a discrete group of periods.%
+  \footnote{As usual,
+  discrete is taken in the diffeological sense.}
+  The distillation theorem constructs the Prequantum Groupoid $\Groupoid{T}_\omega$ as the quotient of the space of fluctuations by the quantum-phase equivalence relation.
+  
+  Let us recall the equivalence relation defined previously that identifies fluctuations $\gamma, \gamma' \in \Paths(X)$ modulo periods:
+  \[
+    \gamma \sim_\omega \gamma'
+    \QuadText{if}
+    \left\{
+    \begin{array}{l}
+    \EndsMap(\gamma) = \EndsMap(\gamma') =: (x, x'), \\ [1em]
+    \exists \, [s \mapsto \gamma_s] \in \Paths(\Paths(X, x, x')) \QuadText{such that} \gamma_0 = \gamma, \; \gamma_1 = \gamma', \\ [.5ex]
+    \text{and} \quad \displaystyle{\int_{[s \mapsto \gamma_s]}\CHO\omega = \int_0^1 \CHO\omega(s \mapsto \gamma_s)_s(1)\, \ds \in \Periods_\omega}.
+    \end{array}
+    \right.
+    \]%
+  
+  \begin{definition}
+    The \emph{Prequantum Groupoid} $\Groupoid{T}_\omega$ associated with the parasymplectic space $(X, \omega)$ is the diffeological groupoid whose objects are the points of $X$,
+    \[
+      \Obj(\Groupoid{T}_\omega) = X,
+      \]
+    and whose morphisms are the Quantum Transitions:
+    \[
+      \Mor(\Groupoid{T}_\omega) = \cY = \Paths(X)/\!\sim_\omega.
+      \]
+  \end{definition}
+  
+  \begin{theorem}[(Distillation --- Groupoid Structure)]
+    The quotient $\cY$ is a fibrating diffeological groupoid over $X$.
+    Specifically:
+    \begin{enumerate}
+      \item The composition $[\gamma]_\omega \cdot [\gamma']_\omega = [\gamma \vee \gamma']_\omega$ is well-defined and associative.
+      \item The inverse $[\gamma]_\omega^{-1} = [\bar \gamma]_\omega$ is well-defined,
+      where $\bar \gamma(t) = \gamma(1-t)$.
+      \item The map,
+      denoted identically,
+      $\EndsMap \colon y \mapsto \EndsMap(\gamma)$ with $y = [\gamma]_\omega$ is smooth.
+      \item The identity at $x \in X$ is the class of the constant path $\ConstPath{x} \colon t \mapsto x$,
+      and the injection $j \colon x \mapsto \Id_x = [\ConstPath{x}]_\omega$ from $X$ to $\cY$ is smooth and then an induction.
+      \item The map $\EndsMap \colon \cY \to X \times X$,
+      defined by $\EndsMap([\gamma]_\omega) = \EndsMap(\gamma)$,
+      makes the following diagram commute:
+      \begin{center}
+        \begin{tikzcd}[column sep=large, row sep=large, every label/.append style = {font = \small}]
+          \Paths(X) \arrow[dr, swap, "\EndsMap"] \arrow[rr, "\Class_\omega"] & & \cY \arrow[dl, "\EndsMap"] \\
+          {} & X \times X & {}
+        \end{tikzcd}
+      \end{center}
+      This map $\EndsMap \colon \cY \to X \times X$ is a subduction and consequently $\Groupoid{T}_\omega$ is a fibrating groupoid:
+      for each $x \in X$,
+      the source fiber $\cY_x = \{ [\gamma]_\omega \mid \gamma(0) = x \}$ is a principal $\Groupoid{T}_{\omega, x}$-bundle over $X$ \cite[\textsection 8.14]{PIZ13}.
+    \end{enumerate}
+  \end{theorem}
+  
+  Note that we will denote by $\EndsMap_{\Paths}$ or $\EndsMap_{\cY}$,
+  when necessary,
+  the ends map considered on its respective domains.
+\end{article}
+
+%%----------
+\begin{proof}
+  We verify the properties in turn.
+  
+  \textit{1.~Concatenation is well-defined.}
+  Let $\gamma_0, \gamma'_0$ be two stationary paths with $\gamma_0(1) = \gamma'_0(0)$.
+  Let $\gamma_1, \gamma'_1$ be two other paths such that $[\gamma_0]_\omega = [\gamma_1]_\omega$ and $[\gamma'_0]_\omega = [\gamma'_1]_\omega$.
+  Because $X$ is simply connected,
+  there exists a fixed-ends homotopy $\sigma$ from $\gamma_0$ to $\gamma_1$,
+  and another $\sigma'$ from $\gamma'_0$ to $\gamma'_1$.
+  By definition of the equivalence relation:
+  \[
+    \int_\sigma \CHO\omega \in \Periods_\omega
+    \QuadText{and}
+    \int_{\sigma'} \CHO\omega \in \Periods_\omega.
+    \]
+  The concatenated homotopy $\sigma * \sigma'$ runs from $\gamma_0 \vee \gamma'_0$ to $\gamma_1 \vee \gamma'_1$.
+  By Article~\ref{art:Integrating Concatenations over Homotopies}:
+  \[
+    \int_{\sigma * \sigma'} \CHO\omega = \int_\sigma \CHO\omega + \int_{\sigma'} \CHO\omega \in \Periods_\omega.
+    \]
+  Hence $[\gamma_0 \vee \gamma'_0]_\omega = [\gamma_1 \vee \gamma'_1]_\omega$,
+  and the composition is well-defined on $\cY$.
+  
+  \textit{2.~Associativity, identities, and inverses.}
+  Associativity of concatenation,
+  the identity property $\Id_x = [\ConstPath{x}]_\omega$,
+  and the inverse property $[\gamma]_\omega^{-1} = [\bar \gamma]_\omega$,
+  all follow from the standard homotopies described in \cite[\textsection 5.15 (Proof)]{PIZ13}.
+  These homotopies connect $(\gamma_1 \vee \gamma_2) \vee \gamma_3$ to $\gamma_1 \vee (\gamma_2 \vee \gamma_3)$,
+  $\gamma$ to $\ConstPath{x} \vee \gamma$,
+  and $\gamma \vee \bar \gamma$ to the constant loop $\ConstPath{x}$.
+  
+  The integral of $\CHO\omega$ over each of these homotopies vanishes.
+  Indeed,
+  let $\sigma \colon s \mapsto \gamma_s$ be one such homotopy in $\Paths(X)$.
+  The integrand of:
+  \[
+    \CHO\omega(\sigma)_s(1) = \int_0^1 \omega\left(\Vector{t \\ s} \mapsto \gamma_s(t)\right)_{t \choose s} \Vector{1 \\ 0}\Vector{0 \\ 1} \, \dt
+    \]
+  vanishes because the homotopy factors through a $1$-dimensional curve:
+  $\gamma_s(t) = \gamma'(\varphi(s, t))$ for some path $\gamma'$ and some smooth function $\varphi \colon \fieldR^2 \to \fieldR$,
+  and the pullback of a $2$-form to $\fieldR$ is identically zero.
+  
+  \textit{3.~The groupoid is diffeological.}
+  The concatenation of stationary paths is smooth \cite[\textsection 5.4 (2)]{PIZ13},
+  and because $\Class_\omega \times_X \Class_\omega$ is a subduction on composable pairs of paths,
+  composition descends smoothly to $\cY \times_X \cY \to \cY$.
+  Likewise,
+  inversion $\gamma \mapsto \bar \gamma$ descends smoothly to $\cY$,
+  and $\EndsMap \colon \cY \to X \times X$ is smooth because $\EndsMap \colon \Paths(X) \to X \times X$ is constant on the fibers of the subduction $\Class_\omega$.
+  The unit map $j \colon x \mapsto [\ConstPath{x}]_\omega$ is smooth,
+  and it is an induction because it admits the smooth left inverse $\0 \colon \cY \to X$ ($\0 \circ j = \Id_X$).
+  Hence $\Groupoid{T}_\omega$ is a diffeological groupoid.
+  
+  \textit{4.~The groupoid is fibrating.}
+  The ends map $\EndsMap \colon \Paths(X) \to X \times X$ is a subduction \cite[\textsection 5.6]{PIZ13}.
+  Since $\Class_\omega \colon \Paths(X) \to \cY$ is a subduction,
+  the factorization $\EndsMap \colon \cY \to X \times X$ is also a subduction \cite[\textsection 1.51]{PIZ13}.
+  Therefore $\Groupoid{T}_\omega$ is a fibrating groupoid \cite[\textsection 8.4]{PIZ13},
+  and the source fibers $\cY_x$ are principal $\Groupoid{T}_{\omega, x}$-bundles over $X$ (Chapter~\ref{chap:A Primer on Diffeology},
+  Article~\ref{art:Principal Diffeological Fiber Bundles}).
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Isotropy Group
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Isotropy Group $\boldsymbol{\Groupoid{T}_{\omega, x}}$]
+  \label{art:The-Isotropy-Group}
+  
+  By construction of the Prequantum Groupoid,
+  the isotropy at a point $x \in X$ is the subspace:
+  \[
+    \Groupoid{T}_{\omega, x}
+    := \Mor_{\Groupoid{T}_\omega}(x, x)
+    = \big\{ [\ell]_\omega \mid \ell \in \Loops(X, x) \big\}.
+    \]
+  Two loops $\ell, \ell'$ based at $x$ are equivalent if and only if $\phi(\ell, \ell') = 0$.
+  
+  Define the map:
+  \[
+    \sF_x \colon \Loops(X, x) \to \Torus_\omega,
+    \quad
+    \sF_x(\ell) = \Proj_\omega\!\left( \int_{\ConstPath{x}}^\ell \CHO\omega \right),
+    \]
+  where $\ConstPath{x}$ denotes the constant loop $t \mapsto x$ at $x$,
+  and the integral is taken along any path in $\Loops(X, x)$ from $\ConstPath{x}$ to $\ell$.
+  Since $\CHO\omega_{x, x}$ is closed and $\Loops(X, x)$ is connected,
+  the value of $\sF_x(\ell)$ is well-defined modulo $\Periods_\omega$.
+  In the terminology of Chapter~\ref{chap:The Closed 1-Form Prototype},
+  the map $\sF_x$ is an integration function
+  for the Chasles cocycle of the parasymplectic space $(X, \omega)$
+  restricted to the loop space $\Loops(X, x)$,
+  obtained by fixing the origin at the constant loop $\ConstPath{x}$.
+  
+  \begin{theorem}[(Isotropy Isomorphism)]
+    Assume $\omega \neq 0$.
+    Two loops $\ell, \ell' \in \Loops(X, x)$ are equivalent under $\sim_\omega$ if and only if $\sF_x(\ell) = \sF_x(\ell')$.
+    The map $\sF_x \colon \Loops(X, x) \to \Torus_\omega$ is a subduction,
+    and the induced map:
+    \[
+      \overline{\sF}_x \colon \Groupoid{T}_{\omega, x} \to \Torus_\omega,
+      \quad
+      \overline{\sF}_x([\ell]_\omega) = \sF_x(\ell),
+      \]
+    is an isomorphism of diffeological groups.
+    \begin{center}
+      \begin{tikzcd}[column sep=large, row sep=large]
+        \Loops(X, x) \arrow[dr, "\sF_x"] \arrow[d, swap, "\Class_\omega"] & {} \\
+        \Groupoid{T}_{\omega, x}
+        = \Loops(X, x)/\!\sim_\omega \arrow[r, swap, "\overline{\sF}_x"] & \Torus_\omega
+      \end{tikzcd}
+    \end{center}
+  \end{theorem}
+  
+  \textit{The zero case.}~If $\omega = 0$,
+  then the isotropy is trivial,
+  and $\cY = X \times X$.
+  We have set this situation aside for now,
+  as discussed in Article~\ref{art:classical-data}.
+  It leads to the pair groupoid $X \times X$ with vanishing prequantum $1$-form,
+  which will later appear as the neutral element in the abelian group structure of isomorphism classes of prequantum groupoids.
+\end{article}
+
+\begin{proof}
+  We split the proof into four parts.
+
+  \textit{1.~The path-primitive and the induced map.}
+  Let $\FF_x \colon \Paths(\Loops(X, x), \ConstPath{x}, \ast) \to \fieldR$ be defined by:
+  \[
+    \FF_x(\sigma) = \int_\sigma \CHO\omega \restriction \Loops(X, x)
+    = \int_0^1 \CHO\omega(\sigma)_s(1) \, \ds.
+  \]
+  This is the path-primitive of the closed $1$-form $\CHO\omega \restriction \Loops(X, x)$,
+  evaluated on paths in $\Loops(X, x)$ starting at the constant loop $\ConstPath{x}$.
+  The map $\sF_x$ defined in the article is the descent of $\Proj_\omega \circ\ \FF_x$
+  through the endpoint map
+  $\sigma \mapsto \sigma(1)$
+  from $\Paths(\Loops(X, x), \ConstPath{x}, \ast)$ to $\Loops(X, x)$.
+  Equivalently,
+  for every $\ell \in \Loops(X, x)$,
+  \[
+    \sF_x(\ell) = \Proj_\omega\!\left( \int_{\ConstPath{x}}^\ell \CHO\omega \right),
+  \]
+  where the integral is taken along any path in $\Loops(X, x)$
+  from $\ConstPath{x}$ to $\ell$.
+
+  By definition:
+  \[
+    \Groupoid{T}_{\omega, x}
+    = \{ [\ell]_\omega \mid \ell \in \Loops(X, x) \}
+    = \Loops(X, x)/\!\sim_\omega,
+  \]
+  and two loops are equivalent exactly when
+  $\int_{\ell'}^{\ell} \CHO\omega_{x, x} \in \Periods_\omega$.
+
+  Since $X$ is simply connected,
+  every loop $\ell$ based at $x$ is homotopic to the constant loop $\ConstPath{x}$.
+  Consider three loops $\ConstPath{x}, \ell, \ell'$ in $\Loops(X, x)$.
+  By definition of $\Periods_\omega$,
+  the integral of $\CHO\omega_{x, x}$ over any loop in $\Loops(X, x)$ belongs to $\Periods_\omega$.
+  Applying this to the loop formed by concatenating a path from $\ConstPath{x}$ to $\ell$,
+  a path from $\ell$ to $\ell'$,
+  and a path from $\ell'$ back to $\ConstPath{x}$,
+  we obtain:
+  \[
+    \int_{\ConstPath{x}}^{\ell} \CHO\omega_{x, x}
+    + \int_{\ell}^{\ell'} \CHO\omega_{x, x}
+    + \int_{\ell'}^{\ConstPath{x}} \CHO\omega_{x, x}
+    \in \Periods_\omega.
+  \]
+  Hence:
+  \[
+    \int_{\ell}^{\ell'} \CHO\omega_{x, x} \in \Periods_\omega
+    \QuadText{iff}
+    \Proj_\omega\!\left( \int_{\ConstPath{x}}^{\ell'} \CHO\omega_{x, x} \right)
+    = \Proj_\omega\!\left( \int_{\ConstPath{x}}^{\ell} \CHO\omega_{x, x} \right).
+  \]
+  Therefore:
+  \[
+    \ell \sim_\omega \ell'
+    \QuadText{iff}
+    \sF_x(\ell) = \sF_x(\ell'),
+  \]
+  and the map $\sF_x$ identifies the quotient $\Groupoid{T}_{\omega, x}$
+  with its image in $\Torus_\omega$.
+
+  \textit{2.~Non-vanishing of the image.}
+  Since $\omega \neq 0$,
+  there exists a $2$-plot $Q$ with $\omega(Q) \neq 0$.
+  Restricting $Q$ to a small disc where the coefficient of $\omega(Q)$ has constant sign,
+  and rescaling,
+  we obtain a $2$-plot $P \colon D^2 \to X$ on the unit disc,
+  with $x_0 = P(0,0)$,
+  such that:
+  \[
+    \omega(P) = \rho(u,v) \, \du \wedge \dv
+    \QuadText{with $\rho > 0$ on $D^2$.}
+  \]
+  Let $f \colon [0,1]^2 \to D^2$ be the clockwise polar map
+  $f(s,t) = (s \cos 2\pi t, \, -s \sin 2\pi t)$,
+  and consider the family of free loops $\ell_s(t) = (P \circ f)(s,t)$.
+  By definition of the chain-homotopy operator $\CHO$ on the plot $\Phi(t,s) = \ell_s(t)$:
+  \[
+    \int_0^1 \CHO\omega(s \mapsto \ell_s)_s(1) \, \ds
+    = \int_0^1 \ds \int_0^1 f^*(\omega(P))_{\binom{t}{s}} \left( \Vector{1 \\ 0}, \Vector{0 \\ 1} \right) \dt.
+  \]
+  Because $f^*(\omega(P)) = 2\pi s \, \rho(f(s,t)) \, \dt \wedge \ds$,
+  evaluating on the Euclidean basis vectors yields $2\pi s \, \rho(f(s,t))$,
+  which is strictly positive for $s > 0$.
+  Conjugating $\ell_s$ by the $s$-dependent radial path $\gamma_s(u) = P(su, 0)$
+  yields a path of based loops $\gamma_s \vee \ell_s \vee \bar{\gamma}_s$ at $x_0$
+  with the exact same strictly positive integral.
+  Hence $\Image(\FF_{x_0}) \neq \{0\}$.
+
+  We now observe that $\Image(\FF_{x_0})$ is an additive subgroup of $\fieldR$.
+  For two paths
+  \[
+    \sigma, \sigma' \in \Paths(\Loops(X, x_0), \ConstPath{x_0}, \ast),
+  \]
+  their pointwise concatenation $\sigma * \sigma'$ defined by
+  $(\sigma * \sigma')(s) = \sigma(s) \vee \sigma'(s)$
+  is again a path from $\ConstPath{x_0}$,
+  and by Article~\ref{art:Integrating Concatenations over Homotopies}:
+  \[
+    \FF_{x_0}(\sigma * \sigma') = \FF_{x_0}(\sigma) + \FF_{x_0}(\sigma').
+  \]
+  Similarly,
+  the reversal $\bar \sigma(s) = \overline{\sigma(s)}$
+  gives $\FF_{x_0}(\bar \sigma) = -\FF_{x_0}(\sigma)$.
+  Hence $\Image(\FF_{x_0})$ is a subgroup of $\fieldR$.
+
+  Because $\FF_{x_0}$ is a smooth additive morphism
+  from a connected space into $\fieldR$,
+  its image is a connected subgroup of $\fieldR$.
+  In diffeology,
+  the only connected subgroups of $\fieldR$ are $\{0\}$ and $\fieldR$ itself.
+  Being non-trivial, it must be the whole line:
+  \[
+    \Image(\FF_{x_0}) = \fieldR,
+    \QuadText{and therefore}
+    \Image(\sF_{x_0}) = \Proj_\omega(\Image(\FF_{x_0})) = \Torus_\omega.
+  \]
+
+  Finally, we extend surjectivity to every point of $X$.
+  Let $x \in X$ be arbitrary,
+  and choose a smooth path $\gamma$ from $x$ to $x_0$.
+  Consider the conjugation map
+  \[
+    \Loops(X, x) \longrightarrow \Loops(X, x_0),
+    \quad
+    \ell \longmapsto \gamma \vee \ell \vee \bar \gamma .
+  \]
+  This map is smooth.
+  It admits the homotopy inverse
+  \[
+    \Loops(X, x_0) \longrightarrow \Loops(X, x),
+    \quad
+    \ell' \longmapsto \bar \gamma \vee \ell' \vee \gamma .
+  \]
+  Moreover, the pullback of $\CHO\omega \restriction \Loops(X, x_0)$ under the conjugation map is equal to $\CHO\omega \restriction \Loops(X, x)$:
+  the paths $\gamma$ and $\bar \gamma$ in the conjugation do not depend on the loop parameter,
+  and therefore contribute nothing to the path-primitive.
+  Consequently, the composition
+  \[
+    \ell \mapsto \sF_{x_0}\!\left( \gamma \vee \ell \vee \bar \gamma \right)
+  \]
+  is an integration function on $\Loops(X, x)$ for the closed $1$-form $\CHO\omega \restriction \Loops(X, x)$.
+  By the uniqueness of the integration function up to a constant
+  (Chapter~\ref{chap:The Closed 1-Form Prototype}),
+  it differs from $\sF_x$ by a constant in $\Torus_\omega$.
+  Evaluating on $\bar\gamma \vee \ell' \vee \gamma \in \Loops(X, x)$ for any $\ell' \in \Loops(X, x_0)$,
+  retracting the backtracks $\gamma \vee \bar\gamma$ along the $1$-plot $\gamma$ contributes zero to $\CHO\omega$,
+  so $\sF_{x_0}(\gamma \vee (\bar\gamma \vee \ell' \vee \gamma) \vee \bar\gamma) = \sF_{x_0}(\ell')$.
+  Since $\sF_{x_0}$ is surjective,
+  so is $\ell \mapsto \sF_{x_0}(\gamma \vee \ell \vee \bar\gamma)$,
+  and hence so is $\sF_x$.
+  Since $\sF_x$ factors through $\Proj_\omega \circ \FF_x$ and $\Torus_\omega \neq \{0\}$,
+  the connected subgroup $\Image(\FF_x) \subset \fieldR$ is non-trivial,
+  hence $\Image(\FF_x) = \fieldR$ as well.
+  This completes the proof that $\sF_x$ and $\FF_x$ are surjective for every $x \in X$.
+  
+  \textit{3.~Subduction of $\sF_x$.}
+  To establish that $\sF_x$ is a subduction,
+  it suffices to show that the integration map $\FF_x \colon \Paths(\Loops(X, x), \ConstPath{x}, \ast) \to \fieldR$ is a subduction.
+  Indeed,
+  since $\Proj_\omega \colon \fieldR \to \Torus_\omega$ is a subduction,
+  the composition $\Proj_\omega \circ \FF_x = \sF_x \circ \1$ is then a subduction,
+  which implies that $\sF_x$ itself is a subduction \cite[\textsection 1.51]{PIZ13}
+  (this holds regardless of whether $\Torus_\omega$ is rational or irrational).
+  We prove that $\FF_x$ is a subduction by constructing a local smooth section of $\FF_x$ around every point of $\fieldR$.
+  
+  \textbf{Step A: A local section around $\mathbf 0$.}
+  Choose a path $\sigma \in \Paths(\Loops(X, x), \ConstPath{x}, \ast)$
+  with $\FF_x(\sigma) \neq 0$,
+  which exists by the surjectivity of $\FF_x$.
+  For $s \in \fieldR$,
+  define the rescaled path $\sigma_s(t) = \sigma(st)$,
+  and set $\varphi(s) = \FF_x(\sigma_s)$.
+  Then $\varphi$ is a smooth real function with $\varphi(0) = 0$ and $\varphi(1) \neq 0$.
+  There exists $s_0 \in \mathopen]0, 1\mathclose[$ such that $\varphi'(s_0) \neq 0$.
+
+  Define the shifted path:
+  \[
+    \fS(s) = \bar \sigma_{s_0} * \sigma_{s+s_0},
+    \quad
+    \bar \sigma_{s_0}(t) = [t' \mapsto \sigma_{s_0}(t)(1-t')],
+    \]
+  and set $\psi = \FF_x \circ \fS$.
+  By additivity:
+  \[
+    \psi(s)
+    = \FF_x(\sigma_{s+s_0}) - \FF_x(\sigma_{s_0})
+    = \varphi(s + s_0) - \varphi(s_0).
+  \]
+  Hence $\psi(0) = 0$ and $\psi'(0) = \varphi'(s_0) \neq 0$.
+  By the inverse function theorem on $\fieldR$,
+  there exists $\varepsilon > 0$ such that $\psi$ restricts to a diffeomorphism
+  from $\mathopen]-\varepsilon, +\varepsilon\mathclose[$ onto some open interval $\mathopen]-a, +b\mathclose[$,
+  with $\psi^{-1}(0) = 0$.
+  Define $\Sigma = \fS \circ \psi^{-1}$.
+  Then $\FF_x \circ \Sigma = \Id_{\mathopen]-a, +b\mathclose[}$,
+  so $\Sigma$ is a local smooth section of $\FF_x$ around $0$.
+
+  \textbf{Step B: Translating the section.}
+  Let $t_0 \in \fieldR$ be arbitrary.
+  Since $\FF_x$ is surjective,
+  there exists $\sigma' \in \Paths(\Loops(X, x), \ConstPath{x}, \ast)$
+  with $\FF_x(\sigma') = t_0$.
+  Define $\fS'(s) = \sigma' * \fS(s)$ and $\Psi(s) = \FF_x(\fS'(s))$.
+  By additivity:
+  \[
+    \Psi(s) = t_0 + \psi(s).
+  \]
+  Hence $\Psi(0) = t_0$ and $\Psi'(0) = \psi'(0) \neq 0$.
+  Again by the inverse function theorem,
+  $\Psi$ is a local diffeomorphism around $0$,
+  mapping a neighborhood of $0$ to a neighborhood of $t_0$.
+  Define $\Sigma' = \fS' \circ \Psi^{-1}$.
+  Then $\Sigma'$ is a local smooth section of $\FF_x$ defined on an interval around $t_0$.
+
+  \textit{4.~Conclusion.}
+  We have constructed a local smooth section of $\FF_x$ around every point of $\fieldR$.
+  Therefore $\FF_x$ is a subduction,
+  and as explained at the beginning of Step~3,
+  $\sF_x$ is a subduction.
+  
+  The map $\overline{\sF}_x \colon \Groupoid{T}_{\omega, x} \to \Torus_\omega$ is injective by construction.
+  Because $\Loops(X, x) = \Class_\omega^{-1}(\Groupoid{T}_{\omega, x})$,
+  the restriction $\Class_\omega \restriction \Loops(X, x) \colon \Loops(X, x) \to \Groupoid{T}_{\omega, x}$ is also a subduction.
+  Since $\overline{\sF}_x \circ (\Class_\omega \restriction \Loops(X, x)) = \sF_x$ and both $\Class_\omega \restriction \Loops(X, x)$ and $\sF_x$ are subductions,
+  it follows that $\overline{\sF}_x$ is a diffeomorphism.
+  
+  Finally, $\overline{\sF}_x$ is a group homomorphism.
+  For all $\ell, \ell' \in \Loops(X, x)$,
+  choose paths $\sigma$ and $\sigma'$ in $\Loops(X, x)$
+  from $\ConstPath{x}$ to $\ell$ and to $\ell'$ respectively.
+  Their pointwise concatenation $\sigma * \sigma'$
+  is a path from $\ConstPath{x}$ to $\ell \vee \ell'$,
+  and by additivity of $\FF_x$:
+  \[
+    \sF_x(\ell \vee \ell')
+    = \Proj_\omega(\FF_x(\sigma * \sigma'))
+    = \Proj_\omega(\FF_x(\sigma) + \FF_x(\sigma'))
+    = \sF_x(\ell) + \sF_x(\ell').
+  \]
+  This identity descends to the quotient:
+  \[
+    \overline{\sF}_x([\ell]_\omega \cdot [\ell']_\omega)
+    = \overline{\sF}_x([\ell]_\omega) + \overline{\sF}_x([\ell']_\omega).
+  \]
+  It preserves the group structure because $\FF_x$ is additive
+  and the projection $\Proj_\omega$ is a homomorphism.
+  Thus $\overline{\sF}_x$ is a smooth isomorphism of diffeological groups.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Section — The Prequantum System
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Prequantum System}
+\label{sec:The Prequantum System}
+
+In this section,
+we construct what we call the \emph{Quantum System},
+consisting of the groupoid of quantum transitions $\Groupoid{T}_\omega$ equipped with its canonical \emph{Prequantum $1$-Form} $\blambda$.
+This form is the strict reduction on the space of morphisms $\cY$ of the Action Form.
+The geometric pair $(\cY, \blambda)$ captures precisely what remains of the Quantum Broth $(\Paths(X), \CHO\omega)$ after distillation.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Prequantum $1$-Form and its Curvature
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Prequantum $\boldsymbol 1$-Form and its Curvature]
+  \label{art:The Prequantum $1$-Form and its Curvature}
+  
+  By definition,
+  the space of morphisms $\cY$ of the groupoid $\Groupoid{T}_\omega$ is the quotient of $\Paths(X)$ by the equivalence relation $\sim_\omega$:
+  \[
+    \gamma \sim_\omega \gamma' \QuadText{if}
+    \begin{cases}
+    \EndsMap(\gamma) = \EndsMap(\gamma'), \\
+    \phi(\gamma, \gamma') = 0,
+    \end{cases}
+    \]%
+  where $\phi \colon \EndsMap^*(\Paths(X)) \to \Torus_\omega$ is the Chasles cocycle defined in Article~\ref{art:The Chasles Cocycle for a Closed 2-Form}.
+  The condition $\phi(\gamma, \gamma') = 0$ is equivalent to:
+  \[
+    \gamma \sim_\omega \gamma' \QuadText{if} \int_{\gamma'}^{\gamma} \CHO\omega_{x, x'} \in \Periods_\omega,
+    \]%
+  where $(x, x') = \EndsMap(\gamma) = \EndsMap(\gamma')$.
+  
+  \begin{theorem}[(Prequantum $\boldsymbol 1$-Form)]
+    There exists a unique differential $1$-form $\blambda \in \DForms^1(\cY)$ such that $\Class_\omega^*(\blambda) = \CHO\omega$.
+    We call $\blambda$ the \emph{Prequantum $1$-Form} (or simply the \emph{prequantum form}) of $(X, \omega)$.
+    Furthermore,
+    it satisfies the following properties:
+    \begin{enumerate}
+      \item \textbf{Curvature:} The exterior derivative of $\blambda$ is given by:
+      \[
+        \der\blambda = \1^*\omega - \0^*\omega,
+        \]
+      where $\0, \1 \colon \cY \to X$ are the source and target maps.
+      This can also be written as the structure equation:
+      \[
+        \der\blambda + \EndsMap^*(\omega \ominus \omega) = 0.
+        \]
+      \item \textbf{Invariance:} The form $\blambda$ is invariant under left and right composition on the groupoid:
+      \[
+        \renewcommand{\arraystretch}{1.3}
+        \begin{cases}
+        \Lm(y)^*(\blambda \restriction \cY_{\Src(y), \ast}) = \blambda \restriction \cY_{\Trg(y), \ast}, \\
+        \Rm(y)^*(\blambda \restriction \cY_{\ast, \Trg(y)}) = \blambda \restriction \cY_{\ast, \Src(y)},
+        \end{cases}
+        \renewcommand{\arraystretch}{1}
+        \]
+      for any composable morphisms $y, y' \in \cY$,
+      where $\Lm(y)(y') = y \cdot y'$ and $\Rm(y)(y') = y' \cdot y$.
+    \end{enumerate}
+  \end{theorem}
+  
+  We recall that $\omega \ominus \omega$ is the $2$-form $\Proj_1^*(\omega) - \Proj_2^*(\omega)$ on $X \times X$.
+  
+  \textbf{Physical interpretation.}
+  The equality $\der\blambda = \1^*\omega - \0^*\omega$ means that the curvature of the prequantum $1$-form $\blambda$ on the morphism space pulls back to the difference of the parasymplectic forms on the target and source.
+  In the Quantum Broth,
+  $\CHO\omega$ is the Action Form;
+  its projection $\blambda$ is the prequantum form,
+  and its curvature encodes the classical dynamics.
+\end{article}
+
+%%----------
+\begin{proof}
+  \textbf{Existence and Uniqueness of $\blambda$.}~We use the criterion for a differential form on a space $W$ to be the pullback of a differential form on a quotient space $\cY = W/\!\sim$ via the projection $p \colon W \to \cY$.
+  A differential form $\alpha \in \DForms^1(W)$ is the pullback of a unique differential form $\beta \in \DForms^1(\cY)$ (i.e., $\alpha = p^*(\beta)$) if and only if $\Proj_1^*(\alpha) - \Proj_2^*(\alpha)$ vanishes on the total space of the tautological pullback $p^*(W) = \{ (w_1, w_2) \in W \times W \mid p(w_1) = p(w_2) \}$,
+  where $\Proj_1, \Proj_2 \colon p^*(W) \to W$ are the projection maps \cite[\textsection 6.38 (Note 2)]{PIZ13}.
+  
+  In our case,
+  $W = \Paths(X)$,
+  $p = \Class_\omega$,
+  and $\alpha = \CHO\omega \in \DForms^1(\Paths(X))$.
+  The total space of the tautological pullback is $\Class_\omega^*(\Paths(X)) = \{ (\gamma, \gamma') \in \Paths(X)^2 \mid \Class_\omega(\gamma) = \Class_\omega(\gamma') \}$.
+  By definition of the equivalence relation,
+  $\Class_\omega(\gamma) = \Class_\omega(\gamma')$ if and only if $\gamma \sim_\omega \gamma'$,
+  which means $\EndsMap(\gamma) = \EndsMap(\gamma')$ and $\phi(\gamma, \gamma') = 0$.
+  Thus,
+  the total space is exactly
+  \[
+    \Class_\omega^*(\Paths(X)) = \{ (\gamma, \gamma') \in \Paths_2(X) \mid \phi(\gamma, \gamma') = 0 \},
+  \]
+  where $\Paths_2(X) = \Paths(X) \times_{X \times X} \Paths(X)$ is the fiber product of $\Paths(X)$ over $X \times X$ along the ends map.
+  
+  We need to check if $\Proj_1^*(\CHO\omega) - \Proj_2^*(\CHO\omega)$ vanishes on this subspace.
+  From Article~\ref{art:The Chasles Cocycle for a Closed 2-Form},
+  we have $\Proj_1^*(\CHO\omega) - \Proj_2^*(\CHO\omega) = \phi^*(\theta_\omega)$ on $\EndsMap^*(\Paths(X))$,
+  where $\theta_\omega$ is the canonical $1$-form on $\Torus_\omega$.
+  Restricting to the total space yields:
+  \[
+    (\Proj_1^*(\CHO\omega) - \Proj_2^*(\CHO\omega)) \restriction \Class_\omega^*(\Paths(X)) = (\phi^*(\theta_\omega)) \restriction \phi^{-1}(0).
+    \]%
+  Since $\theta_\omega$ is a differential form on $\Torus_\omega$,
+  its pullback $\phi^*(\theta_\omega)$ restricted to the level set $\phi^{-1}(0)$
+  vanishes,
+  because $\phi$ is constant there.
+  Indeed,
+  let $P$ be a plot in $\phi^{-1}(0)$,
+  so that $\phi \circ P$ is the constant plot $r \mapsto 0$ on $U$.
+  Then,
+  \[
+    \phi^*(\theta_\omega)(P) = P^*\phi^*(\theta_\omega) = (\phi \circ P)^*(\theta_\omega) = 0,
+  \]
+  since the pullback of any differential form along a constant plot is zero
+  \cite[Ex.~96]{PIZ13}.
+  The criterion is satisfied,
+  guaranteeing the existence and uniqueness of a differential $1$-form $\blambda \in \DForms^1(\cY)$ such that $\Class_\omega^*(\blambda) = \CHO\omega$.
+  
+  \textit{Remark on Diffeological Descent.}~This step highlights a defining power of the diffeological framework.
+  In classical differential geometry,
+  pushing a differential form down to a quotient typically requires verifying that the form is \emph{basic}
+  ---annihilated by contractions and Lie derivatives along vertical vector fields.
+  In diffeology,
+  because differential forms are defined natively via plots,
+  the descent of a form is controlled globally and purely by its algebraic behavior on the tautological fiber product.
+  This is a bold conceptual simplification that never uses contravariant objects,
+  which are philosophically foreign to diffeology.
+  Incidentally,
+  all the classical complexity surrounding symplectic reduction is resolved in exactly the same way:
+  diffeological symplectic reduction is the application of this exact same descent criterion to a presymplectic $2$-form.
+  Here,
+  we apply this universal geometric mechanism to a $1$-form on an infinite-dimensional space of paths.
+  
+  \textbf{Invariance of $\blambda$.}~Let $y_0 = [\gamma_0]_\omega \in \cY$ be a morphism,
+  with $x' = \Trg(y_0)$ and $x = \Src(y_0)$.
+  The left composition map $\Lm(y_0) \colon \cY_{x', \ast} \to \cY_{x, \ast}$ is given by $\Lm(y_0)(y) = y_0 \cdot y$.
+  We show that $\Lm(y_0)^*(\blambda) = \blambda$ on the domain $\cY_{x', \ast}$.
+  
+  The invariance of $\CHO\omega$ under pre-concatenation in $\Paths(X)$ is established in \cite[\textsection 6.85]{PIZ13}.
+  For the path $\gamma_0 \in \Paths(X)$,
+  the map $\Lm(\gamma_0) \colon \Paths(X)_{x', \ast} \to \Paths(X)_{x, \ast}$ given by $\Lm(\gamma_0)(\gamma) = \gamma_0 \vee \gamma$ satisfies $\Lm(\gamma_0)^*(\CHO\omega) = \CHO\omega$.
+  
+  The left composition in $\cY$ is defined by factorization of path concatenation,
+  giving the commutative relation $\Class_\omega \circ \Lm(\gamma_0) = \Lm(y_0) \circ \Class_\omega$.
+  We pull back the prequantum $1$-form $\blambda$ along this relation:
+  \begin{align*}
+    \Class_\omega^*(\Lm(y_0)^*(\blambda)) &= (\Lm(y_0) \circ \Class_\omega)^*(\blambda) \\
+    &= (\Class_\omega \circ \Lm(\gamma_0))^*(\blambda) \\
+    &= \Lm(\gamma_0)^*(\Class_\omega^*(\blambda)).
+  \end{align*}
+  Since $\Class_\omega^*(\blambda) = \CHO\omega$,
+  this reduces to:
+  \[
+    \Class_\omega^*(\Lm(y_0)^*(\blambda)) = \Lm(\gamma_0)^*(\CHO\omega).
+    \]
+  By the left-invariance of the Action Form,
+  $\Lm(\gamma_0)^*(\CHO\omega) = \CHO\omega = \Class_\omega^*(\blambda)$.
+  Thus,
+  we obtain:
+  \[
+    \Class_\omega^*(\Lm(y_0)^*(\blambda)) = \Class_\omega^*(\blambda).
+    \]
+  Since $\Class_\omega$ is a subduction,
+  the pullback map on differential forms $\Class_\omega^* \colon \DForms^1(\cY_{x', \ast}) \to \DForms^1(\Paths(X)_{x', \ast})$ is injective \cite[\textsection 6.39]{PIZ13}.
+  We can therefore immediately drop the pullback from both sides:
+  \[
+    \Lm(y_0)^*(\blambda) = \blambda.
+    \]
+  This establishes the left invariance of $\blambda$ on the groupoid.
+  The proof for right invariance under $\Rm(y_0)$ is strictly analogous.
+  
+  \textbf{Curvature Formula.}~By construction of the target and source maps on the quotient,
+  we have the commutative relation:
+  \[
+    \EndsMap_{\cY} \circ \Class_\omega = \EndsMap_{\Paths},
+    \]
+  where $\EndsMap_{\cY}(y) = (\0(y), \1(y))$ and $\EndsMap_{\Paths}(\gamma) = (\gamma(0), \gamma(1))$.
+  We pull back the closed $2$-form $\Proj_2^*\omega - \Proj_1^*\omega$ on $X \times X$ along this relation:
+  \begin{align*}
+    \Class_\omega^*(\EndsMap_{\cY}^*(\Proj_2^*\omega - \Proj_1^*\omega)) &= \EndsMap_{\Paths}^*(\Proj_2^*\omega - \Proj_1^*\omega) \\
+    &= \1_{\Paths}^*\omega - \0_{\Paths}^*\omega.
+  \end{align*}
+  By the chain-homotopy identity,
+  this difference is the derivative of the Action Form:
+  $\der\CHO\omega = \1_{\Paths}^*\omega - \0_{\Paths}^*\omega$.
+  Since $\CHO\omega = \Class_\omega^*(\blambda)$,
+  we have:
+  \[
+    \Class_\omega^*(\EndsMap_{\cY}^*(\Proj_2^*\omega - \Proj_1^*\omega)) = \der(\Class_\omega^*(\blambda)) = \Class_\omega^*(\der\blambda).
+    \]
+  Again,
+  invoking the injectivity of the pullback map $\Class_\omega^*$ for the subduction $\Class_\omega$,
+  we drop the pullback from both sides:
+  \[
+    \der\blambda = \EndsMap_{\cY}^*(\Proj_2^*\omega) - \EndsMap_{\cY}^*(\Proj_1^*\omega) = \1_{\cY}^*\omega - \0_{\cY}^*\omega,
+    \]
+  which can be written as the prequantization structure equation:
+  \[
+    \der\blambda + \EndsMap_{\cY}^*(\omega \ominus \omega) = 0.
+    \]
+  This completes the proof.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Prequantum Bundles and Connections
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Prequantum Bundles and Connections]
+  \label{art:Prequantum Bundles and Connections}
+  
+  Let $(X, \omega)$ be a connected and simply connected parasymplectic space,
+  and let $\Groupoid{T}_\omega$ be its prequantum groupoid.
+  For each basepoint $x \in X$,
+  we consider the subspace of transitions originating from $x$,
+  which is the source fiber:
+  \[
+    \cY_x = \EndsMap^{-1}(x, \ast) = \{ y \in \cY \mid \Src(y) = x \}.
+    \]
+  The target map restricts to a projection:
+  \[
+    \pi_x \colon \cY_x \to X, \quad \pi_x(y) = \Trg(y).
+    \]
+  As established in the distillation theorem,
+  this projection is a principal fibration with structure group $\Groupoid{T}_{\omega, x}$,
+  which is smoothly isomorphic to the torus of periods $\Torus_\omega = \fieldR/\Periods_\omega$.
+  We denote the restriction of the prequantum $1$-form $\blambda$ to the subspace $\cY_x$ by:
+  \[
+    \lambda_x = \blambda \restriction \cY_x \in \DForms^1(\cY_x).
+    \]
+  We state the main properties of this restricted form:
+  
+  \begin{theorem}[(Prequantum Bundle and Connection)]
+    The differential $1$-form $\lambda_x$ is a connection $1$-form on the principal $\Torus_\omega$-bundle $\pi_x \colon \cY_x \to X$ in the sense of diffeology.
+    Specifically,
+    it satisfies:
+    \begin{enumerate}
+      \item \textbf{Invariance:} For all $\tau \in \Groupoid{T}_{\omega, x}$,
+      the action $\tau_{\cY} \colon \cY_x \to \cY_x$ preserves $\lambda_x$,
+      that is,
+      \[
+        \tau_{\cY}^*(\lambda_x) = \lambda_x.
+        \]
+      \item \textbf{Calibration:} For any $y \in \cY_x$,
+      the orbit map $\OrbitMap{y} \colon \Groupoid{T}_{\omega, x} \to \cY_x$ defined by $\OrbitMap{y}(\tau) = \tau \cdot y$ satisfies:
+      \[
+        \OrbitMap{y}^*(\lambda_x) = \overline{\sF}_x^*(\theta_\omega),
+        \]
+      where $\theta_\omega$ is the canonical $1$-form on $\Torus_\omega$,
+      and $\overline{\sF}_x \colon \Groupoid{T}_{\omega, x} \to \Torus_\omega$ is the isotropy isomorphism at $x$.
+      \item \textbf{Curvature:} The curvature of $\lambda_x$ is the classical form $\omega$,
+      in the sense that:
+      \[
+        \der\lambda_x = \pi_x^*(\omega).
+        \]
+    \end{enumerate}
+  \end{theorem}
+  
+  We call $(\cY_x, \lambda_x)$ the \emph{prequantum bundle} at the point $x$.
+  Since $X$ is connected,
+  the bundles at different points are all isomorphic,
+  and we refer to any of them as a prequantum bundle associated with $(X, \omega)$.
+  
+  This construction works with the same simplicity whether the torus of periods is rational (isomorphic to $\Sph^1$) or irrational.
+  In the irrational case,
+  the principal bundle $\cY_x \to X$ has a dense torus of periods as its fiber,
+  defining a non-trivial principal bundle whose total space $\cY_x$ is a strict diffeological space.
+  
+  \textbf{Remark (Comparison with the classical prequantum bundle).}
+  When $X$ is a smooth symplectic manifold
+  and the period group is cyclic, $\Periods_\omega = h\ringZ$,
+  the source fiber $\cY_x$,
+  with connection $\lambda_x$ of curvature $\omega$,
+  is the prequantum bundle of Kostant and Souriau \cite{Kos70, Sou70}.
+  When $X$ is simply connected,
+  this bundle is unique up to isomorphism,
+  by the classical uniqueness theorem for bundles with connection of given curvature.
+  When $X$ is not simply connected,
+  the isomorphism classes of such bundles form an affine space directed by the character group
+  $\Hom(\FundamentalGroup(X), \Torus_\omega)$,
+  corresponding to the family of quantum sectors $\Groupoid{T}_{c + \chi}$
+  of Chapter~\ref{chap:The Prequantum Groupoid for the General Case}.
+  The GQbP construction therefore reproduces the classical prequantum bundles on their classical domain,
+  and extends them to parasymplectic spaces where the classical construction is unavailable.
+
+\end{article}
+
+%%----------
+\begin{proof}
+  We prove the three properties of the connection form $\lambda_x$.
+  
+  \textit{Proof of Invariance.}
+  Let $\tau \in \Groupoid{T}_{\omega, x}$ be an element of the isotropy group.
+  By definition,
+  the action of $\tau$ on the source fiber $\cY_x$ is given by left multiplication:
+  \[
+    \tau_{\cY}(y) = \tau \cdot y = \Lm(\tau)(y).
+    \]
+  By the left-invariance of the prequantum $1$-form $\blambda$ established in Article~\ref{art:The Prequantum $1$-Form and its Curvature},
+  we have:
+  \[
+    \Lm(\tau)^*(\blambda \restriction \cY_{x, \ast}) = \blambda \restriction \cY_{x, \ast}.
+    \]
+  Since $\cY_x = \cY_{x, \ast}$ by definition,
+  this immediately reads:
+  \[
+    \tau_{\cY}^*(\lambda_x) = \lambda_x.
+    \]
+  This establishes the invariance of the connection form.
+  
+  \textit{Proof of Calibration.}
+  Let $y \in \cY_x$ be a transition,
+  let $\gamma_y \in \Paths(X, x, \ast)$ be a representative of $y$,
+  and let $\OrbitMap{y} \colon \Groupoid{T}_{\omega, x} \to \cY_x$ be its orbit map.
+  For any plot $Q \colon U \to \Loops(X, x)$,
+  we have:
+  \[
+    (\OrbitMap{y} \circ \Class_\omega)(Q(r)) = \Class_\omega(Q(r)) \cdot y = \Class_\omega(Q(r) \vee \gamma_y).
+    \]
+  Pulling back $\lambda_x$ and using $\Class_\omega^*(\lambda_x) = \CHO\omega \restriction \Paths(X, x, \ast)$,
+  the additivity property of Article~\ref{art:Integrating Concatenations over Homotopies} gives:
+  \begin{align*}
+    \bigl(\Class_\omega^*(\OrbitMap{y}^*(\lambda_x))\bigr)(Q)
+    &= \CHO\omega(r \mapsto Q(r) \vee \gamma_y) \\
+    &= \CHO\omega(Q) + \CHO\omega(r \mapsto \gamma_y)
+    = \CHO\omega(Q),
+  \end{align*}
+  since $r \mapsto \gamma_y$ is constant.
+  On the other hand,
+  $\sF_x$ is an integration function of $\CHO\omega \restriction \Loops(X, x)$,
+  so $\CHO\omega \restriction \Loops(X, x) = \sF_x^*(\theta_\omega) = (\overline{\sF}_x \circ \Class_\omega)^*(\theta_\omega) = \Class_\omega^*(\overline{\sF}_x^*(\theta_\omega))$.
+  Thus,
+  on $\Loops(X, x)$,
+  \[
+    \Class_\omega^*\bigl(\OrbitMap{y}^*(\lambda_x)\bigr)
+    = \Class_\omega^*\bigl(\overline{\sF}_x^*(\theta_\omega)\bigr).
+    \]
+  Because $\Class_\omega \restriction \Loops(X, x) \colon \Loops(X, x) \to \Groupoid{T}_{\omega, x}$ is a subduction,
+  $\Class_\omega^*$ is injective on differential forms \cite[\textsection 6.39]{PIZ13},
+  and we conclude:
+  \[
+    \OrbitMap{y}^*(\lambda_x) = \overline{\sF}_x^*(\theta_\omega).
+    \]
+  This confirms the calibration.
+  
+  \textit{Proof of Curvature.}
+  The structure equation of the prequantum $1$-form (Article~\ref{art:The Prequantum $1$-Form and its Curvature}) is:
+  \[
+    \der\blambda = \1^*\omega - \0^*\omega.
+    \]
+  We restrict this equation to the subspace of transitions originating from $x$,
+  which is the source fiber $\cY_x$.
+  On this subspace,
+  the source map is constant,
+  $\0 \restriction \cY_x = x$,
+  which implies that its pullback vanishes:
+  \[
+    \0^*(\omega) \restriction \cY_x = 0.
+    \]
+  The target map restricts to the projection $\pi_x$,
+  so we get:
+  \[
+    \der\lambda_x = (\der\blambda) \restriction \cY_x = \1^*(\omega) \restriction \cY_x = \pi_x^*(\omega).
+    \]
+  The proof of all three properties is complete.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Structure of the Space of Morphisms
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Structure of the Space of Morphisms $\cY$]
+  \label{art:Structure of the Space of Morphisms}
+  
+  The space of morphisms $\cY = \Mor(\Groupoid{T}_\omega)$ possesses a rich internal structure related to the principal bundle slices $\cY_x = \Mor_{\Groupoid{T}_\omega}(x, \ast)$,
+  where $x \in X$ is a fixed basepoint.
+  Recall from the distillation theorem (Article~\ref{art:groupoid-quantum-transitions}) that $\pi_x \colon \cY_x \to X$ is a principal $\Groupoid{T}_{\omega, x}$-bundle with structure group $\Groupoid{T}_{\omega, x} \simeq \Torus_\omega$.
+  
+  Now,
+  consider the Cartesian square of the projection $\pi_x \colon \cY_x \to X$,
+  that is:
+  \[
+    \pi_x \times \pi_x \colon \cY_x \times \cY_x \to X \times X,
+    \QuadText{with}
+    (\pi_x \times \pi_x)(y, y') = (\pi_x(y), \pi_x(y')).
+    \]%
+  Since $\pi_x \colon \cY_x \to X$ is a $\Groupoid{T}_{\omega, x}$-principal fiber bundle,
+  this product is a $\Groupoid{T}_{\omega, x}^2$-principal fiber bundle,
+  for the product action $(\tau, \tau') \cdot (y, y') = (\tau \cdot y, \tau' \cdot y')$.
+  According to the reduction of principal bundles described in \cite[\textsection 8.18]{PIZ13},
+  the quotient of $\cY_x \times \cY_x$ by the diagonal subgroup $\Delta(\Groupoid{T}_{\omega, x}) = \{(\tau, \tau) \mid \tau \in \Groupoid{T}_{\omega, x} \}$ is itself a fiber bundle over the same base space $X \times X$,
+  given by the canonical projection onto the quotient $(\cY_x \times \cY_x)/\Groupoid{T}_{\omega, x}$,
+  with fiber $\Groupoid{T}_{\omega, x}^2/\Groupoid{T}_{\omega, x} \simeq \Groupoid{T}_{\omega, x}$ (as a homogeneous space).
+  
+  Now,
+  the quotient $(\cY_x \times \cY_x)/\Groupoid{T}_{\omega, x}$ is naturally realized on the space of morphisms by the projection:
+  \[
+    \Class \colon \cY_x \times \cY_x \to \cY,
+    \QuadText{with}
+    \Class(y, y') = y^{-1} \cdot y'.
+    \]%
+  Therefore,
+  the projection $\EndsMap \colon \cY \to X \times X$ is itself a fiber bundle with homogeneous fiber $\Torus_\omega$,
+  which is summarized by the commutative diagram:
+  
+  \begin{center}
+    \begin{tikzcd}[column sep=large, row sep=large, every label/.append style = {font = \small}]
+      \cY_x \times \cY_x \arrow[dr, swap, "\pi_x \times \pi_x"] \arrow[rr, "\Class"] & & \cY \arrow[dl, "\EndsMap"] \\
+      {} & X \times X & {}
+    \end{tikzcd}
+  \end{center}
+  
+  \medskip
+  \textbf{Geometric and Physical Significance.}
+  This structural decomposition carries several direct geometric and physical consequences:
+  
+  \emph{The Gauge Groupoid Bridge}.
+  It mathematically bridges our relational groupoid framework with classical gauge theory,
+  proving that the space of all quantum transitions $\cY$ is canonically isomorphic to the \emph{gauge groupoid} $(\cY_x \times \cY_x)/\Torus_\omega$ of the local prequantum principal bundle $\cY_x$.
+  
+  \emph{Fibers as Torsors and Feynman's Relative Phase}.
+  For any pair of points $(x, x')$ and any chosen transition $\gamma_0 \in \Paths(X, x, x')$,
+  the map $\tau \mapsto \tau \cdot [\gamma_0]_\omega$ defines a diffeomorphism from the isotropy group $\Groupoid{T}_{\omega, x}$ to the fiber $\Mor_{\Groupoid{T}_\omega}(x, x')$.
+  Every transition space $\Mor_{\Groupoid{T}_\omega}(x, x')$ is therefore a principal homogeneous space (a torsor) for the torus of periods $\Torus_\omega$.
+  Geometrically,
+  this reifies Feynman's principle of interference:
+  there is no absolute zero phase between two distinct classical motions,
+  only the relative quantum phase between competing virtual fluctuations.
+  
+  \emph{Preparation for Observables}.
+  Because the fibers of $\EndsMap \colon \cY \to X \times X$ are diffeomorphic to the group $\Torus_\omega$,
+  they carry canonical invariant volume densities.
+  This homogeneous structure provides the geometric foundation for integrating along fibers to define the convolution algebra of quantum observables in Chapter~\ref{chap:The Threshold of Analysis}.
+  
+  \emph{Diffeological Universality}.
+  When the period group $\Periods_\omega$ is not cyclic (for instance,
+  when $\Torus_\omega = \fieldR/(\ringZ + \alpha\ringZ)$ is an irrational torus),
+  the total space $\cY$ becomes a strict diffeological space even if $X$ is a standard smooth manifold.
+  This demonstrates that the relational space of quantum transitions naturally belongs to the category of diffeological spaces,
+  which accommodates irrational winding and singular foliations without breaking.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Section — The Symmetries of the Quantum System
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Symmetries of the Quantum System}
+\label{sec:The Symmetries of the Quantum System}
+
+In this section,
+we investigate the symmetries of the prequantum structure.
+We show that the full group of classical symmetries $\Diff(X, \omega)$ lifts to the prequantum groupoid $(\cY, \blambda)$ fully and faithfully without requiring any central extension at this level.
+Furthermore,
+we examine the mechanism of symmetry breaking where the classical central extension emerges as a $2$-cocycle of smooth group cohomology when we restrict the global action to a single fiber
+(illustrated concretely by the Heisenberg group on the symplectic plane),
+and we construct the moment map on the prequantum groupoid.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Automorphisms of the Prequantum Structure
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Automorphisms of the Prequantum Structure]
+  \label{art:Automorphisms of the Prequantum Structure}
+  
+  Let $\Groupoid{T}_\omega$ be the prequantum groupoid of $(X, \omega)$,
+  let $\cY$ be its space of morphisms,
+  and let $\blambda \in \DForms^1(\cY)$ be its prequantum $1$-form.
+  
+  \begin{definition}[(Automorphism)]
+    An \emph{automorphism of the prequantum structure} $(\Groupoid{T}_\omega, \blambda)$
+    is a pair $(\Phi, \phi)$ where:
+    \begin{enumerate}
+      \item $\Phi \in \Diff(\cY)$ is a diffeomorphism of the morphism space,
+      and $\phi \in \Diff(X)$ is a diffeomorphism of the object space;
+      \item $\EndsMap \circ \Phi = (\phi \times \phi) \circ \EndsMap$;
+      \item $\Phi(y \cdot y') = \Phi(y) \cdot \Phi(y')$ for any composable pair of morphisms $y, y' \in \cY$;
+      \item $\Phi(\Id_x) = \Id_{\phi(x)}$ for all $x \in X$;
+      \item $\Phi^*(\blambda) = \blambda$.
+    \end{enumerate}
+    The set of such automorphisms is a subgroup of the product
+    $\Diff(\cY) \times \Diff(X)$,
+    equipped with the subset diffeology of the functional diffeology on diffeomorphisms \cite[1.61]{PIZ13}.
+    It is denoted:
+    \[
+      \Aut(\Groupoid{T}_\omega, \blambda).
+      \]
+    With this diffeology,
+    $\Aut(\Groupoid{T}_\omega, \blambda)$ is a diffeological group.
+  \end{definition}
+  
+  The projection:
+  \[
+    \Pi \colon \Aut(\Groupoid{T}_\omega, \blambda) \to \Diff(X),
+    \quad
+    \Pi(\Phi, \phi) = \phi,
+    \]
+  is a smooth homomorphism of diffeological groups.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Full and Faithful Representation of Symmetries
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Full and Faithful Representation of Symmetries]
+  \label{art:The Full and Faithful Representation of Symmetries}
+  
+  The prequantum groupoid $\Groupoid{T}_\omega$ and its prequantum $1$-form $\blambda$ carry a natural representation of the symmetries of the classical parasymplectic space $(X, \omega)$.
+  Let $\Aut(\Groupoid{T}_\omega, \blambda)$ be the group of automorphisms of the prequantum structure,
+  as defined in the Article~\ref{art:Automorphisms of the Prequantum Structure}.
+  
+  The group of classical symmetries of the parasymplectic space is:
+  \[
+    \Diff(X, \omega) = \left\{ \phi \in \Diff(X) \;\middle|\; \phi^*(\omega) = \omega \right\}.
+    \]
+  We establish that the classical symmetry group acts fully and faithfully on the prequantum structure:
+  
+  \begin{proposition}[1]
+    Let $(\Phi, \phi)$ be an element of $\Aut(\Groupoid{T}_\omega, \blambda)$.
+    Then $\phi \in \Diff(X, \omega)$.
+  \end{proposition}
+  
+  \begin{proposition}[2]
+    For any classical symmetry $\phi \in \Diff(X, \omega)$,
+    the map $\Phi \colon \cY \to \cY$ defined by:
+    \[
+      \Phi([\gamma]_\omega) = [\phi \circ \gamma]_\omega
+      \]
+    is a well-defined diffeomorphism,
+    and the pair $(\Phi, \phi)$ belongs to $\Aut(\Groupoid{T}_\omega, \blambda)$.
+  \end{proposition}
+  
+  These propositions culminate in the central result regarding the lifting of classical symmetries:
+  
+  \begin{theorem}[(Isomorphism of Symmetries)]
+    The projection homomorphism
+    $$
+    \Pi \colon \Aut(\Groupoid{T}_\omega, \blambda) \to \Diff(X, \omega),
+    \QuadText{defined by} (\Phi, \phi) \mapsto \phi,
+    $$
+    is an isomorphism of diffeological groups:
+    \[
+      \Aut(\Groupoid{T}_\omega, \blambda) \simeq \Diff(X, \omega).
+      \]
+  \end{theorem}
+  
+  \medskip
+  \textbf{Remark --- Diffeomorphisms and Hamiltonian Symmetries.}~In classical symplectic geometry,
+  the group of Hamiltonian diffeomorphisms $\Ham(X, \omega)$ is traditionally defined as the connected subgroup of $\Diff(X, \omega)$ generated by the flows of time-dependent Hamiltonian vector fields.
+  In the diffeological formulation \cite[\textsection 9.17]{PIZ13},
+  this group was recovered by taking the identity component of the group of strict prequantum automorphisms and projecting it down to $X$.%
+  \footnote{In \cite[\textsection 9.17]{PIZ13},
+  the restriction to the identity component was introduced to satisfy a referee who insisted on conforming strictly to the classical requirement that Hamiltonian groups be connected,
+  which was not necessary in view of the intrinsic definition.
+  Here,
+  we restore the full,
+  natural algebraic definition.}
+  However,
+  the algebraic nature of the diffeological framework allows us to drop the connected component restriction entirely.
+  The projection of the full subgroup of flux-free automorphisms forms a natural,
+  generally disconnected,
+  Hamiltonian subgroup.
+  In our present case,
+  because $X$ is simply connected,
+  the universal holonomy vanishes identically.
+  There are no flux obstructions.
+  Consequently,
+  the entire group of automorphisms $\Aut(\Groupoid{T}_\omega, \blambda)$ is flux-free,
+  and its projection is the full symmetry group $\Diff(X, \omega)$.
+  In the simply connected setting,
+  every symplectomorphism is therefore geometrically Hamiltonian.
+  Consequently:
+  \[
+    \Diff(X, \omega) = \Ham(X, \omega),
+    \quad
+    \Aut(\Groupoid{T}_\omega, \blambda) \simeq \Ham(X, \omega).
+    \]
+  In the general non-simply connected case (Chapter~\ref{chap:The Prequantum Groupoid for the General Case}),
+  the automorphism group $\Diff_c(X, \omega)$ of a quantum sector is a subgroup of $\Ham(X, \omega)$
+  whose identity component still coincides with $\Ham^0(X, \omega)$.
+  
+\end{article}
+
+%%----------
+\begin{proof}
+  We prove the propositions and the theorem step-by-step.
+  
+  \textit{Proof of Proposition 1.}
+  Let $(\Phi, \phi) \in \Aut(\Groupoid{T}_\omega, \blambda)$.
+  By definition of the prequantum $1$-form (Article~\ref{art:The Prequantum $1$-Form and its Curvature}),
+  we have the structure equation:
+  \[
+    \der\blambda + \EndsMap^*(\omega \ominus \omega) = 0.
+    \]
+  Pulling this equation back by $\Phi^*$ and using the invariance of the prequantum form ($\Phi^*\blambda = \blambda$) yields:
+  \[
+    \der\blambda + \Phi^*(\EndsMap^*(\omega \ominus \omega)) = 0.
+    \]
+  Using the relation $\EndsMap \circ \Phi = (\phi \times \phi) \circ \EndsMap$,
+  the second term becomes:
+  \[
+    \Phi^*(\EndsMap^*(\omega \ominus \omega)) = \EndsMap^*((\phi \times \phi)^*( \omega \ominus \omega)).
+    \]
+  Comparing the two structure equations,
+  we get:
+  \[
+    \EndsMap^*((\phi \times \phi)^*( \omega \ominus \omega)) = \EndsMap^*( \omega \ominus \omega).
+    \]
+  Since $\EndsMap \colon \cY \to X \times X$ is a subduction (Article~\ref{art:groupoid-quantum-transitions}),
+  the pullback $\EndsMap^*$ is injective on differential forms \cite[\textsection 6.39]{PIZ13}.
+  We drop the pullback from both sides:
+  \[
+    (\phi \times \phi)^*( \omega \ominus \omega) = \omega \ominus \omega.
+    \]
+  Evaluating this equality on any product plot $(P, \ConstPath{x_0})$,
+  where $P$ is a plot in $X$ and $\ConstPath{x_0}$ is the constant plot at $x_0 \in X$,
+  the definition of $\omega \ominus \omega$ immediately yields:
+  \[
+    \phi^*(\omega)(P) = \omega(P).
+    \]
+  Since this holds for any plot $P$ of $X$,
+  we conclude that $\phi^*(\omega) = \omega$,
+  hence $\phi \in \Diff(X, \omega)$.
+  
+  \textit{Proof of Proposition 2.}
+  Let $\phi \in \Diff(X, \omega)$.
+  The map $\phi_* \colon \Paths(X) \to \Paths(X)$ defined by $\gamma \mapsto \phi \circ \gamma$ is smooth.
+  Let $\gamma \sim_\omega \gamma'$ be two equivalent paths with endpoints $(x, x')$.
+  By definition (Article~\ref{art:equivalence-relation}),
+  we have $\EndsMap(\gamma) = \EndsMap(\gamma') = (x, x')$ and the Chasles cocycle vanishes on $(\gamma, \gamma')$.
+  For any fixed-ends homotopy $\sigma \colon s \mapsto \gamma_s$ in $\Paths(X, x, x')$ from $\gamma'$ to $\gamma$,
+  the integral of the Action Form satisfies $\int_\sigma \CHO\omega \in \Periods_\omega$.
+  The pushed-forward homotopy $\phi_*(\sigma) = s \mapsto \phi \circ \gamma_s$ is a smooth path in the slice $\Paths(X, \phi(x), \phi(x'))$ from $\phi \circ \gamma'$ to $\phi \circ \gamma$.
+  Using the naturality of the chain-homotopy operator $\CHO$ with respect to pullbacks:
+  \[
+    \int_{\phi_*(\sigma)} \CHO\omega = \int_\sigma \phi_*^*(\CHO\omega).
+    \]
+  Since $\phi^*(\omega) = \omega$,
+  the naturality of $\CHO$ implies that $\phi_*^*(\CHO\omega) = \CHO\omega$.
+  Therefore:
+  \[
+    \int_{\phi_*(\sigma)} \CHO\omega = \int_\sigma \CHO\omega \in \Periods_\omega.
+    \]
+  This means $\phi \circ \gamma \sim_\omega \phi \circ \gamma'$,
+  showing that the descended map $\Phi \colon \cY \to \cY$ given by $\Phi([\gamma]_\omega) = [\phi \circ \gamma]_\omega$ is well-defined.
+  The smoothness of $\Phi$ follows because $\phi_*$ is smooth on the functional space $\Paths(X)$ and the projection $\Class_\omega \colon \Paths(X) \to \cY$ is a subduction.
+  By symmetry,
+  the inverse $\Phi^{-1}([\gamma']_\omega) = [\phi^{-1} \circ \gamma']_\omega$ is also smooth,
+  so $\Phi \in \Diff(\cY)$.
+  
+  We verify that $(\Phi, \phi)$ is a groupoid automorphism:
+  \begin{itemize}
+    \item \textbf{Ends Commutation:} $\EndsMap(\Phi([\gamma]_\omega)) = \EndsMap(\phi \circ \gamma) = (\phi(\gamma(0)), \phi(\gamma(1))) = (\phi \times \phi)(\EndsMap[\gamma]_\omega)$.
+    \item \textbf{Composition Preservation:} $\Phi([\gamma]_\omega \cdot [\gamma']_\omega) = \Phi([\gamma \vee \gamma']_\omega) = [\phi \circ (\gamma \vee \gamma')]_\omega = [(\phi \circ \gamma) \vee (\phi \circ \gamma')]_\omega = \Phi([\gamma]_\omega) \cdot \Phi([\gamma']_\omega)$.
+    \item \textbf{Identity Preservation:} $\Phi(\Id_x) = \Phi([\ConstPath{x}]_\omega) = [\phi \circ \ConstPath{x}]_\omega = [\ConstPath{\phi(x)}]_\omega = \Id_{\phi(x)}$.
+  \end{itemize}
+  Finally,
+  to prove $\Phi^*(\blambda) = \blambda$:
+  since $\Class_\omega \circ \phi_* = \Phi \circ \Class_\omega$,
+  pulling back $\blambda$ along this relation gives:
+  \[
+    \Class_\omega^*(\Phi^*(\blambda)) = \phi_*^*(\Class_\omega^*(\blambda)) = \phi_*^*(\CHO\omega).
+    \]
+  Since $\phi_*^*(\CHO\omega) = \CHO\omega = \Class_\omega^*(\blambda)$,
+  we have:
+  \[
+    \Class_\omega^*(\Phi^*(\blambda)) = \Class_\omega^*(\blambda).
+    \]
+  The injectivity of $\Class_\omega^*$ on the subduction quotient immediately drops the pullback:
+  $\Phi^*(\blambda) = \blambda$.
+  
+  \textit{Proof of Theorem 3.}
+  The projection
+  \[
+    \Pi \colon \Aut(\Groupoid{T}_\omega, \blambda) \to \Diff(X, \omega),
+    \quad
+    \Pi(\Phi, \phi) = \phi,
+    \]
+  is a smooth homomorphism of diffeological groups,
+  as established in Article~\ref{art:Automorphisms of the Prequantum Structure}.
+  Proposition~2 establishes that $\Pi$ is surjective onto $\Diff(X, \omega)$.
+  It remains to prove that $\Pi$ is injective.
+  
+  Let $(\Phi, \phi) \in \ker(\Pi)$,
+  which means $\phi = \id_X$.
+  The ends relation simplifies to $\EndsMap \circ \Phi = \EndsMap$.
+  Thus, for any morphism $y \in \cY$,
+  the arrow $\Phi(y)$ has the same source and target as $y$.
+  Fix $x \in X$ and consider the restriction of $\Phi$ to the source fiber $\cY_x = \Mor_{\Groupoid{T}_\omega}(x, \ast)$.
+  For every $y \in \cY_x$,
+  the composite $\Phi(y) \cdot y^{-1}$ belongs to the isotropy group $\Groupoid{T}_{\omega, x}$.
+  Applying the isotropy isomorphism $\overline{\sF}_x \colon \Groupoid{T}_{\omega, x} \xrightarrow{\;\sim\;} \Torus_\omega$
+  (Article~\ref{art:The-Isotropy-Group}),
+  we obtain a smooth map $\tau_x \colon \cY_x \to \Torus_\omega$,
+  $\tau_x(y) = \overline{\sF}_x(\Phi(y) \cdot y^{-1})$,
+  such that $\Phi(y) = \overline{\sF}_x^{-1}(\tau_x(y)) \cdot y$ for all $y \in \cY_x$.
+
+  \textit{1.~Vanishing of $\tau_x^*(\theta_\omega)$ on $\cY_x$.}
+  Let $\lambda_x = \blambda \restriction \cY_x$ be the connection $1$-form on the principal bundle $\cY_x \to X$
+  (Article~\ref{art:Prequantum Bundles and Connections}).
+  For any plot $r \mapsto y_r$ of $\cY_x$,
+  introducing the auxiliary two-variable plot $Q(r, r') = \overline{\sF}_x^{-1}(\tau_x(y_r)) \cdot y_{r'}$
+  (as in the Product Plot Lemma, Chapter~\ref{chap:A Primer on Diffeology}, Article~\ref{art:The Product Plot Lemma})
+  and using the invariance and calibration properties of $\lambda_x$ yields:
+  \[
+    (\Phi \restriction \cY_x)^*(\lambda_x) = \lambda_x + \tau_x^*(\theta_\omega).
+    \]
+  Since $\Phi^*(\blambda) = \blambda$,
+  we have $(\Phi \restriction \cY_x)^*(\lambda_x) = \lambda_x$,
+  and therefore $\tau_x^*(\theta_\omega) = 0$ on $\cY_x$.
+
+  \textit{2.~$\tau_x$ is identically zero.}
+  As established in Chapter~\ref{chap:The Closed 1-Form Prototype}
+  (Article~\ref{art:Integration of Closed 1-forms}, Proof, Step~4),
+  a smooth map into the $1$-dimensional torus $\Torus_\omega$ whose pullback of $\theta_\omega$ vanishes is constant on every smooth path.
+  The space $\Paths(X, x, \ast)$ is connected (indeed contractible to $\ConstPath{x}$),
+  so its smooth image $\cY_x = \Class_\omega(\Paths(X, x, \ast))$ is connected.
+  Hence $\tau_x$ is constant on $\cY_x$.
+  Because $\Phi$ preserves identities,
+  $\Phi(\Id_x) = \Id_x$,
+  which gives $\tau_x(\Id_x) = 0$.
+  Thus $\tau_x(y) = 0$,
+  and hence $\Phi(y) = y$,
+  for all $y \in \cY_x$.
+  Since $x \in X$ was arbitrary,
+  $\Phi = \Id_{\cY}$,
+  proving that $\ker(\Pi)$ is trivial.
+
+  \textit{3.~Smoothness of $\Pi^{-1}$.}
+  It remains to check that the inverse homomorphism $\Pi^{-1} \colon \Diff(X, \omega) \to \Aut(\Groupoid{T}_\omega, \blambda)$,
+  $\phi \mapsto (\Phi, \phi)$ with $\Phi([\gamma]_\omega) = [\phi \circ \gamma]_\omega$,
+  is smooth for the functional diffeology.
+  Let $r \mapsto \phi_r$ be a plot of $\Diff(X, \omega)$ with domain $U$,
+  and let $s \mapsto y_s$ be a plot of $\cY$ with domain $V$.
+  Locally on $V$,
+  $y_s = \Class_\omega(\gamma_s)$ for a plot $s \mapsto \gamma_s$ of $\Paths(X)$.
+  Then $(r, s, t) \mapsto \phi_r(\gamma_s(t))$ is smooth,
+  so $(r, s) \mapsto \phi_r \circ \gamma_s$ is a plot of $\Paths(X)$,
+  and composing with $\Class_\omega$ shows that $(r, s) \mapsto \Phi_r(y_s) = \Class_\omega(\phi_r \circ \gamma_s)$ is a plot of $\cY$.
+  The exact same argument applied to $r \mapsto \phi_r^{-1}$ shows that $(r, y) \mapsto \Phi_r^{-1}(y)$ is smooth.
+  Hence $r \mapsto (\Phi_r, \phi_r)$ is a plot of $\Aut(\Groupoid{T}_\omega, \blambda)$,
+  so $\Pi^{-1}$ is smooth.
+
+  \medskip
+  \noindent
+  Therefore $\Pi \colon \Aut(\Groupoid{T}_\omega, \blambda) \to \Diff(X, \omega)$ is an isomorphism of diffeological groups.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Why Central Extensions Do Not Appear at the Groupoid Level
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Why Central Extensions Do Not Appear at the Groupoid Level]
+  \label{art:no-central-extensions}
+  
+  The isomorphism $\Aut(\Groupoid{T}_\omega, \blambda) \simeq \Diff(X, \omega)$ established in the Isomorphism of Symmetries Theorem (Article~\ref{art:The Full and Faithful Representation of Symmetries}) has profound physical and conceptual implications.
+  In traditional geometric quantization,
+  a classical symmetry group $G$ acting on $(X, \omega)$ does not act strictly on the prequantum principal bundle $P \to X$,
+  but only up to a central extension of $G$ by the phase group.
+  This central extension is often regarded as a fundamental quantum anomaly.
+  
+  Our construction reveals that this central extension is not an inherent feature of the prequantum structure itself,
+  but rather an artifact of breaking the relational symmetry of the prequantum groupoid.
+  While the emergence of $1$-cocycles from group invariance (such as Souriau's cocycle for the moment map) is a classic phenomenon,
+  the breaking of relative symmetry that generates the $2$-cocycle of the central extension deserves a detailed explanation.
+  
+  \textbf{The Naturality of the Groupoid Action.}
+  The primary prequantum object is the space of transitions $\cY$.
+  For any classical symmetry $g \in \Diff(X, \omega)$,
+  the action maps an arrow $y \in \Mor(x, x')$ to an arrow $g(y) \in \Mor(gx, gx')$.
+  Because the chain-homotopy operator $\CHO$ is completely natural under pullbacks,
+  the Action Form $\CHO\omega$ on the Quantum Broth is strictly invariant under this action.
+  This canonical action descends to the quotient space $\cY$,
+  preserving both the groupoid multiplication and the prequantum $1$-form $\blambda$.
+  At this groupoid level,
+  the action is global and requires no basepoint choices,
+  and therefore no central extension can arise.
+  
+  \textbf{Symmetry Breaking and Basepoint Fixing.}
+  The classical prequantum bundle corresponds,
+  in our framework,
+  to the source fiber $\cY_x = \Mor_{\Groupoid{T}_\omega}(x, \ast)$ obtained by fixing a source basepoint $x \in X$.
+  Under a classical symmetry $g \in G$,
+  the source fiber $\cY_x$ is mapped to the fiber $\cY_{gx}$.
+  To define an action of $G$ strictly on the single fiber $\cY_x$,
+  we must map $\cY_{gx}$ back to $\cY_x$.
+  This requires choosing,
+  for each $g \in G$,
+  a connecting arrow:
+  \[
+    \gamma_g \in \Mor_{\Groupoid{T}_\omega}(x, gx).
+    \]
+  We can then define a modified action $\Phi_g \colon \cY_x \to \cY_x$ by left composition:
+  \[
+    \Phi_g(y) = \gamma_g \cdot g(y).
+    \]
+  This operation is well-defined because $\gamma_g$ ends at $gx$ and $g(y)$ starts at $gx$,
+  so their composition is a morphism starting at $x$.
+  
+  \textbf{The Emergence of the Cocycle.}
+  Let us now compute the composition of two such modified actions for $g_1, g_2 \in G$.
+  Applying the definition yields:
+  \[
+    \Phi_{g_1}(\Phi_{g_2}(y)) = \gamma_{g_1} \cdot g_1(\gamma_{g_2} \cdot g_2(y)).
+    \]
+  Using the functorial property of the action of $G$ on the groupoid morphisms,
+  we have:
+  \[
+    \Phi_{g_1}(\Phi_{g_2}(y)) = \gamma_{g_1} \cdot g_1(\gamma_{g_2}) \cdot (g_1 g_2)(y).
+    \]
+  On the other hand,
+  the direct action of $g_1 g_2$ is defined by:
+  \[
+    \Phi_{g_1 g_2}(y) = \gamma_{g_1 g_2} \cdot (g_1 g_2)(y).
+    \]
+  By inserting the identity $\gamma_{g_1 g_2}^{-1} \cdot \gamma_{g_1 g_2}$,
+  we can relate the two expressions:
+  \[
+    \Phi_{g_1}(\Phi_{g_2}(y)) = \big( \gamma_{g_1} \cdot g_1(\gamma_{g_2}) \cdot \gamma_{g_1 g_2}^{-1} \big) \cdot \Phi_{g_1 g_2}(y).
+    \]
+  Let us define the composition term inside the parentheses:
+  \[
+    \Theta(g_1, g_2) = \gamma_{g_1} \cdot g_1(\gamma_{g_2}) \cdot \gamma_{g_1 g_2}^{-1}.
+    \]
+  If we trace the endpoints of each term in this product,
+  we see that $\gamma_{g_1}$ goes from $x$ to $g_1 x$,
+  $g_1(\gamma_{g_2})$ goes from $g_1 x$ to $g_1 g_2 x$,
+  and $\gamma_{g_1 g_2}^{-1}$ goes from $g_1 g_2 x$ back to $x$.
+  Therefore,
+  the composition $\Theta(g_1, g_2)$ is a closed loop starting and ending at $x$.
+  This means it belongs to the isotropy group:
+  \[
+    \Theta(g_1, g_2) \in \Groupoid{T}_{\omega, x} \simeq \Torus_\omega.
+    \]
+  Because the isotropy group is abelian and acts centrally on the morphisms,
+  we can write:
+  \[
+    \Phi_{g_1} \circ \Phi_{g_2} = \Theta(g_1, g_2) \cdot \Phi_{g_1 g_2},
+    \]
+  This is precisely the equation of a projective representation of $G$ on the source fiber $\cY_x$,
+  and $\Theta(g_1, g_2)$ is a $2$-cocycle on $G$ with values in the torus of periods $\Torus_\omega$.
+  
+  \textbf{The Obstruction.}
+  The central extension is trivial if and only if we can find a family of connecting arrows $g \mapsto \gamma_g$ that is coherent under the action,
+  which means $\Theta(g_1, g_2) = \Id_x$.
+  This condition is exactly the $1$-cocycle relation:
+  \[
+    \gamma_{g_1 g_2} = \gamma_{g_1} \cdot g_1(\gamma_{g_2}).
+    \]
+  The symmetry breaking occurs precisely because there is an algebraic obstruction to finding such a map $\gamma_g$.
+  When the smooth group cohomology class $[\Theta] \in H^2(G, \Torus_\omega)$ is non-trivial,
+  no such coherent choice of connecting arrows exists.
+  
+  The central extension is therefore not a fundamental quantum anomaly.
+  It is the direct algebraic consequence of trying to force the globally consistent,
+  extension-free action of $G$ on the entire relational groupoid to restrict to a single,
+  localized fiber.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Source of the Anomaly: The Heisenberg Group
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Source of the Anomaly: The Heisenberg Group]
+  \label{art:The Source of the Anomaly: The Heisenberg Group}
+  
+  To illustrate exactly how the central extension $2$-cocycle $\Theta(g_1, g_2)$ emerges in practice,
+  let us break down the mechanism on the most fundamental of all symplectic spaces.
+  At the groupoid level,
+  symmetries act exactly and unconditionally.
+  But when restricted to the localized prequantum bundle $\cY_x$,
+  the necessity of choosing connecting paths forces the appearance of the phase anomaly.
+  We examine this on the canonical symplectic plane,
+  demonstrating how this geometric necessity directly generates the Heisenberg algebra.
+  
+  Let $X = \fieldR^2$ with the standard symplectic form $\omega = \der p \wedge \der q$.
+  Since $X$ is simply connected and $\omega$ is exact,
+  the period group is trivial,
+  $\Periods_\omega = \{0\}$,
+  and the torus of periods is $\Torus_\omega = \fieldR$.
+  The group of translations $G = (\fieldR^2, +)$ acts on $X$ by symplectomorphisms.
+  Because $\FundamentalGroup(X) = \{1\}$,
+  every translation is inherently a Hamiltonian diffeomorphism.
+  
+  Let us evaluate the $2$-cocycle $\Theta$ for two translations $T_a$ and $T_b$ acting on a basepoint $x$.
+  We choose the standard straight-line paths as our connecting arrows:
+  \[
+    \gamma_a(s) = x + s a.
+    \]
+  Following the definition of the cocycle from Article~\ref{art:no-central-extensions},
+  we must compose three paths:
+  \begin{enumerate}
+    \item The path $\gamma_a$ from $x$ to $x + a$.
+    \item The translated path $T_a(\gamma_b)$ from $x + a$ to $x + a + b$.
+    \item The reversed path $\bar{\gamma}_{a+b}$ from $x + a + b$ back to $x$.
+  \end{enumerate}
+This concatenation forms a closed triangular loop $\Delta \in \Loops(\fieldR^2, x)$ in the plane $\fieldR^2$ with vertices at $x$,
+  $x+a$,
+  and $x+a+b$.
+  Under the isotropy isomorphism $\overline{\sF}_x \colon \Groupoid{T}_{\omega, x} \xrightarrow{\;\sim\;} \fieldR$,
+  the cocycle $\Theta(T_a, T_b) = [\Delta]_\omega$ is evaluated by integrating the Action Form along a contraction homotopy in $\Loops(\fieldR^2, x)$ from the constant loop $\ConstPath{x}$ to $\Delta$:
+  \[
+    \overline{\sF}_x\bigl(\Theta(T_a, T_b)\bigr) = \int_{\ConstPath{x}}^{\Delta} \CHO\omega.
+    \]
+  Using the radial contraction $s \mapsto \Delta_s$
+  (whose only non-degenerate contribution comes from the moving edge $\Phi(t, s) = x + sa + tsb$, where $\omega(\partial_t \Phi, \partial_s \Phi) = \omega(sb, a + tb) = -s\,\omega(a, b)$),
+  this integral evaluates to minus the parasymplectic area enclosed by the triangle $\Delta$:
+  \[
+    \overline{\sF}_x\bigl(\Theta(T_a, T_b)\bigr) = -\frac{1}{2} \omega(a, b).
+    \]
+  
+  Because $\omega$ is a non-degenerate $2$-form,
+  this phase shift is non-zero for any two linearly independent translations.
+  Consequently,
+  when the translation group is lifted to the prequantum bundle $\cY_x$,
+  the modified actions compose according to:
+  \[
+    \Phi_{T_a} \circ \Phi_{T_b} = \left(-\frac{1}{2}\omega(a, b)\right) \cdot \Phi_{T_{a+b}}.
+    \]
+  This establishes that the lifted group is exactly the \emph{Heisenberg group},
+  a non-trivial central extension of the translation group by the phase group $\fieldR$.
+  
+  This elementary example breaks down the fundamental geometry of the anomaly.
+  The prequantum central extension is a geometric obstruction caused directly by localizing the groupoid to a single point.
+  In the groupoid framework,
+  the Heisenberg group and the non-commutativity of quantum observables are not postulated algebraic rules;
+  they are the strict geometric consequences of the parasymplectic area bounded by the virtual fluctuations of classical symmetries.
+  
+  \medskip
+  \textbf{Note on the Paradigm Shift.}
+  Classical geometric quantization struggles to explain the geometric origin of this central extension because it attempts to build quantum structures directly over the classical space of motions $X$.%
+  \footnote{As noted in the Preface,
+  we refer to a generic point in the parasymplectic space $X$ as a \emph{motion},
+  even when $X$ is introduced merely as an abstract geometric space.
+  This terminology serves as a constant reminder that this framework is designed to natively quantize spaces of complete dynamical trajectories in the spirit of Souriau.}
+  By shifting the foundational arena to the Quantum Broth $\Paths(X)$,
+  the anomaly ceases to be an algebraic mystery.
+  It is revealed purely as the parasymplectic area enclosed by the virtual fluctuations connecting distinct classical motions.
+  The Heisenberg extension is simply the geometric cost of forcing a relational,
+  non-local quantum groupoid into a localized observer frame,
+  the cost of a relative symmetry breaking.
+  
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Moment Map on the Prequantum Groupoid
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Moment Map on the Prequantum Groupoid]
+  \label{art:Momentum Map}
+  
+  The invariance of the prequantum $1$-form $\blambda$ under the quantum automorphism group allows us to construct the moment map of the system and reveal its underlying geometric structure.
+  
+  As established in Article~\ref{art:The Full and Faithful Representation of Symmetries},
+  the automorphism group $G_\omega = \Aut(\Groupoid{T}_\omega, \blambda)$ is diffeologically isomorphic to the classical symmetry group $\Diff(X, \omega)$.
+  This group $G_\omega$ acts smoothly on the space of morphisms $\cY = \Mor(\Groupoid{T}_\omega)$,
+  strictly preserving the prequantum $1$-form $\blambda$.
+  
+  According to the general theory of moment maps in diffeology developed in \cite{PIZ10} (see also \cite[Chap.~9]{PIZ13}),
+  the presence of a $G_\omega$-invariant $1$-form on $\cY$ canonically defines a moment map:
+  \[
+    \Psi_q \colon \cY \to \cG_\omega^*,
+    \]
+  where $\cG_\omega^*$ is the space of left-invariant $1$-forms on the diffeological group $G_\omega$ (the space of momenta).
+  For each transition $y \in \cY$,
+  this map is defined by:
+  \[
+    \Psi_q(y) = \OrbitMap{y}^*(\blambda),
+    \]
+  where $\OrbitMap{y} \colon G_\omega \to \cY$ is the orbit map $\OrbitMap{y}(\Phi) = \Phi(y)$.
+  
+  This moment map on the space of transitions is the direct projection of the paths moment map defined on the Quantum Broth.
+  Recall that the paths moment map $\Psi_\omega \colon \Paths(X) \to \cG_\omega^*$ is defined by:
+  \[
+    \Psi_\omega(\gamma) = \OrbitMap{\gamma}^*(\CHO\omega),
+    \]
+  where $\OrbitMap{\gamma}(\phi) = \phi \circ \gamma$.
+  The moment map $\Psi_q$ is precisely the distillation of $\Psi_\omega$ onto the quotient groupoid:
+  
+  \begin{proposition}
+    The moment map $\Psi_q \colon \cY \to \cG_\omega^*$ satisfies:
+    \[
+      \Psi_q \circ \Class_\omega = \Psi_\omega.
+      \]
+  \end{proposition}
+  
+  %%----------
+\begin{proof}
+    Let $\gamma \in \Paths(X)$ and let $y = \Class_\omega(\gamma) \in \cY$.
+    By definition of $\Psi_q$,
+    we have $\Psi_q(y) = \OrbitMap{y}^*(\blambda)$,
+    where $\OrbitMap{y}(\Phi) = \Phi(y)$.
+    Since $G_\omega \simeq \Diff(X, \omega)$ via $\Phi([\gamma']_\omega) = [\phi \circ \gamma']_\omega$,
+    the orbit map satisfies:
+    \[
+      \OrbitMap{y}(\Phi) = [\phi \circ \gamma]_\omega = \Class_\omega(\phi \circ \gamma).
+      \]
+    Thus,
+    $\OrbitMap{y} = \Class_\omega \circ \OrbitMap{\gamma}$,
+    where $\OrbitMap{\gamma}(\phi) = \phi \circ \gamma$.
+    Pulling back the prequantum form yields:
+    \[
+      \Psi_q(\Class_\omega(\gamma)) = \OrbitMap{y}^*(\blambda) = (\Class_\omega \circ \OrbitMap{\gamma})^*(\blambda) = \OrbitMap{\gamma}^*(\Class_\omega^*(\blambda)).
+      \]
+    Since $\Class_\omega^*(\blambda) = \CHO\omega$ by Article~\ref{art:The Prequantum $1$-Form and its Curvature},
+    we obtain:
+    \[
+      \Psi_q(\Class_\omega(\gamma)) = \OrbitMap{\gamma}^*(\CHO\omega) = \Psi_\omega(\gamma).
+      \]
+    This proves that $\Psi_q \circ \Class_\omega = \Psi_\omega$.
+  \end{proof}
+  
+  The paths moment map $\Psi_\omega$ is an additive homomorphism from path concatenation into $(\cG_\omega^*, +)$ \cite[Art.~4.3]{PIZ10}.
+  Because $\Psi_q$ factors through $\Class_\omega$,
+  and because $\Class_\omega$ preserves concatenation,
+  $\Psi_q$ is an additive homomorphism on the prequantum groupoid:
+  \[
+    \Psi_q(y \cdot y') = \Psi_q(y) + \Psi_q(y'),
+    \]
+  for any composable pair of transitions $y, y' \in \cY$.
+  
+  Being an additive homomorphism,
+  $\Psi_q(y)$ depends only on the endpoints of the transition $y$ if and only if it vanishes identically on all closed loops.
+  The subgroup of values taken on loops is the \emph{universal holonomy group}:
+  \[
+    \Gamma_\omega = \Psi_\omega(\Loops(X)) = \Psi_q(\Class_\omega(\Loops(X))) \subset \cG_\omega^*.
+    \]
+  According to the general theory \cite[Art.~3.7]{PIZ10},
+  $\Gamma_\omega$ is the homomorphic image of the set of connected components of the loop space,
+  $\pi_0(\Loops(X))$.
+  Because $X$ is connected and simply connected,
+  the loop space $\Loops(X)$ is connected,
+  which forces $\pi_0(\Loops(X)) = \{0\}$.
+  Consequently,
+  the universal holonomy group is strictly trivial:
+  \[
+    \Gamma_\omega = \{0\}.
+    \]
+  
+  Because $\Gamma_\omega = \{0\}$,
+  the moment map $\Psi_q$ vanishes on every loop,
+  and therefore descends to a well-defined map on the space of pairs of endpoints.
+  This descended map is the \emph{two-point moment map}:
+  \[
+    \psi_\omega \colon X \times X \to \cG_\omega^*,
+    \QuadText{defined by}
+    \psi_\omega(x, x') = \Psi_q(y),
+    \]
+  for any transition $y \in \cY$ satisfying $\EndsMap(y) = (x, x')$.
+  By construction,
+  $\psi_\omega$ satisfies the Chasles cocycle identity:
+  \[
+    \psi_\omega(x, x'') = \psi_\omega(x, x') + \psi_\omega(x', x''),
+    \]
+  for all $x, x', x'' \in X$.
+  
+  From the two-point moment map $\psi_\omega$,
+  we obtain the classical \emph{one-point moment map} $\mu_\omega \colon X \to \cG_\omega^*$ by choosing a reference basepoint $x_0 \in X$.
+  As established in \cite[Art.~5.1]{PIZ10},
+  $\mu_\omega$ is an integration primitive of $\psi_\omega$,
+  unique up to an additive constant in $\cG_\omega^*$,
+  satisfying:
+  \[
+    \psi_\omega(x, x') = \mu_\omega(x') - \mu_\omega(x).
+    \]
+  A canonical choice is given by $\mu_\omega(x) = \psi_\omega(x_0, x)$.
+  
+  Because the universal holonomy $\Gamma_\omega$ is trivial,
+  the target space for the moment map and for Souriau's cocycle is the full vector space $\cG_\omega^*$,
+  rather than the quotient $\cG_\omega^*/\Gamma_\omega$ encountered in the general case.
+  The universal Souriau class $\sigma_\omega$ therefore belongs strictly to $H^1(G_\omega, \cG_\omega^*)$.
+  
+  \smallskip
+  \textbf{Foreshadowing the General Case.}
+  The strict vanishing of the holonomy group $\Gamma_\omega = \{0\}$ relies entirely on the simple connectivity of $X$.
+  In Chapter~\ref{chap:The Prequantum Groupoid for the General Case},
+  when we consider spaces with non-trivial fundamental group $\FundamentalGroup(X)$,
+  a non-trivial universal holonomy $\Gamma_\omega \neq \{0\}$ will emerge.
+  This is not an analytical imperfection,
+  but the precise geometric mechanism underlying the Aharonov--Bohm effect,
+  where homotopically distinct paths acquire physical phase differences despite evolving in a region of vanishing field curvature.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: - Section — Basic Examples
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Basic Examples}
+\label{sec:Basic Examples}
+
+In this section,
+we present archetypal examples that illustrate the scope and versatility of the prequantum groupoid construction on simply connected spaces.
+
+The first example is the exact case,
+where $\omega = \der\alpha$,
+which simplifies the construction significantly and reveals the underlying additive groupoid structure.
+
+The second example is the orbifold case,
+showing how singular spaces are handled naturally in diffeology,
+with the quantum phase remaining constant across singularities.
+
+The third example is the classical case of the $2$-sphere,
+which recovers the standard prequantum bundle of Kostant--Souriau geometric quantization of spin.
+
+The fourth example explores incommensurate composite systems ($\Sph^2 \times \Sph^2$ with irrational area ratios),
+where classical geometric quantization fails due to the non-integrality of the de Rham class,
+yet diffeology natively yields a smooth prequantum groupoid with the irrational torus as its quantum phase.
+
+Also,
+we examine the trivial case $\omega = 0$,
+which yields the pair groupoid as the neutral element of the theory.
+
+The quintessential infinite-dimensional benchmark,
+the Wess--Zumino--Witten model on the loop space of a Lie group,
+involves rich symmetry anomalies and Kac--Moody extensions,
+and is therefore treated in full detail in a dedicated chapter (Chapter~\ref{chap:Infinite-Dimensional Field-Theoretic Benchmarks}).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Exact Case
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Exact Case]
+  \label{art:Exact Case}
+  
+  When $\omega = \der\alpha \neq 0$ with $\alpha \in \DForms^1(X)$,
+  the prequantum groupoid simplifies to the \emph{additive groupoid} over $X$,
+  and the prequantum form is expressed directly in terms of the primitive $\alpha$.
+  
+  \textbf{Periods.}
+  By the chain-homotopy identity:
+  \[
+    \CHO\omega = \CHO(\der\alpha) = \1^*(\alpha) - \0^*(\alpha) - \der[\CHO\alpha].
+    \]
+  Setting $f_\omega := \CHO\alpha \colon \Paths(X) \to \fieldR$,
+  with $f_\omega(\gamma) = \int_\gamma \alpha$,
+  we have $\CHO\omega \restriction \Loops(X) = - \der f_\omega \restriction \Loops(X)$,
+  since the endpoint terms $\1^*(\alpha) - \0^*(\alpha)$ vanish on loops.
+  Now,
+  the periods of $\omega$ are the integrals $\int_\sigma \CHO\omega$ with $\sigma \in \Loops(\Loops(X))$.
+  That is,
+  \[
+    \int_\sigma \CHO\omega = - \int_\sigma \der f_\omega = 0,
+    \]
+  and we obtain:
+  \[
+    \Periods_\omega = \{0\},
+    \quad
+    \Torus_\omega = \fieldR.
+    \]
+  
+  \textbf{Equivalence relation.}
+  For $\gamma, \gamma' \in \Paths(X, x, x')$ and a fixed-ends homotopy $\sigma$ from $\gamma$ to $\gamma'$:
+  \begin{align*}
+    \int_\sigma \CHO\omega
+    &= \int_\sigma (\1^*(\alpha) - \0^*(\alpha) - \der f_\omega) \\
+    &= \int_{\1 \circ \sigma} \alpha - \int_{\0 \circ \sigma} \alpha - (f_\omega(\gamma') - f_\omega(\gamma)) \\
+    &= f_\omega(\gamma) - f_\omega(\gamma').
+  \end{align*}
+  Hence,
+  \[
+    \gamma \sim_\omega \gamma'
+    \quad\iff\quad
+    \EndsMap(\gamma) = \EndsMap(\gamma')
+    \quad\text{and}\quad
+    \int_\gamma \alpha = \int_{\gamma'} \alpha.
+    \]
+  
+  \textbf{The additive groupoid.}
+  The map:
+  \[
+    \Class_\omega \colon \Paths(X) \to X \times \fieldR \times X,
+    \quad
+    \gamma \mapsto \left(\gamma(0), \; \int_\gamma \alpha, \; \gamma(1)\right),
+    \]
+  is a subduction identifying $\cY = \Paths(X)/\!\sim_\omega$ with $X \times \fieldR \times X$.
+  The groupoid composition is:
+  \[
+    (x, t, x') \cdot (x', t', x'') = (x, t + t', x''),
+    \]
+  with identity $(x, 0, x)$ and inverse $(x, t, x')^{-1} = (x', -t, x)$.
+  
+  \textbf{Prequantum form.}
+  The unique $1$-form $\blambda$ satisfying $\Class_\omega^*(\blambda) = \CHO\omega$ is:
+  \[
+    \blambda = \Proj_3^*(\alpha) - \Proj_2^*(\dt) - \Proj_1^*(\alpha),
+    \]
+  where $\Proj_i$ are the canonical projections of $X \times \fieldR \times X$.
+  Its curvature is immediate:
+  \[
+    \der\blambda = \Proj_3^*(\omega) - \Proj_1^*(\omega) = \Trg^*\omega - \Src^*\omega.
+    \]
+  The left and right invariance of $\blambda$ under groupoid composition follows directly from this coordinate expression.
+  
+  \textbf{Symmetries.}
+  Let $\phi \in \Diff(X, \omega)$.
+  Since $\phi^*\omega = \omega$ and $\omega = \der\alpha$,
+  we have $\der(\phi^*\alpha - \alpha) = 0$.
+  By simple connectedness,
+  there exists $f_\phi \in \Cinfty(X, \fieldR)$ such that:
+  \[
+    \phi^*\alpha = \alpha + \der f_\phi.
+    \]
+  The induced automorphism $\Phi \in \Aut(\Groupoid{T}_\omega, \blambda)$ is given by:
+  \[
+    \Phi(x, t, x') = \left(\phi(x), \; t + f_\phi(x') - f_\phi(x), \; \phi(x')\right).
+    \]
+  A direct computation confirms $\Phi^*(\blambda) = \blambda$:
+  the shift by $f_\phi$ in the second coordinate compensates exactly the failure of $\alpha$ to be invariant,
+  revealing the function cocycle of $\Diff(X, \omega)$ absorbed by the isotropy of the additive groupoid.
+  
+  \smallskip
+  \textbf{Note.}
+  The prequantum bundles $\cY_x \simeq X \times \fieldR$ are trivial $\fieldR$-bundles,
+  mirroring the classical situation for exact symplectic forms.
+  The connection form $\lambda = \blambda \restriction \cY_x = \Proj_3^*(\alpha) - \Proj_2^*(\dt)$ is a connection on $X \times \fieldR \to X$ with curvature $\omega$.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Orbifold Case
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Orbifold Case]
+  \label{art:The Orbifold Case}
+  
+  Consider the cone-orbifold $\cQ_m = \fieldC/\ringZ_m$.
+  It is symplectically generated:%
+  \footnote{A parasymplectic space $(X, \omega)$ is symplectically generated if there is a generating family \cite[\textsection 1.66]{PIZ13} of plots where the pullback of $\omega$ is symplectic.}
+  there exists a closed $2$-form $\omega$ on $\cQ_m$ whose pullback to $\fieldC$ is the standard symplectic form $\der x \wedge \der y$ \cite[\textsection 9.32]{PIZ13}.
+  Since $\cQ_m$ is contractible via $\rho_s \colon [z] \mapsto [sz]$,
+  $\omega$ is exact \cite[\textsection 6.90]{PIZ13}.
+  Let $\omega = \der\alpha$.
+  The prequantum groupoid is then the additive groupoid:
+  \[
+    \Groupoid{T}_\omega \simeq \{(q, t, q') \in \cQ_m \times \fieldR \times \cQ_m \},
+    \quad
+    (q, t, q') \cdot (q', t', q'') = (q, t + t', q''),
+    \]
+  with prequantum form:
+  \[
+    \blambda = \Proj_3^*(\alpha) - \Proj_1^*(\alpha) - \Proj_2^*(\dt).
+    \]
+  
+  A critical insight is that the singular origin $0 \in \cQ_m$ does not affect the isotropy group:
+  $\Groupoid{T}_{\omega, q} \simeq \fieldR$ for all $q$.
+  Singularities in the base space do not intrinsically alter the quantum phase.
+  If quantum phenomena are related to singularities,
+  it is through the automorphism group representations
+  (which reveal the singular structure via the Klein stratification \cite{GIZ26}),
+  not through the local isotropy.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Prequantum Groupoid for (S^2, Surf)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Example: The Prequantum Groupoid for $(\Sph^2, \Surf)$]
+  \label{art:Example S2}
+  
+  The $2$-sphere $\Sph^2$,
+  equipped with its standard area form $\Surf$,
+  is a fundamental benchmark in geometric quantization.
+  It is a connected and simply connected manifold,
+  and $\Surf$ is a closed $2$-form.
+  The periods of $\Surf$ are related to $\pi_2(\Sph^2) \simeq \ringZ$.
+  For a suitable normalization (e.g.,
+  such that $\int_{\Sph^2} \Surf = 2\pi$),
+  the group of periods $\Periods_{\Surf}$ is $2\pi\ringZ$.
+  This is a discrete subgroup of $\fieldR$.
+  Thus,
+  $(\Sph^2, \Surf)$ satisfies the conditions of the main theorem.
+  
+  The torus of periods is:
+  \[
+    \Torus_{\Surf} = \fieldR/\Periods_{\Surf} = \fieldR/2\pi\ringZ \simeq \Sph^1.
+    \]
+  
+  According to the distillation theorem,
+  the prequantum groupoid $\Groupoid{T}_{\Surf}$ for $(\Sph^2, \Surf)$ has $\Sph^2$ as its object space.
+  The space of morphisms is:
+  \[
+    \cY = \Paths(\Sph^2) / \!\sim_{\Surf},
+    \]
+  where the equivalence relation $\sim_{\Surf}$ is determined by $\Surf$ and its periods $2\pi\ringZ$.
+  The isotropy group at any point $x \in \Sph^2$ is isomorphic to the torus of periods:
+  \[
+    \Groupoid{T}_{\Surf, x} \simeq \Torus_{\Surf} \simeq \Sph^1.
+    \]
+  
+  The space of morphisms $\cY$ has a rich geometric structure over the product space $\Sph^2 \times \Sph^2$ via the ends map $\EndsMap \colon \cY \to \Sph^2 \times \Sph^2$.
+  As established in Article~\ref{art:Structure of the Space of Morphisms},
+  this map is a diffeological fiber bundle with fiber $\Torus_{\Surf} \simeq \Sph^1$.
+  
+  In this specific case,
+  the prequantum principal bundle over $\Sph^2$ (corresponding to the prequantization condition $[\Surf] \in \HDR^2(\Sph^2)$ being integral) is the well-known Hopf bundle $\pi \colon \Sph^3 \to \Sph^2$,
+  which is a principal $\Sph^1$-bundle.
+  The space of morphisms $\cY$ of the prequantum groupoid $\Groupoid{T}_{\Surf}$ is canonically identified with the gauge groupoid of this bundle,
+  diffeomorphic to:
+  \[
+    \cY \simeq (\Sph^3 \times \Sph^3) / \Sph^1_{\text{diag}},
+    \]
+  where $\Sph^1_{\text{diag}}$ is the diagonally embedded subgroup in $\Sph^1 \times \Sph^1$.
+  
+  The map $\EndsMap \colon \cY \to \Sph^2 \times \Sph^2$ is an $\Sph^1$-bundle over $\Sph^2 \times \Sph^2$.
+  The base space $\Sph^2 \times \Sph^2$ is a $4$-dimensional manifold,
+  the fiber is $\Sph^1$ (a $1$-dimensional manifold),
+  and the total space $\cY \simeq (\Sph^3 \times \Sph^3) / \Sph^1_{\text{diag}}$ is a smooth $5$-dimensional manifold.
+  The prequantum $1$-form $\blambda$ on $\cY$ is a $1$-form on this $5$-manifold whose curvature $\der\blambda$ satisfies the structure equation $\der\blambda = \Trg^*\Surf - \Src^*\Surf$.
+  
+  \smallskip
+  \textbf{Geodesic Gauge Trivialization.}
+  For any pair of non-antipodal points $(x, x') \in \Sph^2 \times \Sph^2$,
+  the fiber of morphisms $\Mor_{\Groupoid{T}_{\Surf}}(x, x')$,
+  diffeomorphic to $\Sph^1$,
+  admits a canonical trivialization.
+  This trivialization is explicitly realized by mapping a class $[\gamma]_{\Surf}$ via:
+  \[
+    [\gamma]_{\Surf} \mapsto \left( x, \; \exp\!\left(i \int_{\gamma_{x, x'}}^{\gamma} \CHO\Surf \right), \; x' \right),
+    \]
+  where $\gamma_{x, x'}$ is the unique shortest geodesic from $x$ to $x'$,
+  and the integral is taken over any fixed-ends homotopy between $\gamma_{x, x'}$ and $\gamma$ in $\Paths(\Sph^2, x, x')$.
+  This corresponds to the integral of $\Surf$ over any membrane swept out by the deformation.
+  This identification defines a local trivialization of $\cY$ over the open dense subset of non-antipodal pairs on the sphere.
+  It connects the abstract path-space quotient with a concrete,
+  measurable phase difference between paths,
+  directly reflecting Feynman's physical intuition.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Incommensurate Spheres and the Irrational Torus
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Incommensurate Spheres and the Irrational Torus]
+  \label{art:Incommensurate Spheres and the Irrational Torus}
+  
+  To fully appreciate the scope of Geometric Quantization by Paths,
+  we examine a system where classical geometric quantization fails completely,
+  yet the diffeological distillation proceeds without the slightest obstruction.
+  
+  Consider the product of two $2$-spheres:
+  \[
+    X = \Sph^2 \times \Sph^2,
+    \]
+  equipped with the parasymplectic form with incommensurate area factors:
+  \[
+    \omega = \Proj_1^*(\Surf) + \sqrt{2}\,\Proj_2^*(\Surf),
+    \]
+  where $\Surf$ is the standard area form on $\Sph^2$ normalized such that $\int_{\Sph^2} \Surf = 2\pi$,
+  and $\Proj_1, \Proj_2 \colon X \to \Sph^2$ are the canonical projections onto each factor.
+  
+  The space $X$ is a compact smooth manifold.
+  It is connected and simply connected:
+  $\FundamentalGroup(X) \simeq \FundamentalGroup(\Sph^2) \times \FundamentalGroup(\Sph^2) = \{1\}$.
+  Its second homotopy group is:
+  \[
+    \pi_2(X) \simeq \pi_2(\Sph^2) \oplus \pi_2(\Sph^2) \simeq \ringZ \oplus \ringZ.
+    \]
+  Because $X$ is simply connected,
+  the period group is generated by the integrals of $\omega$ over smooth $2$-spheres representing the generators of $\pi_2(X)$.
+  Evaluating $\omega$ on the two spherical factors yields:
+  \[
+    \Periods_\omega = 2\pi(\ringZ + \sqrt{2}\ringZ) \subset \fieldR.
+    \]
+  
+  Because $\sqrt{2}$ is irrational,
+  the subgroup $\Periods_\omega$ is dense in $\fieldR$ in the sense of standard topology.
+  In classical differential geometry,
+  this creates an insurmountable barrier:
+  the de Rham cohomology class $[\omega]$ is not integral (it does not belong to the image of $H^2(X, \ringZ)$ in $\HDR^2(X)$).
+  Consequently,
+  there exists no classical principal $\U(1)$-bundle over $X$ whose connection curvature is $\omega$.
+  Traditional geometric quantization declares this parasymplectic system unquantizable.
+  
+  In diffeology,
+  this obstacle dissolves.
+  Because $\Periods_\omega$ is a strict subgroup of $\fieldR$ ($\Periods_\omega \neq \fieldR$),
+  a foundational theorem of diffeology (Chapter~\ref{chap:A Primer on Diffeology},
+  Article~\ref{art:One-Dimensional Tori}) guarantees that $\Periods_\omega$ is \emph{discrete}:
+  equipped with the subset diffeology inherited from $\fieldR$,
+  its only plots are the locally constant maps.
+  
+  Therefore,
+  the quotient:
+  \[
+    \Torus_\omega = \fieldR/\Periods_\omega = \fieldR / 2\pi(\ringZ + \sqrt{2}\ringZ)
+    \]
+  is a smooth one-dimensional diffeological torus,
+  known as the \emph{irrational torus} $\Torus_{\sqrt{2}}$.
+  While its underlying D-topology is coarse,
+  $\Torus_\omega$ possesses a rich smooth diffeological structure,
+  generated by the canonical invariant $1$-form $\theta_\omega$ satisfying $\Proj_\omega^*(\theta_\omega) = \dt$.
+  
+  The distillation theorem applies without modification.
+  The prequantum groupoid:
+  \[
+    \Groupoid{T}_\omega = \Paths(\Sph^2 \times \Sph^2)/\!\sim_\omega
+    \]
+  is a smooth,
+  fibrating diffeological groupoid over $X$.
+  Its isotropy group at every point $x = (x_1, x_2) \in \Sph^2 \times \Sph^2$ is smoothly isomorphic to the irrational torus:
+  \[
+    \Groupoid{T}_{\omega, x} \simeq \Torus_{\sqrt{2}}.
+    \]
+  The prequantum $1$-form $\blambda$ on the morphism space $\cY$ is uniquely defined and satisfies $\der\blambda = \Trg^*\omega - \Src^*\omega$.
+  
+  This benchmark illustrates a core principle of diffeological quantization:
+  the base space $X = \Sph^2 \times \Sph^2$ is an ordinary smooth manifold,
+  yet the quantum transition space $\cY$ is natively a \emph{strict diffeological space} whose fibers are irrational tori.
+  Diffeology does not regularize or discard incommensurate physical phases;
+  it integrates them seamlessly into the smooth relational architecture of the groupoid.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Zero Prequantum Groupoid
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Zero Prequantum Groupoid]
+  \label{art:The Zero Prequantum Groupoid}
+  
+  In the Isotropy Theorem (Article~\ref{art:The-Isotropy-Group}),
+  we explicitly set aside the degenerate case where the parasymplectic form is identically zero,
+  $\omega = 0$.
+  Let us now examine this case,
+  as it provides the canonical trivial object of the theory.
+  
+  If $\omega = 0$,
+  the Action Form vanishes identically:
+  $\CHO 0 = 0$.
+  Consequently,
+  the period group is trivial,
+  $\Periods_0 = \{0\}$,
+  and the integration map evaluates to zero for all loops.
+  The equivalence relation on $\Paths(X)$ reduces to:
+  \[
+    \gamma \sim_0 \gamma'
+    \QuadText{if}
+    \EndsMap(\gamma) = \EndsMap(\gamma')
+    \QuadText{and}
+    0 \in \{0\}.
+    \]
+  This condition is trivially satisfied by any two paths sharing the same endpoints.
+  Therefore,
+  all paths between $x$ and $x'$ fall into a single equivalence class.
+  
+  The prequantum groupoid $\Groupoid{T}_0 = \Paths(X)/\!\sim_0$ is then globally diffeomorphic to the space of endpoints:
+  \[
+    \Groupoid{T}_0 \simeq X \times X,
+    \]
+  which is the standard \emph{pair groupoid} of $X$.
+  Its isotropy group at any point is trivial ($\Groupoid{T}_{0, x} = \{\Id_x\}$),
+  and the prequantum $1$-form is strictly zero,
+  $\blambda_0 = 0$.
+  
+  While trivial on its own,
+  this pair groupoid $(X \times X, 0)$ plays a fundamental structural role in the general theory.
+  In Chapter~\ref{chap:The Prequantum Groupoid for the General Case},
+  when we drop the simply connected hypothesis,
+  we will classify the moduli space of twisted prequantum groupoids associated with a given parasymplectic space.
+  This moduli space naturally forms an affine space directed by the abelian group of flat groupoids $\Hom(\FundamentalGroup(X), \Torus_\omega)$,
+  and the pair groupoid $X \times X$ serves as the canonical neutral element of this algebraic structure.
+\end{article}
+

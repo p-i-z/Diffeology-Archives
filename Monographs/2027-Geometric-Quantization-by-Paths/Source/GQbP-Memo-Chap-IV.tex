@@ -1,0 +1,4023 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Chapter 4 — The Prequantum Groupoid for the General Case
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{The Prequantum Groupoid for the General Case}
+\label{chap:The Prequantum Groupoid for the General Case}
+
+In Chapter~\ref{chap:The Prequantum Groupoid for Simply Connected Spaces},
+we established the construction of the prequantum groupoid for connected and simply connected parasymplectic spaces.
+We showed that this object,
+defined as a quotient of the space of paths,
+encodes the prequantum geometry more naturally than the traditional principal bundle approach,
+with the quantum phase emerging intrinsically as the connected isotropy group
+and the complete equivalence between the quantum and classical symmetries.
+
+However,
+the assumption of simple connectedness is physically and geometrically restrictive.
+Many fundamental systems,
+such as the symplectic torus,
+surfaces of higher genus,
+or spaces featuring geometric defects,
+are not simply connected ($\FundamentalGroup(X) \neq \{1\}$).
+In these cases,
+the geometry of the space introduces a new class of periods
+--- the \emph{surfacic periods} ---
+that are not captured by evaluating the parasymplectic form on spherical or toric cycles alone.
+A naive application of the simply connected distillation process would fail to absorb these periods,
+resulting in a disconnected isotropy group
+and a fragmented quantum phase structure that contradicts physical intuition.
+
+In this chapter,
+we extend the Geometric Quantization by Paths (GQbP) framework
+to \emph{arbitrary} connected parasymplectic diffeological spaces $(X, \omega)$.%
+\footnote{%
+The connectedness hypothesis is used throughout the chapter,
+for instance to fix a basepoint in the fundamental group
+and to identify the components of the loop space.
+The disconnected case does not require a separate theory:
+it is handled component-wise,
+as in the Aharonov--Bohm example of
+Section~\ref{sec:Examples and Applications (General Case)},
+where the space of motions decomposes into two components
+and the moduli space of the total system
+is the product of the moduli spaces of the components.
+}
+Our strategy relies on a direct \emph{Path Approach}:
+we identify the homotopic obstruction to the additivity of the prequantum action
+directly within the space of loops.
+This obstruction is measured by a surfacic $2$-cocycle defined on the fundamental group of the space.
+By explicitly disarticulating the classical periods
+into a canonical three-tiered geometric hierarchy
+--- spherical periods (genus $0$),
+toric periods (genus $1$),
+and surfacic periods (genus $\geq 2$) ---
+we define the \emph{Total Group of Periods} $\Periods_\omega \subset \fieldR$.
+
+Incorporating the values of the surfacic cocycle into $\Periods_\omega$
+ensures that the prequantum structure closes smoothly
+on the quotient \emph{torus of periods} $\Torus_\omega = \fieldR/\Periods_\omega$.
+The only requirement for a non-trivial quantization
+is that this total group of periods differs from $\fieldR$,
+that is,
+it is diffeologically discrete,
+or equivalently,
+that the torus $\Torus_\omega$ is a strictly $1$-dimensional diffeological group
+(i.e., not reduced to a single point).
+
+We prove that for any connected space,
+the isotropy group of the resulting prequantum groupoid $\Groupoid{T}_c$
+is connected and canonically isomorphic to this total torus $\Torus_\omega$.
+Furthermore,
+we show that the group of automorphisms of the prequantum structure of a sector $c$ is
+\[
+  \Aut(\Groupoid{T}_c, \blambda_c) \simeq \Diff_c(X, \omega) = \ker \chi_c,
+\]
+the group of parasymplectomorphisms whose flux character in the sector $c$ vanishes.
+On the identity component, $\Diff_c$ coincides with the intrinsic Hamiltonian group:
+\[
+  \Diff_c^0(X, \omega) = \Ham^0(X, \omega),
+\]
+a statement we identify as the diffeological form of the Kostant--Souriau theorem.
+Outside the identity component, the two groups may differ,
+and the residual group $R_c = \Diff_c(X, \omega)/\Ham^0(X, \omega)$
+is a discrete invariant of the sector.
+
+Parasymplectomorphisms with non-zero flux do not act as automorphisms of a single sector.
+They act on the \emph{moduli space of quantum sectors}
+\[
+  \cM(X, \omega) \simeq \Hom(\FundamentalGroup(X), \Torus_\omega),
+\]
+moving between the sectors by the flux character.
+
+This perspective resolves a long-standing ambiguity
+regarding the status of conserved quantities in geometrically non-trivial systems.
+The classical holonomy group $\Gamma_\omega$,
+traditionally viewed as a defect
+that obstructs the existence of single-valued observables,
+is reinterpreted here as a signature of strictly quantum geometric features.
+Prequantization resolves the multivaluedness of the moment map
+by decomposing it into the family of quantum sectors,
+each carrying a single-valued one-point moment map $\mu_c$,
+as developed in Section~\ref{sec:The Moment Map of a Sector}.
+The single-valued geometric home of observables with non-trivial holonomy
+is thereby recovered without pathology,
+and the Aharonov--Bohm effect appears as the simplest instance of a non-trivial sector of the moduli space,
+whose phase is read off from the holonomy of the prequantum form.
+
+What this chapter gains is the extension of the prequantum groupoid
+to spaces where the classical Kostant--Souriau construction is unavailable,
+either because the fundamental group is non-trivial
+or because the de Rham class of the parasymplectic form is not integral;
+the open surface, the torus, the quasifold, and the Aharonov--Bohm effect
+are the four archetypes where this gain is visible.
+What it costs is a certain amount of bookkeeping
+--- the three tiers of periods,
+the family of quantum sectors,
+and the moduli space that indexes them ---
+and a reader interested only in the simply connected or integral case
+will find the geometric content in Chapters~II and~III,
+and can read the torus example of
+Section~\ref{sec:Examples and Applications (General Case)}
+as a control that the framework reproduces the classical answer.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Section — The Three-Tiered Period Hierarchy
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Three-Tiered Period Hierarchy}
+\label{sec:The Three-Tiered Period Hierarchy}
+
+The torus of periods,
+the quotient of the real line $\fieldR$ by the group of periods $\Periods_\omega$,
+plays a fundamental role in geometric quantization as the universal carrier of the quantum phase.
+When $X$ is simply connected (Chapter~\ref{chap:The Prequantum Groupoid for Simply Connected Spaces}),
+the periods originate entirely from smooth $2$-spheres.
+In the general non-simply connected case,
+the periods undergo a canonical \emph{three-tiered genus filtration},
+with the genus understood in the sense of the classification of orientable surfaces:
+spherical periods (genus $0$),
+toric periods (genus $1$),
+and surfacic periods (genus $\geq 2$).
+
+We construct the total torus of periods through a sequence of successive diffeological subductions:
+\[
+  \fieldR \;\twoheadrightarrow\; \Torus_\sph = \fieldR/\Periods_\sph \;\twoheadrightarrow\; \Torus_\tor = \fieldR/\Periods_\tor \;\twoheadrightarrow\; \Torus_\omega = \fieldR/\Periods_\omega.
+  \]%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Spherical Periods
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Spherical Periods]
+  \label{art:The Spherical Periods}
+  
+  Let $(X, \omega)$ be a connected parasymplectic diffeological space.
+  Recall the chain-homotopy operator $\CHO \colon \DForms^k(X) \to \DForms^{k-1}(\Paths(X))$ and the Action Form $\CHO\omega \in \DForms^1(\Paths(X))$.
+  
+  We denote by $L_0 = \Loops(X, x_0)^0$ the connected component of contractible loops based at a chosen basepoint $x_0 \in X$.
+  The restriction of $\CHO\omega$ to $L_0$ is closed.
+  The \emph{Group of Spherical Periods} $\Periods_\sph$ is the subgroup of $\fieldR$ defined by integrating $\CHO\omega$ over all loops in $L_0$:
+  \[
+    \Periods_\sph = \left\{ \int_\sigma \CHO\omega \;\middle|\; \sigma \in \Loops(L_0) \right\} \subset \fieldR.
+    \]
+  Geometrically,
+  each loop $\sigma \in \Loops(L_0)$ represents a smooth $2$-sphere in $X$,
+  and $\int_\sigma \CHO\omega = \int_{\Sph^2} \omega$.
+  We assume that $\Periods_\sph$ is a strict subgroup ($\Periods_\sph \neq \fieldR$).
+  The quotient:
+  \[
+    \Torus_\sph = \fieldR/\Periods_\sph
+    \]
+  is the \emph{Torus of Spherical Periods}.
+  It carries a canonical closed $1$-form $\theta_\sph \in \DForms^1(\Torus_\sph)$ characterized by:
+  \[
+    \pi_\sph^*(\theta_\sph) = \dt,
+    \]
+  where $\pi_\sph \colon \fieldR \to \Torus_\sph$ is the canonical projection.
+  
+  \medskip
+  \noindent
+  \textbf{Remark (Open question: geodesics of the flat $\mathbf 2$-torus).}
+  While the simply connected $2$-lamellar example of Chapter~\ref{chap:The Prequantum Groupoid for Simply Connected Spaces}
+  (Article~\ref{art:group-of-periods})
+  is engineered to be grainless,
+  a natural non-simply connected mechanical system sits directly at the frontier of the condition $\Periods_\sph \neq \fieldR$.
+  Consider the space of oriented unparametrized geodesics of the flat $2$-torus,
+  $\Geod_\traj(\Torus^2) \simeq (\fieldR \times \Sph^1)/\ringZ^2$,
+  where $k \in \ringZ^2$ acts on the cylinder $\fieldR \times \Sph^1$ by
+  $\underline{k}(\rho, u) = (\rho + u \cdot J k, u)$
+  (with $J$ the counterclockwise $\pi/2$ rotation in $\fieldR^2$)
+  \cite[\S B20]{PIZ26}.
+  The canonical symplectic form $\der\rho \wedge \der\theta$ descends along the quotient projection
+  $\Class \colon \fieldR \times \Sph^1 \to \Geod_\traj(\Torus^2)$
+  to a smooth parasymplectic $2$-form $\omega$ satisfying $\Class^*(\omega) = \der\rho \wedge \der\theta$.
+  (Unlike the unreduced free particle on $\Torus^2$,
+  whose space of motions is $\TgtBundle\Torus^2 \simeq \Torus^2 \times \fieldR^2$ with an exact symplectic form,
+  this is the fixed-energy reduced space mixing closed and dense geodesics.)
+  
+  Projecting onto the slope via $\Proj_2 \colon \Geod_\traj(\Torus^2) \to \Sph^1$ reveals a striking phenomenon.
+  Every loop inside a fiber $T_u = \Proj_2^{-1}(u)$
+  ---whether $T_u$ is a circle or an irrational torus---
+  can be contracted in $\Geod_\traj(\Torus^2)$ simply by rotating the slope $u$ until it aligns with the corresponding lattice vector $k \in \ringZ^2$,
+  where $u \cdot J k = 0$ and the loop collapses to a point.
+  Consequently,
+  $\FundamentalGroup(\Geod_\traj(\Torus^2)) \simeq \ringZ$,
+  and the contractible loop component $L_0$ defined above
+  consists precisely of loops whose slope projection has degree zero.
+  
+  However,
+  because the $\ringZ^2$-action fails to be free at rational slopes,
+  a single fiber loop at a rational slope admits infinitely many distinct contractions along different lattice vectors $k$,
+  sweeping out different parasymplectic areas under $\CHO\omega$.
+  Comparing just the simplest pairs of contractions at $u_0 = (1, 0)$ already yields incommensurable periods
+  (such as $2$ and $\sqrt{2}$),
+  making the spherical period group $\Periods_\sph$ dense in $\fieldR$.
+  More dramatically,
+  a smooth loop in $L_0$ need not remain tied to a single lattice vector:
+  at flat points of the angle it can switch across rational slopes,
+  and even traverse an infinite cascade of rational approximations converging smoothly to an irrational slope.
+  Varying these cascades across a continuum of irrational slopes shows that $\Periods_\sph$ even has the cardinality of $\fieldR$.
+  Because a strict subgroup of $\fieldR$ can be both dense and of cardinality $|\fieldR|$
+  (and would still be diffeologically discrete),
+  it remains an open question whether the total period group $\Periods_\omega(\Geod_\traj(\Torus^2))$
+  (Article~\ref{art:The Total Group of Periods} below)
+  equals $\fieldR$ (grainless)
+  or is a strict subgroup of $\fieldR$
+  (grainy, with an uncountable, non-finitely-generated period group).
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Toric Periods
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Toric Periods]
+  \label{art:The Toric Periods}
+  
+  When $\FundamentalGroup(X) \neq \{1\}$,
+  the space of free loops decomposes into its connected components:
+  \[
+    \Loops(X) = \coprod_{i \in \pi_0(\Loops(X))} L_i.
+    \]
+  On each component $L_i$,
+  the restriction of the closed $1$-form $\CHO\omega$ defines a local period group:
+  \[
+    P_i = \left\{ \int_\sigma \CHO\omega \;\middle|\; \sigma \in \Loops(L_i) \right\} \subset \fieldR.
+    \]
+  Geometrically,
+  a loop $\sigma \in \Loops(L_i)$ corresponds to a map from a $2$-torus into $X$,
+  $\Sigma \colon \Torus^2 \to X$,
+  and $\int_\sigma \CHO\omega = \int_{\Torus^2} \Sigma^*(\omega)$.
+  
+  The \emph{Group of Toric Periods} $\Periods_\tor$ is the subgroup of $\fieldR$ generated by the union of all local periods:
+  \[
+    \Periods_\tor = \left\langle \bigcup_{i \in \pi_0(\Loops(X))} P_i \right\rangle.
+    \]
+  Since $L_0 = \Loops(X, x_0)^0$ is contained in the contractible component of $\Loops(X)$,
+  we have the canonical inclusion of subgroups:
+  \[
+    \Periods_\sph \subset \Periods_\tor \subset \fieldR.
+    \]
+  We assume that $\Periods_\tor$ is a strict subgroup ($\Periods_\tor \neq \fieldR$).
+  The quotient:
+  \[
+    \Torus_\tor = \fieldR/\Periods_\tor \simeq \Torus_\sph / (\Periods_\tor / \Periods_\sph)
+    \]
+  is the \emph{Torus of Toric Periods}.
+  It is equipped with its canonical closed $1$-form $\theta_\tor \in \DForms^1(\Torus_\tor)$ characterized by:
+  \[
+    \pi_\tor^*(\theta_\tor) = \dt,
+    \]
+  where $\pi_\tor \colon \fieldR \to \Torus_\tor$ is the canonical projection.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Transition — The Surfacic Challenge
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\medskip
+\textbf{The Challenge of the Third Tier.}~While the spherical and toric periods are obtained directly by integrating $\CHO\omega$ over connected components of the loop space,
+this direct geometric evaluation does not capture the full phase structure of the system.
+The components of the loop space are not isolated islands;
+they are bound together algebraically by the fundamental group $\FundamentalGroup(X)$ under loop concatenation.
+When we attempt to define a globally coherent quantum phase across different components,
+we encounter a geometric defect:
+the integration of $\CHO\omega$ is not strictly additive under concatenation.
+To capture the \emph{surfacic periods} (arising from surfaces of genus $2$ or higher),
+we must leave simple integration behind and measure the parasymplectic area bounded by the algebraic relations of the fundamental group.
+This leads to the construction of a $2$-cocycle on the fundamental group,
+with values in the torus of toric periods.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Group of Indices
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Group of Indices]
+  \label{art:The Group of Indices}
+  
+  To structure the homotopy of $X$,
+  we fix a basepoint $x_0 \in X$ and consider the space of based loops $\Loops(X, x_0)$.
+  
+  The set of connected components $\cI = \pi_0(\Loops(X, x_0))$ is canonically identified with the fundamental group $\FundamentalGroup(X, x_0)$.
+  Concatenation of based loops induces a group multiplication on $\cI$,
+  denoted by a dot.
+  
+  We choose a \emph{basis of loops} $\cB = \{ \ell_i \}_{i \in \cI}$ such that:
+  \begin{enumerate}
+    \item For each index $i \in \cI$,
+    the loop $\ell_i \in \Loops(X, x_0)$ belongs to the connected component $L_i$.
+    \item For the identity element $0 \in \cI$,
+    we choose the constant loop:
+    $\ell_0 = \ConstPath{x_0}$.
+  \end{enumerate}
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Intermediate Integration Function
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Intermediate Integration Function]
+  \label{art:The Intermediate Integration Function}
+  
+  We define the intermediate integration function $\phi \colon \Loops(X, x_0) \to \Torus_\tor$ component-wise relative to the chosen basis $\cB$.
+  For any loop $\ell$ in the component $L_i$ (indexed by $i \in \cI$):
+  \[
+    \phi(\ell) = \pi_\tor \left( \int_{\ell_i}^\ell \CHO\omega \right) \in \Torus_\tor,
+    \]
+  where $\pi_\tor \colon \fieldR \to \Torus_\tor$ is the canonical projection,
+  and the integral is evaluated along any smooth path in the component $L_i$ connecting the basis loop $\ell_i$ to $\ell$.
+  
+  Because any two paths connecting $\ell_i$ to $\ell$ within $L_i$ differ by a loop in $\Loops(L_i)$,
+  their integrals differ by an element of the local period group $P_i \subset \Periods_\tor$.
+  Therefore,
+  $\phi(\ell)$ is strictly well-defined in $\Torus_\tor$,
+  independent of the path chosen within $L_i$.
+  By construction,
+  $\phi$ satisfies the differential identity:
+  \[
+    \phi^*(\theta_\tor) = \CHO\omega \restriction \Loops(X, x_0),
+    \]
+  where $\theta_\tor$ is the canonical $1$-form on $\Torus_\tor$.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Surfacic Cocycle
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Surfacic Cocycle]
+  \label{art:The Surfacic Cocycle}
+  
+  The function $\phi$ measures the parasymplectic action relative to the chosen basis $\cB$.
+  However,
+  $\phi$ is generally not a morphism with respect to loop concatenation.
+  
+  Consider two based loops $\ell \in L_i$ and $\ell' \in L_j$.
+  Their concatenation $\ell \vee \ell'$ belongs to the component $L_{i \cdot j}$.
+  The integral defining $\phi(\ell \vee \ell')$ decomposes geometrically into two steps:
+  first from the basis loop $\ell_{i \cdot j}$ to the concatenation $\ell_i \vee \ell_j$,
+  and then from $\ell_i \vee \ell_j$ to $\ell \vee \ell'$:
+  \[
+    \int_{\ell_{i \cdot j}}^{\ell \vee \ell'} \CHO\omega = \int_{\ell_{i \cdot j}}^{\ell_i \vee \ell_j} \CHO\omega + \int_{\ell_i \vee \ell_j}^{\ell \vee \ell'} \CHO\omega.
+    \]
+  Using the additivity of path integration over concatenated homotopies established in Chapter~\ref{chap:The Prequantum Groupoid for Simply Connected Spaces},
+  the second term splits into the individual integrals:
+  \[
+    \int_{\ell_i \vee \ell_j}^{\ell \vee \ell'} \CHO\omega \equiv \int_{\ell_i}^{\ell} \CHO\omega + \int_{\ell_j}^{\ell'} \CHO\omega \pmod{\Periods_\tor}.
+    \]
+  Consequently,
+  we obtain the fundamental relation:
+  \[
+    \phi(\ell \vee \ell') = \phi(\ell) + \phi(\ell') + \tau(i, j),
+    \]
+  where the defect of additivity is measured by the \emph{surfacic cocycle} $\tau \colon \cI \times \cI \to \Torus_\tor$:
+  \[
+    \tau(i, j) = \pi_\tor \left( \int_{\ell_{i \cdot j}}^{\ell_i \vee \ell_j} \CHO\omega \right) \in \Torus_\tor.
+    \]
+  
+  \begin{figure}[tb]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/fig-lij.pdf}
+    \caption{\small\textbf{The Construction of the Surfacic Cocycle.}
+    The integration path from the basis loop $\ell_{i \cdot j}$ to $\ell \vee \ell'$ decomposes into the cocycle path (from $\ell_{i \cdot j}$ to $\ell_i \vee \ell_j$) and the concatenation of individual paths.
+    Summing the integrals yields $\phi(\ell \vee \ell') = \phi(\ell) + \phi(\ell') + \tau(i, j)$.}
+    \label{fig:cocycle}
+  \end{figure}
+  
+  \begin{proposition}[(The Surfacic Cocycle)]
+    The map $\tau \colon \cI \times \cI \to \Torus_\tor$ is a group $2$-cocycle of $\cI$ with values in the abelian group $\Torus_\tor$.
+    That is,
+    for all $i, j, k \in \cI$:
+    \[
+      \tau(i, j) + \tau(i \cdot j, k) = \tau(j, k) + \tau(i, j \cdot k).
+      \]
+  \end{proposition}
+  
+  \textbf{Note (The Geometric Meaning of the Cocycle).}
+  The surfacic cocycle $\tau(i, j)$ measures the parasymplectic area associated with concatenating basis loops.
+  Its geometric behavior depends directly on whether the corresponding elements of the fundamental group commute:
+  
+  1.~\emph{Commuting Loops and Toric Areas.}
+  If two elements $i, j \in \cI$ commute ($i \cdot j = j \cdot i$),
+  the concatenations $\ell_i \vee \ell_j$ and $\ell_j \vee \ell_i$ belong to the exact same connected component $L_{i \cdot j}$.
+  They can therefore be connected by a smooth deformation path in $\Loops(X, x_0)$.
+  In this case,
+  the difference:
+  \[
+    \tau(i, j) - \tau(j, i) = \pi_\tor \left( \int_{\ell_j \vee \ell_i}^{\ell_i \vee \ell_j} \CHO\omega \right)
+    \]
+  is precisely the parasymplectic area of the $2$-torus in $X$ swept out by sliding the loop $\ell_i$ along $\ell_j$.
+  
+  2.~\emph{Non-Commuting Loops.}
+  If $i$ and $j$ do not commute,
+  the concatenations $\ell_i \vee \ell_j$ and $\ell_j \vee \ell_i$ lie in distinct connected components of the loop space,
+  and no such deformation path exists between them.
+  In this general setting,
+  the parasymplectic area cannot be captured by a simple two-loop swap,
+  but requires evaluating the flux over full closed relations in the fundamental group,
+  as we develop in Article~\ref{art:The Total Group of Periods}.
+  
+\end{article}
+
+%%----------
+\begin{proof}
+  Let $i, j, k \in \cI$ be three indices in the fundamental group $\FundamentalGroup(X, x_0)$,
+  and let $\ell_i \in L_i$,
+  $\ell_j \in L_j$,
+  $\ell_k \in L_k$ be the chosen basis loops.
+  We evaluate the parasymplectic action of deforming the basis loop $\ell_{i \cdot j \cdot k}$ to the triple concatenation $\ell_i \vee \ell_j \vee \ell_k$ along two distinct homotopic decomposition paths in $\Loops(X, x_0)$.
+  
+  \medskip
+  \noindent\textit{1. The Left-Parenthesized Decomposition: $(\ell_i \vee \ell_j) \vee \ell_k$.}
+  
+  We decompose the deformation path from $\ell_{(i \cdot j) \cdot k}$ to $(\ell_i \vee \ell_j) \vee \ell_k$ into two successive steps:
+  \[
+    \ell_{(i \cdot j) \cdot k} \xrightarrow{\quad \sigma_1 \quad} \ell_{i \cdot j} \vee \ell_k \xrightarrow{\quad \sigma_2 \quad} (\ell_i \vee \ell_j) \vee \ell_k.
+    \]
+  The integral of the path-primitive $\CHO\omega$ along this concatenated path is:
+  \[
+    \int_{\ell_{(i \cdot j) \cdot k}}^{(\ell_i \vee \ell_j) \vee \ell_k} \CHO\omega = \int_{\ell_{(i \cdot j) \cdot k}}^{\ell_{i \cdot j} \vee \ell_k} \CHO\omega + \int_{\ell_{i \cdot j} \vee \ell_k}^{(\ell_i \vee \ell_j) \vee \ell_k} \CHO\omega.
+    \]
+  \begin{itemize}
+    \item By definition of the surfacic cocycle for the pair $(i \cdot j, k)$,
+    the first integral is:
+    \[
+      \int_{\ell_{(i \cdot j) \cdot k}}^{\ell_{i \cdot j} \vee \ell_k} \CHO\omega \equiv \tau(i \cdot j, k) \pmod{\Periods_\tor}.
+      \]
+    \item For the second segment $\sigma_2$,
+    the homotopy deforms $\ell_{i \cdot j}$ into $\ell_i \vee \ell_j$ on the first half of the loop while holding the second loop $\ell_k$ strictly constant.
+    By the additivity of path integration over concatenated homotopies,
+    Chapter~\ref{chap:The Prequantum Groupoid for Simply Connected Spaces} Article~\ref{art:Integrating Concatenations over Homotopies},
+    this integral splits into:
+    \[
+      \int_{\ell_{i \cdot j} \vee \ell_k}^{(\ell_i \vee \ell_j) \vee \ell_k} \CHO\omega \equiv \int_{\ell_{i \cdot j}}^{\ell_i \vee \ell_j} \CHO\omega + \int_{\ell_k}^{\ell_k} \CHO\omega \equiv \tau(i, j) + 0 \pmod{\Periods_\tor}.
+      \]
+  \end{itemize}
+  Summing these two contributions,
+  the total integral along the left-parenthesized path is:
+  \[
+    \int_{\ell_{i \cdot j \cdot k}}^{(\ell_i \vee \ell_j) \vee \ell_k} \CHO\omega \equiv \tau(i, j) + \tau(i \cdot j, k) \pmod{\Periods_\tor}.
+    \]
+  
+  \medskip
+  \noindent\textit{2. The Right-Parenthesized Decomposition: $\ell_i \vee (\ell_j \vee \ell_k)$.}
+  
+  Similarly,
+  we decompose the deformation path from $\ell_{i \cdot (j \cdot k)}$ to $\ell_i \vee (\ell_j \vee \ell_k)$ into:
+  \[
+    \ell_{i \cdot (j \cdot k)} \xrightarrow{\quad \sigma_1' \quad} \ell_i \vee \ell_{j \cdot k} \xrightarrow{\quad \sigma_2' \quad} \ell_i \vee (\ell_j \vee \ell_k).
+    \]
+  The integral along this path is:
+  \[
+    \int_{\ell_{i \cdot (j \cdot k)}}^{\ell_i \vee (\ell_j \vee \ell_k)} \CHO\omega = \int_{\ell_{i \cdot (j \cdot k)}}^{\ell_i \vee \ell_{j \cdot k}} \CHO\omega + \int_{\ell_i \vee \ell_{j \cdot k}}^{\ell_i \vee (\ell_j \vee \ell_k)} \CHO\omega.
+    \]
+  \begin{itemize}
+    \item The first integral corresponds to the cocycle for the pair $(i, j \cdot k)$:
+    \[
+      \int_{\ell_{i \cdot (j \cdot k)}}^{\ell_i \vee \ell_{j \cdot k}} \CHO\omega \equiv \tau(i, j \cdot k) \pmod{\Periods_\tor}.
+      \]
+    \item The second segment holds the loop $\ell_i$ constant while deforming $\ell_{j \cdot k}$ into $\ell_j \vee \ell_k$.
+    Splitting the integral yields:
+    \[
+      \int_{\ell_i \vee \ell_{j \cdot k}}^{\ell_i \vee (\ell_j \vee \ell_k)} \CHO\omega \equiv \int_{\ell_i}^{\ell_i} \CHO\omega + \int_{\ell_{j \cdot k}}^{\ell_j \vee \ell_k} \CHO\omega \equiv 0 + \tau(j, k) \pmod{\Periods_\tor}.
+      \]
+  \end{itemize}
+  Therefore,
+  the total integral along the right-parenthesized path is:
+  \[
+    \int_{\ell_{i \cdot j \cdot k}}^{\ell_i \vee (\ell_j \vee \ell_k)} \CHO\omega \equiv \tau(j, k) + \tau(i, j \cdot k) \pmod{\Periods_\tor}.
+    \]
+  
+  \medskip
+  \noindent\textit{3. The Associativity Homotopy and Vanishing Action.}
+  
+  To close the loop,
+  we connect the two endpoints $(\ell_i \vee \ell_j) \vee \ell_k$ and $\ell_i \vee (\ell_j \vee \ell_k)$ by the canonical smooth associativity reparametrization $\alpha \colon \fieldR \to \Loops(X, x_0)$.
+  Setting $u = \lambda(s) \in [0, 1]$,
+  where $\lambda$ is the smashing function of Chapter~\ref{chap:A Primer on Diffeology} (Article~\ref{art:Stationary Paths}),
+  we define $\alpha(s)(t) = x_0$ for $t \le 0$ or $t \ge 1$,
+  and for $0 \le t \le 1$:
+  \[
+    \alpha(s)(t) =
+    \begin{cases}
+    \ell_i\left(\dfrac{4t}{1+u}\right) & \text{if } 0 \le t \le \dfrac{1+u}{4}, \\[10pt]
+    \ell_j(4t - 1 - u) & \text{if } \dfrac{1+u}{4} \le t \le \dfrac{2+u}{4}, \\[10pt]
+    \ell_k\left(\dfrac{4t - 2 - u}{2-u}\right) & \text{if } \dfrac{2+u}{4} \le t \le 1.
+    \end{cases}
+    \]
+  Since $u \in [0, 1]$,
+  the denominators $1 + u$ and $2 - u$ never vanish,
+  and stationarity of $\ell_i, \ell_j, \ell_k$ makes the evaluation map $\Phi(s, t) = \alpha(s)(t)$ a smooth $2$-plot $\Phi \colon \fieldR^2 \to X$.
+  Because $\alpha(s)$ is a pure reparametrization of the static concatenated curve $\ell_i \vee \ell_j \vee \ell_k$,
+  the image of the $2$-plot $\Phi$ factors through the $1$-plot of the curve.
+  Consequently,
+  the pullback of the $2$-form $\omega$ vanishes identically on the domain of $\Phi$:
+  \[
+    \Phi^*(\omega) = 0.
+    \]
+  Integrating the path-primitive along the associativity path $\alpha$ gives:
+  \[
+    \int_\alpha \CHO\omega = \int_0^1 \int_0^1 \Phi^*(\omega) = 0.
+    \]
+  
+  \medskip
+  \noindent\textit{4. Conclusion.}
+  
+  The loop formed by traversing the first path,
+  the associativity homotopy $\alpha$,
+  and the reverse of the second path lies entirely in the component $L_{i \cdot j \cdot k}$.
+  Its total integral must be zero modulo $\Periods_\tor$.
+  Since the integral along $\alpha$ vanishes,
+  we equate the two path integrals:
+  \[
+    \tau(i, j) + \tau(i \cdot j, k) \equiv \tau(j, k) + \tau(i, j \cdot k) \pmod{\Periods_\tor}.
+    \]
+  Projecting to the torus of toric periods $\Torus_\tor = \fieldR/\Periods_\tor$,
+  we obtain:
+  \[
+    \tau(i, j) + \tau(i \cdot j, k) = \tau(j, k) + \tau(i, j \cdot k) \QuadText{in} \Torus_\tor,
+    \]
+  which is the exact $2$-cocycle identity.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Central Extension
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Central Extension]
+  \label{art:The Central Extension}
+  
+  The $2$-cocycle $\tau$ defines a group extension $\tilde{\Gamma}$ of the fundamental group $\cI = \FundamentalGroup(X, x_0)$ by the torus of toric periods $\Torus_\tor$.
+  As a set,
+  $\tilde{\Gamma} = \cI \times \Torus_\tor$,
+  equipped with the multiplication law:
+  \[
+    (i, u) \cdot (j, v) = (i \cdot j, \; u + v + \tau(i, j)),
+    \]
+  where $i, j \in \cI$ and $u, v \in \Torus_\tor$.
+  
+  This extension is \emph{central}:
+  the fiber elements $(0, a)$,
+  where $0 \in \cI$ is the identity element and $a \in \Torus_\tor$,
+  commute with all elements of $\tilde{\Gamma}$:
+  \[
+    (i, u) \cdot (0, a) = (i, u+a) = (0, a) \cdot (i, u).
+    \]
+  Geometrically,
+  this algebraic property expresses the physical principle that the quantum phase space $\Torus_\tor$ is an intrinsic,
+  spatially homogeneous structure that does not twist as one traverses non-contractible loops in $X$.
+  
+  \textbf{Geometric Meaning of the Central Commutator.}
+  When two elements $i, j \in \cI$ commute in the fundamental group,
+  their commutator in the central extension $\tilde{\Gamma}$ is purely central:
+  \[
+    [\tilde{i}, \tilde{j}] = (0, \; \tau(i, j) - \tau(j, i)).
+    \]
+  By the note in Article~\ref{art:The Surfacic Cocycle},
+  this commutator algebraically captures the exact parasymplectic area of the $2$-torus swept out by sliding $\ell_i$ past $\ell_j$ in $X$.
+  
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Total Group of Periods
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Total Group of Periods]
+  \label{art:The Total Group of Periods}
+  
+  We now define the total group of periods $\Periods_\omega$ intrinsically,
+  absorbing the periods generated by the non-commutative homotopy of $X$
+  without introducing spurious coboundary contributions from the choice of basis loops.
+  
+  Let $F(\cI)$ be the free group generated by the set of indices $\cI = \FundamentalGroup(X, x_0)$,
+  with canonical generators denoted $e_i$ for $i \in \cI$,
+  and let $p \colon F(\cI) \to \cI$ be the canonical epimorphism sending $e_i \mapsto i$.
+  Let $\mathcal{R} = \ker(p) \subset F(\cI)$ be the normal subgroup of all relations,
+  so that $\cI \simeq F(\cI)/\mathcal{R}$.
+  Let $[F(\cI), F(\cI)] \subset F(\cI)$ denote the commutator subgroup of $F(\cI)$,
+  that is,
+  the subgroup of words in which each generator $e_i$ appears with total exponent zero.
+  
+  Geometrically,
+  a relation $w \in \mathcal{R}$ corresponds to a contractible concatenation of basis loops,
+  which parametrizes the contour of a polygon mapped into $X$ by a contraction homotopy.
+  The condition $w \in [F(\cI), F(\cI)]$ means that every basis loop appears along this contour as many times forward as backward.
+  Quotienting the polygon by identifying these oppositely oriented edges in pairs produces a closed orientable surface of some genus,
+  and the map from the polygon into $X$ descends to a map from this surface into $X$.
+  Moreover,
+  any deformation of the basis loops sweeps out paired strips of opposite orientation whose parasymplectic areas cancel.
+  Algebraically,
+  by Hopf's formula \cite{Hopf42} \cite[Theorem~II.5.3]{Bro82},
+  the quotient $(\mathcal{R} \cap [F(\cI), F(\cI)])/[F(\cI), \mathcal{R}]$
+  is canonically isomorphic to the second group homology $H_2(\cI, \ringZ)$ of the discrete group $\cI$.
+  
+  Let $\sigma \colon \cI \to \tilde{\Gamma}$ be the set-theoretic section defined by $\sigma(i) = (i, 0)$.
+  By the universal property of free groups,
+  the assignment $e_i \mapsto \sigma(i)$ extends uniquely to a group homomorphism:
+  \[
+    \Psi \colon F(\cI) \longrightarrow \tilde{\Gamma}.
+  \]
+  Because $\tilde{p} \circ \Psi = p$,
+  where $\tilde{p} \colon \tilde{\Gamma} \to \cI$ is the projection $(i, u) \mapsto i$,
+  $\Psi$ maps $\mathcal{R} = \ker(p)$ into the central fiber $\{0\} \times \Torus_\tor = \ker(\tilde{p})$.
+  For every $w \in \mathcal{R}$,
+  we define the \emph{accumulated cocycle} $\mathcal{T}(w) \in \Torus_\tor$ by:
+  \[
+    \Psi(w) = (0, \mathcal{T}(w)).
+  \]
+  Since $\tau(0, 0) = 0$,
+  the map $\mathcal{T} \colon \mathcal{R} \to \Torus_\tor$ is a group homomorphism,
+  which vanishes on $[F(\cI), \mathcal{R}]$ because $\{0\} \times \Torus_\tor$ is central in $\tilde{\Gamma}$.
+  
+  \begin{definition}[(Total Group of Periods)]
+    Let $H_{\surf} \subset \Torus_\tor$ be the image of $\mathcal{R} \cap [F(\cI), F(\cI)]$ under the accumulated cocycle:
+    \[
+      H_{\surf} = \left\{ \mathcal{T}(w) \;\middle|\; w \in \mathcal{R} \cap [F(\cI), F(\cI)] \right\} \subset \Torus_\tor.
+    \]
+    Since $\mathcal{R} \cap [F(\cI), F(\cI)]$ is a subgroup of $\mathcal{R}$ and $\mathcal{T}$ is a homomorphism,
+    $H_{\surf}$ is a subgroup of $\Torus_\tor$.
+    The \emph{Total Group of Periods} is the preimage of $H_{\surf}$ in $\fieldR$ under the canonical projection $\pi_\tor \colon \fieldR \to \Torus_\tor$:
+    \[
+      \Periods_\omega = \pi_\tor^{-1}(H_{\surf}) \subset \fieldR.
+    \]
+  \end{definition}
+  
+  We assume that $\Periods_\omega \neq \fieldR$.
+  The quotient:
+  \[
+    \Torus_\omega = \fieldR/\Periods_\omega \simeq \Torus_\tor / H_{\surf}
+  \]
+  is the \emph{Total Torus of Periods}.
+  We denote by $\pi_\omega \colon \Torus_\tor \to \Torus_\omega$ the canonical projection
+  (and, by a slight abuse of notation, we also denote by $\pi_\omega$ the composite projection $\fieldR \to \Torus_\omega$).
+  
+  \begin{proposition}[(Splitting and Minimality)]
+    Let $H \subset \Torus_\tor$ be a subgroup and $q_H \colon \Torus_\tor \to \Torus_\tor / H$ the quotient projection.
+    The projected cocycle $q_H \circ \tau$ is a coboundary in $Z^2(\cI, \Torus_\tor/H)$
+    --- equivalently, the quotient central extension $\tilde{\Gamma}/(\{0\} \times H)$ splits ---
+    if and only if $H_{\surf} \subset H$.
+    In particular,
+    $\Periods_\omega = \pi_\tor^{-1}(H_{\surf})$ is the minimal subgroup of $\fieldR$ containing $\Periods_\tor$
+    such that $[\pi_\omega \circ \tau] = 0 \in H^2(\cI, \Torus_\omega)$.
+  \end{proposition}
+  
+  Consequently,
+  there exists a $1$-cochain $c \colon \cI \to \Torus_\omega$ such that:
+  \[
+    \pi_\omega(\tau(i, j)) = c(i) + c(j) - c(i \cdot j),
+  \]
+  which allows the integration function to be rectified into a genuine homomorphism in Section~\ref{sec:The Rectified Chasles Cocycles and Global Integrations}.
+  Notice that quotienting $\tilde{\Gamma}$ by $\{0\} \times H_{\surf}$ yields a split central extension
+  \[
+    0 \longrightarrow \Torus_\omega \longrightarrow \tilde{\Gamma}/(\{0\} \times H_{\surf}) \longrightarrow \cI \longrightarrow 1,
+  \]
+  but does not single out a canonical splitting:
+  the set of splittings is an affine space directed by $\Hom(\cI, \Torus_\omega)$,
+  which will reappear as the moduli space of quantum sectors.
+  
+  \textbf{Remark (Why $\mathcal{R} \cap [F(\cI), F(\cI)]$ and not all of $\mathcal{R}$).}
+  Restricting to $\mathcal{R} \cap [F(\cI), F(\cI)]$ is essential.
+  For any $i, j \in \cI$,
+  the relation $w_{i, j} = e_i e_j e_{i \cdot j}^{-1} \in \mathcal{R}$ does not lie in $[F(\cI), F(\cI)]$,
+  and evaluates to $\mathcal{T}(w_{i, j}) = \tau(i, j)$.
+  Evaluating $\mathcal{T}$ on all of $\mathcal{R}$ would therefore force $\tau$ itself to vanish identically rather than merely becoming a coboundary,
+  absorbing basis-dependent coboundary values into the period group even when $\omega$ is exact.
+  
+  \textbf{Remark (Minimality and the Maximal Torus).}
+  Dually to the minimality of $\Periods_\omega$,
+  the quotient $\Torus_\omega = \fieldR/\Periods_\omega$ is the \emph{maximal torus of periods} associated with $(X, \omega)$.
+  It represents the universal,
+  finest carrier of the quantum phase.
+  One can always choose to enlarge the period group to some $\Periods' \supset \Periods_\omega$ (provided $\Periods' \neq \fieldR$),
+  which amounts to quotienting the maximal torus $\Torus_\omega$ by the discrete subgroup $\Periods'/\Periods_\omega$.
+  In the terminology of Souriau,
+  such a reduction is known as \emph{quantization by fusion} \cite[\textsection 18]{Sou70},
+  a mechanism naturally invoked when the quantum phase is required to align with a universal Planck unit $h\ringZ$.
+  
+  \textbf{Note (Bounding Plots and Higher Genus).}
+  When the generators of the fundamental group do not commute (as in surfaces of genus $g \geq 2$),
+  the parasymplectic area is not captured by individual commutators.
+  Instead,
+  it is measured by the accumulated cocycle $\mathcal{T}(w)$ over a product of commutators $w \in \mathcal{R} \cap [F(\cI), F(\cI)]$
+  (such as the standard defining relation $w = \prod_{k=1}^g [a_k, b_k]$).
+  The value $\mathcal{T}(w) \in \Torus_\tor$ evaluates the total parasymplectic flux pulled back to the closed orientable surface of higher genus mapped into $X$ via $w$.
+\end{article}
+
+%%----------
+\begin{proof}
+  Let $H \subset \Torus_\tor$ be a subgroup,
+  and denote by $\tilde{\Gamma}_H = \tilde{\Gamma}/(\{0\} \times H)$ the pushed-out central extension of $\cI$ by $\Torus_\tor/H$,
+  with quotient homomorphism $Q_H \colon \tilde{\Gamma} \to \tilde{\Gamma}_H$, $Q_H(i, u) = (i, q_H(u))$,
+  and projection $\bar{p} \colon \tilde{\Gamma}_H \to \cI$.
+  
+  Recall that a $1$-cochain $c \colon \cI \to \Torus_\tor/H$ satisfies
+  $q_H(\tau(i, j)) = c(i) + c(j) - c(i \cdot j)$ for all $i, j \in \cI$
+  if and only if the map $s \colon \cI \to \tilde{\Gamma}_H$ defined by $s(i) = (i, -c(i))$
+  is a group homomorphism with $\bar{p} \circ s = \id_\cI$.
+  Indeed,
+  \[
+    s(i) \cdot s(j) = \bigl(i \cdot j,\; -c(i) - c(j) + q_H(\tau(i, j))\bigr)
+  \]
+  equals $s(i \cdot j) = (i \cdot j, -c(i \cdot j))$ if and only if $q_H(\tau(i, j)) = c(i) + c(j) - c(i \cdot j)$.
+  
+  Observe also that for any $k \in \cI$,
+  the inverse of $(k, 0)$ in $\tilde{\Gamma}$ is $(k^{-1}, -\tau(k, k^{-1}))$.
+  Hence, for any $i, j \in \cI$ with $k = i \cdot j$:
+  \[
+    \Psi(e_i e_j e_{i \cdot j}^{-1})
+    = (k, \tau(i, j)) \cdot (k^{-1}, -\tau(k, k^{-1}))
+    = (0, \tau(i, j)),
+  \]
+  which gives $\mathcal{T}(e_i e_j e_{i \cdot j}^{-1}) = \tau(i, j)$.
+  
+  \medskip
+  \noindent
+  \textit{Necessity ($q_H \circ \tau$ coboundary $\implies H_{\surf} \subset H$).}
+  Assume there exists a $1$-cochain $c \colon \cI \to \Torus_\tor/H$ such that
+  $q_H(\tau(i, j)) = c(i) + c(j) - c(i \cdot j)$ for all $i, j \in \cI$,
+  and let $s(i) = (i, -c(i))$ be the corresponding splitting homomorphism $\cI \to \tilde{\Gamma}_H$.
+  Let $\alpha \colon F(\cI) \to \Torus_\tor/H$ be the unique group homomorphism sending $e_i \mapsto c(i)$.
+  On every generator $e_i$,
+  using $\tau(0, i) = 0$,
+  we have:
+  \[
+    (Q_H \circ \Psi)(e_i)
+    = (i, 0)
+    = (0, c(i)) \cdot (i, -c(i))
+    = (0, \alpha(e_i)) \cdot (s \circ p)(e_i).
+  \]
+  Because $\{0\} \times (\Torus_\tor/H)$ is central in $\tilde{\Gamma}_H$,
+  the map $w \mapsto (0, \alpha(w)) \cdot (s \circ p)(w)$ is a group homomorphism,
+  so this identity holds for all $w \in F(\cI)$.
+  In particular,
+  for any $w \in \mathcal{R} \cap [F(\cI), F(\cI)]$:
+  we have $p(w) = 0$ (hence $(s \circ p)(w) = (0, 0)$),
+  and $\alpha(w) = 0$ because $\Torus_\tor/H$ is abelian.
+  Therefore:
+  \[
+    (0, q_H(\mathcal{T}(w))) = (Q_H \circ \Psi)(w) = (0, 0),
+  \]
+  so $\mathcal{T}(w) \in H$.
+  Hence $H_{\surf} \subset H$.
+  
+  \medskip
+  \noindent
+  \textit{Sufficiency ($H_{\surf} \subset H \implies q_H \circ \tau$ coboundary).}
+  Assume $H_{\surf} \subset H$,
+  so that the homomorphism $\overline{\mathcal{T}} = q_H \circ \mathcal{T} \colon \mathcal{R} \to \Torus_\tor/H$
+  vanishes on $\mathcal{R} \cap [F(\cI), F(\cI)]$.
+  Let $\mathrm{ab} \colon F(\cI) \to F(\cI)^{\mathrm{ab}} = F(\cI)/[F(\cI), F(\cI)]$
+  be the abelianization projection.
+  The kernel of $\mathrm{ab} \restriction \mathcal{R}$ is precisely $\mathcal{R} \cap [F(\cI), F(\cI)]$,
+  so $\overline{\mathcal{T}}$ descends to a well-defined group homomorphism:
+  \[
+    \hat{\mathcal{T}} \colon \mathrm{ab}(\mathcal{R}) \longrightarrow \Torus_\tor/H,
+    \qquad
+    \hat{\mathcal{T}}(\mathrm{ab}(w)) = \overline{\mathcal{T}}(w).
+  \]
+  Now,
+  $\Torus_\tor/H \simeq \fieldR/\pi_\tor^{-1}(H)$ is a quotient of the real line $\fieldR$;
+  it is therefore a \emph{divisible} abelian group,
+  hence an injective $\ringZ$-module.
+  Consequently,
+  $\hat{\mathcal{T}}$ extends from the subgroup $\mathrm{ab}(\mathcal{R}) \subset F(\cI)^{\mathrm{ab}}$
+  to a group homomorphism $\hat{\alpha} \colon F(\cI)^{\mathrm{ab}} \to \Torus_\tor/H$.
+  Set $\alpha = \hat{\alpha} \circ \mathrm{ab} \colon F(\cI) \to \Torus_\tor/H$,
+  and define the $1$-cochain $c \colon \cI \to \Torus_\tor/H$ by $c(i) = \alpha(e_i)$.
+  By construction,
+  $\alpha(w) = q_H(\mathcal{T}(w))$ for every $w \in \mathcal{R}$.
+  Applying this identity to the relation $w_{i, j} = e_i e_j e_{i \cdot j}^{-1} \in \mathcal{R}$ yields:
+  \[
+    q_H(\tau(i, j))
+    = q_H(\mathcal{T}(e_i e_j e_{i \cdot j}^{-1}))
+    = \alpha(e_i e_j e_{i \cdot j}^{-1})
+    = \alpha(e_i) + \alpha(e_j) - \alpha(e_{i \cdot j})
+    = c(i) + c(j) - c(i \cdot j).
+  \]
+  Thus $q_H \circ \tau$ is a coboundary,
+  which completes the proof.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: art: Independence of the Periods
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}
+  \artlabel[Independence of the Periods]
+  \label{art:independenceperiods}
+  
+  The construction of the Total Group of Periods $\Periods_\omega$ relies on several auxiliary choices.
+  Specifically,
+  we selected a basepoint $x_0 \in X$,
+  a generating basis of loops $\cB = \{ \ell_i \}_{i \in \cI}$ for the fundamental group,
+  and a specific set of relations $\mathcal{R}$.
+  These choices were necessary to define the surfacic cocycle and to accumulate the parasymplectic area over the relations.
+  
+  However,
+  the physical quantum phase cannot depend on an arbitrary algebraic presentation or a specific spatial origin.
+  We must ensure that the resulting period group is an objective property of the space of motions.
+  Indeed:
+  
+  \begin{proposition}[(Canonicity of the Total Group of Periods)] The Total Group of Periods $\Periods_\omega$ is a canonical geometric invariant of $(X, \omega)$,
+    independent of the choice of the basis of loops $\cB$ and of the basepoint $x_0 \in X$.
+  \end{proposition}
+\end{article}
+
+%%----------
+\begin{proof}
+  Note first that $\Periods_\tor$ is defined from the components of the free loop space $\Loops(X)$
+  (Article~\ref{art:The Toric Periods}) and is therefore already independent of the basepoint $x_0$ and of any basis of loops.
+  It suffices to show that the subgroup $H_{\surf} \subset \Torus_\tor$ is independent of both choices.
+  
+  \medskip
+  \noindent
+  \textbf{1. Independence from the Basis of Loops.}
+  Let $\cB = \{ \ell_i \}_{i \in \cI}$ and $\cB' = \{ \ell'_i \}_{i \in \cI}$ be two bases of loops at $x_0$,
+  with $\ell_0 = \ell'_0 = \ConstPath{x_0}$.
+  For each $i \in \cI$,
+  choose a smooth path $\eta_i$ in the component $L_i \subset \Loops(X, x_0)$ from $\ell_i$ to $\ell'_i$,
+  taking $\eta_0$ constant at $\ConstPath{x_0}$,
+  and define:
+  \[
+    a(i) = \pi_\tor \left( \int_{\eta_i} \CHO\omega \right) \in \Torus_\tor,
+  \]
+  so that $a(0) = 0$.
+  Let $\tau$ and $\tau'$ be the surfacic cocycles associated with $\cB$ and $\cB'$,
+  and let $\tilde{\Gamma}_\tau$, $\tilde{\Gamma}_{\tau'}$, $\Psi$, $\Psi'$, $\mathcal{T}$, $\mathcal{T}'$
+  be the corresponding central extensions and homomorphisms.
+  
+  For any $i, j \in \cI$,
+  we deform $\ell'_{i \cdot j}$ to $\ell'_i \vee \ell'_j$ in three steps:
+  along $\bar{\eta}_{i \cdot j}$ from $\ell'_{i \cdot j}$ to $\ell_{i \cdot j}$,
+  along a homotopy from $\ell_{i \cdot j}$ to $\ell_i \vee \ell_j$,
+  and along the concatenated homotopy $\eta_i * \eta_j$ from $\ell_i \vee \ell_j$ to $\ell'_i \vee \ell'_j$.
+  By the additivity of $\CHO\omega$ over concatenated homotopies
+  (Chapter~\ref{chap:The Prequantum Groupoid for Simply Connected Spaces},
+  Article~\ref{art:Integrating Concatenations over Homotopies}),
+  this yields:
+  \[
+    \tau'(i, j) = \tau(i, j) + a(i) + a(j) - a(i \cdot j) \QuadText{in} \Torus_\tor.
+  \]
+  Consequently,
+  the map $f \colon \tilde{\Gamma}_\tau \to \tilde{\Gamma}_{\tau'}$ defined by $f(i, u) = (i, u - a(i))$
+  is an isomorphism of central extensions,
+  restricting to the identity on $\{0\} \times \Torus_\tor$ since $a(0) = 0$.
+  Indeed:
+  \begin{align*}
+    f\bigl((i, u) \cdot_\tau (j, v)\bigr)
+    &= \bigl(i \cdot j,\; u + v + \tau(i, j) - a(i \cdot j)\bigr) \\
+    &= \bigl(i \cdot j,\; (u - a(i)) + (v - a(j)) + \tau'(i, j)\bigr)
+    = f(i, u) \cdot_{\tau'} f(j, v).
+  \end{align*}
+  Let $\alpha \colon F(\cI) \to \Torus_\tor$ be the unique group homomorphism sending $e_i \mapsto -a(i)$.
+  On every generator $e_i \in F(\cI)$,
+  we have:
+  \[
+    (f \circ \Psi)(e_i)
+    = (i, -a(i))
+    = (0, \alpha(e_i)) \cdot_{\tau'} \Psi'(e_i).
+  \]
+  Because $\{0\} \times \Torus_\tor$ is central in $\tilde{\Gamma}_{\tau'}$,
+  this identity extends to a homomorphism equality on all of $F(\cI)$:
+  \[
+    (f \circ \Psi)(w) = (0, \alpha(w)) \cdot_{\tau'} \Psi'(w)
+    \QuadText{for all} w \in F(\cI).
+  \]
+  Now let $w \in \mathcal{R} \cap [F(\cI), F(\cI)]$.
+  Since $\Torus_\tor$ is abelian,
+  $\alpha$ vanishes on the commutator subgroup $[F(\cI), F(\cI)]$,
+  so $\alpha(w) = 0$.
+  Since $w \in \mathcal{R}$ and $f$ is the identity on $\{0\} \times \Torus_\tor$,
+  we obtain:
+  \[
+    (0, \mathcal{T}(w))
+    = f(0, \mathcal{T}(w))
+    = (f \circ \Psi)(w)
+    = \Psi'(w)
+    = (0, \mathcal{T}'(w)).
+  \]
+  Thus $\mathcal{T}(w) = \mathcal{T}'(w)$ for all $w \in \mathcal{R} \cap [F(\cI), F(\cI)]$,
+  proving that $H_{\surf}$ is independent of the choice of basis $\cB$.
+  
+  \medskip
+  \noindent
+  \textbf{2. Independence from the Basepoint.}
+  Let $x_1 \in X$ be another basepoint,
+  and choose a smooth path $\gamma$ from $x_1$ to $x_0$.
+  The conjugation map $J_\gamma \colon \Loops(X, x_0) \to \Loops(X, x_1)$
+  given by $J_\gamma(\ell) = \gamma \vee \ell \vee \bar{\gamma}$
+  induces a group isomorphism $\alpha_\gamma \colon \cI_0 = \FundamentalGroup(X, x_0) \xrightarrow{\;\sim\;} \cI_1 = \FundamentalGroup(X, x_1)$.
+  Given a basis $\cB_0 = \{ \ell_i \}_{i \in \cI_0}$ at $x_0$,
+  define a basis $\cB_1 = \{ \ell'_{i'} \}_{i' \in \cI_1}$ at $x_1$
+  by setting $\ell'_0 = \ConstPath{x_1}$ and $\ell'_{\alpha_\gamma(i)} = \gamma \vee \ell_i \vee \bar{\gamma}$ for $i \neq 0$.
+  By Part~1,
+  $H_{\surf}(x_1)$ may be computed using this basis $\cB_1$.
+  
+  For any $i, j \in \cI_0$,
+  let $\sigma$ be a smooth path in $\Loops(X, x_0)$ from $\ell_{i \cdot j}$ to $\ell_i \vee \ell_j$.
+  The conjugated path $J_\gamma \circ \sigma \colon s \mapsto \gamma \vee \sigma(s) \vee \bar{\gamma}$
+  runs in $\Loops(X, x_1)$ from $\gamma \vee \ell_{i \cdot j} \vee \bar{\gamma}$ to $\gamma \vee (\ell_i \vee \ell_j) \vee \bar{\gamma}$.
+  Since $\gamma$ and $\bar{\gamma}$ do not depend on $s$,
+  additivity over concatenated homotopies yields:
+  \[
+    \int_{J_\gamma \circ \sigma} \CHO\omega = \int_\sigma \CHO\omega.
+  \]
+  Moreover,
+  inserting the backtrack $\bar{\gamma} \vee \gamma$ between $\ell_i$ and $\ell_j$,
+  as well as retracting $\gamma \vee \ConstPath{x_0} \vee \bar{\gamma}$ to $\ConstPath{x_1}$ when any index is $0$,
+  are homotopies factoring through the $1$-plot $\gamma$,
+  along which the pullback of the $2$-form $\omega$ vanishes identically.
+  Therefore,
+  the surfacic cocycles $\tau_0$ at $x_0$ and $\tau_1$ at $x_1$ satisfy:
+  \[
+    \tau_1\bigl(\alpha_\gamma(i), \alpha_\gamma(j)\bigr) = \tau_0(i, j)
+    \QuadText{for all} i, j \in \cI_0.
+  \]
+  The isomorphism $\alpha_\gamma \colon \cI_0 \xrightarrow{\sim} \cI_1$ thus extends to an isomorphism
+  $F(\cI_0) \xrightarrow{\sim} F(\cI_1)$ identifying $\mathcal{R}_0 \cap [F(\cI_0), F(\cI_0)]$ with $\mathcal{R}_1 \cap [F(\cI_1), F(\cI_1)]$
+  and intertwining $\mathcal{T}_0$ with $\mathcal{T}_1$.
+  Hence $H_{\surf}(x_1) = H_{\surf}(x_0)$,
+  and $\Periods_\omega = \pi_\tor^{-1}(H_{\surf})$ is an intrinsic invariant of $(X, \omega)$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Section — The Rectified Chasles Cocycles and Global Integrations
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Rectified Chasles Cocycles and Global Integrations}
+\label{sec:The Rectified Chasles Cocycles and Global Integrations}
+
+With the Total Torus of Periods $\Torus_\omega = \fieldR/\Periods_\omega$ established,
+we can now construct the global integration functions on the loop space $\Loops(X)$.
+The construction proceeds in two steps.
+First,
+the surfacic cocycle $\tau$ on the fundamental group,
+projected to $\Torus_\omega$,
+is a coboundary.
+A choice of a cochain $c$ resolving this coboundary is used to rectify the toric integration on the based loop space $\Loops(X, x_0)$
+into a genuine homomorphism $\phi_c$.
+Second,
+this homomorphism is extended from based loops to free loops by conjugation,
+using the fact that $\Torus_\omega$ is abelian,
+yielding a global integration function $\phi_c \colon \Loops(X) \to \Torus_\omega$ that is a primitive of the Action Form and is additive under concatenation of loops sharing the same basepoint.
+It is the natural replacement,
+in the general case,
+of the integration function of a closed $1$-form.
+
+The resolution is not unique:
+the coboundary relation determines the cochain $c$ only up to a homomorphism $\chi \colon \FundamentalGroup(X, x_0) \to \Torus_\omega$,
+and a different choice of $c$ produces a different rectified integration $\phi_c$,
+a different Chasles function $\Phi_c$,
+and then a different prequantum groupoid $\Groupoid{T}_c$.
+We shall see in the next articles how this construction therefore yields a family of prequantum groupoids $\{\Groupoid{T}_c\}_c$,
+parametrized by the character group $\Hom(\FundamentalGroup(X), \Torus_\omega)$ once a base cochain is fixed.
+This family is the object of the article on quantum sectors (Article~\ref{art:Quantum Sectors and Motions}),
+where it is identified with the moduli space
+$\cM(X, \omega) = \Hom(\FundamentalGroup(X), \Torus_\omega)$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Surfacic Cocycle on the Fundamental Group
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Surfacic Cocycle on the Fundamental Group]
+  \label{art:The Surfacic Cocycle on the Fundamental Group}
+  
+  We recall the surfacic cocycle of the parasymplectic space $(X, \omega)$,
+  constructed in Article~\ref{art:The Surfacic Cocycle}.
+  
+  Fix a basepoint $x_0 \in X$.
+  The connected components of the based loop space $\Loops(X, x_0)$ are indexed by the fundamental group:
+  \[
+    \pi_0(\Loops(X, x_0)) = \FundamentalGroup(X, x_0).
+    \]
+  For each $i \in \FundamentalGroup(X, x_0)$,
+  let $L_i$ be the corresponding component,
+  and choose a representative $\ell_i \in L_i$,
+  with $\ell_0 = \ConstPath{x_0}$ for the identity element.
+  Restricted to each component $L_i$,
+  the Action Form $\CHO\omega$ is closed.
+  The surfacic cocycle is the map
+  \[
+    \tau \colon \FundamentalGroup(X, x_0) \times \FundamentalGroup(X, x_0) \to \Torus_\tor
+    \]
+  defined by:
+  \[
+    \tau(i, j)
+    = \pi_\tor\!\left( \int_{\ell_{i \cdot j}}^{\ell_i \vee \ell_j} \CHO\omega \right),
+    \]
+  where the integral is taken along any smooth path in the component $L_{i \cdot j}$ joining $\ell_{i \cdot j}$ to $\ell_i \vee \ell_j$.
+  The class $\tau(i, j)$ is independent of the path.
+  It is a group $2$-cocycle:
+  \[
+    \tau(i, j) + \tau(i \cdot j, k) = \tau(j, k) + \tau(i, j \cdot k).
+    \]
+  The cocycle is the surfacic part of the total period group,
+  and it measures the parasymplectic area bounded by the algebraic relations of the fundamental group.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Rectified Integrations on Based Loops
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Rectified Integrations on Based Loops]
+  \label{art:The Rectified Integrations on Based Loops}
+  
+  By the construction of the total group of periods $\Periods_\omega$
+  (Article~\ref{art:The Total Group of Periods}),
+  the projection of the surfacic cocycle to $\Torus_\omega$ is a coboundary.
+  Therefore,
+  there exists a $1$-cochain:
+  \[
+    c \colon \FundamentalGroup(X, x_0) \longrightarrow \Torus_\omega,
+    \]
+  such that for all $i, j \in \FundamentalGroup(X, x_0)$:
+  \[
+    \pi_\omega(\tau(i, j)) = c(i) + c(j) - c(i \cdot j).
+    \]
+  We fix such a cochain once and for all.
+  Its value at the identity is determined by the coboundary relation:
+  evaluating at $i = j = 0$, and using $\tau(0,0) = 0$,
+  gives $c(0) = 0$.
+  
+  Recall the integration function $\phi$ from $\Loops(X, x_0)$ to the torus of toric periods $\Torus_\tor$,
+  satisfying the identity established in Article~\ref{art:The Surfacic Cocycle}:
+  \[
+    \phi(\ell \vee \ell') = \phi(\ell) + \phi(\ell') + \tau(i, j),
+    \]
+  for $\ell \in L_i$ and $\ell' \in L_j$.
+  Project this function on the total torus of periods $\Torus_\omega$,
+  and let $\phi' = \pi_\omega \circ \phi$.
+  Then:
+  \begin{align*}
+    \phi'(\ell \vee \ell')
+    &= \phi'(\ell) + \phi'(\ell') + \pi_\omega(\tau(i, j)) \\
+    &= \phi'(\ell) + \phi'(\ell') + c(i) + c(j) - c(i \cdot j).
+  \end{align*}
+  That is:
+  \[
+    \phi'(\ell \vee \ell') + c(i \cdot j)
+    = \bigl(\phi'(\ell) + c(i)\bigr) + \bigl(\phi'(\ell') + c(j)\bigr).
+    \]
+  Defining then
+  \[
+    \phi_c(\ell) = \phi'(\ell) + c(i) \QuadText{for all} \ell \in L_i,
+    \]
+  we obtain the following proposition.
+  Explicitly, for $\ell \in L_i$,
+  \[
+    \phi_c(\ell)
+    = \Proj[\pi]_\omega \left( \int_{\ell_i}^\ell \CHO\omega \right) + c(i),
+    \]
+  where the integral is evaluated along any smooth path in the component $L_i$
+  from the representative $\ell_i$ to $\ell$.
+  
+  \begin{proposition}[(Properties of $\boldsymbol{\phi_c}$)]
+    The map $\phi_c$ satisfies the following properties:
+    \begin{enumerate}
+      \item \textbf{Normalization:} $\phi_c(\ConstPath{x_0}) = 0$.
+      \item \textbf{Additivity:} for all $\ell, \ell' \in \Loops(X, x_0)$,
+      \[
+        \phi_c(\ell \vee \ell') = \phi_c(\ell) + \phi_c(\ell').
+        \]
+      \item \textbf{Primitive property:}
+      $\phi_c^*(\theta_\omega) = \CHO\omega \restriction \Loops(X, x_0)$,
+      where $\theta_\omega$ is the canonical $1$-form on $\Torus_\omega$,
+      characterized by $\pi_\omega^*(\theta_\omega) = \dt$.
+      \item \textbf{Family:}
+      If $c'$ is another cochain satisfying the same coboundary relation,
+      then $\chi = c' - c$ is a homomorphism $\FundamentalGroup(X, x_0) \to \Torus_\omega$,
+      a character,
+      and the associated integration functions are related by:
+      \[
+        \phi_{c'} = \phi_c + \chi \circ \Comp,
+        \]
+      where $\Comp \colon \Loops(X, x_0) \to \FundamentalGroup(X, x_0)$
+      is the component map.
+      Conversely,
+      every homomorphism $\chi \colon \FundamentalGroup(X, x_0) \to \Torus_\omega$
+      arises in this way,
+      so the family $\{\phi_c\}_c$ is an affine space directed by
+      the abelian group of characters $\Hom(\FundamentalGroup(X, x_0), \Torus_\omega)$.
+    \end{enumerate}
+  \end{proposition}
+  
+  The rectified integration $\phi_c$ is thus a genuine homomorphism
+  from the based loop space to the torus of periods,
+  primitive of the Action Form.
+  This is the first stage of the global integration.
+\end{article}
+
+%%----------
+\begin{proof}
+  \textit{1.~Normalization.}
+  The constant loop $\ConstPath{x_0}$ belongs to the component $L_0$,
+  indexed by the identity element $0 \in \FundamentalGroup(X, x_0)$,
+  and the representative of $L_0$ in the basis of loops is precisely $\ell_0 = \ConstPath{x_0}$.
+  By construction of the integration function $\phi$,
+  the integral from $\ell_0$ to $\ell_0$ is zero,
+  so $\phi(\ConstPath{x_0}) = 0$,
+  hence $\phi'(\ConstPath{x_0}) = 0$.
+  Since $c(0) = 0$ by the preceding remark,
+  we obtain:
+  \[
+    \phi_c(\ConstPath{x_0}) = \phi'(\ConstPath{x_0}) + c(0) = 0.
+    \]
+  
+  \textit{2.~Additivity.}
+  Let $\ell \in L_i$ and $\ell' \in L_j$,
+  so that $\ell \vee \ell' \in L_{i \cdot j}$.
+  By definition of $\phi_c$:
+  \[
+    \phi_c(\ell \vee \ell')
+    = \phi'(\ell \vee \ell') + c(i \cdot j),
+    \]
+  and by the identity established above:
+  \[
+    \phi'(\ell \vee \ell') + c(i \cdot j)
+    = \bigl(\phi'(\ell) + c(i)\bigr) + \bigl(\phi'(\ell') + c(j)\bigr).
+    \]
+  The right-hand side is $\phi_c(\ell) + \phi_c(\ell')$,
+  which gives the additivity.
+  
+  \textit{3.~Primitive property.}
+  On each component $L_i$,
+  the cochain $c(i)$ is a constant in $\Torus_\omega$,
+  so its differential vanishes.
+  Hence:
+  \[
+    \phi_c^*(\theta_\omega) \restriction L_i
+    = \phi'^*(\theta_\omega) \restriction L_i.
+    \]
+  Since $\phi' = \pi_\omega \circ \phi$,
+  the pullback $\phi'^*(\theta_\omega)$ equals $\phi^*(\pi_\omega^*(\theta_\omega))$,
+  and by the defining relation $\pi_\omega^*(\theta_\omega) = \theta_\tor$,
+  this is $\phi^*(\theta_\tor)$.
+  By construction of $\phi$ as the integration function of the closed $1$-form
+  $\CHO\omega \restriction L_i$ with values in the torus of toric periods,
+  the pullback $\phi^*(\theta_\tor)$ is exactly $\CHO\omega \restriction L_i$.
+  Summing over the components of $\Loops(X, x_0)$ gives the primitive property.
+  
+  \textit{4.~Family.}
+  Let $c'$ be another cochain satisfying the coboundary relation.
+  Then $\chi = c' - c$ is a map $\FundamentalGroup(X, x_0) \to \Torus_\omega$,
+  and for all $i, j$:
+  \[
+    \chi(i) + \chi(j) - \chi(i \cdot j)
+    = \bigl(c'(i) + c'(j) - c'(i \cdot j)\bigr) - \bigl(c(i) + c(j) - c(i \cdot j)\bigr)
+    = \pi_\omega(\tau(i,j)) - \pi_\omega(\tau(i,j))
+    = 0.
+    \]
+  Hence $\chi(i \cdot j) = \chi(i) + \chi(j)$:
+  the map $\chi$ is a homomorphism,
+  a character.
+  For $\ell \in L_i$,
+  the associated integration functions satisfy:
+  \[
+    \phi_{c'}(\ell) = \phi'(\ell) + c'(i) = \phi'(\ell) + c(i) + \chi(i)
+    = \phi_c(\ell) + \chi(i),
+    \]
+  that is, $\phi_{c'} = \phi_c + \chi \circ \Comp$,
+  where $\Comp \colon \Loops(X, x_0) \to \FundamentalGroup(X, x_0)$
+  is the component map.
+  
+  Conversely,
+  let $\chi \colon \FundamentalGroup(X, x_0) \to \Torus_\omega$ be a homomorphism,
+  and set $c' = c + \chi$.
+  Then $c'$ satisfies the coboundary relation:
+  \[
+    c'(i) + c'(j) - c'(i \cdot j)
+    = c(i) + c(j) - c(i \cdot j) + \chi(i) + \chi(j) - \chi(i \cdot j)
+    = \pi_\omega(\tau(i,j)) + 0
+    = \pi_\omega(\tau(i,j)),
+    \]
+  since $\chi$ is a homomorphism.
+  The map $\phi_{c'} = \phi_c + \chi \circ \Comp$ is then an integration function of the same kind,
+  and the correspondence $c \mapsto \phi_c$ induces a bijection between
+  the set of cochains satisfying the coboundary relation
+  and the family $\{\phi_c\}_c$.
+  
+  The action of $\Hom(\FundamentalGroup(X, x_0), \Torus_\omega)$ on the family $\{\phi_c\}_c$,
+  given by $\chi \cdot \phi_c = \phi_{c + \chi}$,
+  is free and transitive:
+  free because $\chi \circ \Comp = 0$ implies $\chi = 0$,
+  the component map being surjective;
+  transitive by the construction of $\phi_{c + \chi}$ from $\phi_c$ above.
+  Therefore $\{\phi_c\}_c$ is an affine space directed by
+  the abelian group $\Hom(\FundamentalGroup(X, x_0), \Torus_\omega)$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Extension to the Free Loop Space
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Extension to the Free Loop Space]
+  \label{art:Extension to the Free Loop Space}
+  
+  The rectified integration $\phi_c$ is defined on the based loop space $\Loops(X, x_0)$.
+  The prequantum geometry, however, is a global, basepoint-free structure.
+  We now extend $\phi_c$ to the free loop space $\Loops(X)$.
+  
+  \begin{definition}[(The extended integration function)]~
+    Let $\ell \in \Loops(X)$,
+    and let $x = \ell(0) = \ell(1)$ be its basepoint.
+    Choose a smooth path $\delta \in \Paths(X)$ from $x_0$ to $x$.
+    The concatenation $\delta \vee \ell \vee \bar \delta$ is a loop based at $x_0$.
+    We define the value of the \emph{free loop integration function} for $\ell$ as the element $\phi_c(\delta \vee \ell \vee \bar \delta)$ in $\Torus_\omega$.
+  \end{definition}
+  
+  \begin{proposition}[(Independence of the connecting path)]~
+    The above extension of $\phi_c$ is well defined,
+    independent of the connecting path.
+    For this reason we denote it by the same symbol $\phi_c$.
+  \end{proposition}
+  
+  \textbf{Properties of the Global Integration Function:}
+  The map $\phi_c \colon \Loops(X) \to \Torus_\omega$ satisfies:
+  \begin{enumerate}
+    \item \textbf{Additivity:}
+    for any two free loops $\ell, \ell' \in \Loops(X)$ based at the same point $x$,
+    \[
+      \phi_c(\ell \vee \ell') = \phi_c(\ell) + \phi_c(\ell').
+      \]
+    \item \textbf{Primitive property:}
+    \[
+      \phi_c^*(\theta_\omega) = \CHO\omega \restriction \Loops(X).
+      \]
+  \end{enumerate}
+  
+  \textbf{Remark (Family).}
+  The extension $\phi_c$ depends on the choice of cochain $c$ in the same way as its restriction to $\Loops(X, x_0)$:
+  replacing $c$ by $c + \chi$,
+  where $\chi \colon \FundamentalGroup(X, x_0) \to \Torus_\omega$ is a character,
+  replaces $\phi_c$ by $\phi_{c+\chi} = \phi_c + \chi \circ \Comp$.
+  The family $\{\phi_c\}_c$ of free loop integration functions is therefore an affine space directed by the abelian group of characters $\Hom(\FundamentalGroup(X, x_0), \Torus_\omega)$,
+  just as the family of based integrations is.
+  
+  \textbf{Remark on conjugation.}
+  The extension of $\phi_c$ to the free loop space rests on a simple algebraic fact.
+  The connected components of the based loop space $\Loops(X, x_0)$ form the fundamental group $\FundamentalGroup(X, x_0)$.
+  The connected components of the free loop space $\Loops(X)$,
+  by contrast,
+  correspond to the \emph{conjugacy classes} of $\FundamentalGroup(X, x_0)$.
+  Because $\phi_c$ takes values in the abelian group $\Torus_\omega$,
+  it is strictly invariant under conjugation:
+  for any loop $C \in \Loops(X, x_0)$ and any based loop $L$,
+  \[
+    \phi_c(C \vee L \vee \bar C) = \phi_c(C) + \phi_c(L) - \phi_c(C) = \phi_c(L).
+    \]
+  This abelian property is what allows $\phi_c$ to be extended consistently
+  to the free loop space.
+  
+  \textbf{Remark on Smoothness.}
+  For a plot $\sigma \colon U \to \Loops(X)$,
+  one chooses locally on $U$ a smooth family $r \mapsto \delta_r$
+  of paths from $x_0$ to $\sigma(r)(0)$,
+  by the subduction property of the target map $\Paths(X, x_0, \ast) \to X$.
+  Then $\phi_c \circ \sigma = \phi_c \circ (r \mapsto \delta_r \vee \sigma(r) \vee \bar \delta_r)$,
+  and both maps are smooth.
+  Hence $\phi_c$ is smooth.
+  
+\end{article}
+
+%%----------
+\begin{proof}
+  On the \emph{independence of the connecting path}:
+  Let $\delta'$ be another path from $x_0$ to $x$,
+  and set $C = \delta' \vee \bar \delta \in \Loops(X, x_0)$.
+  The two loops $\delta' \vee \ell \vee \bar \delta'$
+  and $C \vee (\delta \vee \ell \vee \bar \delta) \vee \bar C$
+  are not equal as parametrized loops:
+  the second is obtained from the first by inserting the backtrack
+  $\bar \delta \vee \delta$ between the two halves.
+  The integral of $\CHO\omega$ along this backtrack vanishes,
+  because the backtrack factors through a $1$-plot,
+  so it does not contribute:
+  integrating a $2$-form on a $1$-plot gives zero.
+  Since $\phi_c$ is additive on $\Loops(X, x_0)$ and $\Torus_\omega$ is abelian,
+  \[
+    \phi_c(C \vee (\delta \vee \ell \vee \bar \delta) \vee \bar C)
+    = \phi_c(C) + \phi_c(\delta \vee \ell \vee \bar \delta) - \phi_c(C)
+    = \phi_c(\delta \vee \ell \vee \bar \delta).
+    \]
+  Hence $\phi_c(\ell)$ does not depend on the choice of $\delta$.
+  
+  Since the value is independent of the connecting path,
+  this extension is uniquely characterized as the only conjugation-invariant map $\Loops(X) \to \Torus_\omega$
+  whose restriction to $\Loops(X, x_0)$ is $\phi_c$
+  (equivalently, the unique smooth extension satisfying $\phi_c^*(\theta_\omega) = \CHO\omega \restriction \Loops(X)$).
+  We denote this extension by the same letter $\phi_c$.
+  
+  On the \emph{additivity}:
+  Let $\ell, \ell' \in \Loops(X, x)$,
+  and choose a path $\delta$ from $x_0$ to $x$.
+  The two loops
+  \[
+    \delta \vee (\ell \vee \ell') \vee \bar \delta
+    \QuadText{and}
+    (\delta \vee \ell \vee \bar \delta) \vee (\delta \vee \ell' \vee \bar \delta)
+    \]
+  are not equal as parametrized loops:
+  the second is obtained from the first by inserting the backtrack
+  $\bar \delta \vee \delta$ at the junction between $\ell$ and $\ell'$.
+  The integral of $\CHO\omega$ along this backtrack vanishes,
+  because computing it amounts to integrating the $2$-form $\omega$ on a $1$-plot,
+  which contributes zero.
+  Both factors on the right-hand side are based at $x_0$,
+  so by additivity of $\phi_c$ on $\Loops(X, x_0)$:
+  \[
+    \phi_c(\ell \vee \ell')
+    = \phi_c(\delta \vee \ell \vee \bar \delta) + \phi_c(\delta \vee \ell' \vee \bar \delta)
+    = \phi_c(\ell) + \phi_c(\ell').
+    \]
+  
+  On the \emph{primitive property}:
+  Because a $1$-form in diffeology is determined by its evaluation on $1$-plots \cite[\textsection 6.37]{PIZ13},
+  let $s \mapsto \ell_s$ be any $1$-plot of $\Loops(X)$.
+  Locally around any parameter value $s_0$,
+  by the subduction property of $\1 \colon \Paths(X, x_0, \ast) \to X$,
+  choose a smooth family $s \mapsto \delta_s$ of paths from $x_0$ to $\ell_s(0)$.
+  Then $s \mapsto \delta_s \vee \ell_s \vee \bar \delta_s$ is a $1$-plot of $\Loops(X, x_0)$,
+  and $\phi_c(\ell_s) = \phi_c(\delta_s \vee \ell_s \vee \bar \delta_s)$.
+  Using the primitive property of $\phi_c$ on $\Loops(X, x_0)$ and the concatenation identity of Article~\ref{art:Integrating Concatenations over Homotopies},
+  we compute:
+  \begin{align*}
+    \bigl(\phi_c^*(\theta_\omega)\bigr)(s \mapsto \ell_s)
+    &= \theta_\omega\bigl(s \mapsto \phi_c(\delta_s \vee \ell_s \vee \bar \delta_s)\bigr) \\
+    &= \CHO\omega(s \mapsto \delta_s \vee \ell_s \vee \bar \delta_s) \\
+    &= \CHO\omega(s \mapsto \delta_s) + \CHO\omega(s \mapsto \ell_s) + \CHO\omega(s \mapsto \bar \delta_s).
+  \end{align*}
+  Since $\CHO\omega(s \mapsto \bar \delta_s) = - \CHO\omega(s \mapsto \delta_s)$,
+  the first and third terms cancel identically,
+  even when the basepoint $\ell_s(0)$ moves with $s$.
+  Thus $\bigl(\phi_c^*(\theta_\omega)\bigr)(s \mapsto \ell_s) = \CHO\omega(s \mapsto \ell_s)$,
+  which proves $\phi_c^*(\theta_\omega) = \CHO\omega \restriction \Loops(X)$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Chasles Function
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Chasles Function]
+  \label{art:The Chasles Function}
+  
+  We recall the space of pairs of paths with coincident endpoints:
+  \[
+    \Paths_2(X) = \{ (\gamma, \gamma') \in \Paths(X) \times \Paths(X) \mid \EndsMap(\gamma) = \EndsMap(\gamma') \}.
+    \]
+  Let $(\gamma, \gamma') \in \Paths_2(X)$,
+  so that $\gamma(0) = \gamma'(0) = x$ and $\gamma(1) = \gamma'(1) = x'$.
+  The concatenation $\gamma \vee \bar \gamma'$ forms a closed loop based at $x$.
+  
+  We define the \emph{Chasles function} $\Phi_c \colon \Paths_2(X) \to \Torus_\omega$ by:
+  \[
+    \Phi_c(\gamma, \gamma') = \phi_c(\gamma \vee \bar \gamma'),
+    \]
+  where $\phi_c \colon \Loops(X) \to \Torus_\omega$ is the global integration function (Article~\ref{art:Extension to the Free Loop Space}) associated with the cochain $c$.
+  The definition involves no auxiliary path,
+  because $\phi_c$ is defined directly on the free loop space.
+  
+  \begin{proposition}[(Chasles Identity)]
+    For any three paths $\gamma, \gamma', \gamma''$ with the same endpoints,
+    \[
+      \Phi_c(\gamma, \gamma') + \Phi_c(\gamma', \gamma'') = \Phi_c(\gamma, \gamma'').
+      \]
+  \end{proposition}
+  
+  The Chasles Function $\Phi_c$ is the global relative action on pairs of paths with the same endpoints.
+  It satisfies the Chasles cocycle identity,
+  and its vanishing defines the equivalence relation $\sim_c$
+  from which the prequantum groupoid $\Groupoid{T}_c$ is distilled.
+  
+  \textbf{Remark (Family).}
+  The Chasles function $\Phi_c$ depends on the choice of cochain $c$
+  in the same way as the global integration function:
+  replacing $c$ by $c + a$,
+  where $a \colon \FundamentalGroup(X, x_0) \to \Torus_\omega$ is a homomorphism,
+  replaces $\Phi_c$ by:
+  \[
+    \Phi_{c+a}(\gamma, \gamma')
+    = \Phi_c(\gamma, \gamma') + a \circ \Comp(\gamma \vee \bar \gamma'),
+    \]
+  where $\Comp \colon \Loops(X) \to \pi_0(\Loops(X))$ is the component map of the free loop space.
+  Since $\Torus_\omega$ is abelian,
+  the value $a \circ \Comp(\gamma \vee \bar \gamma')$
+  is independent of the choice of basepoint for the loop $\gamma \vee \bar \gamma'$,
+  and the formula is well-defined.
+  The family $\{\Phi_c\}_c$ of Chasles functions is therefore
+  an affine space directed by the abelian group
+  $\Hom(\FundamentalGroup(X, x_0), \Torus_\omega)$,
+  just as the family of global integration functions is.
+  
+\end{article}
+
+%%----------
+\begin{proof}
+  The loop $\gamma \vee \bar\gamma''$ and the concatenation
+  $(\gamma \vee \bar\gamma') \vee (\gamma' \vee \bar\gamma'')$
+  are not equal as parametrized loops:
+  the second is obtained from the first by inserting the backtrack
+  $\bar\gamma' \vee \gamma'$ at the junction between the two factors.
+  The integral of $\CHO\omega$ along this backtrack vanishes,
+  because computing it amounts to integrating the $2$-form $\omega$ on a $1$-plot.
+  Then,
+  both factors $(\gamma \vee \bar\gamma')$ and $(\gamma' \vee \bar\gamma'')$
+  are loops based at $x$,
+  so:
+  \[
+    \Phi_c(\gamma, \gamma'')
+    = \phi_c(\gamma \vee \bar\gamma')
+    + \phi_c(\gamma' \vee \bar\gamma'')
+    = \Phi_c(\gamma, \gamma') + \Phi_c(\gamma', \gamma'').
+    \]
+  by additivity of $\phi_c$ on free loops sharing a basepoint.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Section — The General Prequantum Groupoids
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The General Prequantum Groupoids}
+\label{sec:The General Prequantum Groupoids}
+
+All the geometric ingredients are now in place to construct the prequantum groupoids for an arbitrary connected parasymplectic space $(X, \omega)$.
+The Total Group of Periods $\Periods_\omega$,
+incorporating spherical,
+toric,
+and surfacic contributions,
+ensures that the global integration functions $\phi_c$ are morphisms from the magma of based loops to the torus of periods,
+and that the Chasles functions $\Phi_c$ are well-defined
+without any auxiliary choice of basepoint or connecting path.
+
+In this section,
+we distill the Primordial Quantum Broth $(\Paths(X), \CHO\omega)$ into a family of prequantum groupoids $\{\Groupoid{T}_c\}_c$,
+one for each choice of cochain $c$.
+We prove that the space of morphisms of each such groupoid carries a unique left and right-invariant prequantum $1$-form $\blambda_c$,
+and that its isotropy group is connected and isomorphic to the total torus of periods $\Torus_\omega$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Quantum Broth
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Quantum Broth]
+  \label{art:The Quantum Broth}
+  
+  Before crystallizing the structure into a groupoid,
+  we must recognize the fundamental geometric object from which all quantum structures derive.
+  We call the pair $(\Paths(X), \CHO\omega)$ the \emph{Primordial Quantum System},
+  or more picturesquely,
+  the \emph{Quantum Broth}.%
+  \footnote{This structure possesses a concrete existence in diffeology;
+  it is not merely a figure of speech.
+  Diffeology was expressly developed to handle such infinite-dimensional structures
+  ---a functional space equipped with a genuine differential form---
+  with simplicity and geometric rigor.
+  It applies with equal force to spaces like the torus of periods,
+  which lack classical manifold charts,
+  yet are diffeologically rich and geometrically non-trivial.}
+  This infinite-dimensional space contains every possible fluctuation of the system.
+  We recall that the parasymplectic space $(X, \omega)$ represents the space of complete motions of a dynamical system or a space of elementary fields.
+  By integration,
+  the Action Form $\CHO\omega \in \DForms^1(\Paths(X))$ assigns a potential phase to every finite fluctuation of a motion.
+  However,
+  this space is noisy:
+  it contains infinitely many distinct paths that are physically indistinguishable because they differ by virtual fluctuations carrying no parasymplectic action modulo periods.
+  
+  The construction of the prequantum groupoids $\Groupoid{T}_c$,
+  associated with every resolution of the surfacic cocycle $\tau$,
+  is the geometric process of \emph{distilling} this broth.
+  We identify paths that carry the same phase information,
+  collapsing the infinite redundancy of the broth into the precise relational geometry of the groupoid.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Equivalence Relation
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Equivalence Relation]
+  \label{art:The Equivalence Relation}
+  
+  For every resolution of the surfacic cocycle $c$,
+  there is a distillation of the Quantum Broth given by the \emph{coherence relation} $\sim_c$ on $\Paths(X)$,
+  reducing,
+  when $\FundamentalGroup(X) = \{1\}$,
+  to the relation of Article~\ref{art:equivalence-relation}:
+  \[
+    \gamma \sim_c \gamma'
+    \QuadText{if and only if}
+    \EndsMap(\gamma) = \EndsMap(\gamma') \QuadText{and} \Phi_c(\gamma, \gamma') = 0 \in \Torus_\omega.
+    \]
+  Here,
+  $\EndsMap(\gamma) = (\gamma(0), \gamma(1)) \in X \times X$ is the ends map,
+  and $\Phi_c \colon \Paths_2(X) \to \Torus_\omega$ is the Chasles function defined in Section~\ref{sec:The Rectified Chasles Cocycles and Global Integrations}.
+  
+  For each choice of cochain $c$,
+  the relation $\sim_c$ identifies paths sharing the same endpoints
+  whose relative parasymplectic action,
+  corrected by the cochain $c$ on the components of the loop space,
+  vanishes in the total torus of periods $\Torus_\omega = \fieldR/\Periods_\omega$.
+  When the cochain is trivial,
+  this reduces to the intrinsic condition
+  that the relative parasymplectic action belongs to $\Periods_\omega$.
+  
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Definition of the Groupoids
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Definition of the Groupoids]
+  \label{art:Definition of the Groupoids}
+  
+  Given a resolution $c$ of the surfacic cocycle $\tau$,
+  the quotient of the space of paths by the coherence relation $\sim_c$
+  defines the morphisms of the prequantum groupoid $\Groupoid{T}_c$.
+  
+  \begin{definition}[(The Prequantum Groupoids)]
+    The \emph{Prequantum Groupoid} $\Groupoid{T}_c$ is the category internal to diffeology defined by:
+    \[
+      \Obj(\Groupoid{T}_c) = X, \quad \Mor(\Groupoid{T}_c) = \cY_c = \Paths(X) / \!\sim_c.
+      \]
+    The source and target maps $\Src, \Trg \colon \cY_c \to X$ are induced by the end-points evaluation maps $\0, \1 \colon \Paths(X) \to X$:
+    \[
+      \Src([\gamma]_c) = \gamma(0), \quad \Trg([\gamma]_c) = \gamma(1).
+      \]
+    The composition of composable morphisms is induced by the concatenation of paths:
+    \[
+      [\gamma]_c \cdot [\gamma']_c = [\gamma \vee \gamma']_c,
+      \QuadText{for} \gamma(1) = \gamma'(0).
+      \]
+    The unit map $x \mapsto \Id_x = [\ConstPath{x}]_c$ assigns to each classical motion $x \in X$ the class of the constant path at $x$.
+  \end{definition}
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Structural Properties
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Structural Properties]
+  \label{art:Structural Properties}
+  
+  The resulting object $\Groupoid{T}_c$ is a fibrating diffeological groupoid
+  equipped with a prequantum $1$-form,
+  constructed in this article for a fixed cochain $c$
+  (Section~\ref{sec:The Rectified Chasles Cocycles and Global Integrations}).
+  
+  \begin{theorem}[(The Prequantum Structure)]
+    Let $(X, \omega)$ be a connected parasymplectic diffeological space with $\omega \neq 0$,
+    and let $c$ be a resolution of the surfacic cocycle $\tau$.
+    The groupoid $\Groupoid{T}_c$ satisfies the following structural properties:
+    \begin{enumerate}
+      \item It is a fibrating diffeological groupoid over $X$,
+      meaning that the projection $\EndsMap \colon \cY_c \to X \times X$ is a subduction.
+      \item The isotropy group at any point $x \in X$,
+      $\Groupoid{T}_{c, x} = \Mor_{\Groupoid{T}_c}(x, x)$,
+      is connected and isomorphic to the total torus of periods,
+      via the descent of the integration function $\phi_c$:
+      \[
+        \Groupoid{T}_{c, x} \simeq \Torus_\omega = \fieldR/\Periods_\omega.
+        \]
+      \item There exists a unique left- and right-invariant $1$-form $\blambda_c \in \DForms^1(\cY_c)$,
+      the \emph{prequantum $1$-form},
+      such that $\Class_c^*(\blambda_c) = \CHO\omega$,
+      where $\Class_c \colon \Paths(X) \to \cY_c$ is the quotient projection.
+      \item The curvature of $\blambda_c$ satisfies the structure equation:
+      \[
+        \der\blambda_c = \Trg^*(\omega) - \Src^*(\omega).
+        \]
+    \end{enumerate}
+  \end{theorem}
+  
+\end{article}
+
+%%----------
+\begin{proof}
+  We prove successively:
+  
+\textit{1.~Groupoid structure and subduction.}
+  If $\gamma \sim_c \gamma_1$ and $\eta \sim_c \eta_1$ with $\gamma(1) = \eta(0)$,
+  then inserting the zero-action backtrack $\bar\gamma \vee \gamma$ inside
+  $(\gamma \vee \eta) \vee \overline{(\gamma_1 \vee \eta_1)} = \gamma \vee (\eta \vee \bar\eta_1) \vee \bar\gamma_1$
+  and applying additivity and conjugation invariance of $\phi_c$
+  (Article~\ref{art:Extension to the Free Loop Space}) yields:
+  \[
+    \Phi_c(\gamma \vee \eta, \gamma_1 \vee \eta_1)
+    = \phi_c\bigl(\gamma \vee (\eta \vee \bar\eta_1) \vee \bar\gamma\bigr) + \phi_c(\gamma \vee \bar\gamma_1)
+    = \Phi_c(\eta, \eta_1) + \Phi_c(\gamma, \gamma_1) = 0.
+    \]
+  Hence $\sim_c$ is compatible with concatenation;
+  smoothness of composition,
+  inversion,
+  and the unit induction follow exactly as in Chapter~\ref{chap:The Prequantum Groupoid for Simply Connected Spaces}
+  (Article~\ref{art:groupoid-quantum-transitions}).
+  The ends map on the quotient is related to the ends map on $\Paths(X)$ by:
+  \[
+    \EndsMap_{\Paths} = \EndsMap_{\cY_c} \circ \Class_c.
+    \]
+  Since $\EndsMap_{\Paths} \colon \Paths(X) \to X \times X$ is a subduction on a connected space \cite[\textsection 5.6]{PIZ13}
+  and $\Class_c$ is a subduction,
+  the factorization $\EndsMap_{\cY_c}$ is also a subduction.
+  
+  \medskip
+  \noindent
+  \textit{2.~Isotropy and connectedness.}
+  The isotropy at the basepoint $x_0$ consists of the morphism classes of loops in $\Loops(X, x_0)$.
+  Two such classes $[\ell]_c$ and $[\ell']_c$ coincide
+  if and only if $\Phi_c(\ell, \ell') = 0$,
+  which by additivity of $\phi_c$ on based loops is equivalent to $\phi_c(\ell) = \phi_c(\ell')$.
+  Therefore the induced map on the quotient,
+  \[
+    \overline{\phi_c} \colon \Groupoid{T}_{c, x_0} \to \Image(\phi_c) \subset \Torus_\omega,
+    \]
+  is a well-defined injective smooth group homomorphism.
+  
+  We prove that $\phi_c \restriction \Loops(X, x_0)$ is a subduction onto $\Torus_\omega$.
+  Consider the contractible space $\Paths(L_0, \ConstPath{x_0}, \ast)$ of paths in the contractible component $L_0 = \Loops(X, x_0)^0$ starting at $\ConstPath{x_0}$,
+  and define $\FF \colon \Paths(L_0, \ConstPath{x_0}, \ast) \to \fieldR$ by $\FF(\sigma) = \int_\sigma \CHO\omega$.
+  Since $\omega \neq 0$,
+  the exact construction of Chapter~\ref{chap:The Prequantum Groupoid for Simply Connected Spaces}
+  (Article~\ref{art:The-Isotropy-Group}, Steps~2 and~3)
+  takes place entirely inside $L_0$ and shows that $\Image(\FF) = \fieldR$ and that $\FF$ is a subduction onto $\fieldR$.
+  Because $c(0) = 0$,
+  we have $(\phi_c \restriction L_0) \circ \1 = \pi_\omega \circ \FF$.
+  Since both $\pi_\omega \colon \fieldR \to \Torus_\omega$ and $\FF$ are subductions,
+  $\phi_c \restriction L_0$ (and hence $\phi_c \restriction \Loops(X, x_0)$) is a subduction onto $\Torus_\omega$ \cite[\textsection 1.51]{PIZ13}.
+  Since $\Class_c \restriction \Loops(X, x_0) \colon \Loops(X, x_0) \to \Groupoid{T}_{c, x_0}$ is also a subduction,
+  $\overline{\phi_c} \colon \Groupoid{T}_{c, x_0} \to \Torus_\omega$ is an isomorphism of diffeological groups.
+  
+  We extend the result to an arbitrary basepoint $x \in X$.
+  Since $X$ is connected,
+  choose a smooth path $\delta$ from $x_0$ to $x$.
+  The smooth maps $\ell \mapsto \delta \vee \ell \vee \bar\delta$ from $\Loops(X, x)$ to $\Loops(X, x_0)$
+  and $\ell' \mapsto \bar\delta \vee \ell' \vee \delta$ in the reverse direction
+  preserve $\sim_c$ and are mutual inverses modulo $\sim_c$ (since backtracks $\delta \vee \bar\delta$ have vanishing action under $\Phi_c$).
+  They therefore descend to mutually inverse smooth group homomorphisms between $\Groupoid{T}_{c, x}$ and $\Groupoid{T}_{c, x_0}$.
+  Hence all isotropy groups $\Groupoid{T}_{c, x}$ are smoothly isomorphic to $\Torus_\omega$.
+  Since $\Torus_\omega = \fieldR/\Periods_\omega$ is the image of the connected line $\fieldR$ under a smooth map,
+  it is connected,
+  and so are all isotropy groups.
+  
+  \medskip
+  \noindent
+  \textit{3.~The prequantum form $\blambda_c$.}
+  To prove the existence and uniqueness of $\blambda_c$,
+  we apply the Diffeological Descent Criterion \cite[\textsection 6.38]{PIZ13}.
+  First note that on $\Paths_2(X)$,
+  the Chasles function $\Phi_c(\gamma, \gamma') = \phi_c(\gamma \vee \bar\gamma')$ satisfies
+  $\Phi_c^*(\theta_\omega) = \Proj_1^*(\CHO\omega) - \Proj_2^*(\CHO\omega)$:
+  indeed,
+  for any $1$-plot $s \mapsto (\gamma_s, \gamma'_s)$ of $\Paths_2(X)$,
+  the primitive property of $\phi_c$ on $\Loops(X)$ and additivity over concatenated homotopies give
+  \[
+    \Phi_c^*(\theta_\omega)(s \mapsto (\gamma_s, \gamma'_s))
+    = \CHO\omega(s \mapsto \gamma_s \vee \bar\gamma'_s)
+    = \CHO\omega(s \mapsto \gamma_s) - \CHO\omega(s \mapsto \gamma'_s).
+    \]
+  Now let $P, P' \colon U \to \Paths(X)$ be two plots such that $\Class_c \circ P = \Class_c \circ P'$.
+  Then $(P, P')$ is a plot of $\Paths_2(X)$ on which $\Phi_c \circ (P, P') = 0$ is constant.
+  Pulling back $\theta_\omega$ along this constant plot gives:
+  \[
+    0 = (\Phi_c \circ (P, P'))^*(\theta_\omega)
+    = (P, P')^*(\Phi_c^*\theta_\omega)
+    = \CHO\omega(P) - \CHO\omega(P'),
+    \]
+  so $\CHO\omega(P) = \CHO\omega(P')$ on $U$.
+  By the descent criterion,
+  $\CHO\omega$ descends to a unique smooth $1$-form $\blambda_c$ on $\cY_c$ such that $\Class_c^*(\blambda_c) = \CHO\omega$.
+  The left- and right-invariance follows directly from the invariance of $\CHO\omega$ under path concatenation.
+  
+  \medskip
+  \noindent
+  \textit{4.~Curvature.}
+  Applying the chain-homotopy identity to $\CHO\omega$:
+  \[
+    \der\CHO\omega = \1_{\Paths}^*(\omega) - \0_{\Paths}^*(\omega) - \CHO(\der\omega).
+    \]
+  Since $\der\omega = 0$,
+  we have $\der\CHO\omega = \1_{\Paths}^*(\omega) - \0_{\Paths}^*(\omega)$.
+  The endpoint maps on $\Paths(X)$ and on $\cY_c$ are related by:
+  \[
+    \1_{\Paths} = \Trg \circ \Class_c,
+    \quad
+    \0_{\Paths} = \Src \circ \Class_c.
+    \]
+  Pulling back $\der\blambda_c$ along the subduction $\Class_c$:
+  \begin{align*}
+    \Class_c^*(\der\blambda_c)
+    &= \der(\Class_c^*\blambda_c) \\
+    &= \der\CHO\omega \\
+    &= \1_{\Paths}^*(\omega) - \0_{\Paths}^*(\omega) \\
+    &= \Class_c^*(\Trg^*\omega - \Src^*\omega).
+  \end{align*}
+  Since $\Class_c$ is a subduction,
+  this yields $\der\blambda_c = \Trg^*\omega - \Src^*\omega$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Quantum Sectors and Motions
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Quantum Sectors and Motions]
+  \label{art:Quantum Sectors and Motions}
+  
+  For each cochain $c$ resolving the surfacic coboundary,
+  the prequantum groupoid $\Groupoid{T}_c$ constructed in the previous articles comes with its space of morphisms $\cY_c = \Mor(\Groupoid{T}_c)$ and its prequantum $1$-form $\blambda_c$.
+  
+  \begin{definition}[(Quantum Sectors)] We call the pair $(\Groupoid{T}_c, \blambda_c)$ the \emph{sector} $c$ of the parasymplectic space $(X, \omega)$,
+    and we call $\cY_c$ the \emph{space of quantum motions} of the sector.
+  \end{definition}
+  
+  The classical space $X$ appears as the \emph{skeleton} of units inside $\cY_c$,
+  and the non-identity morphisms form the \emph{quantum fog} of open channels of transition between distinct classical motions.
+  Each closed morphism (isotropy loop) $[\ell]_c$ carries a phase $\phi_c(\ell) \in \Torus_\omega$,
+  and any two open fluctuations $\gamma, \gamma'$ sharing the same endpoints carry a relative phase $\Phi_c(\gamma, \gamma') = \phi_c(\gamma \vee \bar\gamma') \in \Torus_\omega$.
+  
+  \medskip
+  \noindent
+  \textbf{What is intrinsic and what is framed.}
+  The classical space of motions $X$,
+  the space of paths $\Paths(X)$,
+  and the Action Form $\CHO\omega$ are intrinsic to $(X, \omega)$.
+  The phase $\phi_c(\ell)$ of a loop $\ell$,
+  and the relative phase $\Phi_c(\gamma, \gamma')$ of two fluctuations $\gamma, \gamma'$ with the same endpoints,
+  are framed by the cochain $c$:
+  under a change of sector $c \to c + \chi$,
+  they shift by $\chi(\ell)$ and $\chi(\gamma \vee \bar\gamma')$ respectively.
+  What is intrinsic,
+  on the other hand,
+  is the relative phase between two fluctuations in the same fixed-ends homotopy class
+  (so that $\gamma \vee \bar\gamma'$ is contractible),
+  because $\chi(\gamma \vee \bar\gamma') = 0$.
+  It is this relative phase that produces interference.
+  The coherence relation $\sim_c$ identifies the fluctuations whose relative phase vanishes.
+  So the identity of a quantum transition is not a property of the fluctuation alone,
+  but of the fluctuation relative to a phase frame,
+  and the sector $c$ provides such a frame,
+  component by component of the path space.
+  
+  \medskip
+  \noindent
+  \textbf{The family and its character action.}
+  The space of quantum motions depends on $c$,
+  and the family $\{\cY_c\}_c$ collects all the realizations of the quantum structure over the same classical data $(X, \omega)$.
+  Let $\chi = c' - c \in \Hom(\FundamentalGroup(X, x_0), \Torus_\omega)$,
+  where $c, c'$ are two cochains resolving the surfacic coboundary.
+  Then,
+  for all $(\gamma, \gamma') \in \Paths_2(X)$:
+  \[
+    \Phi_{c'}(\gamma, \gamma') = \Phi_c(\gamma, \gamma') + \chi(\gamma \vee \bar\gamma').
+    \]
+  Thus,
+  for two paths with the same endpoints:
+  \[
+    \gamma \sim_{c'} \gamma'
+    \QuadText{if and only if}
+    \Phi_c(\gamma, \gamma') + \chi(\gamma \vee \bar\gamma') = 0.
+    \]
+  From this identity,
+  the character group $\Hom(\FundamentalGroup(X, x_0), \Torus_\omega)$
+  acts on the family of quantum sectors by:
+  \[
+    \chi \cdot \Groupoid{T}_c = \Groupoid{T}_{c + \chi}.
+    \]
+  The action is free and transitive,
+  so the family is an affine space directed by the character group.
+  Since no frame is privileged by the geometry of $(X, \omega)$ alone,
+  the family itself,
+  and not a single sector,
+  is the intrinsic quantum object.
+  
+  \begin{definition}[(Moduli space of quantum sectors)]
+    The \emph{moduli space of quantum sectors} over $(X, \omega)$ is the character group:
+    \[
+      \cM(X, \omega) = \Hom(\FundamentalGroup(X, x_0), \Torus_\omega),
+      \]
+    and the map $\chi \mapsto \Groupoid{T}_{c + \chi}$ is a bijection from $\cM(X, \omega)$ onto the family of sectors.
+  \end{definition}
+  
+  \textbf{Remark (Base cochain).}
+  The bijection depends on the choice of the base cochain $c$,
+  which fixes which sector is called $\chi = 0$.
+  What is intrinsic to $(X, \omega)$ is the affine space of sectors,
+  directed by the character group,
+  and the action of $\Diff(X, \omega)$ on it,
+  discussed in a later article.
+  
+  \textbf{Remark (Evaluation on free loops).}
+  The value $\chi(\gamma \vee \bar\gamma')$ requires a word of explanation:
+  the loop $\gamma \vee \bar\gamma'$ is based at the common endpoint of $\gamma$ and $\gamma'$,
+  while the character $\chi$ is defined on the based fundamental group $\FundamentalGroup(X, x_0)$.
+  To evaluate $\chi$ on such a loop,
+  one transports it to $x_0$ by an auxiliary path,
+  and evaluates $\chi$ on the resulting class.
+  The value does not depend on the auxiliary path:
+  a different path changes the class by a conjugation,
+  and $\chi$ is invariant under conjugation because its target $\Torus_\omega$ is abelian.
+  The evaluation is therefore well-defined on free homotopy classes of loops.
+  
+  \medskip
+  \noindent
+  \textbf{Two readings of the choice of $c$.}
+  The choice of cochain admits two complementary readings.
+  \emph{Geometrical}:
+  a trivialization of the surfacic extension over $\Torus_\omega$,
+  using only the objects of this chapter.
+  \emph{Physical}:
+  a geometrical background --- a magnetic flux,
+  a $\theta$-angle,
+  a Wilson line at infinity.
+  The Aharonov--Bohm effect is the paradigm:
+  the flux selects a character,
+  and the interference pattern measures the difference between two sectors.
+  The two readings are not merely analogous:
+  the freedom of the family and the space of geometrical backgrounds are the same group,
+  and the framework prepares the input that the physics supplies.
+  
+  \medskip
+  \noindent
+  \textbf{A remark on the vocabulary.}
+  We use \emph{sector} in its geometrical sense,
+  not in the sense of a state of the quantum system.
+  The elements of $\cY_c$ are transitions between classical motions,
+  not states in the Hilbert-space sense.
+  States will appear only at the threshold of analysis,
+  when a polarization is chosen and the prequantum algebra is represented on a Hilbert space.
+  What the choice of $c$ fixes is not a state but a sector:
+  the geometrical frame against which the quantum structure is realized.
+  
+\end{article}
+
+\begin{proof}
+  Let $\chi = c' - c \in \Hom(\FundamentalGroup(X, x_0), \Torus_\omega)$,
+  where $c, c'$ are two cochains resolving the surfacic coboundary.
+  By the family item of Article~\ref{art:The Rectified Integrations on Based Loops},
+  \[
+    \Phi_{c'}(\gamma, \gamma') = \Phi_c(\gamma, \gamma') + \chi(\gamma \vee \bar\gamma'),
+    \]
+  for all $(\gamma, \gamma') \in \Paths_2(X)$.
+  Freeness and transitivity of the character action follow immediately.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Explicit Construction: The Surface of Genus 2
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Explicit Construction: The Surface of Genus 2]
+  \label{art:Explicit Construction: The Surface of Genus 2}
+  
+  Let us examine a compact,
+  orientable surface of genus $2$,
+  denoted by $\Sigma_2$,
+  equipped with an area form $\omega$.
+  This example perfectly illustrates the mechanics of the Total Group of Periods,
+  because the spherical and toric periods vanish completely,
+  leaving only the surfacic periods to generate the quantum phase.
+  
+  Throughout this article,
+  we fix a cochain $c$ resolving the surfacic coboundary,
+  and write $\Groupoid{T}_c$, $\cY_c$, $\phi_c$, $\Phi_c$
+  for the corresponding prequantum groupoid and its objects,
+  sometimes suppressing the subscript $c$ for readability.
+  
+  \medskip
+  \noindent
+  \textit{1. The Vanishing of Spherical and Toric Periods.}
+  The surface $\Sigma_2$ has a contractible universal cover,
+  the hyperbolic plane $\HH^2$.
+  Therefore,
+  its second homotopy group is trivial:
+  $\pi_2(\Sigma_2) = \{0\}$.
+  This immediately implies that there are no spherical periods:
+  $\Periods_\sph = \{0\}$.
+  
+  Furthermore,
+  any smooth map $\Sigma \colon \Torus^2 \to \Sigma_2$ has degree zero.
+  Indeed,
+  the induced homomorphism on the fundamental group:
+  \[
+    \Sigma_* \colon \ringZ^2
+    = \FundamentalGroup(\Torus^2)
+    \longrightarrow
+    \FundamentalGroup(\Sigma_2),
+    \]
+  has abelian image,
+  since $\ringZ^2$ is abelian.
+  But every abelian subgroup of the fundamental group
+  of a closed surface of genus at least $2$ is cyclic.
+  Hence the image of $\Sigma_*$ is either trivial
+  or infinite cyclic.
+  In the first case,
+  $\Sigma$ lifts to the universal cover $\HH^2$,
+  which is contractible,
+  so $\Sigma$ is null-homotopic.
+  In the second case,
+  $\Sigma$ lifts to the intermediate cover
+  $\HH^2 / \ringZ$,
+  which is an open annulus,
+  homotopy equivalent to the circle,
+  and therefore has trivial second homology.
+  In either case,
+  $\Sigma$ induces the zero map on the second homology,
+  and therefore has degree zero.
+  
+  Consequently,
+  the integral of the area form $\omega$ over any mapped torus is strictly zero.
+  This implies that the toric periods also vanish:
+  $\Periods_\tor = \{0\}$,
+  so $\Torus_\tor = \fieldR$.
+  
+  \medskip
+  \noindent
+  \textit{2. The Surfacic Period and the Fundamental Polygon.}
+  The fundamental group $\FundamentalGroup(\Sigma_2, x_0)$ is generated by four loops $a_1, b_1, a_2, b_2$,
+  subject to the single defining relation:
+  \[
+    R = [a_1, b_1] \cdot [a_2, b_2] = 0.
+    \]
+  Geometrically,
+  this relation corresponds to the concatenated loop:
+  \[
+    \gamma_R = a_1 \vee b_1 \vee \bar{a}_1 \vee \bar{b}_1 \vee a_2 \vee b_2 \vee \bar{a}_2 \vee \bar{b}_2 \in \Loops_0(\Sigma_2, x_0).
+    \]
+  If we lift this contractible loop to the universal cover $\HH^2$,
+  it forms a closed loop $\tilde{\gamma}_R$ that constitutes the boundary of a regular octagon,
+  which is the fundamental domain of the surface.
+  The accumulated cocycle $\mathcal{T}(R)$ is defined by integrating the path-primitive $\CHO\omega$ along a smooth homotopy from the constant loop $\ConstPath{x_0}$ to $\gamma_R$.
+  By the chain-homotopy identity and Stokes' theorem on the simply connected space $\HH^2$,
+  this integral is exactly the parasymplectic area enclosed by the lifted boundary:
+  \[
+    \mathcal{T}(R) = \int_{\ConstPath{x_0}}^{\gamma_R} \CHO\omega = \iint_{\text{Octagon}} \hspace{-1em} \tilde{\omega} = \Area(\Sigma_2) = A.
+    \]
+  Therefore,
+  the Total Group of Periods is generated entirely by this surfacic relation:
+  \[
+    \Periods_\omega = A \ringZ.
+    \]
+  The total torus of periods is $\Torus_\omega = \fieldR / A \ringZ$.
+  
+  \medskip
+  \noindent
+  \textit{3. How the Contractible Loops Sweep Out $\fieldR$.}
+  Although the general theorem in Article~\ref{art:Structural Properties} already guarantees that the integration function on $L_0$ covers the entire real line $\fieldR$ before the quotient,
+  it is highly instructive to visualize exactly how this occurs on a compact surface.
+  A loop $\ell \in L_0$ lifts to a closed loop $\tilde{\ell}$ in the universal cover $\HH^2$.
+  Because $\HH^2$ is simply connected,
+  $\tilde{\ell}$ bounds a unique smooth $2$-disk $D$.
+  The value of the path-primitive $\CHO\omega$ on any path $\sigma$ from $\ConstPath{x_0}$ to $\ell$ evaluates the parasymplectic area of this disk:
+  \[
+    \int_\sigma \CHO\omega = \iint_D \tilde{\omega}.
+    \]
+  Because the hyperbolic plane $\HH^2$ has infinite total area,
+  there exists a smooth $1$-parameter family of loops $s \mapsto \tilde{\ell}_s$ in $\HH^2$ such that the parasymplectic area of the disk bounded by $\tilde{\ell}_s$ is exactly $s$,
+  for any $s \in \fieldR$.
+  Projecting this family back down to $\Sigma_2$ yields a smooth path of contractible loops $\sigma(s) = \ell_s$ that wrap around the surface,
+  folding over themselves.
+  Evaluating the integration function along this path gives $\FF(\sigma|_{[0, s]}) = s$.
+  Thus,
+  we see concretely how the contractible loops alone sweep out the entire real line $\fieldR$.
+  When we project to $\Torus_\omega = \fieldR / A\ringZ$,
+  the image $\phi_c(L_0)$ wraps around this $1$-dimensional torus of periods infinitely many times,
+  covering it completely.
+  
+  \begin{figure}[tb]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/fig-Octagon.pdf}
+    \caption{\small\textbf{The Fundamental Octagon: A GQbP Action Integrator.}
+    The boundary is the concatenated loop $\gamma_R \in \Loops_0(\Sigma_2, x_0)$.
+    Integrating the path-primitive $\CHO\omega$ along a homotopy to $\gamma_R$ evaluates the total parasymplectic area of the interior:
+    $\mathcal{T}(R) = A$.
+    Quotienting by $\Periods_\omega = A\ringZ$ collapses this non-zero boundary action to the identity morphism $\Id_{x_0}$ in the groupoid $\Groupoid{T}_c$.}
+    \label{fig:octagon}
+  \end{figure}
+  
+  \medskip
+  \noindent
+  \textit{4. Restoring the Fundamental Group Relation.}
+  To understand the necessity of the surfacic period,
+  consider the algebraic structure of the morphisms in the groupoid.
+  The concatenation of the eight generator loops yields the contractible loop $\gamma_R$.
+  In the groupoid $\Groupoid{T}_c$,
+  this concatenation corresponds to the composition of their respective morphisms:
+  \[
+    [a_1]_c \cdot [b_1]_c \cdot [\bar{a}_1]_c \cdot [\bar{b}_1]_c \cdot [a_2]_c \cdot [b_2]_c \cdot [\bar{a}_2]_c \cdot [\bar{b}_2]_c = [\gamma_R]_c.
+    \]
+Because the isotropy group $\Groupoid{T}_{c, x_0} \simeq \Torus_\omega$ is abelian,
+  every commutator in $\Groupoid{T}_{c, x_0}$ is trivial,
+  so the product of commutators $[\gamma_R]_c$ must necessarily equal the identity morphism $\Id_{x_0} = [\ConstPath{x_0}]_c$.
+  
+  However,
+  as calculated above,
+  the action difference between $\gamma_R$ and the constant loop is the area $A$ (up to sign).
+  If we attempted to define an additive phase function with values in the unquotiented line $\fieldR$,
+  additivity on commutators would force $\phi_c(\gamma_R) = 0$,
+  contradicting $\int_{\ConstPath{x_0}}^{\gamma_R} \CHO\omega = \pm A \neq 0$:
+  no splitting of the central extension over $\fieldR$ exists.
+  
+  By defining the equivalence relation modulo the surfacic period $\Periods_\omega = A\ringZ$,
+  we absorb this obstruction and force $\phi_c(\gamma_R) \equiv 0 \pmod{A\ringZ}$.
+  This identifies the boundary of the octagon with the constant loop $\ConstPath{x_0}$,
+  allowing the central extension to split over $\Torus_\omega = \fieldR/A\ringZ$ and making the rectified integration $\phi_c$ genuinely additive on $\Loops(\Sigma_2, x_0)$.
+  
+  \medskip
+  \noindent
+  \textit{5. The Family of Quantum Sectors.}
+  The construction of the groupoid $\Groupoid{T}_c$
+  depends on the choice of the cochain $c$ resolving the surfacic coboundary.
+  For the surface $\Sigma_2$,
+  the character group $\Hom(\FundamentalGroup(\Sigma_2, x_0), \Torus_\omega)$
+  is isomorphic to $\Torus_\omega^4$,
+  which is $T^4$ since $\Torus_\omega \simeq \Sph^1$,
+  and it indexes the family of quantum sectors
+  obtained from the same classical surface.
+  The rank four comes from the four generators $a_1, b_1, a_2, b_2$
+  of the fundamental group,
+  and the defining relation $R = [a_1, b_1] \cdot [a_2, b_2] = 0$
+  imposes no constraint on the characters,
+  because the target $\Torus_\omega$ is abelian
+  and commutators map to zero in any abelian target.
+  The four phases are therefore independent.
+  
+  The torus of periods $\Torus_\omega = \fieldR/A\ringZ$ itself
+  depends only on the classical data $(\Sigma_2, \omega)$,
+  not on the sector:
+  the area $A$ is the same for every member of the family.
+  What distinguishes two sectors is the cochain $c$,
+  equivalently the character $\chi$ that separates them,
+  not the phase group in which their phases take values.
+  
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Section — Quantum Symmetries and the Moduli Space
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Quantum Symmetries and the Moduli Space}
+\label{sec:Quantum Symmetries and the Moduli Space}
+
+In this section,
+we investigate the symmetries of the prequantum structures.
+We first show that the group $\Aut(\Groupoid{T}_c, \blambda_c)$ of automorphisms
+of the prequantum groupoid of a sector $c$
+projects by a monomorphism onto a group
+$\Diff_c(X, \omega) \subset \Diff(X, \omega)$.
+It is the group of parasymplectomorphisms of $(X, \omega)$
+that preserve the coherence relation $\sim_c$ at the level of $\Paths(X)$.
+We show that it is the kernel of the flux character
+\[
+  \chi_c \colon \Diff(X, \omega) \longrightarrow
+  \Hom\bigl(\FundamentalGroup(X, x_0), \Torus_\omega\bigr),
+  \]
+for any base point.
+Because the space $X$ is no longer assumed to be simply connected,
+parasymplectomorphisms with non-trivial flux fail to preserve $\sim_c$,
+and the group of symmetries of a sector
+is in general strictly smaller than $\Diff(X, \omega)$.
+
+A parasymplectomorphism $f$ with flux character $\chi_c(f)$
+carries the groupoid of the sector $c$ isomorphically
+onto the groupoid of the sector
+\[
+  c - \chi_c(f) \circ f_\#^{-1}.
+  \]
+Consequently,
+the group $\Diff(X, \omega)$ acts on the moduli space $\cM(X, \omega)$
+of quantum sectors,
+carrying a character $\chi$ to
+\[
+  \bigl(\chi - \chi_c(f)\bigr) \circ f_\#^{-1}.
+  \]
+The subgroup $\Diff_c(X, \omega)$ is the stabilizer of the base sector.
+We describe this action in the next article,
+together with the orbit of the base sector under it.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Quantum Symmetries
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Quantum Symmetries]
+  \label{art:Quantum Symmetries}
+  
+  Throughout this article,
+  we fix a sector $c$,
+  and denote by $\Groupoid{T}_c$, $\blambda_c$, $\cY_c$ the associated prequantum groupoid and its objects.
+  We denote by $\Isotropy{I}_c \subset \cY_c$ the union of the isotropy groups,
+  and by $\overline{\phi_c} \colon \Isotropy{I}_c \to \Torus_\omega$ the descent of the integration function,
+  $\overline{\phi_c}([\ell]_c) = \phi_c(\ell)$,
+  whose restrictions to the isotropy groups are the isotropy isomorphisms
+  (Article~\ref{art:Structural Properties}).
+  
+  \medskip
+  \noindent
+  \begin{definition}[(The group of automorphisms of a sector)]
+    An \emph{automorphism} of the sector $c$ is a pair $(F, f)$ where $F \in \Diff(\cY_c)$ is a diffeomorphism of the morphism space,
+    $f \in \Diff(X)$ is a diffeomorphism of the object space,
+    and the following hold:
+    \begin{enumerate}
+      \item $\EndsMap \circ F = (f \times f) \circ \EndsMap$;
+      \item $F(y \cdot y') = F(y) \cdot F(y')$ for all $y, y' \in \cY_c$;
+      \item $F(\Id_x) = \Id_{f(x)}$ for all $x \in X$;
+      \item $F^*(\blambda_c) = \blambda_c$.
+    \end{enumerate}
+    The set of such automorphisms is a subgroup of the product $\Diff(\cY_c) \times \Diff(X)$,
+    equipped with the subset diffeology of the functional diffeology.
+    It is denoted $\Aut(\Groupoid{T}_c, \blambda_c)$.
+  \end{definition}
+  
+  The projection
+  \[
+    \Proj[\Pi] \colon \Aut(\Groupoid{T}_c, \blambda_c) \longrightarrow \Diff(X),
+    \quad
+    \Proj[\Pi](F, f) = f,
+    \]
+  is a smooth homomorphism of diffeological groups:
+  it is the restriction to $\Aut(\Groupoid{T}_c, \blambda_c)$ of the smooth projection $\Diff(\cY_c) \times \Diff(X) \to \Diff(X)$,
+  and composition in $\Aut$ is componentwise.
+  We denote by $\Diff_c(X, \omega)$ its image:
+  \[
+    \Diff_c(X, \omega) = \{ f \in \Diff(X, \omega) \mid \exists\, (F, f) \in \Aut(\Groupoid{T}_c, \blambda_c) \}.
+    \]
+  The subgroup $\Diff_c(X, \omega)$ is the group of parasymplectomorphisms of $(X, \omega)$ that lift to automorphisms of the sector $c$.
+  
+  \medskip
+  \noindent
+  \textbf{The natural morphism.}
+  Let $f \in \Diff(X, \omega)$.
+  The map
+  \[
+    f_* \colon \Paths(X) \to \Paths(X),
+    \quad
+    f_*(\gamma) = f \circ \gamma,
+    \]
+  is smooth.
+  Since $f^*(\omega) = \omega$,
+  the naturality of the chain-homotopy operator gives $f_*^*(\CHO\omega) = \CHO\omega$.
+  Whether $f_*$ descends to an automorphism of $(\Groupoid{T}_c, \blambda_c)$
+  depends on whether it preserves the coherence relation $\sim_c$,
+  and the obstruction to this descent is measured by the following map.
+  
+  \begin{definition}[(The flux character)]
+    The \emph{flux character} of $f$ in the sector $c$ is the map
+    \[
+      \chi_c(f) \colon \FundamentalGroup(X, x_0) \longrightarrow \Torus_\omega,
+      \quad
+      \chi_c(f)([\ell]) = \phi_c(f \circ \ell) - \phi_c(\ell),
+      \]
+    where $\ell \in \Loops(X, x_0)$ is a loop representing the class $[\ell]$.
+    
+    On pointed loops the flux character $\chi_c(f)$ is a group homomorphism from the fundamental group $\FundamentalGroup(X)$ to the torus of periods $\Torus_\omega$.
+  \end{definition}
+  
+  Its vanishing is exactly the condition for the descent of $f_*$.
+  
+  \begin{theorem}[(Quantum Symmetries)]
+    The group of parasymplectomorphisms of $(X, \omega)$ in the sector $c$ is the kernel of the flux character:
+    \[
+      \Diff_c(X, \omega) = \{f \in \Diff(X, \omega) : \chi_c(f) = 0\}.
+      \]
+    Moreover,
+    the projection $\Proj[\Pi]$ is an isomorphism of diffeological groups from $\Aut(\Groupoid{T}_c, \blambda_c)$ onto this kernel.
+  \end{theorem}
+  
+  \textbf{Note.}
+  When $\FundamentalGroup(X) = \{1\}$,
+  the flux character vanishes identically,
+  $\Diff_c(X, \omega) = \Diff(X, \omega)$,
+  and the theorem reduces to the simply connected case.
+\end{article}
+
+%----------
+\begin{proof}
+  We proceed in seven steps.
+  
+  \medskip
+  \noindent
+\textit{1a.~$\chi_c(f)$ is a well-defined group homomorphism.}
+  Let $f \in \Diff(X, \omega)$.
+  If $s \mapsto \ell_s$ is a smooth path in a connected component of $\Loops(X, x_0)$,
+  then $u(s) = \phi_c(f \circ \ell_s) - \phi_c(\ell_s)$ satisfies
+  $u^*(\theta_\omega) = \CHO\omega(s \mapsto f \circ \ell_s) - \CHO\omega(s \mapsto \ell_s) = f_*^*(\CHO\omega)(s \mapsto \ell_s) - \CHO\omega(s \mapsto \ell_s) = 0$
+  (because $f^*\omega = \omega$).
+  By the Fact proved in Step~3 below,
+  $u$ is constant,
+  so $\phi_c(f \circ \ell) - \phi_c(\ell)$ depends only on the homotopy class $[\ell] \in \FundamentalGroup(X, x_0)$.
+  Since $\phi_c$ is additive on loops sharing a basepoint (Article~\ref{art:Extension to the Free Loop Space}),
+  subtracting $\phi_c(\ell \vee \ell') = \phi_c(\ell) + \phi_c(\ell')$ from $\phi_c(f \circ (\ell \vee \ell')) = \phi_c(f \circ \ell) + \phi_c(f \circ \ell')$
+  gives $\chi_c(f)([\ell \vee \ell']) = \chi_c(f)([\ell]) + \chi_c(f)([\ell'])$.
+  Hence $\chi_c(f)$ is a homomorphism from $\FundamentalGroup(X, x_0)$ to $\Torus_\omega$.
+  
+  \medskip
+  \noindent
+  \textit{1b.~The cocycle identity for $\chi_c$.}
+  For $f, g \in \Diff(X, \omega)$,
+  choose a smooth path $\delta$ from $x_0$ to $f(x_0)$ and denote by $f_\# \colon \FundamentalGroup(X, x_0) \to \FundamentalGroup(X, x_0)$
+  the induced isomorphism $f_\#([\ell]) = [\delta \vee (f \circ \ell) \vee \bar\delta]$
+  (well-defined up to inner automorphism of $\FundamentalGroup(X, x_0)$, so precomposition of any abelian character by $f_\#$ is independent of $\delta$).
+  We show:
+  \[
+    \chi_c(g \circ f) = \chi_c(g) \circ f_\# + \chi_c(f).
+    \]
+  For any $\ell \in \Loops(X, x_0)$,
+  \[
+    \chi_c(g \circ f)([\ell])
+    = \bigl[\phi_c(g \circ f \circ \ell) - \phi_c(f \circ \ell)\bigr]
+    + \bigl[\phi_c(f \circ \ell) - \phi_c(\ell)\bigr].
+    \]
+  The second bracket is $\chi_c(f)([\ell])$.
+  By conjugation invariance of $\phi_c$ on free loops (Article~\ref{art:Extension to the Free Loop Space}),
+  $\phi_c(f \circ \ell) = \phi_c(\delta \vee (f \circ \ell) \vee \bar\delta)$ and
+  $\phi_c(g \circ f \circ \ell) = \phi_c(g \circ (\delta \vee (f \circ \ell) \vee \bar\delta))$.
+  The first bracket is therefore $\chi_c(g)(f_\#[\ell]) = (\chi_c(g) \circ f_\#)([\ell])$.
+  Summing gives the cocycle identity.
+  
+  \medskip
+  \noindent
+  \textit{2.~The image of\/ $\Proj[\Pi]$ lies in $\Diff(X, \omega)$.}
+  Let $(F, f) \in \Aut(\Groupoid{T}_c, \blambda_c)$.
+  The structure equation $\der\blambda_c = \Trg^*\omega - \Src^*\omega$ pulled back by $F$ gives
+  \[
+    \der\blambda_c = \Trg^*(f^*(\omega)) - \Src^*(f^*(\omega)),
+    \]
+  because $F$ commutes with the ends map.
+  Comparing with the original equation yields $\Trg^*(f^*(\omega) - \omega) = \Src^*(f^*(\omega) - \omega)$.
+  Evaluating on a plot of $\cY_c$ whose source is constant and whose target varies freely
+  --- such a plot exists by the subduction property of $\Trg$ ---
+  gives $f^*(\omega) = \omega$.
+  Hence $f \in \Diff(X, \omega)$.
+  
+  \medskip
+  \noindent
+  \textit{3.~A Fact on torus-valued plots.}
+  We record the following elementary fact,
+  which will be used twice.
+  
+  \textit{Fact.}
+  Let $\tau \colon U \to \Torus_\omega$ be a smooth plot defined on a connected Euclidean domain $U$.
+  If $\tau^*(\theta_\omega) = 0$, then $\tau$ is constant.
+  
+  \textit{Proof (Fact).}
+  The projection $\Proj[\pi]_\omega \colon \fieldR \to \Torus_\omega$ is a covering,
+  so every plot of $\Torus_\omega$ lifts locally to a plot of $\fieldR$.
+  Each point in $U$ has a connected neighborhood $V \subset U$ with a lift $\tilde\tau \colon V \to \fieldR$ such that $\Proj[\pi]_\omega \circ \tilde\tau = \tau \restriction V$.
+  Since $\Proj[\pi]_\omega^*(\theta_\omega) = \dt$,
+  we have $\tau^*(\theta_\omega) = d\tilde\tau$ on $V$.
+  By hypothesis $d\tilde\tau = 0$,
+  so $\tilde\tau$ is constant on $V$,
+  that is,
+  locally constant on $U$.
+  Since $U$ is connected,
+  $\tau$ is constant on $U$. $\square$
+  
+  \medskip
+  \noindent
+  \textit{4.~The image of\/ $\Proj[\Pi]$ lies in the kernel of\/ $\chi_c$.}
+  Let $(F, f) \in \Aut(\Groupoid{T}_c, \blambda_c)$.
+  We show that $\chi_c(f) = 0$.
+  
+  For each $x \in X$,
+  the source fiber $\cY_{c, x} \to X$,
+  with connection $\lambda_x = \blambda_c \restriction \cY_{c, x}$,
+  is a principal $\Torus_\omega$-bundle
+  (Article~\ref{art:Prequantum Bundles and Connections}).
+  A 1-plot $\sigma \colon \fieldR \to \cY_{c, x}$ is \emph{horizontal} if
+  $\lambda_x(\sigma)_s(1) = 0$ for all $s$.
+  
+  \textit{4a.~The path $\sigma_\ell$ is horizontal.}
+  Let $\ell \in \Loops(X, x_0)$.
+  Let $\ell_s$ be the path $\ell_s(t) = \ell(st)$,
+  and consider the 1-plot in $\cY_{c, x_0}$
+  \[
+    \sigma_\ell \colon s \mapsto [\ell_s]_c.
+    \]
+  Its target projection is $\ell$,
+  and its endpoints are $\Id_{x_0}$ and $[\ell]_c$.
+  Evaluate $\lambda_{x_0}$ on $\sigma_\ell$,
+  we have:
+ \begin{multline*}
+    \lambda_{x_0}(\sigma_\ell)_s(1) = \lambda_{x_0}(s \mapsto \Class_c(\ell_s))_s(1) = \Class_c^*(\blambda_c)(s \mapsto \ell_s)_s(1) \\
+    = \CHO\omega(s \mapsto \ell_s)_s(1) = \int_0^1 \omega\left( \Vector{t \\ s} \mapsto \ell_s(t) = \ell(st) \right)_{t \choose s} \Vector{1 \\ 0}  \Vector{0 \\ 1} \dt = 0.
+  \end{multline*}
+  Indeed the evaluation of the parasymplectic form factors through a $1$-plot,
+  thus vanishes,
+  and $\sigma_\ell$ is horizontal.
+  
+  \textit{4b.~Uniqueness of horizontal 1-plots.}
+  Two horizontal 1-plots in $\cY_{c, x}$ with the same starting point and the same projection under $\Trg$ coincide.
+  Indeed,
+  let $\sigma, \sigma'$ be two such plots.
+  Since $\pi_x \colon \cY_{c, x} \to X$ is a principal $\Torus_\omega$-bundle (after canonical identification),
+  the plot $\sigma'$ is locally of the form $\tau \cdot \sigma$ for a plot $\tau$ of $\Torus_\omega$.
+  By the invariance and calibration of $\lambda_x$ (as in the Product Plot Lemma, Chapter~\ref{chap:A Primer on Diffeology}, Article~\ref{art:The Product Plot Lemma}),
+  \[
+    \lambda_x(s \mapsto \tau(s) \cdot \sigma(s))_s(1) = \tau^*(\theta_\omega)_s(1) + \lambda_x(\sigma)_s(1).
+    \]
+  Both $\sigma$ and $\sigma'$ are horizontal,
+  so both terms vanish,
+  hence $\tau^*(\theta_\omega) = 0$.
+  By the Fact, $\tau$ is constant,
+  and since $\sigma'(0) = \sigma(0)$, the constant is zero.
+  
+  \textit{4c.~Alignment of horizontal lifts.}
+  The composition $F \circ \sigma_\ell$ is a horizontal 1-plot in $\cY_{c, f(x_0)}$,
+  starting at $F(\Id_{x_0}) = \Id_{f(x_0)}$,
+  and projecting to $f \circ \ell$ under $\Trg$,
+  because $F$ preserves $\blambda_c$ and commutes with the ends map.
+  By 4a applied at $f(x_0)$ to the loop $f \circ \ell$,
+  the 1-plot $\sigma_{f \circ \ell} \colon s \mapsto [(f \circ \ell)_s]_c$ has the same three properties.
+  By uniqueness of horizontal 1-plots (4b),
+  $F \circ \sigma_\ell = \sigma_{f \circ \ell}$,
+  and evaluating at $s = 1$ gives
+  \[
+    F([\ell]_c) = [f \circ \ell]_c.
+    \tag{$\ast$}
+    \]
+  
+  \textit{4d.~Comparison of isotropy phases.}
+  Let $F_\# = \overline{\phi_c}_{f(x_0)} \circ F \circ \overline{\phi_c}_{x_0}^{-1} \colon \Torus_\omega \to \Torus_\omega$.
+  Because $F^*(\blambda_c) = \blambda_c$ and $\blambda_c$ restricts to $\overline{\phi_c}_x^*(\theta_\omega)$ on each isotropy group $\Groupoid{T}_{c, x}$,
+  we have $F_\#^*(\theta_\omega) = \theta_\omega$,
+  so $(F_\# - \Id_{\Torus_\omega})^*(\theta_\omega) = 0$.
+  By the Fact of Step~3 and connectedness of $\Torus_\omega$,
+  $F_\# - \Id_{\Torus_\omega}$ is constant;
+  since $F(\Id_{x_0}) = \Id_{f(x_0)}$ gives $F_\#(0) = 0$,
+  we obtain $F_\# = \Id_{\Torus_\omega}$,
+  that is,
+  \[
+    \overline{\phi_c}_{f(x_0)}(F([\ell]_c)) = \overline{\phi_c}_{x_0}([\ell]_c).
+    \]
+  Combining with $(\ast)$:
+  \[
+    \phi_c(f \circ \ell) = \overline{\phi_c}_{f(x_0)}([f \circ \ell]_c) = \overline{\phi_c}_{f(x_0)}(F([\ell]_c)) = \overline{\phi_c}_{x_0}([\ell]_c) = \phi_c(\ell).
+    \]
+  Since $\ell$ was arbitrary, $\chi_c(f) = 0$.
+  
+  \medskip
+  \noindent
+  \textit{5.~Surjectivity onto the kernel.}
+  Let $f \in \Diff(X, \omega)$ with $\chi_c(f) = 0$.
+  Define
+  \[
+    \tilde{F} \colon \cY_c \to \cY_c,
+    \quad
+    \tilde{F}([\gamma]_c) = [f \circ \gamma]_c.
+    \]
+  If $\gamma \sim_c \gamma'$,
+  then $\Phi_c(\gamma, \gamma') = 0$,
+  and the transformation formula for the Chasles function gives
+  \[
+    \Phi_c(f \circ \gamma, f \circ \gamma') = \Phi_c(\gamma, \gamma') + \chi_c(f)([\gamma \vee \bar\gamma']) = 0.
+    \]
+  Hence $f \circ \gamma \sim_c f \circ \gamma'$,
+  and $\tilde{F}$ is well-defined.
+  It is smooth,
+  preserves composition and identities,
+  commutes with the ends map,
+  and satisfies $\tilde{F}^*\blambda_c = \blambda_c$,
+  because $f_*^*(\CHO\omega) = \CHO\omega$ and $\blambda_c$ descends from $\CHO\omega$ through $\Class_c$.
+  Therefore $(\tilde{F}, f) \in \Aut(\Groupoid{T}_c, \blambda_c)$,
+  and $\Proj[\Pi](\tilde{F}, f) = f$.
+  Hence the kernel of $\chi_c$ is contained in the image $\Diff_c(X, \omega)$.
+  
+  \medskip
+  \noindent
+ \textit{6.~Injectivity.}
+  Let $(F, f) \in \ker \Proj[\Pi]$,
+  so $f = \id_X$ and $\EndsMap \circ F = \EndsMap$.
+  Fix $x \in X$ and restrict $F$ to the source fiber $\cY_{c, x}$.
+  For every $y \in \cY_{c, x}$,
+  $F(y) \cdot y^{-1}$ lies in $\Groupoid{T}_{c, x}$,
+  yielding the smooth map $\tau_x \colon \cY_{c, x} \to \Torus_\omega$,
+  $\tau_x(y) = \overline{\phi_c}_x(F(y) \cdot y^{-1})$,
+  such that $F(y) = \overline{\phi_c}_x^{-1}(\tau_x(y)) \cdot y$.
+  By invariance and calibration of $\lambda_x = \blambda_c \restriction \cY_{c, x}$
+  (as in Chapter~\ref{chap:The Prequantum Groupoid for Simply Connected Spaces}, Article~\ref{art:The Full and Faithful Representation of Symmetries}),
+  \[
+    (F \restriction \cY_{c, x})^*(\lambda_x) = \lambda_x + \tau_x^*(\theta_\omega).
+    \]
+  Since $F^*\blambda_c = \blambda_c$,
+  we obtain $\tau_x^*(\theta_\omega) = 0$ on $\cY_{c, x}$.
+  By the Fact of Step~3,
+  $\tau_x$ is constant on every smooth path in $\cY_{c, x}$;
+  since $\cY_{c, x} = \Class_c(\Paths(X, x, \ast))$ is connected and $\tau_x(\Id_x) = 0$,
+  $\tau_x$ vanishes identically on $\cY_{c, x}$.
+  As $x \in X$ was arbitrary,
+  $F = \Id_{\cY_c}$,
+  and $\Proj[\Pi]$ is injective.
+  
+  \medskip
+  \noindent
+  \textit{7.~Smoothness of $\Proj[\Pi]^{-1}$ and conclusion.}
+  Steps~2, 4, and~5 show that $\Diff_c(X, \omega) = \ker \chi_c$,
+  and Step~6 shows that $\Proj[\Pi]$ is injective,
+  with inverse $\Proj[\Pi]^{-1}(f) = (\tilde{F}, f)$ given by $\tilde{F}([\gamma]_c) = [f \circ \gamma]_c$.
+  Smoothness of $\Proj[\Pi]^{-1}$ for the functional diffeology follows exactly as in Chapter~\ref{chap:The Prequantum Groupoid for Simply Connected Spaces}
+  (Article~\ref{art:The Full and Faithful Representation of Symmetries}, Proof of Theorem~3, Step~3):
+  for any plot $r \mapsto f_r$ of $\Diff_c(X, \omega)$ and any plot $s \mapsto y_s = \Class_c(\gamma_s)$ of $\cY_c$,
+  $(r, s) \mapsto f_r \circ \gamma_s$ and $(r, s) \mapsto f_r^{-1} \circ \gamma_s$ are smooth plots of $\Paths(X)$,
+  so $(r, s) \mapsto \tilde{F}_r^{\pm 1}(y_s)$ are smooth plots of $\cY_c$.
+  Therefore $\Proj[\Pi]$ is an isomorphism of diffeological groups
+  from $\Aut(\Groupoid{T}_c, \blambda_c)$ onto $\Diff_c(X, \omega) = \ker \chi_c$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Action on the Moduli Space of Quantum Sectors
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Action on the Moduli Space of Quantum Sectors]
+  \label{art:The Action on the Moduli Space of Quantum Sectors}
+  
+  We fix a sector $c$,
+  and denote by $\chi_c$ the flux character
+  (Article~\ref{art:Quantum Symmetries}).
+  Let $\cM(X, \omega) = \Hom(\FundamentalGroup(X, x_0), \Torus_\omega)$
+  be the moduli space of quantum sectors
+  (Article~\ref{art:Quantum Sectors and Motions}).
+  
+\begin{proposition}[(Action on the moduli space)]
+    \label{prop:action-moduli}
+    The group $\Diff(X, \omega)$ acts on $\cM(X, \omega)$ on the left by:
+    \[
+      f \cdot \chi = \bigl(\chi - \chi_c(f)\bigr) \circ f_\#^{-1},
+      \]
+    for $f \in \Diff(X, \omega)$ and $\chi \in \cM(X, \omega)$.
+    Geometrically,
+    for every $f \in \Diff(X, \omega)$ and every $\chi \in \cM(X, \omega)$,
+    the push-forward of paths $\gamma \mapsto f \circ \gamma$ descends to an isomorphism of prequantum groupoids
+    from $(\Groupoid{T}_{c + \chi}, \blambda_{c + \chi})$ onto $(\Groupoid{T}_{c + f \cdot \chi}, \blambda_{c + f \cdot \chi})$:
+    \[
+      f \cdot \Groupoid{T}_{c + \chi}
+      = \Groupoid{T}_{c + (\chi - \chi_c(f)) \circ f_\#^{-1}}.
+      \]
+  \end{proposition}
+  
+  The formula has a simple reading:
+  the action shifts the character $\chi$ by minus the flux character of $f$ in the fixed sector $c$,
+  then transports the result along $f_\#^{-1}$.
+  
+  \begin{proposition}[(Orbit of the base sector)]
+    \label{prop:orbit}
+    The orbit of the base sector $\Groupoid{T}_c$ under the action of $\Diff(X, \omega)$
+    is the set of sectors
+    \[
+      \Diff(X, \omega) \cdot \Groupoid{T}_c
+      = \{\Groupoid{T}_{c - \chi_c(f) \circ f_\#^{-1}} \mid f \in \Diff(X, \omega)\}.
+      \]
+  \end{proposition}
+  
+\end{article}
+
+%%----------
+\begin{proof}
+  \textit{1.~Geometric descent.}
+  Let $f \in \Diff(X, \omega)$,
+  $\chi \in \cM(X, \omega)$,
+  and set $\chi' = (\chi - \chi_c(f)) \circ f_\#^{-1}$.
+  For any pair $(\gamma, \gamma') \in \Paths_2(X)$,
+  let $\ell = \gamma \vee \bar\gamma' \in \Loops(X)$.
+  Then:
+  \begin{align*}
+    \Phi_{c + \chi'}(f \circ \gamma, f \circ \gamma')
+    &= \phi_c(f \circ \ell) + \chi'(f_\#[\ell]) \\
+    &= \phi_c(\ell) + \chi_c(f)([\ell]) + \bigl(\chi([\ell]) - \chi_c(f)([\ell])\bigr) \\
+    &= \phi_c(\ell) + \chi([\ell])
+    = \Phi_{c + \chi}(\gamma, \gamma').
+  \end{align*}
+  Hence $\gamma \sim_{c + \chi} \gamma'$ if and only if $f \circ \gamma \sim_{c + \chi'} f \circ \gamma'$.
+  The push-forward $f_* \colon \Paths(X) \to \Paths(X)$ therefore descends to a diffeomorphism
+  $\Groupoid{T}_{c + \chi} \xrightarrow{\;\sim\;} \Groupoid{T}_{c + \chi'}$
+  preserving groupoid composition,
+  identities,
+  and the prequantum $1$-form (since $f_*^*(\CHO\omega) = \CHO\omega$).
+  
+  \textit{2.~Left action.}
+  For $f, g \in \Diff(X, \omega)$ and $\chi \in \cM(X, \omega)$,
+  using the cocycle identity $\chi_c(g \circ f) = \chi_c(g) \circ f_\# + \chi_c(f)$
+  (Article~\ref{art:Quantum Symmetries}):
+  \begin{align*}
+    g \cdot (f \cdot \chi)
+    &= \Bigl((\chi - \chi_c(f)) \circ f_\#^{-1} - \chi_c(g)\Bigr) \circ g_\#^{-1} \\
+    &= (\chi - \chi_c(f)) \circ (g \circ f)_\#^{-1} - \chi_c(g) \circ g_\#^{-1} \\
+    &= \Bigl(\chi - \chi_c(g) \circ f_\# - \chi_c(f)\Bigr) \circ (g \circ f)_\#^{-1} \\
+    &= \bigl(\chi - \chi_c(g \circ f)\bigr) \circ (g \circ f)_\#^{-1}
+    = (g \circ f) \cdot \chi.
+  \end{align*}
+  Hence the assignment is a left action.
+  
+  \textit{3.~Orbit of the base sector.}
+  Setting $\chi = 0$ gives $f \cdot \Groupoid{T}_c = \Groupoid{T}_{c - \chi_c(f) \circ f_\#^{-1}}$,
+  proving Proposition~\ref{prop:orbit}.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Section — The Moment Map of a Sector
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Moment Map of a Sector}
+\label{sec:The Moment Map of a Sector}
+
+The Quantum Symmetries Theorem
+(Article~\ref{art:Quantum Symmetries})
+identifies the automorphism group of a sector $c$
+with the kernel of its flux character:
+\[
+  \Aut(\Groupoid{T}_c, \blambda_c) \simeq \Diff_c(X, \omega) = \ker \chi_c .
+\]
+Through this isomorphism,
+the sector prequantum groupoid and its automorphisms
+are two views of the same diffeological group,
+and the moment-map theory of~\cite{PIZ10}
+applies to the action of $\Diff_c(X, \omega)$ on the base $(X, \omega)$.
+
+In this section we develop the moment map of the sector
+and its immediate consequences.
+We first define the sector paths moment map
+as the restriction of the universal paths moment map along the inclusion
+$\Diff_c(X, \omega) \hookrightarrow \Diff(X, \omega)$.
+We then prove that it factors through the morphism space $\cY_c$ of the prequantum groupoid,
+which is the sector version of the classical descent of the moment map.
+From this factorization we derive two consequences:
+the sector group acts Hamiltonially on $(X, \omega)$,
+and it is contained in the intrinsic Hamiltonian group $\Ham(X, \omega)$.
+The identity component of the sector group turns out to coincide with the identity component of $\Ham(X, \omega)$,
+a statement that we identify as the diffeological form of the Kostant--Souriau theorem.
+We then introduce the one-point moment map and the Souriau class of the sector,
+which measure the failure of equivariance of the one-point map.
+The residual group of the sector collects what remains outside the identity component,
+and the section closes with the reading of the Aharonov--Bohm effect
+as the resolution, sector by sector,
+of the multivalued moment map of the full parasymplectic group.
+
+Throughout the section we fix a sector $c$ and write
+\[
+  G_\omega := \Diff(X, \omega),
+  \quad
+  G_c := \Diff_c(X, \omega) = \ker \chi_c \subset G_\omega .
+\]
+We denote by $\cG_\omega^*$ and $\cG_c^*$ the spaces of momenta
+of $G_\omega$ and $G_c$ respectively
+(Chapter~\ref{chap:A Primer on Diffeology},
+Article~\ref{art:The Space of Momenta of a Diffeological Group}),
+and by
+\[
+  j \colon G_c \hookrightarrow G_\omega
+\]
+the inclusion.
+The restriction of left-invariant $1$-forms along $j$ is written
+\[
+  j^* \colon \cG_\omega^* \longrightarrow \cG_c^* ,
+\]
+and is called the \emph{sector restriction}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Sector Paths Moment Map
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Sector Paths Moment Map]
+  \label{art:The Sector Paths Moment Map}
+
+  By the general theory of moment maps in diffeology~\cite{PIZ10},
+  the action of $G_\omega$ on $(X, \omega)$ by parasymplectomorphisms
+  carries a \emph{universal paths moment map}
+  \[
+    \Psi_\omega \colon \Paths(X) \longrightarrow \cG_\omega^*,
+    \quad
+    \Psi_\omega(\gamma) := \OrbitMap{\gamma}^*(\CHO\omega),
+  \]
+  where $\OrbitMap{\gamma} \colon G_\omega \to \Paths(X)$ is the orbit map
+  $\OrbitMap{\gamma}(f) = f \circ \gamma$
+  and $\CHO\omega \in \DForms^1(\Paths(X))$ is the Action Form.
+  Explicitly, for a plot $r \mapsto f_r$ of $G_\omega$ and a tangent vector $\delta r$:
+  \[
+    \Psi_\omega(\gamma)(r \mapsto f_r)_r(\delta r)
+    = \CHO\omega(r \mapsto f_r \circ \gamma)_r(\delta r).
+  \]
+  Since $\omega$ is invariant under $G_\omega$
+  and $\CHO$ is natural under pullbacks,
+  $\Psi_\omega(\gamma)$ is a left-invariant $1$-form on $G_\omega$,
+  and the map $\Psi_\omega$ is smooth.
+  By construction,
+  $\Psi_\omega$ is additive under concatenation of paths
+  and $G_\omega$-equivariant for the coadjoint action.
+
+  Since $G_c$ is a subgroup of $G_\omega$,
+  the universal paths moment map restricts along $j$ to a map with values in $\cG_c^*$.
+
+  \begin{definition}[(Sector paths moment map)]
+    \label{def:sector-paths-moment-map}
+    The \emph{sector paths moment map} of the sector $c$ is the smooth map
+    \[
+      \Psi_c := j^* \circ \Psi_\omega \colon \Paths(X) \longrightarrow \cG_c^* .
+    \]
+    Explicitly, for $\gamma \in \Paths(X)$,
+    for a plot $r \mapsto f_r$ of $G_c$,
+    and for a tangent vector $\delta r$:
+    \[
+      \Psi_c(\gamma)(r \mapsto f_r)_r(\delta r)
+      = \CHO\omega(r \mapsto f_r \circ \gamma)_r(\delta r).
+    \]
+  \end{definition}
+
+  The sector paths moment map is the moment map of the action of $G_c$ on $(X, \omega)$,
+  as defined in~\cite{PIZ10}.
+  It is additive under concatenation and $G_c$-equivariant,
+  by restriction of the corresponding properties of $\Psi_\omega$.
+
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Factorization of the Sector Moment Map
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Factorization of the Sector Moment Map]
+  \label{art:Factorization of the Sector Moment Map}
+  
+  This article is about the main property of the sector moment map:
+  its descent to the morphism space $\cY_c$ of the prequantum groupoid.
+  
+  \begin{theorem}[(Factorization of the sector moment map)]
+    \label{thm:sector-factorization}
+    The sector paths moment map $\Psi_c$ is constant on the fibers
+    of the quotient projection $\Class_c \colon \Paths(X) \to \cY_c$.
+    Consequently, there exists a unique smooth map
+    \[
+      \overline{\Psi}_c \colon \cY_c \longrightarrow \cG_c^*
+      \]
+    such that
+    \[
+      \Psi_c = \overline{\Psi}_c \circ \Class_c .
+      \]
+    Moreover, $\overline{\Psi}_c$ is equivariant for the action of $G_c$ on $\cY_c$ and the coadjoint action on $\cG_c^*$.
+  \end{theorem}
+  
+\end{article}
+
+%%----------
+\begin{proof}
+  We prove this theorem in three steps:
+  
+  \textit{1.~The sector moment map vanishes on loops.}
+  Let $\ell \in \Loops(X)$.
+  We show that $\Psi_c(\ell) = 0$.
+  Let $r \mapsto f_r$ be a plot of $G_c$ on a connected Euclidean domain $U$.
+  By definition of $G_c$, $\chi_c(f_r) = 0$ for all $r$,
+  which by definition of the flux character means
+  \[
+    \phi_c(f_r \circ \ell) = \phi_c(\ell)
+    \]
+  for all $r$.
+  Hence the plot $r \mapsto \phi_c(f_r \circ \ell)$ of $\Torus_\omega$ is constant.
+  By the primitive property of the sector integration function
+  (Article~\ref{art:Extension to the Free Loop Space}),
+  \[
+    \phi_c^*(\theta_\omega) = \CHO\omega \restriction \Loops(X).
+    \]
+  Evaluating on the plot $r \mapsto f_r \circ \ell$:
+  \[
+    \CHO\omega(r \mapsto f_r \circ \ell)_r(\delta r)
+    =
+    \theta_\omega\bigl(r \mapsto \phi_c(f_r \circ \ell)\bigr)_r(\delta r)
+    =
+    0 .
+    \]
+  By the explicit evaluation of the sector paths moment map on plots,
+  \[
+    \Psi_c(\ell)(r \mapsto f_r)_r(\delta r)
+    =
+    \CHO\omega(r \mapsto f_r \circ \ell)_r(\delta r)
+    =
+    0 .
+    \]
+  Since the plot and $\delta r$ were arbitrary,
+  and $\Psi_c(\ell)$ is left-invariant,
+  we conclude $\Psi_c(\ell) = 0$.
+  
+  \textit{2.~Factorization through the ends map.}
+  Let $\gamma, \gamma' \in \Paths(X)$ with $\EndsMap(\gamma) = \EndsMap(\gamma')$.
+  The concatenation $\gamma' \vee \bar\gamma$ is a loop,
+  and by additivity:
+  \[
+    \Psi_c(\gamma') - \Psi_c(\gamma) = \Psi_c(\gamma' \vee \bar\gamma) = 0 .
+    \]
+  Hence $\Psi_c$ is constant on the fibers of $\EndsMap$.
+  By the subduction property of $\EndsMap$,
+  there exists a unique smooth map $\psi_c \colon X \times X \to \cG_c^*$ with
+  $\Psi_c = \psi_c \circ \EndsMap$.
+  
+  \textit{3.~Factorization through the groupoid.}
+  The coherence relation $\sim_c$ refines the endpoints relation:
+  if $\gamma \sim_c \gamma'$, then $\EndsMap(\gamma) = \EndsMap(\gamma')$.
+  Since $\Psi_c$ is already constant on the fibers of $\EndsMap$,
+  it is constant on the fibers of $\Class_c$.
+  By the subduction property of $\Class_c$,
+  there exists a unique smooth map $\overline{\Psi}_c \colon \cY_c \to \cG_c^*$ with
+  $\Psi_c = \overline{\Psi}_c \circ \Class_c$.
+  Equivariance follows from the equivariance of $\Psi_c$
+  and the definition of the $G_c$-action on $\cY_c$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Hamiltonian Action and the Sector Group
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Hamiltonian Action and the Sector Group]
+  \label{art:Hamiltonian Action and the Sector Group}
+  
+  As a direct consequence of the factorization theorem,
+  the action of $G_c$ on $(X, \omega)$ is Hamiltonian:
+  the sector holonomy group vanishes,
+  \[
+    \Gamma_c := \Psi_c(\Loops(X)) = 0 \subset \cG_c^*.
+    \]
+  The two-point moment map takes its values in $\cG_c^*$,
+  \[
+    \psi_c \colon X \times X \longrightarrow \cG_c^*
+    \]
+  and is $\Ad_*$-equivariant for the diagonal action of $G_c$.
+  
+ Therefore,
+  by the general theorem on Hamiltonian diffeomorphisms,
+  for every sector $c$,
+  \[
+    \Diff_c(X, \omega) \subset \Ham(X, \omega).
+    \]
+  The following theorem clarifies their relation.
+
+  \begin{theorem}[(Kostant--Souriau, diffeological form)]
+    \label{thm:kostant-souriau-diffeo}
+    For every sector $c$,
+    the identity component of the sector group $\Diff_c(X, \omega)$
+    coincides with the identity component of the group of Hamiltonian diffeomorphisms:
+    \[
+      \Diff_c^0(X, \omega) = \Ham^0(X, \omega).
+      \]
+  \end{theorem}
+  
+  The theorem states the equality of the two identity components,
+  which combines two inclusions:
+  the inclusion $\Diff_c(X, \omega) \subset \Ham(X, \omega)$ we just have seen,
+  and the reverse inclusion $\Ham^0(X, \omega) \subset \Diff_c(X, \omega)$ proved below.
+  This equality is the analogue, in the framework of the prequantum groupoid,
+  of the Kostant--Souriau theorem in geometric quantization.
+  In the classical theory,
+  the lift of $\Ham^0(X, \omega)$ to the prequantum line bundle
+  is defined only through a central extension by $\U(1)$,
+  and the induced action on polarized sections is projective.
+  In the groupoid formulation,
+  the lift is strict:
+  the central extension is absorbed by the relative symmetry of the sector,
+  as shown in Article~\ref{art:no-central-extensions}.
+  
+\end{article}
+
+%%----------
+\begin{proof} First,
+  the inclusion:
+  the action of $\Diff_c(X, \omega)$ on $(X, \omega)$
+  has vanishing holonomy in the sense of the sector.
+  By restriction of the universal paths moment map,
+  this is the same as the vanishing of the intrinsic holonomy
+  of the action of $\Diff_c(X, \omega)$ on $\Paths(X)$.
+  By definition of the intrinsic Hamiltonian group
+  (Article~\ref{art:Hamiltonian Diffeomorphisms}),
+  $\Ham(X, \omega)$ is the largest subgroup of $\Diff(X, \omega)$
+  whose action on $\Paths(X)$ is Hamiltonian.
+  Hence $\Diff_c(X, \omega) \subset \Ham(X, \omega)$.
+  
+  We now prove the theorem:
+  the first inclusion is proved above.
+  We prove the second.
+  
+  Let $\Ham^0(X, \omega)$ be the identity component of $\Ham(X, \omega)$.
+  It suffices to show that the flux character $\chi_c$ vanishes on $\Ham^0(X, \omega)$,
+  since $\Diff_c(X, \omega) = \ker \chi_c$.
+  
+  We first show that $\chi_c$ is locally constant on $\Ham(X, \omega)$.
+  Let $r \mapsto f_r$ be a plot of $\Ham(X, \omega)$ with domain $U$,
+  and let $\ell \in \Loops(X)$.
+  Consider the map
+  \[
+    u \colon U \longrightarrow \Torus_\omega,
+    \quad
+    u(r) := \chi_c(f_r)([\ell]).
+    \]
+  Since $U$ is a Euclidean domain,
+  it suffices to show that $u^*(\theta_\omega) = 0$,
+  where $\theta_\omega$ is the canonical invariant $1$-form on $\Torus_\omega$.
+  
+  By definition of $\chi_c$,
+  \[
+    u(r) = \phi_c(f_r \circ \ell) - \phi_c(\ell).
+    \]
+  The second term is constant in $r$, so
+  \[
+    u^*(\theta_\omega) = \bigl[r \mapsto \phi_c(f_r \circ \ell)\bigr]^*(\theta_\omega).
+    \]
+  By the primitive property of the sector integration function
+  (Article~\ref{art:Extension to the Free Loop Space}),
+  \[
+    \phi_c^*(\theta_\omega) = \CHO\omega \restriction \Loops(X).
+    \]
+  Pulling back along the plot $r \mapsto f_r \circ \ell$, which takes its values in $\Loops(X)$:
+  \[
+    \bigl[r \mapsto \phi_c(f_r \circ \ell)\bigr]^*(\theta_\omega)
+    = \CHO\omega(r \mapsto f_r \circ \ell).
+    \]
+  By the explicit evaluation of the universal paths moment map on plots,
+  \[
+    \CHO\omega(r \mapsto f_r \circ \ell)
+    = \Psi_\omega(\ell)(r \mapsto f_r).
+    \]
+  The right-hand side vanishes,
+  because the plot $r \mapsto f_r$ takes its values in $\Ham(X, \omega)$,
+  whose action on $\Paths(X)$ is Hamiltonian
+  (Article~\ref{art:Hamiltonian Diffeomorphisms}).
+  Hence $u^*(\theta_\omega) = 0$,
+  and $u$ is locally constant on $U$.
+  
+  Since the plot, the loop $\ell$, and the point $r$ were arbitrary,
+  the flux character $\chi_c$ is locally constant on $\Ham(X, \omega)$.
+  It is therefore constant on each connected component,
+  and since $\chi_c(\id_X) = 0$,
+  it vanishes on the identity component:
+  \[
+    \chi_c \restriction_{\Ham^0(X, \omega)} = 0.
+    \]
+  Equivalently, $\Ham^0(X, \omega) \subset \ker \chi_c = \Diff_c(X, \omega)$.
+  Together with $\Diff_c(X, \omega) \subset \Ham(X, \omega)$,
+  this gives the equality of identity components $\Diff_c^0(X, \omega) = \Ham^0(X, \omega)$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Souriau Class of a Sector
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Souriau Class of a Sector]
+  \label{art:The Souriau Class of a Sector}
+
+  We have seen above that the two-point moment map $\psi_c \colon X \times X \to \cG_c^*$ is well-defined and satisfies the Chasles identity
+  \[
+    \psi_c(x, x'') = \psi_c(x, x') + \psi_c(x', x''),
+    \quad
+    x, x', x'' \in X .
+  \]
+  Choose a basepoint $x_0 \in X$.
+  The \emph{one-point moment map of the sector} is
+  \[
+    \mu_c \colon X \longrightarrow \cG_c^*,
+    \quad
+    \mu_c(x) := \psi_c(x_0, x).
+  \]
+  It satisfies $\psi_c(x, x') = \mu_c(x') - \mu_c(x)$
+  and is defined up to an additive constant in $\cG_c^*$.
+
+  The one-point moment map is generally not equivariant.
+  Its failure of equivariance is measured by the \emph{Souriau cocycle of the sector},
+  \[
+    \Theta_c \colon G_c \longrightarrow \cG_c^*,
+    \quad
+    \Theta_c(f) := \psi_c\bigl(x_0, f \cdot x_0\bigr).
+  \]
+  It satisfies the cocycle identity
+  \[
+    \Theta_c(fg) = \Theta_c(f) + \Ad_*(f)\bigl(\Theta_c(g)\bigr),
+    \quad
+    f, g \in G_c ,
+  \]
+  and its class
+  \[
+    [\Theta_c] \in H^1\bigl(G_c, \cG_c^*\bigr)
+  \]
+  is the \emph{Souriau class of the sector}.
+  It is independent of the choice of basepoint $x_0$:
+  a change of basepoint modifies $\Theta_c$ by a coboundary.
+  The action of $G_c$ on $(X, \omega)$ is called \emph{exact}
+  when the Souriau class vanishes.
+
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Residual Group
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Residual Group]
+  \label{art:The Residual Group}
+
+  By Theorem~\ref{thm:kostant-souriau-diffeo},
+  the identity component of the sector group is $\Ham^0(X, \omega)$.
+  Outside the identity component, the two groups $\Diff_c(X, \omega)$ and $\Ham(X, \omega)$ may differ.
+
+  \begin{proposition}[(Residual group)]
+    \label{prop:residual-group}
+    For every sector $c$, the quotient
+    \[
+      R_c := \Diff_c(X, \omega) / \Ham^0(X, \omega)
+    \]
+    is a discrete group, sitting inside the discrete group $\pi_0(\Ham(X, \omega))$:
+    \[
+      R_c \subset \pi_0(\Ham(X, \omega)).
+    \]
+  \end{proposition}
+
+  We call $R_c$ the \emph{residual group} of the sector $c$.
+  It measures the components of $\Ham(X, \omega)$ on which the flux character $\chi_c$ vanishes.
+  The residual group may depend on the sector:
+  the family of sectors $c$ gives a finer invariant
+  of the non-connected part of $\Ham(X, \omega)$
+  than $\pi_0(\Ham(X, \omega))$ alone.
+  Equality $\Diff_c(X, \omega) = \Ham(X, \omega)$ holds if and only if
+  $R_c = \pi_0(\Ham(X, \omega))$.
+
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Resolution of the Multivalued Moment Map
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Resolution of the Multivalued Moment Map]
+  \label{art:Resolution of the Multivalued Moment Map}
+
+  In the parasymplectic diffeology of~\cite{PIZ10},
+  when the universal holonomy $\Gamma_\omega$ is non-trivial,
+  the moment map of the full group $\Diff(X, \omega)$
+  does not take values in $\cG_\omega^*$ on $X \times X$,
+  but only in the quotient $\cG_\omega^*/\Gamma_\omega$.
+  What is sometimes called a \emph{multivalued moment map}
+  is this quotient-valued map:
+  the obstruction prevents the assignment of a single momentum in $\cG_\omega^*$
+  to a given pair of points.
+
+  Prequantization resolves this multivaluedness.
+  Fixing a sector $c$ restricts the group to $\Diff_c(X, \omega)$,
+  whose holonomy vanishes,
+  and yields a single-valued two-point moment map
+  $\psi_c \colon X \times X \to \cG_c^*$,
+  from which a single-valued one-point moment map $\mu_c \colon X \to \cG_c^*$ follows,
+  defined up to an additive constant.
+  The arbitrariness that the classical moment map carried in its multivaluedness is now absorbed by the choice of the sector:
+  it becomes the character $\chi$ that labels the sector in the moduli space $\cM(X, \omega)$.
+  The family of sectors is thus the geometric locus where the multivalued classical moment map becomes single-valued after prequantization,
+  and the choice of a sector replaces the choice of a branch.
+
+  The Aharonov--Bohm effect,
+  treated in Article~\ref{art:The Aharonov-Bohm Effect},
+  is the simplest instance of this resolution.
+  In that model the holonomy is non-trivial,
+  the classical moment map is a multivalued object,
+  and the magnetic flux selects one sector among the family,
+  restoring a single-valued moment map on the resulting quantum system.
+
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Section — Examples and Applications
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Examples and Applications}
+\label{sec:Examples and Applications (General Case)}
+
+In this concluding section of the chapter,
+we apply the general construction of the prequantum groupoids
+to a selection of non-simply connected parasymplectic spaces.
+These examples illustrate how the diffeological framework natively processes the spherical,
+toric,
+and surfacic periods,
+and how the family of quantum sectors resolves physical phenomena that are traditionally burdened by multi-valued classical potentials.
+
+We treat four archetypes,
+each corresponding to a distinct behaviour of the period hierarchy.
+
+The first is \emph{the open surface with an exact form}.
+The period group is trivial, the prequantum groupoid is the trivial additive groupoid,
+and the homotopic complexity of the surface survives in the moduli space of quantum sectors.
+
+The second is \emph{the symplectic torus}.
+The three tiers of the period hierarchy collapse into one,
+and the total group of periods is generated by the toric cycles alone.
+
+The third is \emph{the symplectic quasifold},
+the product of two irrational tori.
+The period group is a dense strict subgroup of the real line,
+the torus of periods is an irrational torus,
+and the framework applies without change to this singular quotient.
+
+The fourth is \emph{the Aharonov--Bohm effect}.
+A closed $1$-form with non-trivial periods is resolved as a twist of the prequantum structure across the components of the space of motions,
+and the physical phase shift is read off from the holonomy of the sector.
+
+These four cases are not merely illustrative.
+They each correspond to a distinct class of geometric behaviour of the prequantum groupoids,
+and they mark the range of the framework in the finite-dimensional non-simply connected setting.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Open Surfaces and Exact Forms
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Open Surfaces and Exact Forms]
+  \label{art:Open Surfaces and Exact Forms}
+
+  This example illustrates a fundamental decoupling
+  between the homotopy of the space of motions
+  and the curvature of its parasymplectic form.
+
+  Let $X$ be a connected open surface,
+  that is,
+  a connected smooth $2$-manifold without boundary
+  that is not compact.
+  Examples include the punctured plane
+  $X = \fieldR^2 - \{0\}$
+  and the plane with two punctures
+  $X = \fieldR^2 - \{p_1, p_2\}$.
+  For any open surface,
+  the second de Rham cohomology group vanishes:
+  \[
+    \HDR^2(X) = \{0\}.
+    \]
+  Indeed,
+  an open surface is homotopy equivalent to a wedge of circles,
+  whose second cohomology is trivial.
+  Consequently,
+  every closed $2$-form $\omega$ on $X$ is exact:
+  there exists a global $1$-form $\alpha \in \DForms^1(X)$
+  such that $\omega = \der\alpha$.
+
+  \medskip
+  \noindent
+  \textbf{The Period Group Vanishes.}
+  Assume $\omega = \der\alpha \neq 0$.
+  By the chain-homotopy identity,
+  $\CHO\omega = \1^*(\alpha) - \0^*(\alpha) - \der[\CHO\alpha]$,
+  so the Action Form restricts on $\Loops(X)$ to the exact $1$-form
+  $\CHO\omega \restriction \Loops(X) = -\der f_\omega \restriction \Loops(X)$,
+  where $f_\omega(\gamma) = \CHO\alpha(\gamma) = \int_\gamma \alpha$.
+  Its integral over every loop in $\Loops(X)$ vanishes,
+  giving $\Periods_\tor = \{0\}$.
+  Moreover,
+  because the fundamental group of an open surface is a free group,
+  there are no non-trivial relations,
+  so $H_{\surf} = \{0\}$.
+  Hence the total group of periods is trivial:
+  \[
+    \Periods_\omega = \{0\},
+    \quad
+    \Torus_\omega = \fieldR.
+    \]
+  For the base sector $c$ associated with the primitive $\alpha$,
+  the prequantum groupoid is the additive groupoid:
+  \[
+    \Groupoid{T}_c \simeq X \times \fieldR \times X,
+    \quad
+    (x, t, x') \cdot (x', t', x'') = (x, t + t', x''),
+    \]
+  with prequantum $1$-form
+  \[
+    \blambda_c = \Proj_3^*(\alpha) - \Proj_1^*(\alpha) - \Proj_2^*(\dt),
+    \]
+  and isotropy group $\Groupoid{T}_{c, x} \simeq \fieldR = \Torus_\omega$ at every point $x \in X$.
+  Any other sector $c + \chi$ ($\chi \in \Hom(\FundamentalGroup(X), \fieldR)$) is realized by modifying $\alpha$ by a closed $1$-form $\beta \in \ZDR^1(X)$ whose periods reproduce $\chi$.
+
+  \medskip
+  \noindent
+  \textbf{The Homotopy Survives in the Moduli Space.}
+  The vanishing of the period group does not mean
+  that the homotopy of $X$ is forgotten.
+  The fundamental group of an open surface
+  is a free group on $n$ generators,
+  where $n$ is the number of punctures:
+  \[
+    \FundamentalGroup(\fieldR^2 - \{0\}) \simeq \ringZ,
+    \quad
+    \FundamentalGroup(\fieldR^2 - \{p_1, p_2\}) \simeq \langle a, b \rangle.
+    \]
+  This homotopy is encoded in the moduli space of quantum sectors:
+  \[
+    \cM(X, \omega)
+    = \Hom(\FundamentalGroup(X), \Torus_\omega)
+    = \Hom(\FundamentalGroup(X), \fieldR).
+    \]
+  For the punctured plane,
+  $\cM(X, \omega) \simeq \fieldR$;
+  for the twice-punctured plane,
+  $\cM(X, \omega) \simeq \fieldR^2$.
+  The base sector $\Groupoid{T}_c$ of the family
+  is the zero sector of this moduli space,
+  and the non-trivial characters $\chi \in \cM(X, \omega)$
+  correspond to the other sectors of the family,
+  whose holonomy around the punctures is non-trivial.
+
+  \medskip
+  \noindent
+  \textbf{The Geometric Lesson.}
+  A non-trivial fundamental group
+  does not force a non-trivial period group.
+  The curvature of the parasymplectic form
+  and the homotopy of the space of motions
+  are independent geometric data.
+  The curvature determines the intrinsic quantum phase,
+  that is,
+  the torus of periods $\Torus_\omega$;
+  the homotopy determines the moduli space
+  of quantum sectors,
+  that is,
+  the possible holonomies of the quantum phase.
+  When $\omega$ is exact,
+  the period group is trivial ($\Periods_\omega = \{0\}$, so $\Torus_\omega = \fieldR$),
+  but the homotopic complexity of $X$
+  remains visible in the moduli space
+  $\cM(X, \omega) = \Hom(\FundamentalGroup(X), \fieldR)$.
+
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Symplectic Torus $\Torus^2$
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Symplectic Torus $\Torus^2$]
+  \label{art:The Torus T2}
+
+  Let $X = \fieldR^2/\ringZ^2$ be the standard torus,
+  equipped with the symplectic area form:
+  \[
+    \omega = \dx \wedge \dy.
+    \]
+  This is the archetypal case for toric periods,
+  and it is a case where the three tiers of the period hierarchy
+  collapse into a single group.
+
+  \medskip
+  \noindent
+  \textbf{The Toric Periods.}
+  The fundamental group of the torus is:
+  \[
+    \FundamentalGroup(X) \simeq \ringZ^2,
+    \]
+  generated by the two canonical loops $A$ and $B$ corresponding to the two lattice directions.
+  A smooth map $\Sigma \colon \Torus^2 \to X$ induces an endomorphism of $\FundamentalGroup(\Torus^2) \simeq \ringZ^2$ represented by an integer matrix $\begin{pmatrix} m & p \\ n & q \end{pmatrix}$,
+  and the integral of $\omega$ over $\Sigma$ is its degree:
+  \[
+    \int_{\Torus^2} \Sigma^*\omega
+    = \det\begin{pmatrix} m & p \\ n & q \end{pmatrix} \in \ringZ.
+    \]
+  Conversely,
+  every integer is realized by a suitable linear map.
+  Hence the group of toric periods is:
+  \[
+    \Periods_\tor = \ringZ.
+    \]
+
+  \medskip
+  \noindent
+  \textbf{The Surfacic Period.}
+  The fundamental group $\ringZ^2$ is abelian,
+  so the commutator of the two generators is trivial:
+  \[
+    ABA^{-1}B^{-1} = \Id.
+    \]
+  The loop $ABA^{-1}B^{-1}$ is contractible in $X$,
+  and it bounds a disk in the universal cover $\fieldR^2$.
+  The integral of $\omega$ over this disk is the area of the fundamental square:
+  \[
+    \left|\int_{\ConstPath{x_0}}^{ABA^{-1}B^{-1}} \CHO\omega\right|
+    = \int_{\text{fund. square}} \omega
+    = \Area(\Torus^2) = 1.
+    \]
+  Hence the surfacic period associated with the commutator relation is $1$.
+  Since $1 \in \ringZ = \Periods_\tor$,
+  the surfacic contribution does not enlarge the period group.
+
+  \medskip
+  \noindent
+  \textbf{The Total Group of Periods.}
+  The spherical periods vanish,
+  since $\pi_2(\Torus^2) = \{0\}$.
+  The toric periods are $\ringZ$,
+  and the surfacic period is $1$,
+  which is already contained in $\ringZ$.
+  Therefore the total group of periods is:
+  \[
+    \Periods_\omega = \Periods_\tor = \ringZ.
+    \]
+  The total torus of periods is:
+  \[
+    \Torus_\omega = \fieldR/\ringZ \simeq \Sph^1.
+    \]
+  For every sector $c$,
+  the isotropy group of the prequantum groupoid at every point is:
+  \[
+    \Groupoid{T}_{c, x} \simeq \Sph^1,
+    \]
+  recovering the standard prequantization of the torus.
+  This is a case where the classical Kostant--Souriau construction applies directly,
+  since the de Rham class $[\omega]$ is integral,
+  and the diffeological prequantum groupoid reproduces it exactly.
+
+  \medskip
+  \noindent
+  \textbf{The Moduli Space.}
+  The moduli space of quantum sectors is:
+  \[
+    \cM(\Torus^2, \omega)
+    = \Hom(\FundamentalGroup(\Torus^2), \Torus_\omega)
+    = \Hom(\ringZ^2, \Sph^1)
+    \simeq (\Sph^1)^2.
+    \]
+  The base sector $\Groupoid{T}_c$ of the family
+  is the zero sector of this moduli space,
+  and the non-trivial characters $\chi \in (\Sph^1)^2$
+  correspond to the other sectors of the family,
+  whose holonomy around the two generators of the fundamental group
+  is non-trivial.
+
+  \medskip
+  \noindent
+  \textbf{Contrast with Higher Genus Surfaces.}
+  The torus is a case where the three tiers of the period hierarchy
+  collapse into one:
+  the surfacic period is already a toric period,
+  and the total group of periods is generated by the toric cycles alone.
+  This is in contrast to surfaces of higher genus,
+  where the surfacic cocycle may contribute periods
+  that are not captured by the toric cycles,
+  and where the total group of periods may be strictly larger
+  than the toric periods.
+
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Symplectic Quasifold $\boldsymbol{\Torus_\alpha \times \Torus_\beta}$
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Symplectic Quasifold $\boldsymbol{\Torus_\alpha \times \Torus_\beta}$]
+  \label{art:The Symplectic Quasifold}
+
+  To illustrate the capacity of Geometric Quantization by Paths
+  to operate on spaces defined by dense group actions,
+  we consider the product of two irrational tori,
+  equipped with its canonical symplectic form.
+  This is a symplectic quasifold in the sense of \cite{PIZ15, IZP21},
+  and it is a case where classical geometric quantization
+  cannot even be formulated,
+  because the de Rham class of the symplectic form is not integral.
+
+  \medskip
+  \noindent
+  \textbf{The Space of Motions.}
+  Let $\alpha, \beta \in \fieldR - \fieldQ$ be two irrational numbers
+  such that $1, \alpha, \beta, \alpha\beta$ are linearly independent over $\fieldQ$.
+  Let:
+  \[
+    X = \Torus_\alpha \times \Torus_\beta,
+    \]
+  where $\Torus_\alpha = \fieldR / (\ringZ + \alpha\ringZ)$
+  and $\Torus_\beta = \fieldR / (\ringZ + \beta\ringZ)$
+  are the irrational tori of periods $\ringZ + \alpha\ringZ$ and $\ringZ + \beta\ringZ$.
+  Each irrational torus is a connected diffeological group
+  whose D-topology is coarse,
+  but whose diffeology is rich
+  (Chapter~\ref{chap:A Primer on Diffeology},
+  Article~\ref{art:One-Dimensional Tori}).
+  The product $X$ is a connected diffeological space,
+  and its universal cover in diffeology is the Cartesian plane:
+  \[
+    \pi \colon \fieldR^2 \longrightarrow X,
+    \quad
+    \pi(t_1, t_2) = (\pi_\alpha(t_1), \pi_\beta(t_2)),
+    \]
+  which is a principal fibration with structure group
+  $(\ringZ + \alpha\ringZ) \times (\ringZ + \beta\ringZ)$.
+  The diffeological fundamental group of $X$ is therefore:
+  \[
+    \FundamentalGroup(X)
+    \simeq (\ringZ + \alpha\ringZ) \times (\ringZ + \beta\ringZ)
+    \simeq \ringZ^4.
+    \]
+  This group is discrete in the diffeological sense,
+  meaning that its plots are locally constant,
+  even though it is dense in $\fieldR^2$ in the Euclidean sense.
+
+  \medskip
+  \noindent
+  \textbf{The Parasymplectic Form.}
+  Let $\theta_\alpha \in \DForms^1(\Torus_\alpha)$
+  and $\theta_\beta \in \DForms^1(\Torus_\beta)$
+  be the canonical invariant $1$-forms
+  characterized by:
+  \[
+    \pi_\alpha^*(\theta_\alpha) = \dt_1,
+    \quad
+    \pi_\beta^*(\theta_\beta) = \dt_2.
+    \]
+  We equip $X$ with the $2$-form:
+  \[
+    \omega = \Proj_\alpha^*(\theta_\alpha) \wedge \Proj_\beta^*(\theta_\beta)
+    \in \DForms^2(X),
+    \]
+  where $\Proj_\alpha, \Proj_\beta \colon X \to \Torus_\alpha, \Torus_\beta$
+  are the canonical projections.
+  Because $\der\theta_\alpha = 0$ and $\der\theta_\beta = 0$,
+  the form $\omega$ is closed:
+  $\der\omega = 0$.
+  Its pullback to the covering space $\fieldR^2$ is the standard symplectic form:
+  \[
+    \pi^*(\omega) = \dt_1 \wedge \dt_2.
+    \]
+  Hence $(X, \omega)$ is symplectically generated.
+
+  Moreover,
+  $(X, \omega)$ is genuinely symplectic in the diffeological sense
+  (Chapter~\ref{chap:A Primer on Diffeology},
+  Article~\ref{art:Parasymplectic Spaces}):
+  the local automorphism group $\Diff_\loc(X, \omega)$ acts transitively on $X$,
+  and the universal moment map is injective.
+  Indeed,
+  the translations of the covering $\fieldR^2$ descend to $X$,
+  because $\omega$ is translation-invariant,
+  and they act transitively on $X$.
+  The universal moment map on $\fieldR^2$ is:
+  \[
+    \tilde\mu(t_1, t_2) = (t_2, -t_1) \in (\fieldR^2)^*,
+    \]
+  and it descends to a map:
+  \[
+    \mu \colon X \longrightarrow (\fieldR^2)^* / \tilde\mu(\Gamma),
+    \quad
+    \Gamma = (\ringZ + \alpha\ringZ) \times (\ringZ + \beta\ringZ).
+    \]
+  Two points $x, x' \in X$ have the same image under $\mu$
+  if and only if their lifts $\tilde x, \tilde x'$ satisfy:
+  \[
+    \tilde x_2 - \tilde x'_2 \in \ringZ + \beta\ringZ,
+    \quad
+    \tilde x_1 - \tilde x'_1 \in \ringZ + \alpha\ringZ,
+    \]
+  which is exactly the condition that $\tilde x - \tilde x' \in \Gamma$,
+  that is, $x = x'$.
+  Hence $\mu$ is injective,
+  and $(X, \omega)$ is a genuine \emph{symplectic diffeological space}.
+
+  \medskip
+  \noindent
+ \textbf{The Period Hierarchy.}
+  Because $\FundamentalGroup(X) \simeq \ringZ^4$ is free abelian,
+  every relation in $\mathcal{R} \cap [F, F]$ is a product of pairwise commutators of generators;
+  each such commutator sweeps out a $2$-torus in $X$ whose parasymplectic area already belongs to $\Periods_\tor$,
+  so it vanishes in $\Torus_\tor = \fieldR/\Periods_\tor$:
+  \[
+    H_{\surf} = \{0\}.
+    \]
+  The periods originate entirely from the toric cycles of $X$,
+  that is,
+  from pairs of non-contractible loops in $\Torus_\alpha$ and $\Torus_\beta$.
+  Evaluating $\omega$ on these tori yields the products $(n_1 + \alpha m_1)(n_2 + \beta m_2)$ ($n_1, m_1, n_2, m_2 \in \ringZ$),
+  and the subgroup they generate is the rank-$4$ additive subgroup:
+  \[
+    \Periods_\omega = \Periods_\tor
+    = \left\langle \left\{ (n_1 + \alpha m_1)(n_2 + \beta m_2)
+    \;\middle|\;
+    n_1, m_1, n_2, m_2 \in \ringZ \right\} \right\rangle
+    = \ringZ + \alpha\ringZ + \beta\ringZ + \alpha\beta\ringZ
+    \subset \fieldR.
+    \]
+  Indeed,
+  the products include the four generators $1$, $\alpha$, $\beta$, $\alpha\beta$,
+  and every product is an integer combination of these.
+
+  \medskip
+  \noindent
+  \textbf{The Quantum Phase.}
+  By the linear independence assumption,
+  $\Periods_\omega$ is dense in $\fieldR$ with respect to the Euclidean metric.
+  Yet,
+  because $\Periods_\omega \neq \fieldR$,
+  it is a strict subgroup of $\fieldR$,
+  and therefore diffeologically discrete
+  (Chapter~\ref{chap:A Primer on Diffeology},
+  Article~\ref{art:One-Dimensional Tori}).
+  The resulting quantum phase is the smooth,
+  connected irrational torus:
+  \[
+    \Torus_\omega = \fieldR / (\ringZ + \alpha\ringZ + \beta\ringZ + \alpha\beta\ringZ).
+    \]
+  For every sector $c$,
+  the prequantum groupoid:
+  \[
+    \Groupoid{T}_c = \Paths(\Torus_\alpha \times \Torus_\beta)/\!\sim_c
+    \]
+  is a fibrating diffeological groupoid over $X$,
+  with connected isotropy group:
+  \[
+    \Groupoid{T}_{c, x} \simeq \Torus_\omega,
+    \]
+  by the Structural Properties Theorem
+  (Article~\ref{art:Structural Properties}).
+
+  \medskip
+  \noindent
+  \textbf{The Moduli Space.}
+  The moduli space of quantum sectors is:
+  \[
+    \cM(X, \omega)
+    = \Hom(\FundamentalGroup(X), \Torus_\omega)
+    = \Hom(\ringZ^4, \Torus_\omega)
+    \simeq \Torus_\omega^4,
+    \]
+  a $4$-dimensional diffeological torus.
+  The base sector $\Groupoid{T}_c$ of the family
+  is the zero sector of this moduli space,
+  and the non-trivial characters $\chi \in \Torus_\omega^4$
+  correspond to the other sectors of the family,
+  whose holonomy around the generators of the fundamental group is non-trivial.
+
+  \textbf{Remark.}
+  The product $X = \Torus_\alpha \times \Torus_\beta$
+  is not merely symplectically generated:
+  it is symplectic in the strong sense of Chapter~\ref{chap:A Primer on Diffeology}
+  (Article~\ref{art:Parasymplectic Spaces}).
+  The local automorphism group acts transitively,
+  and the universal moment map is injective.
+  This is a genuinely stronger statement than mere symplectic generation,
+  and it distinguishes $X$ from strict orbifolds,
+  which can be symplectically generated but never symplectic in the strong sense.
+  The reason is that a strict orbifold has points of different local diffeological type,
+  and the local automorphism group preserves this stratification,
+  so it cannot be transitive.
+  For a quasifold,
+  by contrast,
+  every point can have the same local diffeological type,
+  and the transitivity condition can be satisfied.
+  The product of irrational tori is thus a quasifold
+  that is symplectic in the full diffeological sense,
+  not just symplectically generated,
+  and this adds genuine geometric information about the space,
+  which it would be a shame to neglect.
+
+  \medskip
+  \noindent
+  \textbf{The Geometric Lesson.}
+  This example demonstrates that Geometric Quantization by Paths
+  quantizes quotients by dense group actions,
+  irrational tori,
+  and quasifolds,
+  with the exact same geometric ease as standard manifolds.
+  It distills a well-defined prequantum groupoid
+  where classical geometric quantization cannot even be formulated,
+  because the de Rham class of $\omega$ is not integral.
+
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — The Aharonov--Bohm Effect
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Aharonov--Bohm Effect]
+  \label{art:The Aharonov-Bohm Effect}
+
+  We illustrate the quantum sectors of this chapter through the Aharonov--Bohm effect \cite{AB59}.
+  Our intent is not to derive the effect from first principles,
+  but to perform an exercise in geometric identification.
+  We show how the physical data of the experiment provide the geometric elements required to analyze the phenomenon within the Geometric Quantization by Paths framework.
+  The classical setup translates seamlessly into our native structures:
+  the space of motions of the free particle at fixed energy,
+  the closed $1$-form on the punctured plane carrying the magnetic flux,
+  the character it induces on the fundamental group of the space of motions,
+  and the quantum sector whose holonomy yields the physical phase shift.
+
+  \medskip
+  \noindent
+  \textbf{The Disconnected Space of Motions.}
+  The space of motions $X$ of the model is disconnected:
+  it decomposes into two components $X_+$ and $X_-$,
+  corresponding to the two signs of the oriented impact parameter.
+  The theory of Chapter~\ref{chap:The Prequantum Groupoid for the General Case}
+  is stated for connected spaces,
+  and it is applied here component-wise:
+  the prequantum groupoids,
+  the period groups,
+  and the moduli spaces are computed separately on $X_+$ and $X_-$,
+  and the moduli space of the total system is the product
+  \[
+    \cM(X, \omega) = \cM(X_+, \omega) \times \cM(X_-, \omega).
+    \]
+  A character of the total system is a pair $(\chi_+, \chi_-)$,
+  and the two components are coupled through the diagonal action of the physical flux,
+  as we shall see.
+
+  \medskip
+  \noindent
+  \textbf{1. The Classical Space of Motions.}
+  Consider a non-relativistic particle of mass $m$ and electric charge $e$
+  moving in the punctured plane:
+  \[
+    Q = \fieldR^2 \setminus \{0\}.
+    \]
+  An infinitely thin,
+  impenetrable magnetic solenoid is anchored at the origin,
+  carrying a total magnetic flux $\Phi$.
+  The electromagnetic field strength vanishes on $Q$:
+  $F = 0$.
+  However,
+  because $Q$ is homotopy equivalent to the circle,
+  the gauge potential $A \in \DForms^1(Q)$,
+  satisfying $\der A = F = 0$,
+  is closed but not exact,
+  and its periods evaluate the flux:
+  \[
+    \oint_C A = \Phi,
+    \]
+  for any simple counterclockwise loop $C$ encircling the origin.
+
+  At fixed kinetic energy $m v_0^2 / 2$,
+  after symplectic reduction,%
+  \footnotemark
+  the space of motions reduces to the cylinder:
+  \[
+    X = \{(u, r) \in \fieldR^2 \times \fieldR^2
+    \mid \Norm{u} = 1,\ u \cdot r = 0,\ r \neq 0\},
+    \]
+  decomposed into two connected components:
+  \[
+    X = X_+ \amalg X_-,
+    \]
+  according to the sign of the oriented impact parameter $b$.
+  Writing $u = (\cos\theta, \sin\theta)$ and
+  \[
+    r = b\, n(u),
+    \quad
+    n(u) = (-\sin\theta, \cos\theta),
+    \]
+  the pair $(b, \theta)$ coordinatizes $X$,
+  with $X_+$ corresponding to $b > 0$
+  and $X_-$ to $b < 0$.
+  The parasymplectic form on $X$ is inherited from the free particle space of motions
+  by symplectic reduction at the fixed kinetic energy:
+  \[
+    \omega = m v_0 \, \db \wedge \der\theta.
+    \]
+  On each component,
+  $\omega$ is exact,
+  with primitive $\alpha = m v_0\, b\, \der\theta$.
+  Consequently,
+  the total group of periods of $\omega$ is trivial:
+  \[
+    \Periods_\omega = \{0\},
+    \quad
+    \Torus_\omega = \fieldR.
+    \]
+  The classical mechanics is oblivious to the flux $\Phi$.%
+  \footnotetext{%
+  The reduction is an instance of the Marsden--Weinstein reduction \cite{MW74}.
+  Consider the free-particle space in $Q$,
+  represented by the variables $(x, v)$,
+  where $x$ is the position and $v$ the velocity at some origin of time,
+  equipped with the symplectic form $m \der x \wedge \der v$.
+  On this space,
+  the kinetic energy $E = \frac{m}{2} \Norm{v}^2$ is the moment of the time-translation.
+  For any constant $\Const > 0$,
+  the level set $E = \Const$ is a smooth submanifold,
+  and the restriction of the symplectic form to it is presymplectic,
+  with characteristics the time-translation orbit.
+  The quotient of the level set by the time-translation action is the reduced symplectic space of motions at that energy,
+  and inherits a reduced symplectic form.
+  }
+
+  \medskip
+  \noindent
+  \textbf{2. The Flux as a Closed $1$-Form on the Space of Motions.}
+  To understand how the magnetic flux enters the space of motions,
+  we recall that Geometric Quantization by Paths is the natural sequel
+  to Lagrange's method of the variation of constants
+  (Chapter~\ref{chap:Discussion}).
+  Any curve $t \mapsto x(t)$ in the physical space $Q$,
+  with velocity $v(t) = \dot{x}(t)$,
+  defines via the \emph{Lagrange transform}%
+  \footnote{%
+  The Lagrange transform is introduced in
+  \emph{The Geometry of Motion} \cite{PIZ27},
+  where it is developed in connection with Lagrange's method
+  of the variation of constants.
+  It associates with each smooth path in the physical space
+  the corresponding one-parameter family of tangent uniform rectilinear motions,
+  and it realizes geometrically the passage from the instantaneous description
+  of Lagrange to the description by complete motions of Souriau.
+  }
+  a curve in the space of uniform rectilinear motions:
+  \[
+    t \longmapsto m_t = [s \mapsto x(t) + (s-t) v(t)].
+    \]
+  In terms of the coordinates $(u, r)$ of the space of motions $X$,
+  this Lagrange lift is explicitly given by the direction $u(t) = v(t)/\Norm{v(t)}$
+  and the orthogonal projection:
+  \[
+    r(t) = \bigl[ \Id - u(t) \bar{u}(t) \bigr] x(t),
+    \]
+  where $\Id - u(t) \bar{u}(t)$ is the orthogonal projector onto the plane perpendicular to $u(t)$.
+  The vector $r(t)$ is exactly the point of \emph{closest approach} to the origin.
+
+  A smooth loop in the physical space
+  with nowhere-vanishing velocity lifts,
+  under the Lagrange transform,
+  to a smooth loop in the space of motions $X$.
+  Indeed,
+  if $t \mapsto x(t)$ is such a loop,
+  then its velocity satisfies $v(0) = v(1)$,
+  so the direction $u(t) = v(t)/\Norm{v(t)}$
+  and the closest-approach point $r(t)$
+  both return to their starting values at $t = 1$.
+  These lifted loops are virtual fluctuations
+  from a given rectilinear motion back to itself.
+  They are not the lifts of physical trajectories between two distinct points,
+  and no completed physical journey is required for them to exist.
+  The quantum broth $\Paths(X)$ contains them all,
+  and it is on their homotopy classes in $\FundamentalGroup(X_\pm)$
+  that the character $\chi$ is evaluated.
+
+  The closest-approach map is the natural projection from $X$ to $Q$:
+  composing it with the Lagrange lift,
+  $\mathrm{ev} \circ \mathrm{Lagrange}$,
+  sends a curve in $Q$ to its closest-approach curve.
+  We define it by:
+  \[
+    \mathrm{ev} \colon X \longrightarrow Q,
+    \quad
+    \mathrm{ev}(u, r) = r.
+    \]
+  The map $\mathrm{ev}$ is smooth,
+  and it is well-defined because the point of closest approach of a rectilinear motion
+  is uniquely determined and independent of any time parametrization.
+  This is the map through which the gauge potential enters the space of motions.
+  The pullback:
+  \[
+    \beta = \mathrm{ev}^*(A) \in \DForms^1(X)
+    \]
+  is a closed $1$-form on $X$,
+  because $A$ is closed on $Q$ and pullback commutes with $\der$:
+  \[
+    \der\beta = \mathrm{ev}^*(\der A) = 0.
+    \]
+  Its periods around loops in $X$ define a character of the fundamental group of each component:
+  \[
+    \chi_\pm \in \Hom(\FundamentalGroup(X_\pm), \Torus_\omega),
+    \quad
+    \chi_\pm([\ell]) = e \int_\ell \beta.
+    \]
+  Since the total group of periods of $\omega$ is trivial (Part~1 above),
+  the torus of periods of each component is $\Torus_\omega = \fieldR$.
+  The characters $\chi_\pm$ are the pullbacks of the period character $\xi$ of $A$ on $Q$:
+  \[
+    \chi_\pm = \mathrm{ev}_\pm^*(\xi),
+    \quad
+    \xi \in \Hom(\FundamentalGroup(Q), \Torus_\omega),
+    \]
+  with $\xi$ evaluating the flux on the generator of $\FundamentalGroup(Q)$:
+  \[
+    \xi([\text{gen}]) = e\Phi.
+    \]
+
+  Now,
+  we note that the character is diagonal on the two connected components:
+  \[
+    \chi_+([\sigma_+]) = \chi_-([\sigma_-]) = e\Phi,
+    \]
+  where $\sigma_\pm$ generate $\FundamentalGroup(X_\pm) \simeq \ringZ$.
+  Indeed,
+  the components $X_+$,
+  $X_-$,
+  and the punctured plane $Q$
+  are each homotopy equivalent to a circle.
+  The closest-approach map restricts to two maps:
+  \[
+    \mathrm{ev}_+ \colon X_+ \longrightarrow Q,
+    \quad
+    \mathrm{ev}_- \colon X_- \longrightarrow Q.
+    \]
+  For both,
+  the induced homomorphism on the fundamental group
+  sends the generator of $\FundamentalGroup(X_\pm)$ to the generator of $\FundamentalGroup(Q)$
+  with the \emph{same} orientation.
+  Indeed,
+  for $b > 0$ the point $r = b\, n(u)$ traces a counterclockwise circle
+  as $u$ rotates counterclockwise,
+  and for $b < 0$ the point $r = -|b|\, n(u)$ also traces a counterclockwise circle,
+  because the antipode of a counterclockwise motion is counterclockwise.
+  Hence:
+  \[
+    \mathrm{ev}_{\pm *}[\sigma_\pm] = [\text{gen}] \in \FundamentalGroup(Q),
+    \]
+  and therefore:
+  \[
+    \chi_\pm([\sigma_\pm])
+    = \xi(\mathrm{ev}_{\pm *}[\sigma_\pm])
+    = \xi([\text{gen}])
+    = e\Phi.
+    \]
+  Since the characters $\chi_\pm$ are $\mathrm{ev}_\pm^*(\xi)$,
+  they factor through $\mathrm{ev}_{\pm *}$,
+  and the values on the two generators coincide.
+
+  The magnetic flux thus acts as a uniform global twist
+  on both components of $X$,
+  selecting the diagonal sector
+  \[
+    \chi = (e\Phi, e\Phi)
+    \in \cM(X_+, \omega) \times \cM(X_-, \omega)
+    = \fieldR \times \fieldR
+    = \cM(X, \omega).
+    \]
+  The corresponding sector $\Groupoid{T}_{c + \chi}$
+  is the geometric home of the Aharonov--Bohm effect.
+
+  \medskip
+  \noindent
+  \textbf{3. The Twisted Prequantum Form and the Phase Shift.}
+  On each component $X_\pm$,
+  because $\omega = \der\alpha$ is exact and $\beta$ is closed,
+  the coherence relation $\sim_{c + \chi}$ of the sector $\Groupoid{T}_{c + \chi}$
+  identifies paths with the same endpoints and the same integral of $\alpha - e\beta$.
+  Under the resulting additive-groupoid identification
+  $\cY_{c + \chi} \simeq X_\pm \times \fieldR \times X_\pm \simeq \cY_c$
+  given by $\Class_{c + \chi}(\gamma) = \bigl(\gamma(0),\, \int_\gamma (\alpha - e\beta),\, \gamma(1)\bigr)$,
+  the descended Action Form $\blambda_{c + \chi}$ (satisfying $\Class_{c + \chi}^*(\blambda_{c + \chi}) = \CHO\omega$)
+  transports onto $\cY_c$ as:
+  \[
+    \blambda_{c+\chi} = \blambda_c - e\Trg^*(\beta) + e\Src^*(\beta)
+    \in \DForms^1(\cY_c).
+    \]
+  Since $\beta$ is closed,
+  its exterior derivative vanishes,
+  and the curvature of $\blambda_{c+\chi}$ is the same as that of $\blambda_c$:
+  \[
+    \der\blambda_{c+\chi} = \der\blambda_c = \Trg^*(\omega) - \Src^*(\omega).
+    \]
+  The form $\blambda_{c+\chi}$ is therefore a prequantum $1$-form
+  with the same curvature $\omega$,
+  but with a modified holonomy.
+  To see the modification,
+  we restrict $\blambda_{c+\chi}$ to the source fiber at a basepoint $x \in X_\pm$:
+  \[
+    \cY_{c,x} = \Mor_{\Groupoid{T}_c}(x, \ast).
+    \]
+  On this fiber,
+  the source map is constant equal to $x$,
+  so $\Src^*(\beta) = 0$,
+  and the sector $1$-form becomes:
+  \[
+    \blambda_{c+\chi,x}
+    = \blambda_{c,x} - e\Trg^*(\beta)
+    \in \DForms^1(\cY_{c,x}).
+    \]
+  Since the target map on $\cY_{c,x}$ is the bundle projection $\pi_x \colon \cY_{c,x} \to X_\pm$,
+  the extra term is minus the pullback of the closed $1$-form $e\beta$ on the base.
+  The holonomy of $\blambda_{c+\chi,x}$ along the generator $\ell$ of $\FundamentalGroup(X_+)$
+  therefore differs from that of the base connection by the character:
+  \[
+    \mathrm{hol}_{\blambda_{c+\chi,x}}(\ell)
+    = \mathrm{hol}_{\blambda_{c,x}}(\ell) - e\Phi.
+    \]
+  The first term is the holonomy of the base connection,
+  which evaluates $2\pi m v_0 b$ (proportional to the kinetic angular momentum).
+  The second term depends only on the homotopy class of $\ell$,
+  and it is the contribution of the magnetic flux:
+  physically,
+  this shift reproduces the Aharonov--Bohm shift of canonical angular momentum around a magnetic flux tube
+  (while the two-slit interference between trajectories passing in $X_+$ and $X_-$ belongs to the subsequent analytic stage, once a polarization and wave functions on $Q$ are introduced).
+  This realizes the sector $\Groupoid{T}_{c+\chi}$
+  as the modification of the prequantum connection by the closed $1$-form $-e\beta$.
+  The moduli space:
+  \[
+    \cM(X, \omega) = \fieldR \times \fieldR
+    \]
+  is thereby realized as the space of closed $1$-forms on $X$ modulo exact forms,
+  and the flux selects the particular character $\chi = (e\Phi, e\Phi)$ obtained
+  by pulling back the gauge potential $A$.
+
+  This geometric identification bridges our framework with the historical formulation of the effect.
+  In Feynman's presentation,
+  the phase shift is computed directly on the configuration space $Q$
+  via the integral $\oint A = \Phi$,
+  which is exactly the closed $1$-form prototype developed in Chapter~\ref{chap:The Closed 1-Form Prototype}.
+  Our construction lifts this prototype to the space of motions $X$
+  via the closest-approach map.
+  Passing to the physical phase by fusion modulo $h\ringZ$ (Article~\ref{art:The Total Group of Periods}) and exponentiating the twisted holonomy,
+  we recover the observable Aharonov--Bohm phase shift:
+  \[
+    \Delta\varphi = \frac{e\Phi}{\hbar} \pmod{2\pi},
+    \]
+  matching the predictions of \cite{AB59} and the experimental results of \cite{Cham60}.
+
+  \medskip
+  \noindent
+  \textbf{4. Concluding Remarks.}
+  Every element of the Aharonov--Bohm effect finds its place in the GQbP framework:
+  the space of motions,
+  the closed $1$-form on the punctured plane,
+  the period character it defines,
+  the diagonal sector of the moduli space,
+  and the holonomy carrying the phase.
+  The physics data are expressed as a sector,
+  and the phase is read off from its holonomy.
+
+  \medskip
+  \noindent
+  \textbf{Remark (Relation to Horv\'athy's path-integral prequantization).}
+  The bijection between admissible Feynman path-integral phase factors and inequivalent Kostant--Souriau prequantizations on multiply connected configuration spaces
+  --- with the Aharonov--Bohm effect as its flagship illustration ---
+  was pioneered by P.~A.~Horv\'athy \cite{Hor80, Hor24} and systematically developed in \cite{HMS89}.
+  Our treatment does not alter the physical phase shift $\Delta\varphi = e\Phi/\hbar \pmod{2\pi}$,
+  but differs from that classical formulation in two essential geometric respects.
+  First,
+  rather than working on configuration space $Q$ with classical principal $\U(1)$-bundle transition functions,
+  it operates natively on Souriau's space of complete motions $X = X_+ \amalg X_-$ via the Lagrange transform and the closest-approach map,
+  distilling the basepoint-free prequantum groupoid directly from $(\Paths(X), \CHO\omega)$.
+  Second,
+  it satisfies Souriau's insistence that conserved quantities
+  --- and in particular the moment map associated with energy and symmetries ---
+  must remain strictly single-valued:
+  once a sector is fixed,
+  the sector moment map $\mu_{c + \chi}$ is globally single-valued,
+  avoiding any multivaluedness in the physical momenta.
+
+  \medskip
+  \noindent
+  The effect is not isolated.
+  The Berry phase,
+  the Pancharatnam phase,
+  and the Aharonov--Casher effect are of the same kind:
+  the local field does not determine the phase,
+  which is carried by the holonomy of a connection along a loop in an appropriate space.
+  Whether all these cases admit a common treatment along the lines of this chapter,
+  and what categorical output it would produce,
+  we do not settle here;
+  a meticulous study of the common geometric context would be welcome.
+  
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Section — Conclusion: The Geometric Stage is Set
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusion: The Geometric Stage is Set}
+\label{sec:Conclusion}
+
+With the general case now established,
+the geometric foundation of \emph{Geometric Quantization by Paths}
+reaches its completion.
+By extending the construction from simply connected spaces
+to arbitrary connected parasymplectic diffeological spaces $(X, \omega)$,
+we have demonstrated that the path approach
+is neither a perturbative tool nor a formal heuristic,
+but a universal,
+global geometric framework.%
+\footnote{%
+The phrase \emph{coordinate-free} is often used for what we call
+\emph{global geometric},
+out of a habit inherited from the chart approach.
+A diffeomorphism admits two readings:
+the \emph{passive} one,
+which describes it as a family of chart transitions,
+and the \emph{active} one,
+which regards it as a transformation of the space itself.
+The passive reading is the coordinate approach;
+the active reading is the global one.
+Diffeology has no charts,
+and the plots,
+mapping into the space rather than out of it,
+cannot play their role.
+The global reading is therefore the only one available,
+and it is the one adopted throughout this Memoir.
+}
+
+The primary achievement of this chapter
+is that we work directly on the diffeological space of paths itself,
+rather than retreating to abstract algebraic representations.
+This direct geometric manipulation enables the exact resolution
+of the homotopic obstruction introduced by non-trivial fundamental groups.
+Rather than treating a non-trivial $\FundamentalGroup(X)$
+as an impediment requiring ad hoc bundle classifications,
+our construction reveals that the non-trivial loops of $X$
+contribute to the prequantum structure through the toric and surfacic periods,
+without breaking the connectedness or the fibration property of the groupoid.
+Through the three-tiered hierarchy:
+\[
+  \Periods_\sph \;\subset\; \Periods_\tor \;\subset\; \Periods_\omega \;\subset\; \fieldR,
+  \]
+the Total Group of Periods absorbs the parasymplectic areas
+of spherical $2$-cycles,
+toric excursions,
+and surfacic relations into a single canonical invariant.
+For every sector $c$,
+the resulting prequantum groupoid $\Groupoid{T}_c$ is connected,
+fibrating,
+and possesses a constant,
+homogeneous quantum phase
+$\Torus_\omega = \fieldR/\Periods_\omega$
+across all points and strata.
+
+Furthermore,
+this framework establishes a definitive dichotomy
+in the quantization of symmetries.
+
+\medskip
+\noindent
+\textbf{Sector Symmetries.}
+For a fixed sector $c$,
+the group of automorphisms of the prequantum groupoid
+is isomorphic to the kernel of the flux character:
+\[
+  \Aut(\Groupoid{T}_c, \blambda_c) \simeq \Diff_c(X, \omega) = \ker \chi_c .
+\]
+This is a strict isomorphism.
+At the groupoid level,
+these symmetries act faithfully and globally,
+with zero central extension,
+whereas in the classical Kostant--Souriau framework
+the corresponding identity-component lift to the prequantum bundle
+requires a central extension by $\U(1)$.
+On the identity component,
+the sector group coincides with the intrinsic Hamiltonian group:
+\[
+  \Diff_c^0(X, \omega) = \Ham^0(X, \omega),
+\]
+which is the diffeological form of the Kostant--Souriau theorem.
+Outside the identity component,
+the two groups may differ,
+and the residual group
+\[
+  R_c := \Diff_c(X, \omega) / \Ham^0(X, \omega)
+\]
+is a discrete invariant of the sector.
+
+\medskip
+\noindent
+\textbf{Outer Symmetries.}
+Parasymplectomorphisms with non-vanishing flux
+do not act as automorphisms of a single sector.
+They act on the \emph{moduli space of quantum sectors}:
+\[
+  \cM(X, \omega) = \Hom(\FundamentalGroup(X), \Torus_\omega),
+\]
+by the action
+\[
+  f \cdot \chi = \bigl(\chi - \chi_c(f)\bigr) \circ f_\#^{-1},
+\]
+where $\chi_c(f)$ is the flux character of $f$ in the base sector $c$.
+The group $\Diff(X, \omega)$ therefore moves between the distinct sectors
+of the moduli space,
+separating the relational invariance of the quantum transitions
+from the holonomy of the classical symmetries.
+
+This cleanly disentangles the relational invariance of the quantum transitions
+from the holonomy,
+and it provides a natural geometric framework
+for phenomena usually described in terms of multivalued classical potentials,
+such as the Aharonov--Bohm effect.
+
+\subsection*{The Examples of this Chapter}
+
+The four examples treated in this chapter illustrate four distinct behaviors
+of the period hierarchy.
+
+\medskip
+\noindent
+\textbf{1. Open Surfaces and Exact Forms.}
+A non-trivial fundamental group does not force a non-trivial period group.
+When $\omega$ is exact,
+the period group is trivial ($\Periods_\omega = \{0\}$, so $\Torus_\omega = \fieldR$),
+and the homotopic complexity of the surface survives in the moduli space
+$\cM(X, \omega) = \Hom(\FundamentalGroup(X), \fieldR)$.
+
+\medskip
+\noindent
+\textbf{2. The Symplectic Torus $\mathbf{T^2}$.}
+The three tiers of the period hierarchy collapse into one:
+the surfacic period is already a toric period,
+and the total group of periods is generated by the toric cycles alone.
+This is the control case,
+where the framework reproduces the classical Kostant--Souriau answer.
+
+\medskip
+\noindent
+\textbf{3. The Symplectic Quasifold $\mathbf{T_\alpha \times T_\beta}$.}
+A space defined by a dense group action,
+symplectic in the strong diffeological sense,
+whose period group is a dense strict subgroup of $\fieldR$,
+yielding a smooth irrational torus of quantum phases.
+This is a case where classical geometric quantization cannot be formulated,
+because the de Rham class of $\omega$ is not integral.
+
+\medskip
+\noindent
+\textbf{4. The Aharonov--Bohm Effect.}
+A closed $1$-form with non-trivial periods,
+resolved as a diagonal sector
+of the moduli space of the disconnected space of motions,
+and its physical phase read off from the holonomy of the sector.
+
+\medskip
+These four cases are not merely illustrative.
+They each correspond to a distinct class of geometric behavior
+of the prequantum groupoids,
+and together they mark the range of the framework
+in the finite-dimensional non-simply connected setting.
+
+\subsection*{The Horizon: Field Theories and the Threshold of Analysis}
+
+With the prequantum groupoid $(\Groupoid{T}_c, \blambda_c)$
+firmly established as the universal \emph{Space of Quantum Motions},
+the pure geometric stage of the quantization program is closed.
+The theory now stands before two distinct horizons.
+
+First,
+in Chapter~\ref{chap:Infinite-Dimensional Field-Theoretic Benchmarks},
+we will apply this exact diffeological machinery
+to infinite-dimensional field-theoretic benchmarks.
+We will show how the framework natively handles
+the exactness of the $\O(3)$ Non-Linear Sigma Model on $\Loops(\Sph^2)$,
+and precisely how symmetry anomalies emerge
+in the Wess--Zumino--Witten model on $\Loops(G)$.
+
+Second,
+to extract spectral predictions and operator representations,
+one must transition from the points of the groupoid
+to the algebra of observables.
+In Chapter~\ref{chap:The Threshold of Analysis},
+we will cross the \emph{Threshold of Analysis}.
+We will reconstruct the Dirac quantization program
+and propose the intrinsic \emph{Prequantum Algebra} $\cA_\omega$
+as the convolution $*$-algebra of symplectic half-densities
+on the space of morphisms $\cY$.
+Using the harmonic oscillator as a foundational benchmark,
+we will show how the metaplectic correction arises naturally
+as the geometric cost of polarization acting on the prequantum groupoid.

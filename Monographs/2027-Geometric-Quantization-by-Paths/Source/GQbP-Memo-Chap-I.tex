@@ -1,0 +1,1671 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Chapter 1 — A Primer on Diffeology
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{A Primer on Diffeology}
+\label{chap:A Primer on Diffeology}
+
+The first chapters of this Memoir are dedicated to the construction
+of the \emph{Quantum Broth} and the \emph{Prequantum Groupoid}.
+But before the distillation of the groupoid can occur,
+we must establish the geometric reality of the space of dynamical fluctuations.
+This chapter introduces the language of \emph{Diffeology},
+in which the construction is expressed.
+
+This language is essential to treat the space of paths not as a formal limit or a measure-theoretic ghost,
+but as a rigorous,
+smooth geometric object.
+At the end of this chapter,
+we introduce the \emph{chain-homotopy operator} $\CHO$,
+the canonical path integrator of Cartan--de Rham calculus in diffeology.
+This operator is the geometric engine
+that will produce the \emph{Action Form} $\CHO\omega$
+and guide the filtration into the space of quantum motions.
+
+Classical differential geometry,
+for all its power,
+lives in constant fear of a self-inflicted nightmare:
+the \emph{singularity}.
+The rigid requirement that every point in a space must look locally like a Euclidean space forces any object that violates this rule to be treated as a ``pathology.''
+This has led to the creation of a host of complex,
+bespoke theories designed to handle these exceptions:
+the intricate gluing rules of \emph{orbifolds},
+the axiomatic frameworks of \emph{stratifications},
+the elaborate classifications of the \emph{singularities of differentiable maps},
+and the dramatic bestiary of \emph{catastrophe theory}.
+Each is a testament to the immense effort required to study singular phenomena when one's foundational tools are designed to forbid them.
+
+Diffeology proposes a simpler,
+more direct path.
+It suggests that the nightmare is not a feature of the world,
+but an artifact of our tools.
+Instead of building a geometry that excludes singularities and then struggling to add them back in,
+diffeology begins with a more fundamental and flexible definition of smoothness.
+
+The result is a framework where singularities are not a problem to be solved,
+but a natural and integral part of the geometry itself.
+\emph{Once a diffeology is defined,
+it comes with its singularities already incrusted in its structure},
+revealed by the action of its group of local symmetries.
+
+This is not a mere desire for mathematical generalization.
+It is a direct response to the demands of physics.
+As we see in this Memoir,
+singularities appear,
+uninvited,
+when we ask the most basic physical questions:
+
+\begin{itemize}
+  \item What is the space of all possible trajectories for a particle in a periodic universe?
+  The answer,
+  the space of geodesics on a torus,
+  is a singular space.
+  \item What is the true space of states in a theory with symmetries?
+  The answer,
+  a quotient space,
+  is often singular.
+  \item How do we describe the structure of a \emph{quasicrystal}\,?
+  The answer requires a geometry that can handle the dense,
+  non-periodic symmetries of an irrational torus where the topology falls short.
+  \item What is the space of fields in a conformal string model?
+  The answer,
+  an infinite-dimensional loop space such as $\Loops(\Sph^2)$ or $\Loops(G)$,
+  is beyond the reach of standard manifold charts.
+\end{itemize}
+
+Classical differential geometry is not equipped to speak about these objects in a unified,
+intrinsic way.
+Diffeology is.
+This chapter provides the foundational grammar of this new,
+more powerful language.
+It is built on the Kleinian principle that a geometry is the study of a space and its group of symmetries%
+\footnote{A Kleinian principle that does not reduce the geometry to ``Topology plus Algebra'' as is the case in ordinary differential geometry,
+but defines it as the pair formed by the diffeological space and its diffeological symmetries,
+which is deduced from it but cannot be separated from it,
+see \cite{PIZ26b}.}
+---a principle that,
+as we will see,
+applies with equal force to the smooth and the singular alike.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: The Fabric of Plots
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Fabric of Plots}
+\label{sec:The Fabric of Plots}
+
+The fundamental idea of diffeology is to define the smoothness of a space not by charts mapping \emph{out} to $\fieldR^n$,
+but by test curves (or surfaces,
+or volumes,
+etc.) mapping \emph{in} from Euclidean domains.
+
+Let $X$ be a set.
+A \emph{parametrization} in $X$ is any map $P \colon U \to X$,
+where $U$ is an open domain of some Euclidean space $\fieldR^n$.
+A \emph{diffeology} on $X$ is a chosen set $\cD$ of these parametrizations,
+which satisfies three axioms that formalize the intuitive notion of smooth consistency:
+\begin{itemize}
+  \item[D1.] \textbf{Covering.}
+  The set $\cD$ contains all constant parametrizations.
+  This ensures that every point of the space is touched by the diffeology.
+  \item[D2.] \textbf{Locality.}
+  Smoothness is a local property.
+  If a parametrization $P \colon U \to X$ is such that every point in $U$ has a neighborhood restricted to which $P$ belongs to $\cD$,
+  then $P$ itself belongs to $\cD$.
+  \item[D3.] \textbf{Smooth Compatibility.}
+  Smoothness is stable under smooth reparametrization.
+  If $P \colon U \to X$ is in $\cD$,
+  and $F \colon V \to U$ is a standard smooth map ($\Cinfty$) between Euclidean domains,
+  then the composition $P \circ F$ is in $\cD$.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Comparing diffeologies
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Comparing diffeologies]
+  
+  We say that a diffeology $\cD$ on a set $X$ is \emph{finer} than a diffeology $\cD'$ if $\cD \subset \cD'$.
+  In this case we say that $\cD'$ is \emph{coarser} than $\cD$.
+  For this partial order the set of diffeologies on a set is a \emph{complete lattice}.
+  
+  \textbf{Note.}~Every set has a minimum:
+  the \emph{discrete diffeology} whose plots are locally constant parametrizations,
+  and a maximum:
+  the \emph{coarse diffeology} whose plots are all parametrizations.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Diffeological spaces
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Diffeological spaces]
+  
+  A set $X$ equipped with a diffeology $\cD$ is called a \emph{diffeological space}.
+  The elements of $\cD$ are called the \emph{plots} of the space.
+  They are the probes we use to explore the geometry.
+  A space equipped with the discrete diffeology is said to be \emph{discrete},
+  and a set equipped with the coarse diffeology is said to be \emph{trivial} or \emph{coarse}.
+\end{article}
+
+The category of diffeological spaces is closed under four fundamental operations:
+sums,
+products,
+subsets,
+and quotients.
+These constructions are essential for building global objects from local data and for defining functional spaces.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Sum of diffeological spaces
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Sum of diffeological spaces]
+  \label{subsec:sums}
+  
+  Let $\{X_i\}_{i \in \cI}$ be any family of diffeological spaces.
+  There exists a finest diffeology on the sum $X = \coprod_{i \in \cI} X_i$ such that each injection $j_i \colon x \mapsto (i,x)$,
+  from $X_i$ to $X$,
+  is smooth,
+  which is the categorical coproduct of the category \Category{Diffeology}.
+  We call this the \emph{sum diffeology}.
+  The plots of $X$ are the parametrizations $r \mapsto (i_r,x_r)$ such that $r \mapsto i_r$ is locally constant.
+  
+  Technically,
+  a parametrization $P \colon U \to X$ is a plot if and only if for all points $r \in U$ there exist an index $i \in \cI$ and a neighborhood $V$ of $r$ such that $P \restriction V$ is a plot in $X_i$.
+  
+  \noindent
+  \textit{Intuition.} A smoothly parametrized family in a disjoint union must stay within a single component on each connected component of the domain.
+  It cannot jump between different components wildly.
+  This condition ensures that the sum diffeology is the natural one:
+  it satisfies the universal property of the categorical coproduct.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Product of diffeological spaces
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Product of diffeological spaces]
+  \label{subsec:product}
+  
+  Let $\{X_i\}_{i \in \cI}$ be any family of diffeological spaces.
+  There exists on the product $X = \prod_{i \in \cI} X_i$ a coarsest diffeology such that every projection $\pr_i \colon X \to X_i$ is smooth.
+  It is called the \emph{product diffeology}.
+  A parametrization $P \colon U \to \prod_{i\in \cI} X_i$ is a plot if and only if for every index $i \in \cI$,
+  the composition $\pr_i \circ P \colon U \to X_i$ is a plot of $X_i$,
+  where $\pr_i$ denotes the canonical projection onto the $i$-th factor.
+  This condition characterizes the product diffeology uniquely.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Subsets and discrete subsets
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Subsets and discrete subsets]
+  
+  Every subset $A \subset X$ inherits a natural structure called the \emph{subset diffeology}.
+  It is the coarsest diffeology on $A$ such that the injection $j \colon A \to X$ is smooth.
+  The plots of $A$ are simply the plots of $X$ that take their values entirely within $A$.
+  
+  A particularly important case is the \emph{discrete diffeology}.
+  As stated above,
+  a space is discrete if its only plots are the locally constant maps.
+  This is the structure naturally inherited by the group of periods:
+  $\Periods_\omega \subset \fieldR$ is discrete if and only if $\Periods_\omega \neq \fieldR$,
+  that is,
+  even when $\Periods_\omega$ is dense in $\fieldR$.
+  In the special case $\Periods_\omega = a \ringZ$,
+  $\Periods_\omega$ is not just \emph{induced} in $\fieldR$ but \emph{embedded}.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Quotient diffeology and quotient spaces
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Quotient diffeology and quotient spaces]
+  
+  Let $X$ be a diffeological space and $\sim$ an equivalence relation on $X$.
+  There exists a finest diffeology on the quotient space $X' = X/\!\!\sim$ such that the projection $\pi \colon X \to X'$ is smooth.
+  We call it the \emph{quotient diffeology}.
+  A plot in $X'$ is any parametrization $P \colon U \to X'$ such that for all $r \in U$,
+  there exist an open neighborhood $V$ of $r$ and a plot $Q \colon V \to X$ such that $P \restriction V = \pi \circ Q$.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Generating Families
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Generating Families]
+  
+  In practice,
+  we rarely define a diffeology by listing every possible plot.
+  Instead,
+  we provide a \emph{generating family} $\cF$.
+  The diffeology generated by $\cF$ is the finest diffeology containing $\cF$.
+  Its plots are those parametrizations that locally factor through elements of $\cF$ via standard smooth maps.
+  This concept is the smooth analogue of a basis for a topology.
+  
+  In particular,
+  let $\cF$ be a covering generating family of $X$
+  (that is, $\bigcup_{F \in \cF} \Image(F) = X$).
+  We call the \emph{nebula} of $\cF$ the sum of the domains of the elements of $\cF$:
+  \[
+    \cN = \coprod_{F \in \cF} \Domain(F).
+    \]
+  Then $X$ is diffeomorphic to the diffeological quotient of the nebula $\cN$ under the equivalence relation:
+  $(F, r) \sim (F', r')$ if and only if $F(r) = F'(r')$.
+  
+  Applying this to the nebula of all plots,
+  every diffeological space can be reconstructed using sums and quotients applied to Euclidean domains.
+  Since every Euclidean domain is a subset of a Cartesian product of the real line,
+  every diffeological space is the result of these four operations applied to the real line.
+  
+  \begin{proposition}\textup{(Universality of Diffeology)}
+    Every diffeological space can be obtained from the real line $\fieldR$ by repeatedly applying the operations of sum,
+    product,
+    subset,
+    and quotient \cite[\textsection 1.76]{PIZ13}.
+    The real line is the primordial geometric atom of diffeology.
+  \end{proposition}
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Diffeological Dimension
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Diffeological Dimension]
+  \label{subsec:The Diffeological Dimension}
+  
+  We now turn to a structural invariant that distinguishes diffeological spaces from one another:
+  \emph{dimension}.
+  In diffeology,
+  dimension is not a topological property but a measure of the \emph{degrees of freedom} inherent in the smooth structure.
+  
+  We define the dimension of a diffeological space $X$ using the concept of generating families \cite{PIZ06}.
+  Let $\cF$ be a generating family of plots for $X$.
+  We define the dimension of a plot $P \colon U \to X$ as the dimension of its domain,
+  $\dim(P) := \dim(U)$.
+  The dimension of the family $\cF$ is the supremum of the dimensions of its elements:
+  \[
+    \dim(\cF) = \sup_{P \in \cF} \dim(P).
+    \]
+  The global dimension of $X$ is the infimum of the dimensions of all possible generating families:
+  \[
+    \dim(X) := \inf_{\cF \in \GenFam(X)} \dim(\cF).
+    \]
+  A space is infinite-dimensional if $\dim(\cF) = \infty$ for all generating families $\cF$.
+  
+  Intuitively,
+  dimension measures the thickness of the smooth structure.
+  It corresponds to the smallest integer $n$ such that every plot of $X$,
+  locally around a point,
+  can be factored through a plot defined on an open domain of $\fieldR^n$.
+  
+  \begin{remark}\textup{(Cartography vs. Navigation)}
+    \label{subsec:Cartography vs. Navigation}
+    The classical manifold approach is like \emph{Cartography},
+    requiring a pre-existing grid (a chart) that maps the world to $\fieldR^n$.
+    The diffeological approach is like \emph{Navigation}.
+    You define location by a path,
+    mapping a curve \emph{in} from time.
+    The geometry is defined not by coordinates,
+    but by the collection of all valid itineraries.
+    
+    This difference in approach has a profound consequence,
+    as demonstrated by the \emph{Boman Paradox}:
+    consider the set $\fieldR^2$ equipped with the diffeology generated by all smooth curves $\Cinfty(\fieldR, \fieldR^2)$.
+    This \emph{Wire Plane} $\cW$ is topologically identical to $\fieldR^2$ and has the same symmetry group $\Diff(\fieldR^2)$.
+    Yet its diffeological dimension is $1$,
+    not $2$.
+    The reason is that the diffeology of the Wire Plane is generated
+    by the smooth curves $\Cinfty(\fieldR, \fieldR^2)$,
+    so every plot locally factors through $\fieldR^1$;
+    the dimension is therefore $1$ and not $2$.
+    
+    This demonstrates that the local smooth structure is a primary geometric ingredient,
+    independent of topology or algebra.
+    For a full discussion of the Boman paradox and its implications for the foundations of geometry,
+    see \cite{PIZ26b}.
+  \end{remark}
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The D-Topology
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The D-Topology]
+  
+  A diffeological space carries a natural topology,
+  the \emph{D-topology},
+  which is the finest topology making all the plots continuous.
+  A subset $A \subset X$ is \emph{open} if and only if for every plot $P \colon U \to X$,
+  the preimage $P^{-1}(A)$ is open in $U$.
+  The D-topology is a byproduct of the diffeology;
+  it cannot be a substitute for it.
+  
+  The D-topology is used in particular to distinguish \emph{embeddings} from \emph{inductions}.
+  Equipped with the subset diffeology,
+  the injection $j \colon A \to X$ is always an induction.
+  When the D-topology of $A$ coincides with the restriction to $A$ of the D-topology of $X$,
+  we have an \emph{embedding}.
+  
+  For instance,
+  the inclusion $\ringZ \hookrightarrow \fieldR$ is an embedding because the D-topology on $\ringZ$ (discrete) coincides with the subspace topology from $\fieldR$.
+  In contrast,
+  a dense subgroup $G \subset \fieldR$ (such as $\ringZ + \alpha\ringZ$) is induced but not embedded:
+  its D-topology is discrete,
+  whereas the subspace topology from $\fieldR$ is not,
+  so the two do not coincide.
+  In fact,
+  the only strict subgroups embedded in $\fieldR$ are the cyclic subgroups $a\ringZ$ for some $a \in \fieldR$.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Functional Diffeology
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Functional Diffeology}
+\label{sec:Functional Diffeology}
+
+The theory of diffeological spaces defines a category whose morphisms are the \emph{smooth maps} and whose isomorphisms are the \emph{diffeomorphisms}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Smooth Maps and the Category $\Difflg$
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Smooth Maps and the Category $\Difflg$]
+  
+  A map $f \colon X \to Y$ between two diffeological spaces is \emph{smooth} if it takes plots to plots.
+  That is,
+  for every plot $P$ of $X$,
+  the composition $f \circ P$ is a plot of $Y$.
+  A \emph{diffeomorphism} is a smooth bijection with a smooth inverse.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Inductions and Subductions
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Inductions and Subductions]
+  
+  A smooth map $f \colon X \to Y$ is an \emph{induction} if it is an isomorphism from $X$ onto its image $f(X)$ equipped with the subset diffeology.
+  In our construction,
+  the classical space $X$ is embedded as the \emph{Skeleton} of the prequantum groupoid via an induction.
+  Conversely,
+  a map $\pi \colon X \to Q$ is a \emph{subduction} if the plots of $Q$ are exactly the local push-forwards of plots of $X$.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Functional Diffeology
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Functional Diffeology]
+  \label{subsec:Functional Diffeology}
+  
+  The category of diffeological spaces is complete and co-complete,
+  meaning that it is closed under the four set-theoretic operations,
+  and,
+  moreover,
+  it is Cartesian closed.
+  The set of smooth maps $\Cinfty(X, Y)$ carries the \emph{functional diffeology}.
+  A parametrization $P \colon U \to \Cinfty(X, Y)$ is a plot if and only if the associated evaluation map $(u, x) \mapsto P(u)(x)$ is smooth.
+  This diffeology satisfies the natural exponential identity:
+  \[
+    \Cinfty(X, \Cinfty(Y, Z)) \simeq \Cinfty(X \times Y, Z).
+    \]
+  In particular,
+  this allows us to perform differential geometry directly on the path space $\Paths(X)$ without introducing auxiliary infinite-dimensional structures.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Paths and Space of Paths
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Paths and Space of Paths}
+\label{sec:Paths and Space of Paths}
+
+The principal ingredient of Geometric Quantization by Paths is the space of smooth paths,
+denoted by $\Paths(X)$,
+for any diffeological space $X$.
+It is the space of smooth maps from the real line into $X$,
+where physical attention is focused on the interval between the source $0$ and the target $1$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Space of Paths
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Space of Paths]
+  
+  Homotopy in diffeology is the study of smooth deformations.
+  It is built directly upon the functional structure of the space of paths.
+  
+  Let $X$ be a diffeological space.
+  We denote by
+  \[
+    \Paths(X) = \Cinfty(\fieldR, X)
+    \]
+  the space of smooth paths in $X$,
+  equipped with the functional diffeology.
+  For all $t \in \fieldR$,
+  we define the evaluation map $\hat{t}$ by:
+  \[
+    \hat{t} \in \Cinfty(\Paths(X), X),
+    \quad
+    \hat{t}(\gamma) = \gamma(t).
+    \]
+  We denote by $\0$ and $\1$ the source and target evaluation maps:
+  $\0(\gamma) = \gamma(0)$ and $\1(\gamma) = \gamma(1)$.
+  We denote by $\EndsMap$ the \emph{ends} map $\0 \times \1$ from $\Paths(X)$ to $X \times X$:
+  \[
+    \EndsMap \in \Cinfty(\Paths(X), X \times X),
+    \quad
+    \EndsMap \colon \gamma \mapsto (\gamma(0), \gamma(1)).
+    \]
+  We denote by $\Paths(X, x, \ast)$,
+  $\Paths(X, \ast, x)$,
+  and $\Paths(X, x, x')$ the subspaces defined by fixing endpoints:
+  \begin{align*}
+    \Paths(X, x, \ast) &= \{ \gamma \in \Paths(X) \mid \0(\gamma) = x \}, \\
+    \Paths(X, \ast, x) &= \{ \gamma \in \Paths(X) \mid \1(\gamma) = x \}, \\
+    \Paths(X, x, x') &= \{ \gamma \in \Paths(X) \mid \EndsMap(\gamma) = (x, x') \}.
+  \end{align*}
+  We denote by $\Loops(X)$ the space of free loops on $X$:
+  \[
+    \Loops(X) = \{ \ell \in \Paths(X) \mid \1(\ell) = \0(\ell) \},
+    \]
+  and by $\Loops(X, x)$ the space of loops based at $x$:
+  \[
+    \Loops(X, x) = \Paths(X, x, x) = \{ \ell \in \Loops(X) \mid \0(\ell) = x \}.
+    \]
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Stationary Paths
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Stationary Paths]
+\label{art:Stationary Paths}
+  
+  Many constructions in homotopy involve concatenating paths.
+  For paths $\gamma$ and $\gamma'$ satisfying $\1(\gamma) = \0(\gamma')$,
+  the standard concatenation $\gamma \vee \gamma'$ is defined by:
+  \[
+    \gamma \vee \gamma' \colon t \mapsto
+    \begin{cases}
+    \gamma(2t) & \text{if } t \leq 1/2, \\
+    \gamma'(2t-1) & \text{if } t \geq 1/2.
+    \end{cases}
+    \]
+  Similarly,
+  for any path $\gamma \in \Paths(X)$,
+  the reversed path is defined by $\bar{\gamma}(t) = \gamma(1-t)$.
+  However,
+  standard concatenation is not necessarily smooth at $t = 1/2$.
+  This is why we restrict concatenation to the subspace of \emph{stationary paths} \cite[\textsection 5.4]{PIZ13}.
+  A path $\gamma \in \Paths(X)$ is strongly stationary if there exists an $\varepsilon > 0$ such that:
+  \[
+    \gamma \restriction \left]-\infty, +\varepsilon\right[ = \gamma(0)
+    \quad\text{and}\quad
+    \gamma \restriction \left]1 -\varepsilon, + \infty \right[ = \gamma(1).
+    \]
+  Every path is fixed-ends homotopic to a stationary path by composing with the \emph{smashing function} $\lambda$,
+  via $\gamma \mapsto \gamma^* = \gamma \circ \lambda$ (see Figure~\ref{fig:smashing-function}).
+  This ensures that operations involving path concatenation depending only on homotopy classes are smooth and well-defined.
+  Note that if $\gamma$ is a stationary path,
+  its reversal $\bar{\gamma}$ is also stationary,
+  ensuring that the space of stationary paths is closed under both concatenation and reversal.
+  
+  \begin{figure}[tb]
+    \centering
+    \includegraphics[width=.25\textwidth]{Figures/fig-smashing-function}
+    \vspace{-.5ex}
+    \caption{The smashing function $\lambda$.}
+    \label{fig:smashing-function}
+  \end{figure}
+  
+  \textbf{Convention.}
+  To avoid unnecessary technical notations,
+  we shall work throughout with stationary paths without explicit repetition.
+  That is,
+  $\Paths(X)$ denotes the space of stationary paths,
+  $\Loops(X)$ the space of stationary loops,
+  etc.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Homotopy and Connectivity
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Homotopy and Connectivity]
+  
+  Two points $x, x' \in X$ are \emph{connected} if there exists a smooth path $\gamma \in \Paths(X)$ such that $\gamma(0) = x$ and $\gamma(1) = x'$.
+  The set of connected components $\pi_0(X)$ is the quotient of $X$ by this smooth connectivity.
+  We denote by $\Comp$ the canonical projection:
+  \[
+    \Comp \colon \Loops(X) \to \pi_0(\Loops(X)).
+    \]
+  Similarly,
+  two smooth maps $f, g \colon X \to Y$ are \emph{homotopic} if there exists a smooth path in the functional space $\Cinfty(X, Y)$ connecting them.
+  This is equivalent to the existence of a smooth map $H \colon \fieldR \times X \to Y$ such that $H(0, \cdot) = f$ and $H(1, \cdot) = g$.
+  In the following,
+  $\pi_0(X, x)$ denotes the pointed set $(\pi_0(X), \Comp(x))$,
+  where $\Comp(x)$ is the connected component of $x$.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Recursive Homotopy Groups
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Recursive Homotopy Groups]
+  
+  The recursive nature of homotopy groups is particularly transparent in diffeology.
+  Since the space of based loops $\Loops(X, x)$ is itself a diffeological space,
+  we define higher homotopy groups by iteration.
+  For any $k \geq 1$,
+  we have the recursive relation:
+  \[
+    \pi_k(X, x) = \pi_{k-1}(\Loops(X, x), \ConstPath{x}),
+    \]
+  where $\ConstPath{x}$ is the constant loop at $x$.
+  By induction,
+  this identifies the $k$-th homotopy group with the set of connected components of the $k$-th iterated loop space:
+  \[
+    \pi_k(X, x) = \pi_0(\Loops_k(X, x), \ConstPath{x}_k),
+    \]
+  with
+  \[
+    \Loops_{k+1}(X, x) = \Loops(\Loops_k(X, x), \ConstPath{x}_k)
+    \QuadText{and}
+    \ConstPath{x}_{k+1} = [t \mapsto \ConstPath{x}_k],
+    \]
+  iterated from $\Loops_1(X, x) = \Loops(X, x)$ and $\ConstPath{x}_1 = \ConstPath{x}$.
+  This approach treats higher homotopy not as a separate topological construction,
+  but as the connectivity of functional loop spaces.
+  In this Memoir,
+  the group $\pi_2(X, x)$ is essential for capturing the \emph{spherical periods} of the Action Form,
+  which arise from the integration of $\omega$ over smooth $2$-spheres.
+  For every diffeological space,
+  these groups are \emph{discrete},
+  meaning their plots are locally constant.
+  This reflects the fact that smooth deformations cannot jump between distinct homotopy classes.
+  
+  The power of this definition is revealed in singular spaces.
+  For the \emph{irrational torus} $\Torus_\alpha$,
+  the D-topology is coarse and the topological fundamental group is trivial.
+  However,
+  the diffeological fundamental group is $\FundamentalGroup(\Torus_\alpha) \simeq \ringZ^2$,
+  capturing the dense windings that classical topology misses.
+  In this Memoir,
+  this homotopic precision allows us to define the quantum phase even in systems where classical topology is blind.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Differential Forms and the de Rham Complex in Diffeology
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Differential Forms and the de Rham Complex in Diffeology}
+\label{sec:Differential forms and the de Rham complex in diffeology}
+
+Diffeology supports natively a rich exterior differential calculus which we call \emph{Cartan--de Rham calculus}.
+Here are its elementary constructions.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Differential Forms
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Differential Forms]
+  
+  To do physics,
+  we need differential calculus.
+  In diffeology,
+  a differential $k$-form $\alpha$ is defined in the most natural way possible:
+  it is a rule that assigns to every plot $P \colon U \to X$ a standard smooth $k$-form $\alpha(P)$ on the Euclidean domain $U$.
+  
+  Formally,
+  let $k \geq 0$.
+  A differential $k$-form $\alpha \in \DForms^k(X)$ is a map that associates to each plot $P \colon U \to X$ a smooth form $\alpha(P) \in \Cinfty(U, \Lambda^k(\fieldR^n))$.
+  This assignment must satisfy the \emph{compatibility condition} (the chain rule):
+  for any smooth map $F \colon V \to U$ between Euclidean domains,
+  \[
+    \alpha(P \circ F) = F^*(\alpha(P)).
+    \]
+  The space $\DForms^0(X)$ of $0$-forms coincides with the space of smooth real-valued functions $\Cinfty(X, \fieldR)$.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Standard Operations
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Standard Operations]
+  
+  Because forms are defined by their local behavior on plots,
+  the standard operations of exterior calculus extend immediately to diffeology.
+  They are defined \emph{plot-wise}:
+  \begin{enumerate}
+    \item \textbf{Exterior Derivative.}
+    The operator $\der \colon \DForms^k(X) \to \DForms^{k+1}(X)$ is defined by:
+    \[
+      (\der\alpha)(P) = \der(\alpha(P)),
+      \]
+    where the $\der$ on the right is the standard exterior derivative on $U$.
+    Since $\der \circ \der = 0$ locally,
+    it holds globally on $X$.
+    This leads to the de Rham cohomology groups $\HDR^k(X) = \ZDR^k(X) / \BDR^k(X)$,
+    the quotient of closed by exact differential forms.
+    
+    \item \textbf{Wedge Product.}
+    The product $\wedge \colon \DForms^k(X) \times \DForms^l(X) \to \DForms^{k+l}(X)$ is defined by:
+    \[
+      (\alpha \wedge \beta)(P) = \alpha(P) \wedge \beta(P).
+      \]
+    This makes the de Rham complex a graded algebra.
+    
+    \item \textbf{Pullback.}
+    Let $f \colon X \to Y$ be a smooth map and $\beta \in \DForms^k(Y)$.
+    The pullback $f^*\beta \in \DForms^k(X)$ is defined by:
+    \[
+      (f^*\beta)(P) = \beta(f \circ P),
+      \]
+    for any plot $P$ of $X$.
+    This definition is well-posed because $f \circ P$ is a plot of $Y$.
+    For any differential form $\alpha \in \DForms^k(X)$,
+    we have $\alpha(P) = P^*(\alpha)$.
+    
+    \item \textbf{Integration over a Plot.}
+    Let $\sigma \colon U \to X$ be a $k$-plot of $X$ defined on an open domain $U \subset \fieldR^k$,
+    let $C \subset U$ be a compact oriented domain (such as the unit cube $[0, 1]^k \subset \fieldR^k$),
+    and let $\varepsilon \in \DForms^k(X)$.
+    The integral of $\varepsilon$ over $\sigma$ on $C$ is defined as the integral of the pullback form:
+    \[
+      \int_C \sigma^*(\varepsilon) := \int_C \varepsilon(\sigma).
+      \]
+    When $\sigma \colon \fieldR^k \to X$ is a $k$-cube (such as a path, a loop, or a loop of loops),
+    we simply write $\int_\sigma \varepsilon := \int_{[0, 1]^k} \sigma^*(\varepsilon)$.
+    This operation is the foundation of the period integrals used throughout the Memoir:
+    when $\sigma$ is a loop,
+    or a loop of loops,
+    or a loop of paths,
+    the integral of $\CHO\omega$ over $\sigma$ is defined by this formula.
+  \end{enumerate}
+  
+  \textbf{Note on Terminology.}
+  In this Memoir,
+  we use the term \emph{parasymplectic} for a closed $2$-form
+  with no non-degeneracy condition imposed.
+  The terminology is defined in Article~\ref{art:Parasymplectic Spaces}.
+  
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Parasymplectic Spaces
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Parasymplectic Spaces]
+  \label{art:Parasymplectic Spaces}
+  
+  We collect here the terminology of parasymplectic geometry,
+  which is used throughout this Memoir.
+  
+  \begin{definition}
+    A \emph{parasymplectic form} on a diffeological space $X$
+    is a closed $2$-form $\omega \in \DForms^2(X)$,
+    that is,
+    a $2$-form satisfying $\der\omega = 0$.
+    No non-degeneracy condition is imposed.
+    The pair $(X, \omega)$ is called a \emph{parasymplectic space}.
+  \end{definition}
+  
+  The prefix \emph{para-} (beside, alongside) signals that $\omega$ is
+  \emph{not necessarily} symplectic:
+  the form may be degenerate,
+  the space may be singular,
+  or it may be infinite-dimensional.
+  The framework is designed to handle these cases uniformly,
+  and this is one of the main reasons for adopting diffeology.
+  
+  \medskip
+  \noindent
+  \textbf{Presymplectic and Symplectic.}
+  Within the category of diffeological spaces,
+  one may impose additional conditions on a parasymplectic form:
+  \begin{itemize}
+    \item The form $\omega$ is \emph{presymplectic}
+    if the local automorphism group $\Diff_\loc(X, \omega)$
+    acts transitively on $X$.
+    This is the \emph{Darboux condition},
+    so named because in the manifold case it is equivalent,
+    by Darboux's theorem,
+    to a constant-rank condition.
+    \item A presymplectic space is \emph{symplectic}
+    if,
+    in addition,
+    the universal moment map
+    is injective (or has discrete preimages in the diffeological sense).
+    This definition is motivated by the theorem,
+    valid for manifolds,
+    that these two conditions
+    are equivalent to non-degeneracy \cite{PIZ10, PIZ15}.
+  \end{itemize}
+  
+  \textbf{Remark.}~About symplectic vs. symplectically generated:
+  Neither condition is redundant:
+  the closed form $\omega = (x^2 + y^2) \dx \wedge \dy$ on $\fieldR^2$
+  vanishes at the origin,
+  which is fixed by every local automorphism,
+  so transitivity fails.
+  
+  Yael Karshon has proposed a weaker notion:
+  $(X, \omega)$ is \emph{symplectically generated}
+  if some generating family of plots pulls $\omega$ back to non-degenerate forms.
+  This is a local,
+  plot-theoretic condition,
+  and the two notions are logically independent.
+  Strict orbifolds are symplectically generated but never symplectic,
+  since their singular strata are fixed by the local automorphism group.
+  Whether a symplectic diffeological space
+  is always symplectically generated
+  is an open question.
+  Homogeneous quasifolds can be symplectic,
+  as the product of irrational tori illustrates
+  (Article~\ref{art:The Symplectic Quasifold}).
+  
+  \medskip
+  \noindent
+  \textbf{Why ``Parasymplectic''?}
+  The term is not a concession to convenience.
+  It names exactly the hypothesis under which the entire construction of this Memoir operates.
+  
+  Every object we build requires only that $\omega$ be a closed $2$-form.
+  The chain-homotopy identity
+  \[
+    \der \circ \CHO + \CHO \circ \der = \1^* - \0^*
+    \]
+  holds on any differential form,
+  closed or not.
+  Applied to $\omega$,
+  it gives the Action Form $\CHO\omega$
+  on the space of fluctuations,
+  and the period group $\Periods_\omega$
+  is defined by integrating $\CHO\omega$ over loops,
+  without any appeal to non-degeneracy.
+  The equivalence relation $\sim_\omega$,
+  the prequantum groupoid $\Groupoid{T}_\omega$,
+  the prequantum $1$-form $\blambda$,
+  and the curvature identity
+  $\der\blambda = \Trg^*\omega - \Src^*\omega$,
+  all require nothing more than $\der\omega = 0$.
+  
+  The same is true of the moment map.
+  The general theory of the moment map in diffeology \cite{PIZ10}
+  is developed for an arbitrary closed $2$-form on an arbitrary diffeological space.
+  No non-degeneracy condition is assumed,
+  no constant rank condition,
+  no manifold structure.
+  The construction of the moment map,
+  the holonomy group,
+  the two-point and one-point moment maps,
+  and the Souriau cocycle
+  applies uniformly to parasymplectic spaces,
+  and it is precisely this generality that allows us to treat
+  smooth manifolds,
+  singular quotients,
+  irrational tori,
+  and infinite-dimensional loop spaces on the same footing.
+  
+  The prefix \emph{para-} (beside, alongside) signals this:
+  a parasymplectic form is a closed $2$-form
+  \emph{beside} which the whole geometric machinery of the memoir operates,
+  without ever requiring it to be symplectic.
+  A symplectic form is a special case,
+  and the classical Kostant--Souriau theory is recovered
+  when the additional hypotheses of non-degeneracy and integrality are imposed.
+  But those hypotheses are not intrinsic to the construction.
+  They belong to the special case,
+  not to the general one.
+  
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Descent Criterion
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Descent Criterion]
+  \label{art:The Descent Criterion}
+  
+  In diffeology,
+  the quotient $Q = X/\!\!\sim$ is always well-defined via the subduction $\pi \colon X \to Q$.
+  This allows us to study spaces like the \emph{irrational torus} $\Torus_\alpha \simeq \fieldR / (\ringZ + \alpha\ringZ)$,
+  which is topologically coarse but diffeologically rich.
+  
+  A form $\beta$ on $X$ descends to a unique form $\alpha$ on the quotient $Q$ (such that $\pi^*\alpha = \beta$) if and only if for any two plots $P, P'$ in $X$ such that $\pi \circ P = \pi \circ P'$,
+  we have:
+  \[
+    \beta(P) = \beta(P').
+    \]
+  This criterion is the foundational tool of symplectic diffeology.
+  It allows us to push differential and parasymplectic forms onto singular spaces,
+  provided the local data of the form agrees along the fibers.
+  
+  Equivalently,
+  this condition can be formulated globally on the fibered product:
+  \[
+    \pi^*(X) = X \times_Q X = \{ (x_1, x_2) \in X \times X \mid \pi(x_1) = \pi(x_2) \}.
+    \]
+  A differential form $\beta \in \DForms^k(X)$ descends to a unique form $\alpha \in \DForms^k(Q)$ if and only if
+  \[
+    (\Proj_1^*\beta - \Proj_2^*\beta) \restriction (X \times_Q X) = 0,
+    \]
+  where $\Proj_1, \Proj_2 \colon X \times X \to X$ are the canonical projections.
+  This global criterion is especially convenient for proving the existence and uniqueness of the prequantum $1$-form $\blambda$ on the quotient groupoid.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Product Plot Lemma
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Product Plot Lemma]
+  \label{art:The Product Plot Lemma}
+  
+  A situation recurs throughout this Memoir:
+  a differential form on a diffeological group $G$,
+  left-invariant or right-invariant,
+  must be evaluated on a plot of the form $r \mapsto g_r h_r$,
+  where $r \mapsto g_r$ and $r \mapsto h_r$ are plots of $G$.
+  The form is not a priori additive in $g_r$ and $h_r$,
+  and there is no tangent vector to separate.
+  The following lemma shows how to reduce the computation
+  to the invariance of the form.
+  
+  \begin{lemma}\textup{(The Product Plot Lemma)}
+    Let $G$ be a diffeological group,
+    let $\alpha \in \DForms^1(G)$ be a differential $1$-form on $G$,
+    and let $P \colon U \to G \times G$ be a plot,
+    written $P(r) = (g_r, h_r)$.
+    Define $m \colon G \times G \to G$ by $m(g, h) = gh$,
+    and let $M = m \circ P \colon U \to G$ be the plot $r \mapsto g_r h_r$.
+    Then,
+    for any $r \in U$ and $\delta r \in \fieldR^n$:
+    \[
+      \alpha(r \mapsto g_r h_r)_r(\delta r)
+      = [\Rm(h_r)^*\alpha](r \mapsto g_r)_r(\delta r)
+      + [\Lm(g_r)^*\alpha](r \mapsto h_r)_r(\delta r).
+      \]
+  \end{lemma}
+  
+  %%----------
+  \begin{proof}
+    Introduce the auxiliary plot $Q \colon U \times U \to G$ defined by:
+    \[
+      Q(r, r') = g_r h_{r'}.
+      \]
+    Let $\Delta \colon U \to U \times U$ be the diagonal,
+    $\Delta(r) = (r, r)$.
+    Then $Q \circ \Delta = M$,
+    so by the chain rule:
+    \[
+      \alpha(r \mapsto g_r h_r)_r(\delta r)
+      = \alpha(Q \circ \Delta)_r(\delta r)
+      = \alpha(Q)_{(r, r)}(\delta r, \delta r).
+      \]
+    Since $\alpha(Q)$ is a $1$-form on the Euclidean product $U \times U$,
+    it is linear in its argument:
+    \[
+      \alpha(Q)_{(r, r)}(\delta r, \delta r)
+      = \alpha(Q)_{(r, r)}(\delta r, 0)
+      + \alpha(Q)_{(r, r)}(0, \delta r).
+      \]
+    
+    For the first term,
+    fixing $r' = r$,
+    the plot $r'' \mapsto g_{r''} h_r$ is the composition
+    $\Rm(h_r) \circ [r'' \mapsto g_{r''}]$.
+    Therefore:
+    \[
+      \alpha(Q)_{(r, r)}(\delta r, 0)
+      = [\Rm(h_r)^*\alpha](r \mapsto g_r)_r(\delta r).
+      \]
+    
+    For the second term,
+    fixing $r$,
+    the plot $r' \mapsto g_r h_{r'}$ is the composition
+    $\Lm(g_r) \circ [r' \mapsto h_{r'}]$.
+    Therefore:
+    \[
+      \alpha(Q)_{(r, r)}(0, \delta r)
+      = [\Lm(g_r)^*\alpha](r \mapsto h_r)_r(\delta r).
+      \]
+    
+    Summing the two contributions gives the result.
+  \end{proof}
+  
+  \textbf{Remark.}
+  If $\alpha$ is left-invariant,
+  the second term reduces to $\alpha(r \mapsto h_r)_r(\delta r)$;
+  if $\alpha$ is right-invariant,
+  the first term reduces to $\alpha(r \mapsto g_r)_r(\delta r)$;
+  if $\alpha$ is bi-invariant,
+  both reduce,
+  and the lemma states simply:
+  \[
+    \alpha(r \mapsto g_r h_r)_r(\delta r)
+    = \alpha(r \mapsto g_r)_r(\delta r)
+    + \alpha(r \mapsto h_r)_r(\delta r).
+    \]
+  This is the form in which the lemma is used in Article~\ref{art:Diffeological KKS Descent Theorem}.
+  
+  \textbf{Remark on the Diffeological Calculus.}
+  In classical differential geometry,
+  the identity above would be derived from the Leibniz rule for the differential of the product map,
+  in a single line.
+  Here,
+  the computation above replaces the Leibniz rule by an application of the chain rule for plots,
+  together with the linearity of a form on a Euclidean product.
+  This is the diffeological substitute for the classical rule,
+  and it is the pattern that the covariant nature of diffeology makes necessary if the result is to hold in full generality,
+  without invoking constructions exterior to that covariance.
+  
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: The Chain-Homotopy Operator
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Chain-Homotopy Operator}
+\label{sec:The Chain-Homotopy Operator}
+
+We conclude this primer by exploring the functional geometry of the space of paths.
+This section introduces the essential bridge between the static geometry of the base space and the dynamic geometry of paths.
+The central tool is the \emph{chain-homotopy operator},
+which maps differential forms on the space of motions to differential forms on the space of paths.
+This construction is not merely a technical convenience;
+it is the geometric engine that generates the action potential of the system.
+By treating the space of paths as a first-class diffeological object,
+we prepare the ground for the construction of the \emph{Quantum Broth} and the subsequent distillation of the \emph{Prequantum Groupoid}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Chain-Homotopy Operator
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Chain-Homotopy Operator]
+  \label{subsec:The Chain-Homotopy Operator}
+  
+  The bridge between the classical geometry of $X$ and the functional geometry of $\Paths(X)$ is the \emph{chain-homotopy operator} $\CHO$ \cite{PIZ13}.
+  This operator is canonical;
+  it requires no choices of coordinates or gauges.
+  It maps $k$-forms on $X$ to $(k-1)$-forms on $\Paths(X)$ for all $k>0$:
+  \[
+    \CHO \colon \DForms^k(X) \to \DForms^{k-1}(\Paths(X)).
+    \]
+  To define $\CHO$ rigorously,
+  we use the plot-based definition of differential forms.
+  Let $P \colon U \to \Paths(X)$ be a plot of the space of paths.
+  The associated evaluation map $\Phi \colon \fieldR \times U \to X$,
+  defined by $\Phi(t, r) = P(r)(t)$,
+  is smooth.
+  It is often intuitive to denote the path $P(r)$ by $\gamma_r$,
+  so that $\Phi(t, r) = \gamma_r(t)$.
+  
+  The form $\CHO\alpha$ is defined by its value on the plot $P$ at a point $r \in U$.
+  For any vectors $v_1, \dots, v_{k-1}$ in the tangent space of $U$ at $r$:
+  \[
+    (\CHO\alpha)(P)_r(v_1, \dots, v_{k-1}) = \int_0^1 \alpha(\Phi)_{t \choose r} \left( \Vector{1 \\ 0}, \Vector{0 \\ v_1}, \dots, \Vector{0 \\ v_{k-1}} \right) \dt.
+    \]
+  Geometrically,
+  this corresponds to integrating $\alpha$ along the variation of the path.
+  The operator $\CHO$ satisfies the fundamental \emph{chain-homotopy identity}:
+  \[
+    \der \circ \CHO + \CHO \circ \der = \1^* - \0^*,
+    \]
+  where $\0, \1 \colon \Paths(X) \to X$ are the source and target evaluation maps defined by $\0(\gamma) = \gamma(0)$ and $\1(\gamma) = \gamma(1)$.
+  This identity is the fundamental theorem of calculus for the space of paths,
+  relating the exterior derivative of the transgressed form to the values of the original form at the endpoints.
+  
+  \textbf{Remark.}~If $X$ is a smooth manifold,
+  the tangent space to $\Paths(X)$ at a path $\gamma$ can be informally identified with the space of vector fields along $\gamma$.
+  Let $\delta\gamma_1, \dots, \delta\gamma_{k-1}$ be $k-1$ such variations.
+  The formula for $\CHO\alpha$ takes the familiar form:%
+  \footnote{In the literature,
+  this is sometimes abbreviated as $\CHO\alpha = \int_0^1 i_{\dot{\gamma}} \alpha \, dt$,
+  where $i_{\dot{\gamma}}$ denotes the contraction with the velocity vector field along the curve.}
+  \[
+    (\CHO\alpha)_\gamma(\delta\gamma_1, \dots, \delta\gamma_{k-1}) = \int_0^1 \alpha_{\gamma(t)}(\dot{\gamma}(t), \delta\gamma_1(t), \dots, \delta\gamma_{k-1}(t)) \, dt.
+    \]
+  It is important to note that this intuitive formula is not an ad-hoc adaptation;
+  it is the strict evaluation of the general diffeological definition on the specific plots of a manifold.
+  However,
+  we prefer the plot-based definition because it applies universally
+  ---to singular spaces,
+  infinite-dimensional spaces,
+  and quotients---
+  where the classical notion of a tangent vector field is ill-defined.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Injectivity on Closed Forms
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Injectivity on Closed Forms]
+  \label{art:Injectivity on Closed Forms}
+  For every degree $k \geq 1$,
+  the chain-homotopy operator $\CHO$ is strictly injective on closed differential $k$-forms.
+  That is,
+  for any closed $k$-form $\beta \in \DForms^k(X)$ with $k \geq 1$ and $\der\beta = 0$,
+  if $\CHO\beta = 0$,
+  then $\beta = 0$.
+  In symbols:
+  \[
+    \ker(\CHO \restriction \ZDR^k(X)) = \{0\} \qquad (k \geq 1).
+    \]
+  This injectivity guarantees that the passage from the classical parasymplectic form $\omega$ on $X$ to the Action Form $\CHO\omega$ on the Quantum Broth loses no physical or geometric information.
+\end{article}
+
+%%----------
+\begin{proof}
+  Assume $\beta \in \DForms^k(X)$ ($k \geq 1$) is closed and $\CHO\beta = 0$.
+  Applying the chain-homotopy identity to $\beta$ yields:
+  \[
+    \1^*\beta - \0^*\beta = \der\CHO\beta + \CHO\der\beta = 0 + 0 = 0.
+    \]
+  Restrict this identity to the subspace $\Paths(X, x, \ast)$ of paths starting at a fixed point $x \in X$.
+  On this subspace,
+  the source map $\0$ is constant ($\gamma \mapsto x$),
+  so $\0^*\beta = 0$ (since $k \geq 1$).
+  Thus,
+  the identity reduces to $\1^*\beta = 0$.
+  For any $x \in X$,
+  the target map $\1 \colon \Paths(X, x, \ast) \to X$ is a subduction onto the connected component of $x$ \cite[\textsection 5.6]{PIZ13}.
+  Because a differential form that pulls back to zero along a subduction must vanish identically \cite[\textsection 6.39]{PIZ13},
+  we conclude that $\beta$ vanishes on the connected component of $x$.
+  Since $x$ was arbitrary,
+  $\beta = 0$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Homotopic Invariance of de Rham Cohomology
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Homotopic Invariance of de Rham Cohomology]
+  
+  The chain-homotopy identity provides a direct and immediate proof of the homotopic invariance of de Rham cohomology.
+  Let $f_0, f_1 \colon X \to Y$ be two homotopic smooth maps,
+  and let $\hat{h} \colon X \to \Paths(Y)$ be the map $x \mapsto [t \mapsto f_t(x)]$,
+  associating to each point $x \in X$ the path of the homotopy starting at $f_0(x)$ and ending at $f_1(x)$.
+  For any closed $k$-form $\omega \in \DForms^k(Y)$ ($k \geq 1$),
+  the identity $\1^*\omega - \0^*\omega = \der\CHO\omega$ yields:
+  \begin{align*}
+    f_1^*\omega - f_0^*\omega &= \hat{h}^*(\1^*\omega - \0^*\omega) \\
+    &= \hat{h}^*(\der\CHO\omega) \\
+    &= \der[\hat{h}^*(\CHO\omega)].
+  \end{align*}
+  This calculation shows that the difference $f_1^*\omega - f_0^*\omega$ is an exact form
+  (for $k = 0$, a closed $0$-form is constant on connected components, so $f_1^*\omega = f_0^*\omega$ directly).
+  Consequently,
+  homotopic maps induce the same homomorphism in de Rham cohomology,
+  proving that $\HDR$ is a homotopic invariant for all diffeological spaces.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Diffeological Groups
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Diffeological Groups}
+\label{sec:Diffeological Groups}
+
+A \emph{diffeological group} is a group $G$ where multiplication and inversion are smooth maps.
+Thanks to functional diffeology,
+the group of diffeomorphisms $\Diff(X)$ is always a diffeological group.
+A plot $P \colon r \mapsto \phi_r$ in $\Diff(X)$ is a parametrization such that the evaluation maps $(r, x) \mapsto \phi_r(x)$ and $(r, x) \mapsto \phi_r^{-1}(x)$ are smooth.
+This allows us to treat symmetry groups of infinite-dimensional spaces with geometric rigor.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Space of Momenta of a Diffeological Group
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Space of Momenta of a Diffeological Group]
+  \label{art:The Space of Momenta of a Diffeological Group}
+  
+  A fundamental construction in this Memoir is the \emph{space of momenta} of a diffeological group.
+  We call a \emph{left momentum} of a diffeological group $G$ any $1$-form on $G$ invariant under the left action of $G$ on itself.
+  We denote by $\cG^*$ the space of momenta of $G$:
+  \[
+    \cG^* = \{ \alpha \in \DForms^1(G) \mid \text{for all } g \in G, \; \Lm(g)^*(\alpha) = \alpha \}.
+    \]
+  The space $\cG^*$ is naturally a diffeological vector space equipped with the functional diffeology.
+  
+  Note that,
+  in spite of what the notation $\cG^*$ suggests,
+  the space of momenta of a diffeological group is \emph{not} defined by some duality with a Lie algebra.
+  It is defined intrinsically as the space of left-invariant $1$-forms.
+  This avoids any reference to contravariant objects like vector fields or Lie algebras,
+  which are ill-defined or non-unique in general diffeology.
+  
+  The group $G$ acts smoothly on $\cG^*$ by the \emph{coadjoint action}:
+  \[
+    \Ad_* \colon (g, \alpha) \mapsto \Ad_*(g)(\alpha) = \Ad(g^{-1})^*(\alpha) = \Rm(g)^*(\alpha).
+    \]
+  The orbit of a momentum under this action is a \emph{coadjoint orbit}.
+  When $G$ is a Lie group,
+  $\cG^*$ coincides with the dual of the Lie algebra,
+  and the coadjoint action coincides with the classical one.
+  
+  A crucial property used throughout this Memoir is the behavior of \emph{closed} momenta.
+  Let $\cZ \subset \cG^*$ denote the subspace of closed left-invariant $1$-forms.
+  If $G$ is connected,
+  the pullback of every closed momentum $\zeta \in \cZ$ to the universal covering $\UniversalCover{G}$ is exact,
+  and its unique primitive vanishing at the identity is a smooth homomorphism from $\UniversalCover{G}$ to $\fieldR$.
+  Moreover,
+  when $G$ is connected,
+  every closed momentum is invariant under the coadjoint action:
+  \[
+    \der\zeta = 0 \quad\implies\quad \Ad_*(g)(\zeta) = \zeta \quad \text{for all } g \in G.
+    \]
+  For a general,
+  possibly disconnected group $G$,
+  this invariance holds for all $g$ in the identity component $G^0$.
+  This fact is essential for the construction of the holonomy group and moment map in later chapters.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Hamiltonian Diffeomorphisms
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Hamiltonian Diffeomorphisms]
+  \label{art:Hamiltonian Diffeomorphisms}
+  
+  Let $X$ be a connected diffeological space equipped with a closed $2$-form $\omega$,
+  a parasymplectic space,
+  and let $\Diff(X, \omega)$ be the group of its parasymplectomorphisms,
+  equipped with the functional diffeology.
+  
+  Let $G$ be a diffeological group acting smoothly by automorphisms of $(X, \omega)$:
+  its image in $\Diff(X)$ is a subgroup of $\Diff(X, \omega)$.
+  The \emph{paths moment map} of the action \cite{PIZ10} is the smooth map:
+  \[
+    \Psi \colon \Paths(X) \to \cG^*,
+    \quad
+    \Psi(\gamma) = \OrbitMap{\gamma}^*(\CHO\omega),
+    \]
+  where $\OrbitMap{\gamma}(g) = g \cdot \gamma$.
+  Since $\omega$ is invariant by $G$,
+  $\Psi(\gamma)$ is a left-invariant $1$-form on $G$,
+  that is,
+  in $\cG^*$.
+  The action is \emph{Hamiltonian} if its \emph{holonomy group} is trivial,
+  that is,
+  if the paths moment map vanishes identically on all closed loops:
+  \[
+    \Gamma = \Psi(\Loops(X)) = \{0\} \subset \cG^*.
+    \]
+  
+  \begin{theorem}[(Hamiltonian Diffeomorphisms)]
+    Let $(X, \omega)$ be a parasymplectic space.
+    There exists a largest subgroup $\Ham(X, \omega) \subset \Diff(X, \omega)$
+    whose action is Hamiltonian,
+    that is,
+    whose holonomy vanishes.
+    The elements of $\Ham(X, \omega)$ are called
+    \emph{Hamiltonian diffeomorphisms}.
+  \end{theorem}
+  
+  The proof that $\Ham(X, \omega)$ is a subgroup,
+  and that it is the largest subgroup with vanishing holonomy,
+  is established in \cite[\textsection 9.17]{PIZ13};
+  Note~2 therein shows that the Hamiltonian subgroup need not be connected.
+  
+  In classical symplectic geometry on manifolds,
+  one traditionally defines $\Ham(X, \omega)$ as the identity component
+  of the group of Hamiltonian diffeomorphisms.
+  This restriction is a historical convention,
+  not a structural necessity:
+  the Hamiltonian nature of a diffeomorphism depends only
+  on the vanishing of its holonomy.
+  We therefore adopt the full,
+  possibly disconnected,
+  subgroup $\Ham(X, \omega)$ as our definition.
+  
+  The group $\Ham(X, \omega)$ plays a central role throughout this Memoir.
+  In the simply connected case,
+  it coincides with the full group of automorphisms of the prequantum groupoid.
+  In the general non-simply connected case,
+  the automorphism group $\Diff_c(X, \omega)$ of each quantum sector is a subgroup of $\Ham(X, \omega)$
+  whose identity component coincides with $\Ham^0(X, \omega)$,
+  while outside the identity component the two groups may differ.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — A Diffeological KKS Descent Theorem
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[A Diffeological KKS Descent Theorem]
+  \label{art:Diffeological KKS Descent Theorem}
+  
+  The construction of the symplectic form on the coadjoint orbit in the WZW model relies on a general property of diffeological groups that deserves to be stated as a theorem.
+  It clarifies the boundary between infinite-dimensional Lie theory and general diffeology regarding the Kirillov--Kostant--Souriau construction.
+  
+  Let $G$ be a diffeological group,
+  and let $\alpha \in \DForms^1(G)$ be a left-invariant $1$-form,
+  a momentum.
+  The stabilizer of $\alpha$ for the coadjoint action is the subgroup:
+  \[
+    S = \{ s \in G \mid \Rm(s)^*\alpha = \alpha \}.
+    \]
+  The coadjoint orbit is the diffeological quotient $\cO_\alpha = G/S$.
+  
+  \begin{theorem}[(Diffeological KKS Descent)]
+    Let $G$ be a diffeological group,
+    and let $\alpha \in \DForms^1(G)$ be a left-invariant $1$-form,
+    $\alpha \in \cG^*$.%
+    \footnote{The notation $\cG^*$ does not imply the existence of any putative Lie algebra that may not exist.}
+    Let $S = \{ s \in G \mid \Rm(s)^*\alpha = \alpha \}$ be its stabilizer,
+    and let $S^0$ be the identity component of $S$.
+    If the universal covering of $S^0$ is a Lie group,
+    then the restriction $\alpha|_S$ is closed,
+    and the $2$-form $\der\alpha$ descends to a unique,
+    strictly invariant,
+    closed $2$-form $\omega_\cO$ on the coadjoint orbit $\cO_\alpha$.
+  \end{theorem}
+  
+  \textbf{Note on the Frontier of the Theorem.}
+  The theorem settles the case where the universal covering of the identity component $S^0$ of the stabilizer $S$
+  is a Lie group.
+  In particular,
+  it covers the case where $S$ itself is a Lie group,
+  since the universal covering of $S^0$ is then a Lie group.
+  
+  Outside this case,
+  the closure of $\alpha|_S$ is an open question.
+  The obstruction is intrinsic to diffeology:
+  when the universal covering of $S^0$ is not a Lie group,
+  one cannot invoke the classical result that a bi-invariant form on a Lie group is closed,
+  and there is currently no general argument in diffeology that replaces it.
+  This is the precise frontier of the diffeological KKS construction for now.
+  
+  \medskip
+  \noindent
+  In the WZW model treated in Article~\ref{art:The Symplectic Form on the Coadjoint Orbit},
+  the stabilizer is $S \simeq \U(1) \times \Torus_\omega$.
+  It is connected,
+  and its universal covering is $\fieldR^2$,
+  which is a Lie group.
+  Thus the theorem applies,
+  and the construction of the symplectic form on the coadjoint orbit proceeds without obstruction.
+  
+\end{article}
+
+%%----------
+\begin{proof}
+  By definition,
+  $\alpha$ is left-invariant on $G$,
+  so its restriction $\alpha|_S$ is left-invariant on $S$.
+  Furthermore,
+  because $S$ stabilizes $\alpha$ by right translation,
+  $\alpha|_S$ is also right-invariant on $S$.
+  Therefore,
+  $\alpha|_S$ is a bi-invariant $1$-form on the diffeological group $S$.
+  
+  Let $\tilde{S}^0$ be the universal covering of the identity component $S^0$,
+  and let $\pi \colon \tilde{S}^0 \to S^0$ be the covering homomorphism.
+  By hypothesis,
+  $\tilde{S}^0$ is a Lie group,
+  and $\pi^*(\alpha|_{S^0})$ is a bi-invariant $1$-form on $\tilde{S}^0$.
+  By standard Lie theory,
+  any bi-invariant $1$-form on a Lie group is closed.
+  Thus:
+  \[
+    \der\bigl( \pi^*(\alpha|_{S^0}) \bigr) = 0.
+    \]
+  Since the exterior derivative commutes with the pullback,
+  we have:
+  \[
+    \pi^*\bigl( \der(\alpha|_{S^0}) \bigr) = 0.
+    \]
+  Because $\pi$ is a subduction,
+  the pullback $\pi^*$ is injective on differential forms \cite[\textsection 6.39]{PIZ13}.
+  This implies immediately that $\der(\alpha|_{S^0}) = 0$.
+  For any $s_0 \in S$,
+  left translation $\Lm(s_0) \colon S^0 \to s_0 S^0$ is a diffeomorphism preserving $\alpha|_S$,
+  so $\der(\alpha|_S)$ vanishes on every connected component of $S$,
+  that is:
+  \[
+    \der(\alpha|_S) = 0.
+    \]
+  
+  We now apply the Diffeological Descent Criterion
+  (Article~\ref{art:The Descent Criterion})
+  to the projection $p \colon G \to G/S = \cO_\alpha$.
+  The tautological pullback $p^*(G)$ is the subspace:
+  \[
+    p^*(G) = \{ (g_1, g_2) \in G \times G \mid p(g_1) = p(g_2) \},
+    \]
+  equipped with the subset diffeology of the product.
+  Since the orbits of $p$ are the right cosets of $S$,
+  the condition $p(g_1) = p(g_2)$ is equivalent to the existence
+  of $s \in S$ such that $g_2 = g_1 s$.
+  The map:
+  \[
+    \Phi \colon G \times S \to p^*(G),
+    \quad
+    \Phi(g, s) = (g, gs),
+    \]
+  is a diffeomorphism.
+  Its inverse is:
+  \[
+    \Phi^{-1}(g_1, g_2) = (g_1, g_1^{-1}g_2).
+    \]
+  Both maps are smooth because $G$ and $S$ are diffeological groups,
+  and the multiplication and the inversion are smooth.
+  Under this identification,
+  the two projections $p_1, p_2 \colon p^*(G) \to G$ become the maps:
+  \[
+    p_1(g,s) = g,
+    \quad
+    p_2(g,s) = gs,
+    \]
+  and the projection onto the second factor
+  $\pr_2 \colon G \times S \to S$ is:
+  \[
+    \pr_2(g, s) = s.
+    \]
+  
+  We now compute $p_2^*\alpha$ on a plot $P \colon U \to G \times S$,
+  written $P(r) = (g_r, s_r)$,
+  at a point $r \in U$ and in a tangent direction $\delta r \in \fieldR^n$.
+  By definition of the pullback:
+  \[
+    (p_2^*\alpha)(P)_r(\delta r)
+    = \alpha(r \mapsto g_r s_r)_r(\delta r).
+    \]
+  We apply the Product Plot Lemma (Article~\ref{art:The Product Plot Lemma}),
+  with $\alpha$ left-invariant.
+  The lemma gives:
+  \[
+    \alpha(r \mapsto g_r s_r)_r(\delta r)
+    = [\Rm(s_r)^*\alpha](r \mapsto g_r)_r(\delta r)
+    + \alpha(r \mapsto s_r)_r(\delta r).
+    \]
+  Since $s_r \in S$ and $S$ is the stabilizer of $\alpha$ under right translation,
+  we have $\Rm(s_r)^*\alpha = \alpha$,
+  so the first term reduces to $\alpha(r \mapsto g_r)_r(\delta r)$.
+  The second term is,
+  by definition,
+  $(\alpha|_S)(r \mapsto s_r)_r(\delta r)$.
+  Hence,
+  as an identity of $1$-forms on $G \times S$:
+  \[
+    p_2^*\alpha = p_1^*\alpha + \pr_2^*(\alpha|_S).
+    \]
+  
+  Taking the exterior derivative of both sides,
+  and using the fact established above that $\der(\alpha|_S) = 0$,
+  the second term vanishes.
+  We are left with:
+  \[
+    p_2^*(\der\alpha) = p_1^*(\der\alpha).
+    \]
+  By the descent criterion,
+  $\der\alpha$ descends to a unique $2$-form $\omega_\cO$ on $\cO_\alpha$.
+  Its closure follows from $\der(\der\alpha) = 0$,
+  and its invariance follows from the invariance of $\alpha$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — One-Dimensional Tori and Subgroups of $\fieldR$
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[One-Dimensional Tori and Subgroups of $\fieldR$]
+  \label{art:One-Dimensional Tori}
+  
+  The construction of the prequantum groupoid in this Memoir hinges on the interplay between subgroups of the real line and the diffeological tori they define.
+  
+  A subgroup $\Gamma \subset \fieldR$ is \emph{strict} if $\Gamma \neq \fieldR$.
+  Every strict subgroup of $\fieldR$ is \emph{discrete} in the diffeological sense:
+  equipped with the subset diffeology,
+  its only plots are the locally constant maps.
+  This is a theorem of diffeology \cite{PIZ13},
+  and it holds even when $\Gamma$ is dense in $\fieldR$,
+  as is the case for $\Gamma = \ringZ + \alpha\ringZ$ with $\alpha \notin \fieldQ$.
+  
+  \begin{definition}
+    A \emph{one-dimensional torus} is any quotient of the form
+    \[
+      \Torus = \fieldR/\Gamma,
+      \]
+    where $\Gamma \subset \fieldR$ is a strict subgroup.
+    The projection $\pi \colon \fieldR \to \Torus$ is a subduction,
+    and $\Torus$ is a diffeological group.
+  \end{definition}
+  
+  The standard cases are:
+  \begin{enumerate}
+    \item $\Gamma = a\ringZ$ for some $a > 0$.
+    Then $\Torus \simeq \Sph^1$ is the standard circle of perimeter $a$.
+    The subgroup $\Gamma$ is not just induced but \emph{embedded} in $\fieldR$ (its D-topology coincides with the subspace topology from $\fieldR$).
+    \item $\Gamma = \ringZ + \alpha\ringZ$ with $\alpha \notin \fieldQ$.
+    Then $\Torus = \Torus_\alpha$ is the \emph{irrational torus}.
+    It is topologically coarse (its D-topology is the coarse topology) but diffeologically rich.
+    In particular,
+    $\FundamentalGroup(\Torus_\alpha) \simeq \ringZ^2$ as a diffeological group.
+    \item $\Gamma = \{0\}$.
+    Then $\Torus = \fieldR$,
+    which can be regarded as the circle of infinite radius.
+  \end{enumerate}
+  
+  On any one-dimensional torus $\Torus = \fieldR/\Gamma$,
+  there exists a canonical invariant $1$-form $\theta \in \DForms^1(\Torus)$,
+  characterized uniquely by the equation:
+  \[
+    \pi^*\theta = \dt,
+    \]
+  where $\dt$ is the standard $1$-form on $\fieldR$.
+  This form $\theta$ is closed,
+  generates the first de Rham cohomology group $\HDR^1(\Torus)$
+  (which is isomorphic to $\fieldR$ whenever $\Gamma \neq \{0\}$, and vanishes when $\Gamma = \{0\}$ since $\dt$ is exact on $\fieldR$),
+  and plays the role of the universal connection form on the prequantum torus.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Principal Actions and Diffeological Fiber Bundles
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Principal Actions and Diffeological Fiber Bundles]
+  \label{art:Principal Diffeological Fiber Bundles}
+  
+  In classical differential geometry,
+  a principal $G$-bundle is a manifold $P$ equipped with a free,
+  proper $G$-action whose quotient $P/G$ is locally trivial.
+  Diffeology replaces these rigid manifold conditions with a single,
+  remarkably powerful plot-based criterion.
+  
+  Let $G$ be a diffeological group acting smoothly on a diffeological space $P$,
+  on the right.
+  Consider the \emph{action graph} map:
+  \[
+    \rho \colon P \times G \to P \times P,
+    \quad
+    \rho(p, g) = (p, p \cdot g).
+    \]
+  
+  \begin{definition}
+    The action of $G$ on $P$ is \emph{principal} if the action graph $\rho$ is an \emph{induction}.
+    In this case,
+    the projection $\pr \colon P \to X = P/G$ onto the quotient space is called a \emph{principal diffeological fibration} (or principal diffeological bundle) with structure group $G$.
+  \end{definition}
+  
+  The condition that $\rho$ is an induction means that $\rho$ identifies $P \times G$ diffeologically with its image $\Image(\rho) \subset P \times P$ equipped with the subset diffeology.
+  This completely replaces the classical requirement of local triviality,
+  while simultaneously encoding two essential geometric requirements:
+  \begin{enumerate}
+    \item \textbf{Freeness:}
+    The map $\rho$ is injective,
+    meaning that the action is free on every fiber.
+    \item \textbf{Smooth Division:}
+    The inverse map $(p, p \cdot g) \mapsto (p, g)$ from $\Image(\rho)$ onto $P \times G$
+    (equivalently, the division map $(p, p \cdot g) \mapsto g$)
+    is smooth.
+  \end{enumerate}
+  
+  This criterion is immensely versatile.
+  It applies without change to finite-dimensional Lie groups,
+  to infinite-dimensional groups of diffeomorphisms,
+  and to discrete or dense subgroups of $\fieldR$.
+  For example,
+  the action of the dense subgroup $\ringZ + \alpha\ringZ$ on $\fieldR$ by translation satisfies this condition.
+  Therefore,
+  the projection $\fieldR \to \Torus_\alpha = \fieldR/(\ringZ + \alpha\ringZ)$ is a principal fibration with fiber $\ringZ + \alpha\ringZ$---a statement that has no counterpart in classical bundle theory,
+  and which gives the irrational torus its rich diffeological structure.
+  
+  \medskip
+  \noindent
+  \textbf{Associated Prequantum Bundles.}
+  In this Memoir,
+  the prequantum groupoid $\Groupoid{T}_\omega$ gives rise to a family of principal bundles whose structure group is the torus of periods $\Torus_\omega = \fieldR/\Periods_\omega$.
+  For each basepoint $x \in X$,
+  the source fiber
+  \[
+    \cY_x = \Mor_{\Groupoid{T}_\omega}(x, \ast) = \{ [\gamma]_\omega \mid \gamma(0) = x \}
+    \]
+  is a principal $\Torus_\omega$-bundle over $X$,
+  with projection $\1 \colon [\gamma]_\omega \mapsto \gamma(1)$.
+  The prequantum $1$-form $\lambda = \blambda|_{\cY_x}$ serves as a connection form on this bundle.
+  All these bundles are mutually equivalent,
+  and any one of them is called a \emph{prequantum bundle} associated with the parasymplectic space $(X, \omega)$.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Connections on Torus Principal Bundles
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Connections on Torus Principal Bundles]
+  \label{art:Connections on Torus Principal Bundles}
+  
+  Let $\Torus = \fieldR/\Gamma$ be a one-dimensional diffeological torus,
+  and let $\pr \colon P \to X$ be a principal $\Torus$-bundle.
+  For each $p \in P$,
+  the orbit map $\OrbitMap{p} \colon \Torus \to P$ is defined by $\OrbitMap{p}(\tau) = p \cdot \tau$.
+  
+  \begin{definition}
+    A \emph{connection $1$-form} on $P$ is a differential $1$-form $\lambda \in \DForms^1(P)$ satisfying two conditions:
+    \begin{enumerate}
+      \item \textbf{Invariance:}
+      For all $\tau \in \Torus$,
+      $\tau_P^*(\lambda) = \lambda$,
+      where $\tau_P \colon P \to P$ denotes the action of $\tau$.
+      \item \textbf{Calibration:}
+      For all $p \in P$,
+      $\OrbitMap{p}^*(\lambda) = \theta$,
+      where $\theta$ is the canonical $1$-form on $\Torus$,
+      defined by $\pi_\Torus^*\theta = \dt$.
+    \end{enumerate}
+  \end{definition}
+  
+  The calibration condition is a normalization:
+  it declares that the connection form measures the fiber direction in exactly the same way that $\dt$ measures the real line.
+  The invariance condition ensures that $\lambda$ is fully determined by its behavior on any local section.
+  
+  \medskip
+  \noindent
+  \textbf{Curvature.}
+  The exterior derivative $\der\lambda$ is invariant and vanishes on the fiber direction.
+  It therefore descends to a unique closed $2$-form on the base $X$,
+  also denoted by $\omega$,
+  called the \emph{curvature} of the connection.
+  The equation $\pr^*\omega = \der\lambda$ is the structure equation of the bundle.
+  
+  In the GQbP framework,
+  the prequantum $1$-form $\lambda = \blambda|_{\cY_x}$ is a connection form on the prequantum bundle $\cY_x \to X$,
+  and its curvature is precisely the classical parasymplectic form $\omega$.
+  This is the geometric content of the prequantization condition:
+  the classical $2$-form $\omega$ is realized as the curvature of a connection on a principal torus bundle over the space of motions.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Groupoids in Diffeology
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Groupoids in Diffeology}
+\label{sec:Groupoids in Diffeology}
+
+A \emph{diffeological groupoid} is a groupoid internal to the category of diffeological spaces.
+That is,
+a groupoid $\Groupoid{G}$ for which the space of objects $\Obj(\Groupoid{G})$ and the space of morphisms $\Mor(\Groupoid{G})$ are both diffeological spaces,
+and all structural maps are smooth:
+\begin{enumerate}
+  \item The source and target maps $\Src, \Trg \colon \Mor(\Groupoid{G}) \to \Obj(\Groupoid{G})$ are smooth.
+  \item The composition $(g, f) \mapsto g \circ f$,
+  defined on the space of composable pairs
+  $\Mor(\Groupoid{G}) \times_{\Obj(\Groupoid{G})} \Mor(\Groupoid{G}) = \{ (g, f) \mid \Src(g) = \Trg(f) \}$,
+  is smooth.
+  \item The inversion $f \mapsto f^{-1}$ is smooth.
+  \item The unit injection $x \mapsto \Id_x$ from $\Obj(\Groupoid{G})$ to $\Mor(\Groupoid{G})$ is an \emph{induction}.
+\end{enumerate}
+The last condition ensures that the space of objects is diffeologically identified with the subspace of identity morphisms.
+(For groupoids built from paths, such as the Poincaré groupoid below and the prequantum groupoids of later chapters, we write composition in path order, $f \cdot g$ for $\Trg(f) = \Src(g)$, matching concatenation.)
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — Fibrating Groupoids
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Fibrating Groupoids]
+  
+  A diffeological groupoid $\Groupoid{G}$ is \emph{fibrating} if the \emph{ends map}
+  \[
+    \EndsMap \colon \Mor(\Groupoid{G}) \to \Obj(\Groupoid{G}) \times \Obj(\Groupoid{G}),
+    \quad
+    \EndsMap(f) = (\Src(f), \Trg(f)),
+    \]
+  is a \emph{subduction}.
+  A subduction is a smooth surjection such that every plot of the target lifts locally to a plot of the source.
+  
+  This condition is the diffeological analogue of a groupoid being transitive enough to encode a fibration structure.
+  When $\Groupoid{G}$ is fibrating,
+  the fibers $\Mor_{\Groupoid{G}}(x, x') = \EndsMap^{-1}(x, x')$ are diffeologically homogeneous spaces for the isotropy groups,
+  and the projection $\EndsMap$ behaves like a smooth bundle of torsors.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Structure Groupoid of a Projection
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Structure Groupoid of a Projection]
+  
+  For any smooth surjection $\pi \colon T \to B$,
+  one can define its \emph{structure groupoid} $\Groupoid{G}_\pi$.
+  Its objects are the points of the base $B$,
+  and its morphisms from $b$ to $b'$ are the diffeomorphisms between the fibers $T_b$ and $T_{b'}$:
+  \[
+    \Mor_{\Groupoid{G}_\pi}(b, b') = \Diff(T_b, T_{b'}),
+    \]
+  equipped with the functional diffeology.
+  The composition is the usual composition of maps.
+  The projection $\pi$ is a \emph{diffeological fibration} if and only if its structure groupoid $\Groupoid{G}_\pi$ is fibrating.
+  
+  This definition generalizes the classical notion of a fiber bundle to spaces that are not locally trivial in the traditional sense.
+  In particular,
+  the projection $\pi_\alpha \colon \Torus^2 \to \Torus_\alpha$ onto the irrational torus is a diffeological fibration,
+  even though it is not locally trivial topologically.
+\end{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK:  Article — The Poincaré Groupoid
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[The Poincaré Groupoid and Universal Cover]
+  
+  Let $X$ be a diffeological space.
+  The \emph{Poincaré groupoid} (or fundamental groupoid) $\Groupoid{\Pi}(X)$ has the points of $X$ as objects and the fixed-ends homotopy classes of paths as morphisms:
+  \[
+    \Mor_{\Groupoid{\Pi}(X)}(x, x') = \{ [\gamma] \mid \gamma \in \Paths(X), \; \gamma(0) = x, \; \gamma(1) = x' \}.
+    \]
+  The concatenation of paths defines the composition,
+  and the constant path at $x$ serves as the identity $\Id_x$.
+  
+  When $X$ is connected,
+  the Poincaré groupoid is fibrating:
+  the ends map $\EndsMap \colon \Paths(X) \to X \times X$ is a subduction \cite[\textsection 5.6]{PIZ13},
+  and since it factors through the quotient subduction $\Paths(X) \to \Mor(\Groupoid{\Pi}(X))$,
+  the induced map $\EndsMap \colon \Mor(\Groupoid{\Pi}(X)) \to X \times X$ is also a subduction \cite[\textsection 1.51]{PIZ13}.
+  
+  For a connected space $X$ with a chosen basepoint $x_0$,
+  the universal covering space can be constructed as the space of morphisms starting at $x_0$:
+  \[
+    \UniversalCover{X} = \Mor_{\Groupoid{\Pi}(X)}(x_0, \ast),
+    \]
+  with projection $\pi([\gamma]) = \gamma(1)$.
+  This construction works for \emph{every} connected diffeological space,
+  without any local topological niceness conditions;
+  see \cite[Chapitre~6]{PIZ85};
+  see also \cite[\textsection 8.26]{PIZ13}.
+  
+  \begin{proposition}[(Universal Covering)]
+    \label{prop:universal-covering}
+    Let $X$ be a connected diffeological space.
+    The space:
+    \[
+      \UniversalCover{X} = \Mor_{\Groupoid{\Pi}(X)}(x_0, \ast)
+      \]
+    constructed above is simply connected,
+    and the projection $\pi \colon \UniversalCover{X} \to X$,
+    $\pi([\gamma]) = \gamma(1)$,
+    is a principal fibration with structure group $\FundamentalGroup(X)$.
+    The universal covering is unique up to isomorphism:
+    if $\UniversalCover{X}' \to X$ is another connected,
+    simply connected covering (a diffeological fibration with discrete fiber) of $X$,
+    there exists a diffeomorphism $\UniversalCover{X} \to \UniversalCover{X}'$
+    commuting with the projections onto $X$.
+  \end{proposition}
+  
+\end{article}
