@@ -1,7 +1,7 @@
 # Foliages and Noncommutative Geometry
 
 > **Author:** Patrick Iglesias-Zemmour  
-> **Year:** 2026  
+> **Year:** 2027 
 > **Status:** Preprint / Draft  
 > **Completes the trilogy with:** *Noncommutative Geometry and Diffeology: The Case of Orbifolds* (with J.-P. Laffineur, JNCG 2018) and *Quasifolds, Diffeology and Noncommutative Geometry* (with E. Prato, JNCG 2021)
 
