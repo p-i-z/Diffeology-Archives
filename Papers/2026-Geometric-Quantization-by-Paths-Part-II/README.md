@@ -82,8 +82,9 @@ f \cdot \chi = (\chi - \chi_c(f)) \circ f_\#^{-1}.
 
 ## Files in this Directory
 
-* `GQBP-II.tex`: The complete LaTeX source file for the paper.
-
+* `GQBP-II.tex`: The complete LaTeX source file for the preprint.
+* `GQBP-II.pdf`: The PDF of the preprint.
+* 
 ## 🛠️ Archival Notes
 
 * **Date:** 2026.
