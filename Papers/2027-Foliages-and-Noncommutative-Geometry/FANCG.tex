@@ -1,0 +1,2359 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%  PROJECT: Foliages and Noncommutative Geometry
+%%
+%%  Created by Patrick I-Z on 30/12/2026.
+%%  Copyright 2026.
+%%
+%%  All rights reserved.
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[10pt,reqno,letterpaper,twoside]{amsart}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Semantic Macros and Override
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\input{../Common/Diffeology-macros.tex}
+\input{../Common/Packages.tex}
+\input{../Common/Environments.tex}
+
+%%% Override or specific macros used here
+
+%% For cursive lowercase letter
+%% Use \mathdutchcal{a b c d etc.}
+\DeclareMathAlphabet{\mathdutchcal}{U}{dutchcal}{m}{n}
+\SetMathAlphabet{\mathdutchcal}{bold}{U}{dutchcal}{b}{n}
+\DeclareMathAlphabet{\mathdutchbcal}{U}{dutchcal}{b}{n}
+
+% Override \setminus because I do not like the notation: A \ B
+\renewcommand{\setminus}{\mathbin{-}}
+
+% Override list display
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.5em}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% MARK: Title
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+  
+  \title{Foliages and Noncommutative Geometry}
+  
+  \author{Patrick Iglesias-Zemmour}
+  \address{P. Iglesias-Zemmour, Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Edmond J. Safra Campus, Givat Ram, $9190401$ Jerusalem, Israel.}
+  \email{piz@math.huji.ac.il}
+  \urladdr{http://math.huji.ac.il/~piz}
+  
+  \date{\today}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: AMS Classification
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \subjclass[2020]{Prim. 58A05, 57R30, 46L87; Second. 22A22, 19D55, 53C12}
+  \keywords{Diffeology, Foliations, Foliages, Spaces of leaves, Structure groupoid, $\CC^*$-algebras, Basic cohomology, Cyclic cohomology}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Abstract
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \begin{abstract}
+    We introduce the category of \emph{foliages},
+    a full subcategory of $\Category{Diffeology}$ sitting strictly above second countable quasifolds,
+    and prove that its objects are precisely,
+    up to diffeomorphism,
+    the spaces of leaves of regular foliations on second countable Hausdorff manifolds.
+    We establish an unconditional descent theorem for invariant differential forms on foliages,
+    identifying the diffeological de Rham complex with the basic complex and characterizing symplectically generated parasymplectic leaf spaces
+    (such as spaces of Reeb characteristics and geodesic trajectories).
+    Passing to the \'etale structure groupoid,
+    we extend the $\CC^*$-algebra construction and Morita-equivalence framework from orbifolds and quasifolds to quasi-analytic foliages,
+    construct canonical semifinite traces and cyclic cocycles pairing diffeological de Rham cohomology with the smooth convolution algebra,
+    and exhibit two elementary counterexamples showing why neither quasi-analyticity nor atlas compatibility survives unconditionally beyond quasifolds.
+  \end{abstract}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Make Title
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \maketitle
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Introduction
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \section*{Introduction}
+  
+  Spaces of leaves of foliated manifolds are among the earliest and most natural motivating examples of both diffeology \cite{DIZ83} and noncommutative geometry \cite{Con82}.
+  In \cite{IZL18} and \cite{IZP21},
+  we studied the bridge between these two frameworks for orbifolds and quasifolds,
+  establishing the chain of subcategories
+  $$%
+    \Category{Manifolds} \preceq \Category{Orbifolds} \preceq \Category{Quasifolds} \preceq \Category{Diffeology},
+    $$%
+  where each object carries a canonical structure groupoid whose associated $\CC^*$-algebra is a diffeological invariant up to strong Morita equivalence.
+  This paper closes that trilogy by addressing the general case of spaces of leaves of regular foliations.
+  From the viewpoint of differential geometry,
+  our guiding thesis is that the obstacle to treating leaf spaces geometrically was local Euclidean modeling rather than geometry itself:
+  once manifolds are enlarged to diffeological spaces,
+  the leaf space remains a primary commutative geometric object,
+  and Connes's noncommutative $\CC^*$-algebra,
+  traces,
+  and cyclic cocycles emerge as derived algebraic invariants
+  ---~whose exact domain of invariance is delimited by our counterexamples.
+  
+  Leaf spaces of general foliations
+  ---~including spaces of Reeb characteristics on contact manifolds and spaces of geodesic trajectories on negatively curved Riemannian manifolds~---
+  do not fit inside $\Category{Quasifolds}$:
+  their transverse holonomy is generally only locally defined and cannot be linearized as local affine quotients $\RR^n/\Gamma$ with $\Gamma \subset \Aff(\RR^n)$.%
+  \footnote{For instance,
+  on a compact hyperbolic surface $\Sigma = \HH^2/\Gamma$,
+  the diagonal projective action of the Fuchsian group $\Gamma \subset \mathrm{PSL}(2,\RR)$ on $\Geod(\HH^2) \simeq (\Sph^1 \times \Sph^1) \setminus \Delta$ cannot be conjugated to affine transformations on any nonempty open set.}
+  To capture them intrinsically inside $\Category{Diffeology}$,
+  we pass directly to countable covering generating families $\cF$ of $n$-plots,
+  their nebulae $\cN = \coprod_{F \in \cF} \Domain(F)$,
+  and countable families $\cP$ of local diffeomorphisms of $\cN$ lifting the identity and acting transitively on the fibers of evaluation.
+  We call a diffeological space admitting such a structure an {\em $n$-foliage},%
+  \footnote{For readers coming from foliation theory or noncommutative geometry,
+  the nebula $\cN$ plays the role of a complete transversal,
+  the family $\cP$ generates the transverse holonomy pseudogroup,
+  and the structure groupoids $\GG(\cP)$ and $\GG$ correspond respectively to the transverse holonomy groupoid and the full fiber-preserving germ groupoid on $\cN$;
+  we retain the diffeological terminology throughout to emphasize that all constructions stay inside $\Category{Diffeology}$.}
+  and denote by $\Category{Foliages}$ the resulting full subcategory of $\Category{Diffeology}$.%
+  \footnote{This process of defining subcategories of $\Category{Diffeology}$ by local models
+  (that is, generating families)
+  is called \emph{modeling}.
+  It is how the categories $\Category{Manifolds}$,
+  $\Category{Orbifolds}$,
+  $\Category{Quasifolds}$,
+  and so on are defined \cite[Ch.~4, Modeling Diffeologies]{PIZ13}.}
+  
+  Our first main result shows that this definition is exact:
+  a nonempty diffeological space is an $n$-foliage if and only if it is diffeomorphic to the space of leaves of a regular codimension-$n$ foliation on a nonempty second countable Hausdorff manifold
+  (which may be taken of dimension $n+2$, and is connected if and only if the foliage is connected).
+  Thus $\Category{Foliages}$ is precisely the essential image of spaces of leaves of regular foliations inside $\Category{Diffeology}$.
+  As a full subcategory of $\Category{Diffeology}$,
+  it inherits the diffeological smooth maps rather than stack or groupoid morphisms
+  ---~a distinction already visible for orbifolds \cite{IKZ10} that becomes even sharper here.
+  
+  Next,
+  we prove an unconditional descent theorem for differential forms on any foliage $X$,
+  using a Baire-category argument on the nebula:
+  the diffeological de Rham complex $\DForms^*(X)$ is canonically isomorphic to the complex $\DForms^*(\cN)^{\cP}$ of $\cP$-invariant forms on $\cN$,
+  with no Hausdorffness or quasi-analyticity hypothesis.
+  For regular foliations this recovers the identification of diffeological and basic cohomology \cite{HMVS11} and provides a unified framework for symplectically generated parasymplectic spaces.
+  
+  Turning to noncommutative geometry,
+  we associate to every foliage atlas $(\cF, \cP)$ its \'etale structure groupoid $\GG$ and its open subgroupoid $\GG(\cP)$.
+  When the atlas is {\em quasi-analytic},
+  $\GG$ is \'etale,
+  locally compact,
+  second countable,
+  and Hausdorff,
+  yielding a groupoid $\CC^*$-algebra $\fA(\GG)$ in the sense of Renault \cite{JR80} that is invariant up to strong Morita equivalence across compatible quasi-analytic atlases \cite{MRW87}.
+  Moreover,
+  for any oriented quasi-analytic $n$-foliage $X$
+  ---~and automatically when $n = 2m$ and $X$ carries a symplectically generated foliage atlas~---
+  the descent of differential forms feeds directly into Connes's construction of semifinite traces and cyclic cocycles \cite{Con85},
+  producing canonical linear maps $\HDR^{n-p}(X) \to HP^{p \bmod 2}(\Cinfty_c(\GG))$ ($0 \le p \le n$) from diffeological de Rham cohomology to the periodic cyclic cohomology of the smooth convolution algebra $\Cinfty_c(\GG)$.
+  
+  Finally,
+  we examine the exact limits of this bridge through two elementary counterexamples.
+  Without quasi-analyticity,
+  the full structure groupoid can acquire uncountable isotropy and fail to be Hausdorff or second countable;
+  worse,
+  two regular foliations on second countable Hausdorff $3$-manifolds can share the exact same diffeological space of leaves while having non-Morita-equivalent holonomy groupoids and full $\CC^*$-algebras.
+  Even in the real-analytic quasi-analytic setting,
+  a diffeological diffeomorphism of a leaf space need not lift to a local diffeomorphism of transversals
+  (contrary to the local lifting property originating in \cite{IKZ10}, which is the key to \cite{IZL18} and \cite{IZP21}),
+  yielding incompatible quasi-analytic atlases generating the same diffeology.
+  To organize these phenomena intrinsically inside $\Category{Diffeology}$,
+  we classify foliage atlases up to equivalence in sets $\Struct_{\mathrm{ex}}(X)$,
+  $\Struct_{\mathrm{qa}}(X)$,
+  and $\Struct_{\mathrm{qa}}^{\mathrm{or}}(X)$ of foliage structures,
+  and prove directly that each oriented quasi-analytic foliage structure $\mathfrak{s}$ carries canonical strong Morita classes of $\CC^*$-algebras,
+  compatible semifinite traces,
+  and Morita-invariant periodic cyclic cohomology $HP^{p \bmod 2}(\mathfrak{s})$ receiving $\HDR^{n-p}(X)$.
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Section - Foliations and Transversals
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \section{Foliations and Transversals}
+  \label{sec:Foliations and Transversals}
+  
+  We begin by recalling the diffeological formulation of regular foliations \cite{Law74, PIZ13} and their transversals.
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Art. Foliations and leaves
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{article}
+    \artlabel[Foliations and leaves]
+    \label{art:Foliations and leaves}
+    Let $M$ be an $n$-manifold \cite[4.1]{PIZ13}.
+    We say that a partition $\cL$ of $M$ into connected subspaces
+    (for the subset diffeology \cite[1.33, 5.7]{PIZ13})
+    is a {\em foliation} if there exists an atlas of charts
+    $$%
+      \varphi : \RR^k \times \RR^m \supset U \to M, \quad \text{with } k = n-m,
+      $$%
+    such that for every $L \in \cL$,
+    the preimage under $\varphi$ of each connected component of $L \cap \varphi(U)$
+    (again for the subset diffeology)
+    is a vertical slice $U_r = U \cap (\{r\} \times \RR^m)$,
+    for some $r \in \RR^k$.
+    The elements $L$ of $\cL$ are called the {\em leaves} of the foliation,
+    and any chart $\varphi : U \to M$ of $M$ satisfying the vertical-slice condition above is called {\em adapted} to $\cL$.
+    Equipped with the subset diffeology,
+    each leaf $L$ is an $m$-dimensional submanifold \cite[4.4]{PIZ13}:
+    for each connected component $\varphi(U_r)$ of $L \cap \varphi(U)$,
+    $\varphi(U_r)$ is D-open in $L \cap \varphi(U)$ and hence in $L$,
+    so the map $u \mapsto \varphi(r, u)$
+    (defined on $\{u \in \RR^m \mid (r, u) \in U\}$)
+    is a local diffeomorphism from $\RR^m$ to $L$.
+    We equip $\cL$ with the quotient diffeology \cite[1.50]{PIZ13} and denote by $\pi : M \to \cL$ the canonical projection,
+    that is,
+    $\pi(x) = L$ if and only if $x \in L \in \cL$.
+  \end{article}
+  
+  \begin{figure}[htb]
+    \includegraphics[width=0.7\textwidth]{Figures/foliation.jpg}
+    %\vspace{-1.0\baselineskip}
+    \caption{Rectification of the foliation.}
+    \label{Rectification of the foliation}
+  \end{figure}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Art. Transversals
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{article}
+    \artlabel[Transversals]
+    \label{art:Transversals}
+    We call a {\em transversal} of $\cL$ any $k$-plot $Q : V \to M$
+    ($V \subset \RR^k$ open)
+    such that there exists an adapted chart $\varphi : U \to M$ with $V \times \{0\} \subset U$
+    for which $Q(r) = \varphi(r,0)$ for all $r \in V$.
+    A plot $P$ in $M$ is said to be {\em transversal} if it takes its values in the image of a transversal $Q$.
+  \end{article}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Section - Foliages
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \section{Foliages}
+  \label{sec:Foliages}
+  
+  In \cite{IKZ10, IZL18, IZP21},
+  we considered the chain of subcategories
+  $$%
+    \Category{Manifolds} \preceq \Category{Orbifolds} \preceq \Category{Quasifolds} \preceq \Category{Diffeology},
+    $$%
+  where quasifolds are modeled locally on quotients $\RR^n/\Gamma$ with $\Gamma \subset \Aff(\RR^n)$ countable.
+  Spaces of leaves of general regular foliations do not fit inside $\Category{Quasifolds}$,
+  because their transverse holonomy is generally only locally defined and cannot be linearized as local affine quotients $\RR^n/\Gamma$ with $\Gamma \subset \Aff(\RR^n)$.
+  To capture them intrinsically inside $\Category{Diffeology}$,
+  we pass directly to generating families and their nebulae.
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Art. Foliages
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{article}
+    \artlabel[Foliages]
+    \label{art:Foliages}
+    Let $X$ be a nonempty diffeological space and let $n \ge 0$ be an integer.
+    A {\em foliage atlas} of dimension $n$ on $X$ is a pair $(\cF, \cP)$ such that:
+    \begin{enumerate}
+      \item $\cF$ is a countable
+      (meaning at most countable, here and throughout)
+      covering generating family of $n$-plots of $X$,
+      with nebula
+      $$%
+        \cN = \coprod_{F \in \cF} \Domain(F)
+        = \{(F,r) \mid F \in \cF \QuadText{and} r \in \Domain(F)\}
+        $$%
+      and evaluation subduction $\Eval : \cN \to X$,
+      $\Eval(F,r) = F(r)$;
+      \item $\cP$ is a countable set of local diffeomorphisms of $\cN$ lifting $\Id_X$,
+      that is,
+      $\Eval \circ \phi = \Eval \restriction \Domain(\phi)$ for all $\phi \in \cP$,
+      which acts transitively on the fibers of $\Eval$:
+      $$%
+        \forall\,\nu, \nu' \in \cN, \quad \Eval(\nu) = \Eval(\nu') \implies \exists\,\phi \in \cP \SpacedText{such that} \nu \in \Domain(\phi) \SpacedText{and} \phi(\nu) = \nu'.
+        $$%
+    \end{enumerate}
+    A diffeological space $X$ admitting a foliage atlas of dimension $n$ is called an {\em $n$-foliage}
+    (or simply a {\em foliage}).
+    We denote by $\Category{Foliages}$ the full subcategory of $\Category{Diffeology}$ whose objects are foliages.
+    Condition~(2) excludes branching singularities such as the cross $\{xy = 0\} \subset \RR^2$
+    (equipped either with the gluing diffeology generated by the two axes or with the subset diffeology)
+    or the nodal quotient $\RR / (0 \sim 1)$,
+    where distinct branches meet at a singular point with no local diffeomorphism relating them.
+    By contrast,
+    the semicubic cusp $\{(t^2, t^3) \mid t \in \RR\} \subset \RR^2$ with the subset diffeology is diffeomorphic to $\RR$ by Joris's theorem \cite{Jor82},
+    and is therefore trivially a $1$-foliage.
+  \end{article}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Art. Elementary properties of foliages
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{article}
+    \artlabel[Elementary properties of foliages]
+    \label{art:Elementary properties of foliages}
+    Let $X$ be an $n$-foliage with foliage atlas $(\cF, \cP)$.
+    \begin{enumerate}
+      \item For every $x \in X$,
+      the fiber $\Eval^{-1}(x) \subset \cN$
+      ---~and hence $F^{-1}(x) \subset \Domain(F)$ for every $F \in \cF$~---
+      is at most countable,
+      hence diffeologically discrete.
+      \item The diffeological dimension \cite[1.78, 2.22]{PIZ13} of $X$ is constant and equal to $n$.
+      In particular,
+      $n$ is a diffeological invariant of $X$.
+    \end{enumerate}
+    Moreover,
+    every nonempty second countable $n$-manifold,
+    $n$-orbifold,
+    or $n$-quasifold
+    (more generally, any nonempty one admitting a countable atlas)
+    is an $n$-foliage.
+    Thus,
+    for nonempty second countable spaces,
+    we obtain the refined chain of full subcategories
+    $$%
+      \Category{Manifolds} \preceq \Category{Orbifolds} \preceq \Category{Quasifolds} \preceq \Category{Foliages} \preceq \Category{Diffeology}.
+      $$%
+  \end{article}
+  
+  \begin{proof}
+    (1) Fix $x \in X$ and choose $\nu_0 \in \Eval^{-1}(x)$.
+    By transitivity of $\cP$,
+    every $\nu' \in \Eval^{-1}(x)$ is of the form $\phi(\nu_0)$ for some $\phi \in \cP$ with $\nu_0 \in \Domain(\phi)$.
+    Since $\cP$ is countable,
+    $\Eval^{-1}(x)$ is at most countable,
+    and therefore discrete for the subset diffeology \cite[Exercise 8]{PIZ13}.
+    
+    (2) Because $\cF$ is a covering generating family of $n$-plots,
+    $\dim_x(X) \le n$ for every $x \in X$.
+    If $n = 0$,
+    then $\dim_x(X) = 0$ for all $x \in X$.
+    Suppose $n \ge 1$ and,
+    for contradiction,
+    that at some point $x \in X$ we have $\dim_x(X) \le n-1$,
+    so $X$ is locally generated around $x$ by plots of dimension at most $n-1$.
+    Choose $F \in \cF$ with nonempty domain $U \subset \RR^n$ whose image contains $x$.
+    Then there exist a nonempty open ball $B \subset U$,
+    a plot $G : V \to X$ with $V \subset \RR^d$ open ($0 \le d \le n-1$),
+    and a smooth map $h : B \to V$ such that $F \restriction B = G \circ h$
+    (where $d = 0$ covers the case in which $F \restriction B$ is constant).
+    Let $r_{\max} = \max_{r \in B} \Rank(\Der(h)_r) \le d \le n-1$.
+    Since $\Rank(\Der(h))$ is lower semicontinuous,
+    there exists a nonempty open ball $B' \subset B$ on which $\Rank(\Der(h)) = r_{\max}$ is constant.
+    By the constant rank theorem,
+    for any $r_0 \in B'$,
+    the fiber $h^{-1}(h(r_0)) \cap B'$ is a nonempty smooth submanifold of dimension $n - r_{\max} \ge 1$,
+    hence uncountable.
+    Since $h^{-1}(h(r_0)) \cap B' \subset F^{-1}(F(r_0))$,
+    this contradicts (1).
+    Therefore $\dim_x(X) = n$ for all $x \in X$,
+    and hence $\dim(X) = n$.
+    
+    For the last assertion,
+    since every $n$-manifold or $n$-orbifold is an $n$-quasifold and every second countable space is Lindel\"of,
+    it suffices to consider an $n$-quasifold $X$ admitting a countable atlas $\cA = \{f_i\}_{i \in I}$,
+    where each $f_i$ is a local diffeomorphism from $\RR^n/\Gamma_i$ to $X$ with $\Gamma_i \subset \Aff(\RR^n)$ countable.
+    Let $\cF = \{F_i = f_i \circ \Class_i \restriction \tilde U_i\}_{i \in I}$
+    (with $\tilde U_i = \Class_i^{-1}(\Domain(f_i))$)
+    be the associated countable strict generating family.
+    For every pair $(i,j) \in I \times I$,
+    the open subset $W_{ij} = F_i^{-1}(f_j(\Domain(f_j))) \subset \Domain(F_i)$ is second countable.
+    By the lifting theorem for local diffeomorphisms of quasifolds \cite{IZP21},
+    every point of $W_{ij}$ has an open neighborhood on which $f_j^{-1} \circ f_i$ lifts to a local diffeomorphism into $\Domain(F_j)$.
+    Extracting an at most countable cover $\{B_{i,j,\ell}\}_{\ell \in L_{ij}}$ of $W_{ij}$ by open balls carrying local diffeomorphism lifts $\psi_{i,j,\ell} : B_{i,j,\ell} \to \Domain(F_j)$,
+    the family
+    $$%
+      \cP = \big\{\gamma \circ \psi_{i,j,\ell} \;\big|\; i,j \in I,\; \ell \in L_{ij},\; \gamma \in \Gamma_j\big\}
+      $$%
+    (viewed as local diffeomorphisms of $\cN$) is countable,
+    lifts $\Id_X$,
+    and acts transitively on the fibers of $\Eval$.
+    Finally,
+    every foliage $X$ is second countable for its D-topology:
+    for any open $W \subset \cN$,
+    transitivity of $\cP$ gives $\Eval^{-1}(\Eval(W)) = \bigcup_{\phi \in \cP} \phi^{-1}(W)$,
+    which is open in $\cN$;
+    since $\Eval : \cN \to X$ is a subduction,
+    it is a D-open continuous surjection from the second countable manifold $\cN$ onto $X$,
+    carrying any countable basis of $\cN$ to a countable basis of $X$.
+  \end{proof}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Section - The Space of Leaves
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \section{The Space of Leaves}
+  \label{sec:The Space of Leaves}
+  
+  We now prove that foliages characterize precisely the spaces of leaves of regular foliations on second countable Hausdorff manifolds.
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Art. The space of leaves
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{article}
+    \artlabel[The space of leaves]
+    \label{art:The space of leaves}
+    Let $M$ be a nonempty second countable Hausdorff $n$-manifold,
+    and let $\cL$ be a foliation of codimension $k = n-m$ on $M$,
+    equipped with the quotient diffeology.
+    Then:
+    \begin{enumerate}
+      \item $\cL$ is a $k$-foliage,
+      admitting a foliage atlas whose generating family consists of parametrizations $F_i = \pi \circ Q_i$ built from a countable family of transversals $Q_i$.
+      \item For every transversal $Q : V \to M$ and every leaf $L \in \cL$,
+      the set $\{r \in V \mid Q(r) \in L\}$ (equivalently $L \cap Q(V)$) is at most countable,
+      hence either empty or diffeologically discrete.
+      \item The dimension of $\cL$ is constant and equal to $k = n-m$.
+    \end{enumerate}
+    In particular,
+    for any integer $n \ge 1$ and any nonempty Hausdorff second countable $(2n-1)$-manifold $Y$ equipped with a contact form $\lambda$,
+    the space of Reeb characteristics $\cS = Y/\ker(\der\lambda)$ is a $(2n-2)$-foliage;
+    consequently,
+    the space $\Geod(M)$ of oriented geodesic trajectories of any nonempty Hausdorff second countable Riemannian $n$-manifold $M$ ($n \ge 1$) is a $(2n-2)$-foliage.
+  \end{article}
+  
+  \begin{proof}
+    (1) By shifting coordinates and shrinking domains to products of open balls,
+    every point of $M$ belongs to the image of an adapted chart
+    $\varphi : V \times W \xrightarrow{\sim} \Omega \subset M$,
+    where $V \subset \RR^k$ and $W \subset \RR^m$ are open balls with $0 \in W$,
+    and the plaques of $\Omega$
+    (the connected components of $L \cap \Omega$ in the subset diffeology)
+    are the vertical slices $\varphi(\{r\} \times W)$ ($r \in V$).
+    Since $M$ is second countable,
+    we can cover $M$ by a countable family $\{\varphi_i : V_i \times W_i \xrightarrow{\sim} \Omega_i\}_{i \in I}$ of such adapted charts.
+    Define the transversals $Q_i : V_i \to M$ by $Q_i(r) = \varphi_i(r,0)$
+    and the countable family $\cF = \{F_i \mid i \in I\}$ of $k$-plots of $\cL$ by $F_i = \pi \circ Q_i$.
+    
+    Let us check that $\cF$ is a covering generating family of $\cL$.
+    For every leaf $L \in \cL$,
+    choosing $x \in L$ and $i \in I$ with $x = \varphi_i(r,u) \in \Omega_i$ gives $F_i(r) = \pi(\varphi_i(r,0)) = \pi(x) = L$,
+    so $\cF$ covers $\cL$.
+    Given any plot $P : \Delta \to \cL$ and $s_0 \in \Delta$,
+    there exist an open neighborhood $\Delta' \subset \Delta$ of $s_0$ and a smooth lift $\tilde P : \Delta' \to M$ such that $\pi \circ \tilde P = P \restriction \Delta'$.
+    Pick $i \in I$ with $\tilde P(s_0) \in \Omega_i$,
+    shrink $\Delta'$ so that $\tilde P(\Delta') \subset \Omega_i$,
+    and write $\varphi_i^{-1}(\tilde P(s)) = (r(s), u(s)) \in V_i \times W_i$.
+    Because $\varphi_i(r(s), u(s))$ and $\varphi_i(r(s), 0) = Q_i(r(s))$ lie on the same vertical plaque $\varphi_i(\{r(s)\} \times W_i)$,
+    they lie on the same leaf,
+    so $P(s) = \pi(\tilde P(s)) = F_i(r(s))$ for all $s \in \Delta'$.
+    Hence $\cF$ is a countable covering generating family of $k$-plots of $\cL$,
+    with nebula $\cN = \coprod_{F \in \cF} \Domain(F)$.
+    
+    Next,
+    for any $i,j \in I$,
+    set $O_{ij} = \varphi_i^{-1}(\Omega_i \cap \Omega_j) \subset V_i \times W_i$.
+    Because the transition diffeomorphism $\varphi_j^{-1} \circ \varphi_i$ sends vertical plaques into vertical plaques,
+    its first component $\Proj_1 \circ \varphi_j^{-1} \circ \varphi_i(r,u)$ is locally independent of $u$ and has invertible differential with respect to $r$.
+    By the inverse function theorem,
+    around each point $(r_0, u_0) \in O_{ij}$ there exist open balls $D \subset V_i$ and $A \subset W_i$ with $(r_0, u_0) \in D \times A \subset O_{ij}$
+    such that the induced smooth map $\tau_{i,j,D,A} : D \to V_j$ defined by
+    $\tau_{i,j,D,A}(r) = \Proj_1(\varphi_j^{-1}(\varphi_i(r,u)))$
+    (independent of $u \in A$ because $A$ is connected)
+    is a diffeomorphism onto an open subset of $V_j$.
+    Because $O_{ij} \subset \RR^k \times \RR^m$ is second countable,
+    it is Lindel\"of,
+    so we may extract an at most countable subcover $\{D_\alpha \times A_\alpha\}_{\alpha \in \Lambda_{ij}}$ of $O_{ij}$.
+    Viewing each $\tau_{i,j,D_\alpha, A_\alpha}$ as a local diffeomorphism from $\{F_i\} \times D_\alpha$ into $\{F_j\} \times V_j$ inside $\cN$,
+    and collecting them over all $i,j \in I$ and $\alpha \in \Lambda_{ij}$,
+    we obtain a countable set $\cE$ of elementary local diffeomorphisms of $\cN$;
+    each $\tau \in \cE$ lifts $\Id_\cL$ because $\varphi_i(r,0) \sim \varphi_i(r,u) = \varphi_j(\tau(r), u') \sim \varphi_j(\tau(r),0)$.
+    Let $\cP$ be the countable set of all finite compositions of elements of $\cE$ with nonempty domain.
+    
+    To verify transitivity of $\cP$ on the fibers of $\Eval$,
+    let $(F, r), (F', r') \in \cN$ satisfy $F(r) = F'(r') = L$,
+    and choose indices $i, j \in I$ with $F = F_i$ and $F' = F_j$.
+    Since the leaf $L$ is a connected $m$-dimensional submanifold,
+    there exists a continuous path $\gamma : [0,1] \to L$ in the leaf topology
+    (the D-topology of $L$)
+    from $Q_i(r) = \varphi_i(r,0)$ to $Q_j(r') = \varphi_j(r',0)$.
+    The plaques $\varphi_\ell(\{r_\ell\} \times W_\ell) \subset L$ form an open cover of $L$ in the leaf topology.
+    By compactness of $[0,1]$,
+    there exist a subdivision $0 = t_0 < t_1 < \dots < t_N = 1$ ($N \ge 1$) and plaques $\varphi_{i_a}(\{r_a\} \times W_{i_a}) \subset L$ ($a = 0, \dots, N-1$)
+    such that $\gamma([t_a, t_{a+1}]) \subset \varphi_{i_a}(\{r_a\} \times W_{i_a})$ for every $a = 0, \dots, N-1$.
+    Set $(j_0, \rho_0) = (i, r)$,
+    $(j_{a+1}, \rho_{a+1}) = (i_a, r_a)$ for $a = 0, \dots, N-1$,
+    and $(j_{N+1}, \rho_{N+1}) = (j, r')$.
+    Then for each $b = 0, \dots, N$,
+    the plaques $\varphi_{j_b}(\{\rho_b\} \times W_{j_b})$ and $\varphi_{j_{b+1}}(\{\rho_{b+1}\} \times W_{j_{b+1}})$ intersect
+    (at $\gamma(0)$ for $b = 0$, at $\gamma(t_b)$ for $1 \le b \le N-1$, and at $\gamma(1)$ for $b = N$),
+    so there exists an elementary map $\tau_b \in \cE$ defined on a neighborhood of $(F_{j_b}, \rho_b)$ sending $(F_{j_b}, \rho_b)$ to $(F_{j_{b+1}}, \rho_{b+1})$.
+    The composite $\phi = \tau_N \circ \dots \circ \tau_0 \in \cP$ is then defined on a neighborhood of $(F, r)$ and maps $(F, r)$ to $(F', r')$.
+    Thus $(\cF, \cP)$ is a foliage atlas of dimension $k$ on $\cL$.
+    
+    (2) Given any transversal $Q : V \to M$ coming from an adapted chart $\varphi : U \to M$ with $V \times \{0\} \subset U$,
+    cover $V$ by at most countably many open balls $V_\alpha$ admitting open balls $W_\alpha \subset \RR^m$ ($0 \in W_\alpha$) with $V_\alpha \times W_\alpha \subset U$,
+    and adjoin the adapted charts $\varphi \restriction (V_\alpha \times W_\alpha)$ to the countable cover $\{\varphi_i\}_{i \in I}$ in (1).
+    By item~(1) of \art{art:Elementary properties of foliages},
+    each set $\{r \in V_\alpha \mid Q(r) \in L\} = (\pi \circ Q \restriction V_\alpha)^{-1}(L)$ is at most countable,
+    and therefore so is their countable union $\{r \in V \mid Q(r) \in L\}$.
+    
+    (3) This follows immediately from (1) and item~(2) of \art{art:Elementary properties of foliages}.
+    The final assertions follow by applying (1) to the characteristic foliation $\ker(\der\lambda)$ of a contact form $\lambda$ on $Y$,
+    and in particular to the canonical Liouville contact form on the unit cotangent bundle of a Riemannian $n$-manifold $M$.
+  \end{proof}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Art. Realization of foliages
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{article}
+    \artlabel[Realization of foliages]
+    \label{art:Realization of foliages}
+    Conversely,
+    every $n$-foliage $X$ with foliage atlas $(\cF, \cP)$ is diffeomorphic to the space of leaves $\cL$ of a regular codimension-$n$ foliation on a nonempty second countable Hausdorff $(n+2)$-manifold $M$.
+    Moreover,
+    $M$ is connected if and only if $X$ is connected,
+    and the holonomy pseudogroup of $(M, \cL)$ on the complete transversal $\cN$ is generated by $\cP$.
+    
+    Note that realizing a foliage $X$ as the space of leaves of a foliated manifold $(M, \cL)$ plays the same role as realizing the sphere $\Sph^2$ as the base of the Hopf fibration $\Sph^3 \to \Sph^2$ or of a lens-space $\Sph^1$-fibration $L(p,1) \to \Sph^2$ ($p \ge 2$):
+    the ambient foliation provides a useful extrinsic presentation
+    ---~carrying additional leafwise superstructure~---
+    without being part of the intrinsic geometry of $X$ itself.
+  \end{article}
+  
+  \begin{proof}
+    Let $\cN = \coprod_{F \in \cF} \Domain(F)$ be the nebula of $\cF$,
+    which is a nonempty second countable Hausdorff $n$-manifold since $\cF$ is a countable covering generating family.
+    Enumerate the elements of $\cP$ with nonempty domain as $\{\phi_k : U_k \xrightarrow{\sim} V_k\}_{k \in K}$ for an at most countable index set $K \subset \ZZ_{>0}$.
+    Consider the second countable Hausdorff $(n+2)$-manifold
+    $$%
+      M_0 = \RR \times ]-1, 1[ \times \cN,
+      $$%
+    foliated by the $2$-dimensional sheets $\RR \times ]-1, 1[ \times \{\nu\}$ ($\nu \in \cN$),
+    and for each $k \in K$ the handle
+    $$%
+      H_k = ]0, 2[ \times ]k - 1/4, k + 1/4[ \times U_k,
+      $$%
+    foliated by the $2$-dimensional sheets $]0, 2[ \times ]k - 1/4, k + 1/4[ \times \{x\}$ ($x \in U_k$).
+    Form the quotient $M = \big(M_0 \sqcup \coprod_{k \in K} H_k\big) / {\sim}$ by gluing each $H_k$ to $M_0$ along the two disjoint open subsets
+    $A_k^- = ]0, 1[ \times ]k - 1/4, k + 1/4[ \times U_k$
+    and
+    $A_k^+ = ]1, 2[ \times ]k - 1/4, k + 1/4[ \times U_k$
+    via the smooth diffeomorphisms
+    $$%
+      \psi_k^-(t, s, x) = (s, t, x) \in ]k - 1/4, k + 1/4[ \times ]0, 1[ \times U_k \subset M_0
+      $$%
+    on $A_k^-$,
+    and
+    $$%
+      \psi_k^+(t, s, x) = (s, t - 2, \phi_k(x)) \in ]k - 1/4, k + 1/4[ \times ]-1, 0[ \times V_k \subset M_0
+      $$%
+    on $A_k^+$.
+    
+    Because the target strips $]k - 1/4, k + 1/4[ \times ]-1, 1[ \times \cN$ are pairwise disjoint in $M_0$,
+    distinct handles $H_k$ and $H_\ell$ ($k \neq \ell$) remain disjoint in $M$,
+    and $M$ is a second countable smooth $(n+2)$-manifold covered by the open submanifolds $M_0$ and $\{H_k\}_{k \in K}$.
+    To verify that $M$ is Hausdorff,
+    the only nontrivial pair of distinct points consists of $p = (1, s, x) \in H_k \setminus (A_k^- \cup A_k^+)$ and $q = (s', y', z') \in M_0$.
+    Since $y' \in ]-1, 1[$,
+    we may choose $\varepsilon > 0$ such that $y' \in ]-1 + 2\varepsilon, 1 - 2\varepsilon[$.
+    Then the open neighborhoods
+    $W_p = ]1 - \varepsilon, 1 + \varepsilon[ \times ]k - 1/4, k + 1/4[ \times U_k \subset H_k$
+    and
+    $W_q = \RR \times ]-1 + \varepsilon, 1 - \varepsilon[ \times \cN \subset M_0$
+    are disjoint in $M$,
+    because $\psi_k^\pm$ maps $W_p \cap (A_k^- \cup A_k^+)$ into the region $\Modulus{y} > 1 - \varepsilon$ of $M_0$.
+    
+    The gluing maps $\psi_k^\pm$ preserve the product foliations and therefore define a regular codimension-$n$ foliation $\cL$ on $M$,
+    with quotient projection $\pi_M : M \to \cL$.
+    Define a smooth map $\tilde\Eval : M \to X$ by $\tilde\Eval(s, y, \nu) = \Eval(\nu)$ on $M_0$ and $\tilde\Eval(t, s, x) = \Eval(x)$ on $H_k$;
+    this is well-defined because $\Eval \circ \phi_k = \Eval \restriction U_k$.
+    Every leaf of $\cL$ meets the global transversal $\iota(\cN) = \{0\} \times \{0\} \times \cN \subset M_0$,
+    and two points $\nu, \nu' \in \cN$ lie on the same leaf if and only if they belong to the same equivalence class generated by $\cP$,
+    which by transitivity of $\cP$ coincides with the fiber relation $\Eval(\nu) = \Eval(\nu')$.
+    Thus the fibers of $\tilde\Eval$ are precisely the leaves of $\cL$,
+    so $\tilde\Eval$ descends to a smooth bijection $\bar\Eval : \cL \to X$.
+    Since $\bar\Eval \circ (\pi_M \circ \iota) = \Eval$ is a subduction and $\pi_M \circ \iota : \cN \to \cL$ is smooth,
+    $\bar\Eval^{-1}$ is smooth,
+    and hence $\bar\Eval : \cL \xrightarrow{\sim} X$ is a diffeomorphism.
+    
+    Finally,
+    since $\pi_M : M \to \cL \cong X$ is a continuous surjection whose fibers are connected and which is a quotient map for the D-topologies,
+    any partition of $M$ into disjoint nonempty open subsets saturates leaves and descends to a partition of $X$ into disjoint nonempty D-open subsets;
+    thus $M$ is connected if and only if $X$ is connected.
+    Every path in a leaf of $\cL$ with endpoints in $\iota(\cN)$ is homotopic rel endpoints inside its leaf
+    (using the contractible $M_0$-sheets $\RR \times ]-1, 1[ \times \{\nu\}$)
+    to a finite concatenation of segments in $M_0$
+    (with trivial holonomy)
+    and crossings of handles $H_k$
+    (with holonomy $\phi_k^{\pm 1}$),
+    so the holonomy pseudogroup of $(M, \cL)$ on $\iota(\cN) \cong \cN$ is generated by $\cP$.
+  \end{proof}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Section - Descent of Differential Forms
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \section{Descent of Differential Forms}
+  \label{sec:Descent of Differential Forms}
+  
+  We now establish an unconditional descent theorem for differential forms of arbitrary degree on any foliage,
+  relying on a Baire-category argument on the nebula.
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Art. Descent of invariant differential forms
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{article}
+    \artlabel[Descent of invariant differential forms]
+    \label{art:Descent of invariant differential forms}
+    Let $X$ be an $n$-foliage with foliage atlas $(\cF, \cP)$,
+    nebula $\cN$,
+    and evaluation subduction $\Eval : \cN \to X$.
+    Let $\{\omega_F \in \DForms^p(\Domain(F))\}_{F \in \cF}$ be a family of differential $p$-forms,
+    equivalently a $p$-form $\omega_{\cN} \in \DForms^p(\cN)$.
+    There exists a differential $p$-form $\omega \in \DForms^p(X)$ such that $\omega(F) = \omega_F$ for all $F \in \cF$
+    (that is, $\Eval^*(\omega) = \omega_{\cN}$)
+    if and only if $\omega_{\cN}$ is $\cP$-invariant:
+    $$%
+      \phi^*(\omega_{\cN}) = \omega_{\cN} \restriction \Domain(\phi)
+      \QuadText{for all} \phi \in \cP.
+      $$%
+    When it exists,
+    $\omega$ is unique;
+    moreover,
+    $\omega$ is closed if and only if every $\omega_F$ is closed,
+    and $\omega_{\cN}$ is automatically invariant under every local diffeomorphism $\Phi \in \Diff_\loc(\cN)$ lifting $\Id_X$.
+    In particular,
+    if $n = 2m$ and $\{\omega_F\}_{F \in \cF}$ is a $\cP$-invariant family of symplectic $2$-forms,
+    then $\omega$ is closed
+    (since every $\omega_F$ is closed),
+    making $(X, \omega)$ a {\em symplectically generated parasymplectic space} \cite{PIZ26}
+    (that is, a diffeological space equipped with a closed $2$-form pulling back to symplectic forms on a covering generating family).
+  \end{article}
+  
+  \begin{proof}
+    Necessity is immediate:
+    if $\Eval^*(\omega) = \omega_{\cN}$ and $\Phi \in \Diff_\loc(\cN)$ lifts $\Id_X$,
+    then $\Eval \circ \Phi = \Eval \restriction \Domain(\Phi)$ yields
+    $\Phi^*(\omega_{\cN}) = (\Eval \circ \Phi)^*(\omega) = (\Eval \restriction \Domain(\Phi))^*(\omega) = \omega_{\cN} \restriction \Domain(\Phi)$.
+    
+    Conversely,
+    assume $\omega_{\cN}$ is $\cP$-invariant.
+    By the pullback criterion \cite[6.38--6.39]{PIZ13} applied to the subduction $\Eval : \cN \to X$,
+    it suffices to show that for any two plots $P, P' : U \to \cN$ ($U \subset \RR^d$ open) satisfying $\Eval \circ P = \Eval \circ P'$,
+    one has $(P')^*(\omega_{\cN}) = P^*(\omega_{\cN})$ on $U$.
+    
+    For each $\phi \in \cP$,
+    its open domain $\Domain(\phi) \subset \cN$ is a union of countably many compact subsets $K_{\phi,\ell} \subset \Domain(\phi)$ ($\ell \ge 1$).
+    For every $\phi \in \cP$ and $\ell \ge 1$,
+    define
+    $$%
+      C_{\phi,\ell} = \big\{ u \in U \;\big|\; P(u) \in K_{\phi,\ell} \SpacedText{and} P'(u) = \phi(P(u)) \big\}.
+      $$%
+    Each $C_{\phi,\ell}$ is closed in $U$:
+    if a sequence $(u_\nu)$ in $C_{\phi,\ell}$ converges to $u \in U$,
+    then $P(u) \in K_{\phi,\ell} \subset \Domain(\phi)$ because $K_{\phi,\ell}$ is closed in the Hausdorff manifold $\cN$ and $P$ is continuous;
+    continuity of $\phi$ on $\Domain(\phi)$ and of $P'$ on $U$ then give
+    $P'(u) = \lim_{\nu \to \infty} P'(u_\nu) = \lim_{\nu \to \infty} \phi(P(u_\nu)) = \phi(P(u))$,
+    so $u \in C_{\phi,\ell}$.
+    
+    By transitivity of $\cP$ on the fibers of $\Eval$,
+    we have $U = \bigcup_{\phi \in \cP,\, \ell \ge 1} C_{\phi,\ell}$,
+    a countable union of closed subsets of $U$.
+    Applying the Baire Category Theorem to every nonempty open subset of $U$ shows that the open subset
+    $$%
+      O = \bigcup_{\phi \in \cP,\, \ell \ge 1} O_{\phi,\ell}, \qquad O_{\phi,\ell} = \mathrm{int}_U(C_{\phi,\ell}),
+      $$%
+    is dense in $U$.
+    On each open set $O_{\phi,\ell}$,
+    we have $P' \restriction O_{\phi,\ell} = \phi \circ (P \restriction O_{\phi,\ell})$,
+    and hence
+    $$%
+      (P')^*(\omega_{\cN}) \restriction O_{\phi,\ell}
+      = (P \restriction O_{\phi,\ell})^*(\phi^*(\omega_{\cN}))
+      = (P \restriction O_{\phi,\ell})^*(\omega_{\cN} \restriction \Domain(\phi))
+      = P^*(\omega_{\cN}) \restriction O_{\phi,\ell}.
+      $$%
+    Thus the smooth $p$-forms $(P')^*(\omega_{\cN})$ and $P^*(\omega_{\cN})$ coincide on the dense open set $O \subset U$,
+    and hence everywhere on $U$ by continuity.
+    Consequently,
+    there exists a unique $p$-form $\omega \in \DForms^p(X)$ such that $\Eval^*(\omega) = \omega_{\cN}$.
+    Finally,
+    since $\Eval$ is a subduction,
+    $\Eval^*$ is injective and commutes with the exterior derivative,
+    so $\der\omega = 0$ if and only if $\der\omega_{\cN} = 0$.
+  \end{proof}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Art. Basic forms and de Rham cohomology
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{article}
+    \artlabel[Basic forms and de Rham cohomology]
+    \label{art:Basic forms and de Rham cohomology}
+    Notice that \art{art:Descent of invariant differential forms} holds unconditionally for all foliages,
+    without any Hausdorffness or quasi-analyticity assumption;
+    in particular,
+    it encompasses Reeb leaf spaces $Y/\ker(\der\lambda)$,
+    geodesic spaces $\Geod(M)$,
+    cone orbifolds,
+    and Prato's symplectic toric quasifolds \cite{EP01}.
+    Moreover,
+    because $\Eval^*$ commutes with the exterior derivative,
+    \art{art:Descent of invariant differential forms} identifies the diffeological de Rham complex $\DForms^*(X)$ of any foliage $X$ with the complex $\DForms^*(\cN)^{\cP}$ of $\cP$-invariant forms on the nebula,
+    and hence $\HDR^*(X) \cong H^*(\DForms^*(\cN)^{\cP})$.
+    When $X = \cL$ is the space of leaves of a regular foliation on a Hausdorff second countable manifold $M$,
+    a form $\alpha \in \DForms^p(M)$ is {\em basic}
+    (that is, $\iota_v \alpha = 0$ and $\DLie_v \alpha = 0$ for all vector fields $v$ tangent to the leaves)
+    if and only if on every adapted chart $\varphi_i : V_i \times W_i \to \Omega_i$ of the product-ball cover constructed in \art{art:The space of leaves} it takes the form $\varphi_i^*(\alpha) = \Proj_1^*(\eta_i)$ with $\eta_i = Q_i^*(\alpha) \in \DForms^p(V_i)$ invariant under the elementary holonomy transitions of \art{art:The space of leaves}
+    (by the Baire argument of \art{art:Descent of invariant differential forms},
+    $\eta_i$ depends only on the plot $F_i = \pi \circ Q_i$ and defines a $\cP$-invariant form on $\cN$).
+    Thus $\pi^* : \DForms^*(\cL) \to \DForms^*_b(M, \cL)$ is an isomorphism of cochain complexes,
+    recovering the theorem of Hector,
+    Mac\'{\i}as-Virg\'os,
+    and Sanmart\'{\i}n-Carb\'on \cite[Theorem 3.5]{HMVS11}
+    and extending it to arbitrary foliages without requiring an ambient foliated manifold.
+    Note also that strongly homogeneous quotients $G/\Gamma$
+    ---~where $G$ is a connected simply connected Lie group and $\Gamma \subset G$ is a dense countable subgroup,
+    generalizing the irrational torus $\Torus_\alpha$~---
+    are themselves quasi-analytic foliages \See{art:Quasi-analytic foliages and C*-algebras}:
+    a countable chart atlas of $G$ together with right $\Gamma$-translations gives a foliage atlas,
+    which is quasi-analytic because any local diffeomorphism $\Psi$ on a connected open subset of $G$ satisfying $\Psi(g) \in g\Gamma$ has $g \mapsto g^{-1}\Psi(g)$ smooth into the countable
+    (hence discrete)
+    subgroup $\Gamma$,
+    and therefore constant.
+    In \cite[Section 4]{HMVS11},
+    the authors combine the isomorphism $\HDR^*(\cL) \cong H^*_b(M, \cL)$ with Fedida's theorem
+    (identifying the leaf space of a minimal Lie foliation on a compact manifold with such a quotient $G/\Gamma$),
+    diffeological covering theory,
+    $\Czero$-diffeologies,
+    and the automatic smoothness of continuous Lie group homomorphisms
+    to deduce the topological invariance of basic cohomology for minimal Lie foliations
+    (and, via Molino's structure theory, for Riemannian foliations)
+    on compact manifolds
+    ---~a rigidity phenomenon specific to the Lie group setting rather than general foliages.
+  \end{article}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Section - Structure Groupoids and C*-Algebras
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \section{Structure Groupoids and $\CC^*$-Algebras}
+  \label{sec:Structure Groupoids and C*-Algebras}
+  
+  We now examine how the structure groupoid and $\CC^*$-algebra construction of \cite{IZL18, IZP21} extends from orbifolds and quasifolds to foliages.
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Art. The structure groupoid
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{article}
+    \artlabel[The structure groupoid]
+    \label{art:The structure groupoid}
+    Given a foliage atlas $(\cF, \cP)$ of $X$ with nebula $\cN$,
+    we define its {\em structure groupoid} $\GG$ as in \cite{IZP21} with $\Obj(\GG) = \cN$ and
+    $$%
+      \Mor(\GG) = \big\{ \Germ(\Phi)_\nu \;\big|\; \Phi \in \Diff_\loc(\cN),\; \nu \in \Domain(\Phi),\; \Eval \circ \Phi = \Eval \restriction \Domain(\Phi) \big\},
+      $$%
+    equipped with the functional germ diffeology,
+    with source map $\Src(\Germ(\Phi)_\nu) = \nu$ and target map $\Trg(\Germ(\Phi)_\nu) = \Phi(\nu)$,
+    and with groupoid composition in diagrammatic order
+    $$%
+      \Germ(\Phi_1)_\nu \cdot \Germ(\Phi_2)_{\Phi_1(\nu)} = \Germ(\Phi_2 \circ \Phi_1)_\nu
+      \text{ when } \Trg(\Germ(\Phi_1)_\nu) = \Src(\Germ(\Phi_2)_{\Phi_1(\nu)}).
+      $$%
+    We also denote by $\GG(\cP) \subset \GG$ the subgroupoid generated by the germs of elements of $\cP$
+    (that is, germs of finite compositions of elements of $\cP$ and their inverses);
+    for the realization manifold $(M, \cL)$ constructed in \art{art:Realization of foliages}
+    (when $X \neq \varnothing$),
+    $\GG(\cP)$ is precisely its transverse holonomy groupoid restricted to $\cN$.
+    A D-open subset $\cO \subset \Mor(\GG)$ is called an {\em open bisection} if both $\Src \restriction \cO : \cO \to \Src(\cO)$ and $\Trg \restriction \cO : \cO \to \Trg(\cO)$ are diffeomorphisms onto D-open subsets of $\cN$.
+  \end{article}
+  
+  \begin{article}
+    \artlabel[The \'etale property]
+    \label{art:The etale property}
+    For any foliage atlas $(\cF, \cP)$ of $X$:
+    \begin{enumerate}
+      \item The transitivity components of both $\GG(\cP)$ and $\GG$ coincide with the fibers of $\Eval : \cN \to X$.
+      \item Both $\GG$ and $\GG(\cP)$ are {\em \'etale}:
+      for every $\Phi \in \Diff_\loc(\cN)$ lifting $\Id_X$ defined on an open ball $\cB \subset \cN$,
+      the set $\cO_\Phi = \{\Germ(\Phi)_t \mid t \in \cB\}$ is an open bisection in $\Mor(\GG)$.
+      \item $\Mor(\GG(\cP))$ is an open subgroupoid of $\Mor(\GG)$ covered by countably many open bisections;
+      it is locally compact and second countable,
+      and its source and target fibers are at most countable and discrete.
+    \end{enumerate}
+  \end{article}
+  
+  \begin{proof}
+    (1) Every arrow in $\Mor(\GG)$ connects two points in the same fiber of $\Eval$,
+    and transitivity of $\cP$ provides an arrow in $\GG(\cP) \subset \GG$ between any two points of the same fiber.
+    
+    (2) The maps $\Src \restriction \cO_\Phi : \Germ(\Phi)_t \mapsto t$ and $\Trg \restriction \cO_\Phi : \Germ(\Phi)_t \mapsto \Phi(t)$ are bijections onto the open subsets $\cB$ and $\Phi(\cB)$ of $\cN$ with smooth inverses.
+    To prove that $\cO_\Phi$ is D-open in $\Mor(\GG)$,
+    let $P : s \mapsto \bmg_s$ be a plot in $\Mor(\GG)$ with $s_0 \in P^{-1}(\cO_\Phi)$,
+    so $\bmg_{s_0} = \Germ(\Phi)_{r_0}$ where $r_0 = \Src(\bmg_{s_0}) \in \cB$.
+    Locally around $s_0$,
+    there exist a connected open ball $\cV$ centered at $s_0$,
+    an open ball $\cB' \subset \cB$ centered at $r_0$,
+    and a smooth family $s \mapsto (\Phi_s, r_s)$ on $\cV$ such that $\bmg_s = \Germ(\Phi_s)_{r_s}$,
+    $\cB' \subset \Domain(\Phi_s)$,
+    $r_s \in \cB'$,
+    and $\Phi_{s_0} \restriction \cB' = \Phi \restriction \cB'$.
+    For each fixed $r \in \cB'$,
+    the smooth map $s \mapsto \Phi_s(r)$ from the connected ball $\cV$ into $\cN$ takes values in the countable
+    (hence diffeologically discrete, \art{art:Elementary properties of foliages})
+    fiber $\Eval^{-1}(\Eval(r))$,
+    so it is constant on $\cV$:
+    $\Phi_s(r) = \Phi_{s_0}(r) = \Phi(r)$ for all $s \in \cV$ and all $r \in \cB'$.
+    Thus $\bmg_s = \Germ(\Phi)_{r_s} \in \cO_\Phi$ for all $s \in \cV$,
+    so $P^{-1}(\cO_\Phi)$ is open and $\cO_\Phi$ is an open bisection.
+    
+    (3) Let $\cP^*$ be the countable closure of $\cP$ under finite compositions and inverses.
+    Covering each $\Domain(\phi)$ ($\phi \in \cP^*$) by at most countably many open balls $\cB \subset \Domain(\phi)$ expresses $\Mor(\GG(\cP))$ as a countable union of open bisections $\cO_{\phi \restriction \cB}$.
+    Hence $\Mor(\GG(\cP))$ is D-open in $\Mor(\GG)$ (therefore \'etale),
+    locally compact and second countable
+    (each open bisection being diffeomorphic to a Euclidean ball),
+    and each fiber $\Src^{-1}(\nu)$ or $\Trg^{-1}(\nu)$ intersects every open bisection in at most one point,
+    so it is countable and discrete.
+  \end{proof}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Art. Quasi-analytic foliages and $\CC^*$-algebras
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{article}
+    \artlabel[Quasi-analytic foliages and $\CC^*$-algebras]
+    \label{art:Quasi-analytic foliages and C*-algebras}
+    A foliage atlas $(\cF, \cP)$ is called {\em quasi-analytic} if,
+    whenever two local diffeomorphisms $\Phi_1, \Phi_2 \in \Diff_\loc(\cN)$ lifting $\Id_X$ are defined on the same connected open subset $W \subset \cN$ and coincide on a nonempty open subset of $W$,
+    then $\Phi_1 = \Phi_2$ on $W$.
+    Two foliage atlases $(\cF, \cP)$ and $(\cF', \cP')$ of $X$ are called {\em compatible} if $\cF \cup \cF'$ supports a foliage atlas on $X$
+    (in particular, any two transversal foliage atlases of the same regular foliation $(M, \cL)$ are compatible).
+    \begin{enumerate}
+      \item If $(\cF, \cP)$ is a quasi-analytic foliage atlas of $X$,
+      then its full structure groupoid $\GG$ is \'etale,
+      locally compact,
+      second countable,
+      and Hausdorff,
+      with countable discrete source and target fibers.
+      Equipped with the counting-measure Haar system,
+      it yields the full groupoid $\CC^*$-algebra $\fA(\GG)$
+      (as well as the reduced $\CC^*$-algebra $\fA_r(\GG)$)
+      as in \cite{JR80, IZP21}.
+      \item If $(\cF, \cP)$ and $(\cF', \cP')$ are compatible quasi-analytic foliage atlases of $X$,
+      then the combined foliage atlas on $\cF \cup \cF'$ is automatically quasi-analytic,
+      the space
+      $$%
+        Z = \big\{ \Germ(f)_\nu \;\big|\; f \in \Diff_\loc(\cN, \cN'),\; \nu \in \Domain(f),\; \Eval' \circ f = \Eval \restriction \Domain(f) \big\}
+        $$%
+      is a Muhly--Renault--Williams $(\GG, \GG')$-equivalence,
+      and the associated $\CC^*$-algebras $\fA(\GG)$ and $\fA(\GG')$ are strongly Morita-equivalent.
+    \end{enumerate}
+    For a general (non-quasi-analytic) foliage atlas $(\cF, \cP)$,
+    one may still form the {\em full} enveloping $\CC^*$-algebra $\fA(\GG(\cP))$ of Connes's convolution algebra spanned by continuous compactly supported functions on individual open bisections of the \'etale,
+    locally compact,
+    second countable (possibly non-Hausdorff) groupoid $\GG(\cP)$ \cite{Con82}
+    (see \cite{Exe11} for the subtleties distinguishing full and reduced completions in the non-Hausdorff setting).
+  \end{article}
+  
+  \begin{proof}
+    (1) Let $\bmg = \Germ(\Phi)_\nu$ and $\bmg' = \Germ(\Psi)_{\nu'}$ be two distinct germs in $\Mor(\GG)$.
+    If $\nu \neq \nu'$ (\resp\ $\Phi(\nu) \neq \Psi(\nu')$),
+    then $\bmg$ and $\bmg'$ are separated by the preimages under $\Src$ (\resp\ $\Trg$) of disjoint open neighborhoods in the Hausdorff manifold $\cN$.
+    If $\nu = \nu'$ and $\Phi(\nu) = \Psi(\nu)$ with $\Germ(\Phi)_\nu \neq \Germ(\Psi)_\nu$,
+    choose a connected open ball $\cB \subset \Domain(\Phi) \cap \Domain(\Psi)$ centered at $\nu$.
+    The open bisections $\cO_{\Phi \restriction \cB}$ and $\cO_{\Psi \restriction \cB}$ are disjoint:
+    if $\Germ(\Phi)_t = \Germ(\Psi)_t$ for some $t \in \cB$,
+    then $\Phi$ and $\Psi$ agree on an open neighborhood of $t$ in $\cB$,
+    and quasi-analyticity on the connected ball $\cB$ gives $\Phi \restriction \cB = \Psi \restriction \cB$,
+    contradicting $\Germ(\Phi)_\nu \neq \Germ(\Psi)_\nu$.
+    Thus $\Mor(\GG)$ is Hausdorff.
+    
+    Next,
+    since $X$ is nonempty and $\cF$ covers $X$,
+    $\cN$ is nonempty;
+    fix a countable basis $\{\cB_m\}_{m \ge 1}$ of connected open balls of $\cN$ and,
+    for each $\phi \in \cP$,
+    a countable compact exhaustion $\Domain(\phi) = \bigcup_{\ell \ge 1} K_{\phi,\ell}$.
+    Given any $\bmg = \Germ(\Phi)_\nu \in \Mor(\GG)$,
+    pick $\cB_m$ with $\nu \in \cB_m \subset \Domain(\Phi)$.
+    By the Baire Category Theorem applied to the countable closed cover
+    $C_{\phi,\ell} = \{r \in \cB_m \mid r \in K_{\phi,\ell} \text{ and } \Phi(r) = \phi(r)\}$ of $\cB_m$,
+    there exist $\phi \in \cP$ and $\ell \ge 1$ with $\mathrm{int}_{\cB_m}(C_{\phi,\ell}) \neq \varnothing$,
+    hence a basis ball $\cB_j \subset \mathrm{int}_{\cB_m}(C_{\phi,\ell})$ on which $\Phi \restriction \cB_j = \phi \restriction \cB_j$.
+    By quasi-analyticity on the connected ball $\cB_m$,
+    for each triple $(m, j, \phi) \in \ZZ_{>0} \times \ZZ_{>0} \times \cP$ with $\varnothing \neq \cB_j \subset \cB_m \cap \Domain(\phi)$ there is at most one local diffeomorphism $\Phi_{m,j,\phi} \in \Diff_\loc(\cN)$ with domain $\cB_m$ lifting $\Id_X$ that agrees with $\phi$ on $\cB_j$.
+    Hence the countable family of open bisections $\{\cO_{\Phi_{m,j,\phi}}\}$
+    (over those triples for which $\Phi_{m,j,\phi}$ exists)
+    covers $\Mor(\GG)$,
+    showing that $\Mor(\GG)$ is locally compact and second countable,
+    with countable discrete source and target fibers.
+    Since $\Mor(\GG)$ is covered by open bisections diffeomorphic to Euclidean balls,
+    the D-topology on $\Mor(\GG) \times \Mor(\GG)$ coincides with the product topology,
+    so composition and inversion are continuous and $\GG$ is a locally compact,
+    second countable,
+    Hausdorff \'etale topological groupoid.
+    
+    (2) Let $(\cF'', \cP'')$ be a foliage atlas on $\cF'' = \cF \cup \cF'$,
+    with nebula $\cN''$ and structure groupoid $\GG''$.
+    Both $\cN$ and $\cN'$ are open and closed unions of connected components of $\cN''$.
+    To see that $(\cF'', \cP'')$ is quasi-analytic,
+    let $\Phi_1, \Phi_2 \in \Diff_\loc(\cN'')$ lift $\Id_X$ on a connected open subset $W \subset \cN''$ and coincide on a nonempty open subset $U \subset W$.
+    Since $\Phi_1(W)$ and $\Phi_2(W)$ are connected and intersect on $\Phi_1(U)$,
+    they lie in the same connected component of $\cN''$,
+    hence both in $\cN$ or both in $\cN'$.
+    Then $\Phi_2 \circ \Phi_1^{-1}$ and $\Id_{\Phi_1(W)}$ are local diffeomorphisms of that single nebula defined on the connected open set $\Phi_1(W)$ that lift $\Id_X$ and coincide on the nonempty open set $\Phi_1(U)$;
+    quasi-analyticity of that atlas gives $\Phi_2 \circ \Phi_1^{-1} = \Id_{\Phi_1(W)}$,
+    hence $\Phi_1 = \Phi_2$ on $W$.
+    
+    By (1),
+    $\Mor(\GG'')$ is \'etale,
+    locally compact,
+    second countable,
+    and Hausdorff,
+    and $Z = \Src_{\GG''}^{-1}(\cN) \cap \Trg_{\GG''}^{-1}(\cN')$ is an open and closed subspace of $\Mor(\GG'')$,
+    hence locally compact and Hausdorff for the subspace D-topology.
+    Because $\Mor(\GG'')$ and $Z$ are locally Euclidean,
+    the D-topologies on $Z \times Z$ and $\GG \star Z$ coincide with the product topologies,
+    and the projections $\Src : Z \to \cN$ and $\Trg : Z \to \cN'$ are open (\'etale).
+    With our diagrammatic composition law
+    (which interchanges the roles of source and target relative to \cite{MRW87}),
+    $\GG$ acts on the left of $Z$ along $\Src$ by precomposition and $\GG'$ acts on the right of $Z$ along $\Trg$ by postcomposition.
+    These commuting actions are continuous and free,
+    and the left action map $\rho : \GG \star Z \to Z \times Z$,
+    $\rho(\bmg, z) = (\bmg \cdot z, z)$,
+    is a diffeomorphism onto the closed subset $Z \star Z = \{(z',z) \in Z \times Z \mid \Trg(z') = \Trg(z)\}$ of $Z \times Z$ with inverse $(z',z) \mapsto (z' \cdot z^{-1}, z)$;
+    hence $\rho$ is proper,
+    and symmetrically so is the right action of $\GG'$.
+    Moreover,
+    $\Trg : Z \to \cN'$ is $\GG$-invariant,
+    induces an injection $Z/\GG \hookrightarrow \cN'$
+    (since $\Trg(z) = \Trg(z') \implies z' = (z' \cdot z^{-1}) \cdot z$),
+    and is surjective because $\cF$ covers $X$ and $\cP''$ acts transitively on fibers of $\Eval''$.
+    Because $\Trg$ is open,
+    it induces a homeomorphism $Z/\GG \xrightarrow{\sim} \Obj(\GG')$,
+    and symmetrically $Z/\GG' \xrightarrow{\sim} \Obj(\GG)$.
+    By \cite[Theorem 2.8]{MRW87},
+    $\fA(\GG)$ and $\fA(\GG')$ are strongly Morita-equivalent.
+  \end{proof}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Section — Traces and Cyclic Cocycles
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \section{Traces and Cyclic Cocycles}
+  \label{sec:Traces and Cyclic Cocycles}
+  
+  In this section we combine the descent of differential forms \art{art:Descent of invariant differential forms} with the structure groupoid $\GG$ of an oriented quasi-analytic foliage \art{art:Quasi-analytic foliages and C*-algebras} to construct canonical semifinite traces on $\fA(\GG)$ and cyclic cocycles on the smooth convolution algebra $\Cinfty_c(\GG)$ in the sense of Connes \cite{Con85}.
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Art. The convolution differential graded algebra
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{article}
+    \artlabel[The convolution differential graded algebra]
+    \label{art:The convolution DGA}
+    Let $X$ be an $n$-foliage with a quasi-analytic foliage atlas $(\cF, \cP)$,
+    nebula $\cN$,
+    and structure groupoid $\GG$.
+    By \art{art:Quasi-analytic foliages and C*-algebras},
+    $\Mor(\GG)$ is a smooth,
+    Hausdorff,
+    second countable $n$-manifold covered by open bisections $\cO_\Phi$,
+    and the projections $\Src, \Trg : \Mor(\GG) \to \cN$ are local diffeomorphisms.
+    Identifying each $\nu \in \cN$ with the unit arrow $\Id_\nu = \Germ(\Id_{\cN})_\nu$,
+    the unit space $\cN \subset \Mor(\GG)$ is both open and closed in $\Mor(\GG)$.
+    Consequently,
+    for every compactly supported differential form $\eta$ on $\Mor(\GG)$,
+    its pullback $\eta|_{\cN}$ to $\cN$ has compact support in $\cN$.
+    
+    Because $\GG$ is \'etale,
+    the space of composable pairs
+    $$%
+      \Mor(\GG)^{(2)} = \big\{ (\bmg_1, \bmg_2) \in \Mor(\GG) \times \Mor(\GG) \;\big|\; \Trg(\bmg_1) = \Src(\bmg_2) \big\}
+      $$%
+    is a closed $n$-dimensional submanifold of $\Mor(\GG) \times \Mor(\GG)$,
+    and the two projections $\Proj_1, \Proj_2 : \Mor(\GG)^{(2)} \to \Mor(\GG)$ as well as the groupoid multiplication
+    $$%
+      m : \Mor(\GG)^{(2)} \to \Mor(\GG), \qquad m(\bmg_1, \bmg_2) = \bmg_1 \cdot \bmg_2,
+      $$%
+    are local diffeomorphisms.%
+    \footnote{Unlike a general Lie groupoid
+    (such as a positive-dimensional Lie group over a point, where multiplication is only a submersion),
+    an \'etale groupoid has $0$-dimensional discrete fibers,
+    so $\dim \Mor(\GG)^{(2)} = \dim \Mor(\GG) = n$:
+    on open bisections $\cO_{\Phi_1}$ and $\cO_{\Phi_2}$,
+    the composability condition $\Trg(\bmg'_1) = \Src(\bmg'_2)$ locks $\bmg'_2$ to $\bmg'_1$ via $\nu \mapsto (\Germ(\Phi_1)_\nu, \Germ(\Phi_2)_{\Phi_1(\nu)})$,
+    under which $m$ becomes the canonical diffeomorphism $\nu \mapsto \Germ(\Phi_2 \circ \Phi_1)_\nu$ onto $\cO_{\Phi_2 \circ \Phi_1}$.}
+    Recall that for a local diffeomorphism $f : P \to Q$ between Hausdorff second countable $n$-manifolds and a compactly supported form $\alpha \in \DForms_c^q(P, \CC)$,
+    every point $y \in Q$ admits an open neighborhood $W \subset Q$ such that $f^{-1}(W) \cap \Supp(\alpha)$ is contained in a finite disjoint union $V_1 \sqcup \dots \sqcup V_d$ of open subsets mapped diffeomorphically onto $W$ by $f$;
+    the {\em pushforward} $f_* \alpha \in \DForms_c^q(Q, \CC)$ is then defined locally as the finite sum of diffeomorphism pushforwards
+    $$%
+      (f_* \alpha)|_W = \sum_{a=1}^d \big(f|_{V_a}^{-1}\big)^*(\alpha|_{V_a}).
+      $$%
+    
+    Let $\DForms_c^q(\GG) = \DForms_c^q(\Mor(\GG), \CC)$ denote the space of smooth,
+    compactly supported complex-valued differential $q$-forms on $\Mor(\GG)$,
+    so that $\DForms_c^0(\GG) = \Cinfty_c(\GG)$.
+    For $\eta_1 \in \DForms_c^{q_1}(\GG)$ and $\eta_2 \in \DForms_c^{q_2}(\GG)$,
+    define their {\em convolution product} $\eta_1 * \eta_2 \in \DForms_c^{q_1 + q_2}(\GG)$ by
+    $$%
+      \eta_1 * \eta_2 = m_*\big(\Proj_1^*(\eta_1) \wedge \Proj_2^*(\eta_2)\big).
+      $$%
+    In degree $q_1 = q_2 = 0$,
+    this reduces to the usual groupoid convolution
+    $(f_1 * f_2)(\bmg) = \sum_{\bmg_1 \cdot \bmg_2 = \bmg} f_1(\bmg_1)\,f_2(\bmg_2)$
+    on $\Cinfty_c(\GG)$.
+    Whenever $\eta_1$ and $\eta_2$ are supported in single open bisections $\cO_{\Phi_1}$ ($\Phi_1 : U_1 \xrightarrow{\sim} V_1$) and $\cO_{\Phi_2}$ ($\Phi_2 : U_2 \xrightarrow{\sim} V_2$),
+    and $\tilde\eta_i = (\Src|_{\cO_{\Phi_i}}^{-1})^*(\eta_i) \in \DForms_c^{q_i}(U_i, \CC)$,
+    the convolution $\eta_1 * \eta_2$ is supported in the open bisection $\cO_{\Phi_2 \circ \Phi_1}$ with source domain $W_{12} = \Phi_1^{-1}(V_1 \cap U_2)$,
+    where it corresponds via $(\Src|_{\cO_{\Phi_2 \circ \Phi_1}}^{-1})^*$ to
+    $$%
+      \tilde\eta_1|_{W_{12}} \wedge \Phi_1^*(\tilde\eta_2|_{V_1 \cap U_2}).
+      $$%
+    Equipped with $*$ and the usual exterior derivative $\der$ on $\Mor(\GG)$,
+    $(\DForms_c^*(\GG), *, \der)$ is a differential graded algebra:
+    $*$ is associative,
+    $\der^2 = 0$,
+    and $\der(\eta_1 * \eta_2) = (\der\eta_1) * \eta_2 + (-1)^{q_1}\,\eta_1 * (\der\eta_2)$.
+  \end{article}
+  
+  \begin{proof}
+    The unit space $\cN \subset \Mor(\GG)$ is open as the union of the open bisections $\cO_{\Id_\cB}$.
+    To see that $\Mor(\GG) \setminus \cN$ is open,
+    let $\bmg = \Germ(\Phi)_\nu \in \Mor(\GG) \setminus \cN$ and choose a connected open ball $\cB \subset \Domain(\Phi)$ centered at $\nu$.
+    Then $\cO_{\Phi \restriction \cB}$ is an open neighborhood of $\bmg$ disjoint from $\cN$:
+    if $\Germ(\Phi)_t = \Id_t$ for some $t \in \cB$,
+    then $\Phi$ coincides with $\Id_{\cN}$ on an open neighborhood of $t$ in $\cB$,
+    and quasi-analyticity on the connected ball $\cB$ gives $\Phi \restriction \cB = \Id_\cB$,
+    contradicting $\bmg \notin \cN$.
+    Hence $\cN$ is both open and closed in $\Mor(\GG)$.
+    
+    Around any $(\bmg_1, \bmg_2) \in \Mor(\GG)^{(2)}$,
+    choosing open bisections $\cO_{\Phi_1} \ni \bmg_1$ ($\Phi_1 : U_1 \xrightarrow{\sim} V_1$) and $\cO_{\Phi_2} \ni \bmg_2$ ($\Phi_2 : U_2 \xrightarrow{\sim} V_2$) identifies the open neighborhood $(\cO_{\Phi_1} \times \cO_{\Phi_2}) \cap \Mor(\GG)^{(2)}$ with $W_{12} = \Phi_1^{-1}(V_1 \cap U_2) \subset \cN$ via $\nu \mapsto (\Germ(\Phi_1)_\nu, \Germ(\Phi_2)_{\Phi_1(\nu)})$.
+    In this chart,
+    $\Proj_1$ is the inclusion $W_{12} \hookrightarrow U_1$,
+    $\Proj_2$ is the diffeomorphism $\Phi_1 : W_{12} \xrightarrow{\sim} V_1 \cap U_2 \hookrightarrow U_2$,
+    and $m$ is the diffeomorphism $W_{12} \xrightarrow{\sim} \cO_{\Phi_2 \circ \Phi_1}$.
+    Hence $\Mor(\GG)^{(2)}$ is a closed $n$-dimensional submanifold of $\Mor(\GG) \times \Mor(\GG)$
+    (closed because $\cN$ is Hausdorff),
+    and $\Proj_1$,
+    $\Proj_2$,
+    and $m$ are local diffeomorphisms.
+    
+    For $\eta_1 \in \DForms_c^{q_1}(\GG)$ and $\eta_2 \in \DForms_c^{q_2}(\GG)$,
+    the support of $\Proj_1^*(\eta_1) \wedge \Proj_2^*(\eta_2)$ is a closed subset of the compact set $(\Supp(\eta_1) \times \Supp(\eta_2)) \cap \Mor(\GG)^{(2)}$,
+    hence compact in $\Mor(\GG)^{(2)}$,
+    so $\eta_1 * \eta_2 = m_*(\Proj_1^*(\eta_1) \wedge \Proj_2^*(\eta_2))$ is well-defined and lies in $\DForms_c^{q_1 + q_2}(\GG)$.
+    When $\Supp(\eta_1) \subset \cO_{\Phi_1}$ and $\Supp(\eta_2) \subset \cO_{\Phi_2}$,
+    $\Proj_1^*(\eta_1) \wedge \Proj_2^*(\eta_2)$ is supported inside $(\cO_{\Phi_1} \times \cO_{\Phi_2}) \cap \Mor(\GG)^{(2)}$,
+    on which $m$ restricts to a diffeomorphism onto $\cO_{\Phi_2 \circ \Phi_1}$ with inverse section $s : \Germ(\Phi_2 \circ \Phi_1)_\nu \mapsto (\Germ(\Phi_1)_\nu, \Germ(\Phi_2)_{\Phi_1(\nu)})$;
+    transporting $s^*(\Proj_1^*(\eta_1) \wedge \Proj_2^*(\eta_2))$ along $(\Src|_{\cO_{\Phi_2 \circ \Phi_1}})^{-1}$ to $W_{12}$ yields $\tilde\eta_1|_{W_{12}} \wedge \Phi_1^*(\tilde\eta_2|_{V_1 \cap U_2})$.
+    
+    Because pushforward along a local diffeomorphism is locally a finite sum of pullbacks $(f|_{V_a}^{-1})^*$,
+    it commutes with $\der$ and is functorial under composition of local diffeomorphisms
+    ($(g \circ f)_* = g_* \circ f_*$).
+    The graded Leibniz rule follows immediately:
+    \begin{align*}
+      \der(\eta_1 * \eta_2)
+      &= m_*\,\der\big(\Proj_1^*(\eta_1) \wedge \Proj_2^*(\eta_2)\big) \\
+      &= m_*\big(\Proj_1^*(\der\eta_1) \wedge \Proj_2^*(\eta_2) + (-1)^{q_1}\,\Proj_1^*(\eta_1) \wedge \Proj_2^*(\der\eta_2)\big) \\
+      &= (\der\eta_1) * \eta_2 + (-1)^{q_1}\,\eta_1 * (\der\eta_2).
+    \end{align*}
+    Similarly,
+    denoting by $\Mor(\GG)^{(3)}$ the $n$-manifold of composable triples with projections $\Proj_1, \Proj_2, \Proj_3$,
+    $\Proj_{12}(\bmg_1, \bmg_2, \bmg_3) = (\bmg_1, \bmg_2)$,
+    and triple multiplication $m_3 = m \circ (m \times \Id) = m \circ (\Id \times m) : \Mor(\GG)^{(3)} \to \Mor(\GG)$,
+    the local inverses of $m \times \Id$ are $\tilde s_a(\bmg'_{12}, \bmg'_3) = (s_a(\bmg'_{12}), \bmg'_3)$ where $s_a = (m|_{V_a})^{-1}$,
+    so $\Proj_{12} \circ \tilde s_a = s_a \circ \Proj_1$ and $\Proj_3 \circ \tilde s_a = \Proj_2$.
+    For $\alpha = \Proj_1^*(\eta_1) \wedge \Proj_2^*(\eta_2)$,
+    this gives $\Proj_1^*(m_* \alpha) \wedge \Proj_2^*(\eta_3) = (m \times \Id)_*(\Proj_{12}^*(\alpha) \wedge \Proj_3^*(\eta_3))$,
+    and applying $m_*$ yields
+    $$%
+      (\eta_1 * \eta_2) * \eta_3
+      = (m_3)_*\big(\Proj_1^*(\eta_1) \wedge \Proj_2^*(\eta_2) \wedge \Proj_3^*(\eta_3)\big)
+      = \eta_1 * (\eta_2 * \eta_3),
+      $$%
+    proving associativity.
+  \end{proof}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Art. Oriented foliages
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{article}
+    \artlabel[Oriented foliages]
+    \label{art:Oriented foliages}
+    A foliage atlas $(\cF, \cP)$ of dimension $n$ on $X$ is called {\em oriented} if its nebula $\cN$ is equipped with an orientation preserved by every $\phi \in \cP$.
+    Then every local diffeomorphism $\Phi \in \Diff_\loc(\cN)$ lifting $\Id_X$ is automatically orientation-preserving
+    (that is, the orientation is $\GG$-invariant).
+    In particular,
+    any $2m$-foliage atlas $(\cF, \cP)$ carrying a $\cP$-invariant symplectic $2$-form $\omega_{\cN}$
+    (making $(X, \omega)$ a symplectically generated parasymplectic space by \art{art:Descent of invariant differential forms})
+    is canonically oriented via the nowhere-vanishing Liouville form $\frac{1}{m!}\omega_{\cN}^m$.
+  \end{article}
+  
+  \begin{proof}
+    Let $\Phi \in \Diff_\loc(\cN)$ lift $\Id_X$.
+    Covering $\Domain(\Phi)$ by connected open balls,
+    it suffices to show that $\Phi$ is orientation-preserving on every connected open ball $W \subset \Domain(\Phi)$.
+    For each $\phi \in \cP$,
+    choose a countable compact exhaustion $\Domain(\phi) = \bigcup_{\ell \ge 1} K_{\phi,\ell}$ and set $C_{\phi,\ell} = \{r \in W \mid r \in K_{\phi,\ell} \text{ and } \Phi(r) = \phi(r)\}$.
+    As in the proof of \art{art:Quasi-analytic foliages and C*-algebras},
+    each $C_{\phi,\ell}$ is closed in $W$ and $\bigcup_{\phi \in \cP,\, \ell \ge 1} C_{\phi,\ell} = W$ by transitivity of $\cP$.
+    By the Baire Category Theorem,
+    there exist $\phi \in \cP$ and $\ell \ge 1$ such that $C_{\phi,\ell}$ contains a nonempty open ball $B \subset W \cap \Domain(\phi)$,
+    on which $\Phi \restriction B = \phi \restriction B$.
+    Since $\phi$ is orientation-preserving,
+    $\Phi$ is orientation-preserving on $B$,
+    and hence on all of the connected ball $W$ by continuity of the orientation sign.
+    Finally,
+    if $n = 2m$ and $\omega_{\cN}$ is a $\cP$-invariant symplectic $2$-form on $\cN$,
+    then $\frac{1}{m!}\omega_{\cN}^m$ is nowhere vanishing and $\cP$-invariant,
+    so every $\phi \in \cP$ preserves the orientation it defines.
+  \end{proof}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Art. Canonical traces from volume forms
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{article}
+    \artlabel[Canonical traces from volume forms]
+    \label{art:Canonical traces}
+    Let $X$ be an $n$-foliage with an oriented quasi-analytic foliage atlas $(\cF, \cP)$,
+    nebula $\cN$,
+    and structure groupoid $\GG$.
+    Let $\mu \in \DForms^n(X)$ be a diffeological $n$-form on $X$,
+    with $\GG$-invariant pullback $\mu_{\cN} = \Eval^*(\mu) \in \DForms^n(\cN)$ \art{art:Descent of invariant differential forms}.
+    Equip $\Cinfty_c(\GG)$ with the convolution product $*$ of \art{art:The convolution DGA} and the involution $f^*(\bmg) = \overline{f(\bmg^{-1})}$.
+    \begin{enumerate}
+      \item The linear functional $\tau_\mu : \Cinfty_c(\GG) \to \CC$ defined by
+      $$%
+        \tau_\mu(f) = \int_{\cN} f|_{\cN}\,\mu_{\cN}
+        $$%
+      is a trace on $\Cinfty_c(\GG)$:
+      $\tau_\mu(f_1 * f_2) = \tau_\mu(f_2 * f_1)$ for all $f_1, f_2 \in \Cinfty_c(\GG)$.
+      \item If $\mu$ is a {\em positive volume form}
+      (meaning $\mu_{\cN}$ is strictly positive for the orientation of $\cN$ at every point of $\cN$),
+      then $\tau_\mu$ is a positive faithful trace on the $^*$-algebra $\Cinfty_c(\GG)$.
+      Moreover,
+      $\tau_\mu$ extends to a lower-semicontinuous semifinite trace $\tilde\tau_\mu : \fA(\GG)_+ \to [0, +\infty]$ on the groupoid $\CC^*$-algebra $\fA(\GG)$
+      (which is faithful on the reduced $\CC^*$-algebra $\fA_r(\GG)$).
+      \item If $(\cF', \cP')$ is a compatible oriented quasi-analytic foliage atlas on $X$ such that the combined atlas on $\cF \cup \cF'$ is oriented compatibly with $\cN$ and $\cN'$,
+      then for the Muhly--Renault--Williams $(\GG, \GG')$-equivalence $Z$ of \art{art:Quasi-analytic foliages and C*-algebras} and all $\xi, \eta \in \Cinfty_c(Z)$
+      (viewed inside $\Cinfty_c(\GG'')$ for the structure groupoid $\GG''$ of the combined atlas),
+      one has
+      $$%
+        \tau'_\mu(\xi^* * \eta) = \tau_\mu(\eta * \xi^*).
+        $$%
+    \end{enumerate}
+    In particular,
+    every quasi-analytic $2m$-foliage atlas $(\cF, \cP)$ carrying a $\cP$-invariant symplectic $2$-form $\omega_{\cN}$
+    (such as a quasi-analytic transversal atlas of a Reeb characteristic space $Y/\ker(\der\lambda)$ or a geodesic space $\Geod(M)$)
+    carries a canonical Morita-compatible {\em Liouville trace} $\tau_\omega$ associated with $\mu = \frac{1}{m!}\omega^m$.
+  \end{article}
+  
+  \begin{proof}
+    (1) By \art{art:The convolution DGA},
+    $\cN$ is closed in $\Mor(\GG)$,
+    so $f|_{\cN} \in \Cinfty_c(\cN)$ has compact support and $\tau_\mu(f)$ is well-defined.
+    Covering $\Supp(f_1)$ by finitely many open bisections and using a smooth partition of unity,
+    by bilinearity we may assume $\Supp(f_1) \subset \cO_\Phi$ for a single open bisection $\cO_\Phi$ ($\Phi : U \xrightarrow{\sim} V$).
+    For any $\nu \in \cN$,
+    a pair $(\bmg_1, \bmg_2)$ with $\bmg_1 \in \cO_\Phi$ satisfies $\bmg_1 \cdot \bmg_2 = \Id_\nu$ if and only if $\nu \in U$,
+    $\bmg_1 = \Germ(\Phi)_\nu$,
+    and $\bmg_2 = \Germ(\Phi^{-1})_{\Phi(\nu)} \in \cO_{\Phi^{-1}}$;
+    similarly,
+    $\bmg_2 \cdot \bmg_1 = \Id_{\nu'}$ with $\bmg_1 \in \cO_\Phi$ holds if and only if $\nu' \in V$,
+    $\bmg_1 = \Germ(\Phi)_{\Phi^{-1}(\nu')}$,
+    and $\bmg_2 = \Germ(\Phi^{-1})_{\nu'}$.
+    Setting $\tilde f_1(\nu) = f_1(\Germ(\Phi)_\nu) \in \Cinfty_c(U)$ and $\tilde f_2(\nu') = f_2(\Germ(\Phi^{-1})_{\nu'}) \in \Cinfty(V)$,
+    we obtain
+    $$%
+      (f_1 * f_2)|_U = \tilde f_1 \cdot (\tilde f_2 \circ \Phi), \qquad
+      (f_2 * f_1)|_V = \tilde f_2 \cdot (\tilde f_1 \circ \Phi^{-1}),
+      $$%
+    with both restrictions vanishing outside $U$ and $V$ respectively.
+    By \art{art:Oriented foliages},
+    $\Phi : U \xrightarrow{\sim} V$ is orientation-preserving,
+    and by \art{art:Descent of invariant differential forms},
+    $\Phi^*(\mu_{\cN}|_V) = \mu_{\cN}|_U$.
+    Changing variables via $\Phi$ therefore gives
+    $$%
+      \tau_\mu(f_1 * f_2)
+      = \int_U \tilde f_1 \cdot (\tilde f_2 \circ \Phi)\,\mu_{\cN}
+      = \int_U \Phi^*\Big(\big((\tilde f_1 \circ \Phi^{-1}) \cdot \tilde f_2\big)\,\mu_{\cN}\Big)
+      = \int_V \tilde f_2 \cdot (\tilde f_1 \circ \Phi^{-1})\,\mu_{\cN}
+      = \tau_\mu(f_2 * f_1).
+      $$%
+    
+    (2) Under the involution $f^*(\bmg) = \overline{f(\bmg^{-1})}$,
+    a direct check gives $(f_1 * f_2)^* = f_2^* * f_1^*$ and,
+    for every $\nu \in \cN$,
+    $$%
+      (f^* * f)(\Id_\nu)
+      = \sum_{\Src(\bmg_1) = \nu} \overline{f(\bmg_1^{-1})}\,f(\bmg_1^{-1})
+      = \sum_{\Trg(\bmg) = \nu} \Modulus{f(\bmg)}^2 \ge 0.
+      $$%
+    When $\mu_{\cN}$ is strictly positive everywhere on $\cN$,
+    integrating yields $\tau_\mu(f^* * f) \ge 0$,
+    with equality if and only if $(f^* * f)(\Id_\nu) = 0$ for all $\nu \in \cN$,
+    that is,
+    $f = 0$.
+    Hence $\tau_\mu$ is a positive faithful trace on $\Cinfty_c(\GG)$.
+    
+    To extend $\tau_\mu$ to $\fA(\GG)$,
+    let $\nu_\mu$ denote the $\GG$-invariant positive Radon measure on $\cN$ defined by $\mu_{\cN}$.
+    For each $\nu \in \cN$,
+    consider the regular representation $\pi_\nu$ of $\Czero_c(\GG)$ on $\ell^2(\Trg^{-1}(\nu))$ given by
+    $(\pi_\nu(f)\zeta)(\bmg) = \sum_{\bmg_1 \cdot \bmg_2 = \bmg} f(\bmg_1)\,\zeta(\bmg_2)$.
+    For every $\bmg \in \Trg^{-1}(\nu)$,
+    we have $f(\bmg) = \langle \delta_{\bmg}, \pi_\nu(f)\delta_{\Id_\nu} \rangle$,
+    and in particular $\Modulus{f(\Id_\nu)} \le \|\pi_\nu(f)\| \le \|f\|_r \le \|f\|_{\fA(\GG)}$.
+    Hence the restriction map $f \mapsto f|_{\cN}$ extends to a positive contractive linear map $E : \fA(\GG) \to \Czero_0(\cN)$,
+    and $j(a)(\bmg) = \langle \delta_{\bmg}, \pi_{\Trg(\bmg)}(a)\delta_{\Id_{\Trg(\bmg)}} \rangle$ defines a contractive linear map $j : \fA(\GG) \to \Czero_0(\Mor(\GG))$
+    (which is injective on the reduced $\CC^*$-algebra $\fA_r(\GG)$ by \cite[Proposition~II.4.2]{JR80}).
+    For every $a \in \fA(\GG)_+$,
+    set
+    $$%
+      \tilde\tau_\mu(a) = \int_{\cN} E(a)\,\der\nu_\mu \in [0, +\infty].
+      $$%
+    Since $\int_{\cN} h\,\der\nu_\mu = \sup\big\{\int_{\cN} \chi h\,\der\nu_\mu \;\big|\; \chi \in \Czero_c(\cN),\; 0 \le \chi \le 1\big\}$ and $E$ is continuous,
+    $\tilde\tau_\mu$ is lower semicontinuous;
+    it is semifinite because $\tilde\tau_\mu(f^* * f) = \tau_\mu(f^* * f) < \infty$ on the dense subalgebra $\Cinfty_c(\GG)$.
+    Since $j(a^*)(\bmg) = \overline{j(a)(\bmg^{-1})}$ by continuity from $\Czero_c(\GG)$,
+    substituting $\bmg \mapsto \bmg^{-1}$ in the second line gives,
+    for every $a \in \fA(\GG)$ and $\nu \in \cN$,
+    $$%
+      \begin{aligned}
+      E(a^* a)(\nu) &= \|\pi_\nu(a)\delta_{\Id_\nu}\|^2 &&= \sum_{\Trg(\bmg) = \nu} \Modulus{j(a)(\bmg)}^2, \\
+      E(a a^*)(\nu) &= \|\pi_\nu(a^*)\delta_{\Id_\nu}\|^2 &&= \sum_{\Src(\bmg) = \nu} \Modulus{j(a)(\bmg)}^2.
+      \end{aligned}
+      $$%
+    Disjointifying a countable cover of $\Mor(\GG)$ by open bisections into pairwise disjoint Borel bisections $\{B_k\}_{k \ge 1}$,
+    the $\GG$-invariance of $\nu_\mu$ equates the integrals of $\Modulus{j(a)}^2$ over $\Trg(B_k)$ and $\Src(B_k)$ for each $k$,
+    so Tonelli's theorem gives $\tilde\tau_\mu(a^* a) = \tilde\tau_\mu(a a^*)$.
+    Finally,
+    on $\fA_r(\GG)$,
+    $\tilde\tau_\mu(a^* a) = 0$ implies $j(a) = 0$ and hence $a = 0$.
+    
+    (3) Let $\GG''$ be the structure groupoid of the combined oriented quasi-analytic atlas on $\cF'' = \cF \cup \cF'$ with nebula $\cN''$,
+    and let $\tau''_\mu$ be the trace on $\Cinfty_c(\GG'')$ given by (1).
+    Viewing $\Cinfty_c(Z) \subset \Cinfty_c(\GG'')$,
+    for any $\xi, \eta \in \Cinfty_c(Z)$ the product $\xi^* * \eta$ is supported in $\Mor(\GG') = \Src_{\GG''}^{-1}(\cN') \cap \Trg_{\GG''}^{-1}(\cN')$,
+    so $(\xi^* * \eta)|_{\cN''}$ vanishes outside $\cN'$ and $\tau''_\mu(\xi^* * \eta) = \tau'_\mu(\xi^* * \eta)$.
+    Symmetrically,
+    $\eta * \xi^*$ is supported in $\Mor(\GG)$,
+    so $\tau''_\mu(\eta * \xi^*) = \tau_\mu(\eta * \xi^*)$.
+    The trace property of $\tau''_\mu$ therefore yields $\tau'_\mu(\xi^* * \eta) = \tau_\mu(\eta * \xi^*)$.
+    The final assertion follows from \art{art:Oriented foliages},
+    since $\frac{1}{m!}\omega_{\cN}^m$ is strictly positive for the canonical symplectic orientation
+    (and compatible across any two compatible symplectic atlases for $(X, \omega)$ because every arrow in $\GG''$ preserves $\Eval''^*(\omega)$).
+  \end{proof}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Art. Cyclic cocycles and periodic cyclic cohomology
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{article}
+    \artlabel[Cyclic cocycles and periodic cyclic cohomology]
+    \label{art:Cyclic cocycles and periodic cyclic cohomology}
+    We now extend \art{art:Canonical traces} from top-degree volume forms ($p = 0$) to differential forms of arbitrary degree via Connes's cyclic cohomology \cite{Con85}.
+    For a complex associative algebra $A$,
+    let $\tilde A = A \oplus \CC \cdot 1$ be its unitalization and let $C^q(\tilde A) = \Hom_\CC(\tilde A^{\otimes (q+1)}, \CC)$ be the space of $(q+1)$-linear functionals on $\tilde A$.
+    Denote by $\bar C^q(A) \subset C^q(\tilde A)$ the subspace of {\em reduced normalized} $q$-cochains,
+    namely those $\phi \in C^q(\tilde A)$ satisfying $\phi(a_0, a_1, \dots, a_q) = 0$ whenever $a_j = 1$ for some $j \ge 1$,
+    and $\phi(1) = 0$ when $q = 0$.
+    The {\em Hochschild coboundary} $b : \bar C^q(A) \to \bar C^{q+1}(A)$ and {\em Connes's operator} $B : \bar C^q(A) \to \bar C^{q-1}(A)$ are defined by
+    $$%
+      (b\phi)(a_0, \dots, a_{q+1})
+      = \sum_{j=0}^{q} (-1)^j \,\phi(a_0, \dots, a_j a_{j+1}, \dots, a_{q+1})
+      + (-1)^{q+1} \,\phi(a_{q+1} a_0, a_1, \dots, a_q),
+      $$%
+    and by $B = 0$ for $q = 0$,
+    while for $q \ge 1$,
+    $$%
+      (B\phi)(a_0, \dots, a_{q-1})
+      = \sum_{j=0}^{q-1} (-1)^{(q-1)j} \,\phi(1, a_j, \dots, a_{q-1}, a_0, \dots, a_{j-1}).
+      $$%
+    They satisfy $b^2 = 0$,
+    $B^2 = 0$,
+    and $bB + Bb = 0$ \cite{Con85}.
+    The {\em periodic cyclic cohomology} $HP^{\mathrm{even}}(A)$,
+    $HP^{\mathrm{odd}}(A)$ is the cohomology of the $\ZZ/2\ZZ$-graded total complex
+    $$%
+      CC_{\mathrm{per}}^{\mathrm{even}}(A) = \bigoplus_{k \ge 0} \bar C^{2k}(A), \qquad
+      CC_{\mathrm{per}}^{\mathrm{odd}}(A) = \bigoplus_{k \ge 0} \bar C^{2k+1}(A)
+      $$%
+    with differential $b + B$.
+    A cochain $\tau \in C^p(A)$ is called a {\em cyclic $p$-cocycle} if $b\tau = 0$ and $\tau(f_1, \dots, f_p, f_0) = (-1)^p \,\tau(f_0, f_1, \dots, f_p)$ for all $f_0, \dots, f_p \in A$.
+    
+    Let $X$ be an $n$-foliage with an oriented quasi-analytic foliage atlas $(\cF, \cP)$,
+    nebula $\cN$,
+    and structure groupoid $\GG$,
+    and set $A = \Cinfty_c(\GG)$.
+    \begin{enumerate}
+      \item For any integer $p$ with $0 \le p \le n$
+      (with the convention $\DForms^{-1} = \{0\}$)
+      and any diffeological form $\beta \in \DForms^{n-p}(X)$ with pullback $\beta_{\cN} = \Eval^*(\beta)$,
+      the functional $\int_\beta : \DForms_c^p(\GG) \to \CC$ defined by
+      $$%
+        \int_\beta \eta = \int_{\cN} \eta|_{\cN} \wedge \beta_{\cN}
+        $$%
+      is a graded trace on $(\DForms_c^*(\GG), *, \der)$:
+      for all $\eta_1 \in \DForms_c^{q_1}(\GG)$ and $\eta_2 \in \DForms_c^{q_2}(\GG)$ with $q_1 + q_2 = p$,
+      $$%
+        \int_\beta (\eta_1 * \eta_2) = (-1)^{q_1 q_2} \int_\beta (\eta_2 * \eta_1).
+        $$%
+      Moreover,
+      if $\der\beta = 0$,
+      then $\int_\beta \der\eta = 0$ for all $\eta \in \DForms_c^{p-1}(\GG)$.
+      \item Every closed form $\beta \in \DForms^{n-p}(X)$ defines a cyclic $p$-cocycle $\tau_\beta \in \bar C^p(A)$ by
+      $$%
+        \tau_\beta(f_0, f_1, \dots, f_p)
+        = \int_{\cN} (f_0 * \der f_1 * \dots * \der f_p)|_{\cN} \wedge \beta_{\cN}
+        $$%
+      (extended to $\tilde A$ by setting $\der(1) = 0$ and $\tau_\beta(1) = 0$ when $p = 0$),
+      satisfying $b\tau_\beta = 0$ and $B\tau_\beta = 0$.
+      Furthermore,
+      exact forms map to $(b + B)$-coboundaries,
+      so $\beta \mapsto [\tau_\beta]$ descends to canonical linear maps
+      $$%
+        \HDR^{n-p}(X) \longrightarrow HP^{p \bmod 2}\!\big(\Cinfty_c(\GG)\big).
+        $$%
+      \item In particular,
+      for any quasi-analytic $2m$-foliage atlas $(\cF, \cP)$ carrying a $\cP$-invariant symplectic $2$-form $\omega_{\cN}$,
+      the closed forms $\frac{1}{(m-k)!}\omega^{m-k}$ ($0 \le k \le m$) yield a canonical tower of even cyclic $2k$-cocycles $\frac{1}{(m-k)!}\tau_{\omega^{m-k}}$ on $\Cinfty_c(\GG)$,
+      interpolating between the Liouville trace $\tau_\omega$ ($k = 0$) and Connes's transverse fundamental class $\tau_1$ ($k = m$).
+    \end{enumerate}
+  \end{article}
+  
+  \begin{proof}
+    (1) By \art{art:Descent of invariant differential forms},
+    $\beta_{\cN}$ is $\GG$-invariant:
+    $\Phi^*(\beta_{\cN}) = \beta_{\cN} \restriction \Domain(\Phi)$ for every $\Phi \in \Diff_\loc(\cN)$ lifting $\Id_X$.
+    Using a finite smooth partition of unity on $\Supp(\eta_1)$ subordinate to open bisections,
+    by bilinearity we may assume $\Supp(\eta_1) \subset \cO_\Phi$ for a single open bisection $\cO_\Phi$ ($\Phi : U \xrightarrow{\sim} V$).
+    For the multiplication $m : \Mor(\GG)^{(2)} \to \Mor(\GG)$,
+    the preimage $m^{-1}(\cN) \cap \Proj_1^{-1}(\cO_\Phi)$ consists precisely of the pairs $(\Germ(\Phi)_\nu, \Germ(\Phi^{-1})_{\Phi(\nu)})$ with $\nu \in U$,
+    while $m^{-1}(\cN) \cap \Proj_2^{-1}(\cO_\Phi)$ consists of the pairs $(\Germ(\Phi^{-1})_{\nu'}, \Germ(\Phi)_{\Phi^{-1}(\nu')})$ with $\nu' \in V$.
+    Setting $\tilde\eta_1 = (\Src|_{\cO_\Phi}^{-1})^*(\eta_1) \in \DForms_c^{q_1}(U, \CC)$ and $\tilde\eta_2 = (\Src|_{\cO_{\Phi^{-1}}}^{-1})^*(\eta_2|_{\cO_{\Phi^{-1}}}) \in \DForms^{q_2}(V, \CC)$,
+    the definition of $*$ in \art{art:The convolution DGA} yields
+    $$%
+      (\eta_1 * \eta_2)|_U = \tilde\eta_1 \wedge \Phi^*(\tilde\eta_2), \qquad
+      (\eta_2 * \eta_1)|_V = \tilde\eta_2 \wedge (\Phi^{-1})^*(\tilde\eta_1),
+      $$%
+    vanishing outside $U$ and $V$ respectively.
+    Changing variables via the orientation-preserving diffeomorphism $\Phi : U \xrightarrow{\sim} V$ \art{art:Oriented foliages} and using $\Phi^*(\beta_{\cN}|_V) = \beta_{\cN}|_U$,
+    we obtain
+    \begin{multline*}
+      \int_\beta (\eta_1 * \eta_2)
+      = \int_U \tilde\eta_1 \wedge \Phi^*(\tilde\eta_2) \wedge \beta_{\cN}
+      = \int_U \Phi^*\big((\Phi^{-1})^*(\tilde\eta_1) \wedge \tilde\eta_2 \wedge \beta_{\cN}\big) \\
+      = \int_V (\Phi^{-1})^*(\tilde\eta_1) \wedge \tilde\eta_2 \wedge \beta_{\cN}
+      = (-1)^{q_1 q_2} \int_V \tilde\eta_2 \wedge (\Phi^{-1})^*(\tilde\eta_1) \wedge \beta_{\cN}
+      = (-1)^{q_1 q_2} \int_\beta (\eta_2 * \eta_1).
+    \end{multline*}
+    If $\der\beta = 0$,
+    then $\der\beta_{\cN} = 0$,
+    and for any $\eta \in \DForms_c^{p-1}(\GG)$ the form $\eta|_{\cN} \wedge \beta_{\cN}$ has compact support in the boundaryless manifold $\cN$,
+    so Stokes's theorem gives
+    $$%
+      \int_\beta \der\eta
+      = \int_{\cN} \der(\eta|_{\cN}) \wedge \beta_{\cN}
+      = \int_{\cN} \der(\eta|_{\cN} \wedge \beta_{\cN}) = 0.
+      $$%
+    
+    (2) Adjoin a formal unit $1$ in degree $0$ to $\DForms_c^*(\GG)$ with $\der(1) = 0$ and $1 * \eta = \eta * 1 = \eta$.
+    First,
+    let $\alpha \in \DForms^{n-q}(X)$ be any form (not necessarily closed) with $q \ge 1$,
+    and define $\phi_\alpha \in \bar C^q(A)$ by
+    $$%
+      \phi_\alpha(a_0, a_1, \dots, a_q) = \int_\alpha a_0 * \der a_1 * \dots * \der a_q.
+      $$%
+    Because $q \ge 1$ and $\der(1) = 0$,
+    the integrand lies in $\DForms_c^q(\GG)$ and vanishes whenever $a_j = 1$ for some $j \ge 1$.
+    We claim that $b\phi_\alpha = 0$ on $\tilde A$ using only the graded trace property of $\int_\alpha$.
+    Since $b$ preserves normalized cochains,
+    it suffices to evaluate $(b\phi_\alpha)(a_0, a_1, \dots, a_{q+1})$ for $a_1, \dots, a_{q+1} \in A$ and $a_0 \in \tilde A$.
+    Expanding each $\der(a_j * a_{j+1}) = (\der a_j) * a_{j+1} + a_j * (\der a_{j+1})$ inside $b\phi_\alpha$,
+    all interior terms telescope pairwise,
+    leaving only
+    \begin{multline*}
+      (b\phi_\alpha)(a_0, \dots, a_{q+1})
+      = (-1)^q \int_\alpha (a_0 * \der a_1 * \dots * \der a_q) * a_{q+1} \\
+      + (-1)^{q+1} \int_\alpha a_{q+1} * (a_0 * \der a_1 * \dots * \der a_q),
+    \end{multline*}
+    which vanishes by (1) because $\deg(a_{q+1}) = 0$ and both factors lie in $\DForms_c^*(\GG)$.
+    
+    Now let $\beta \in \DForms^{n-p}(X)$ be closed ($\der\beta = 0$).
+    For $p = 0$,
+    $\tau_\beta \in \bar C^0(A)$ satisfies $b\tau_\beta = 0$ by \art{art:Canonical traces} and $B\tau_\beta = 0$ trivially.
+    For $p \ge 1$,
+    $\tau_\beta = \phi_\beta \in \bar C^p(A)$ satisfies $b\tau_\beta = 0$ by the claim above.
+    To check cyclic symmetry,
+    moving the $1$-form $\der f_0$ past the $(p-1)$-form $f_1 * \der f_2 * \dots * \der f_p$ by (1) and using closedness $\int_\beta \der(f_0 * f_1 * \der f_2 * \dots * \der f_p) = 0$ yields
+    \begin{align*}
+      \tau_\beta(f_1, \dots, f_p, f_0)
+      &= (-1)^{p-1} \int_\beta \der f_0 * f_1 * \der f_2 * \dots * \der f_p \\
+      &= (-1)^p \int_\beta f_0 * \der f_1 * \dots * \der f_p
+      = (-1)^p \,\tau_\beta(f_0, \dots, f_p).
+    \end{align*}
+    To check $B\tau_\beta = 0$,
+    for any $f_0, \dots, f_{p-1} \in A$ we have
+    $$%
+      (B\tau_\beta)(f_0, \dots, f_{p-1})
+      = \sum_{j=0}^{p-1} (-1)^{(p-1)j} \int_\beta \der f_j * \dots * \der f_{p-1} * \der f_0 * \dots * \der f_{j-1}.
+      $$%
+    Moving the $j$-form $\der f_0 * \dots * \der f_{j-1}$ to the front past the $(p-j)$-form $\der f_j * \dots * \der f_{p-1}$ via (1) multiplies by $(-1)^{j(p-j)} = (-1)^{(p-1)j}$
+    (since $j - j^2$ is even),
+    so all $p$ terms coincide:
+    $$%
+      (B\tau_\beta)(f_0, \dots, f_{p-1})
+      = p \int_\beta \der f_0 * \dots * \der f_{p-1}
+      = p \int_\beta \der(f_0 * \der f_1 * \dots * \der f_{p-1}) = 0.
+      $$%
+    Hence $(b + B)\tau_\beta = 0$,
+    defining a class $[\tau_\beta] \in HP^{p \bmod 2}(A)$.
+    
+    Finally,
+    if $\beta = \der\gamma$ for some $\gamma \in \DForms^{n-p-1}(X)$,
+    consider $\phi_\gamma \in \bar C^{p+1}(A)$.
+    By the claim above,
+    $b\phi_\gamma = 0$.
+    Applying $B$ with the same cyclic rearrangement yields $p + 1$ identical terms:
+    for all $f_0, \dots, f_p \in A$,
+    $$%
+      (B\phi_\gamma)(f_0, \dots, f_p)
+      = (p + 1) \int_{\cN} (\der f_0 * \der f_1 * \dots * \der f_p)|_{\cN} \wedge \gamma_{\cN}.
+      $$%
+    Integrating by parts on $\cN$ via
+    $$%
+      \der\big((f_0 * \der f_1 * \dots * \der f_p)|_{\cN} \wedge \gamma_{\cN}\big)
+      = (\der f_0 * \dots * \der f_p)|_{\cN} \wedge \gamma_{\cN}
+      + (-1)^p (f_0 * \der f_1 * \dots * \der f_p)|_{\cN} \wedge \der\gamma_{\cN}
+      $$%
+    and applying Stokes's theorem gives
+    $(B\phi_\gamma)(f_0, \dots, f_p) = (-1)^{p+1}(p + 1)\,\tau_{\der\gamma}(f_0, \dots, f_p)$
+    (and for $p = 0$ both sides vanish on $1$ by normalization).
+    Therefore $\tau_{\der\gamma} = (b + B)\!\big(\frac{(-1)^{p+1}}{p+1}\,\phi_\gamma\big)$ in $CC_{\mathrm{per}}^*(A)$,
+    so $[\tau_{\der\gamma}] = 0$ in $HP^{p \bmod 2}(A)$.
+    
+    (3) This follows immediately from (2),
+    \art{art:Oriented foliages},
+    and \art{art:Canonical traces}.
+  \end{proof}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Art. Example: the geodesics of the $2$-torus
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{article}
+    \artlabel[Example: the geodesics of the $2$-torus]
+    \label{art:Geodesics of the 2-torus}
+    Let $M = \Torus^2 = \RR^2 / \ZZ^2$ be the flat $2$-torus,
+    with unit tangent bundle $\UnitBundle\Torus^2 \simeq \Torus^2 \times \Sph^1$ and Liouville contact form $\lambda = u \cdot \der x$,
+    where $u = (\cos\theta, \sin\theta) \in \Sph^1$.
+    Denoting by $\J(x^1, x^2) = (-x^2, x^1)$ the counterclockwise $\pi/2$ rotation in $\RR^2$,
+    every oriented line $\{x + tu\}_{t \in \RR}$ in $\RR^2$ is determined by its direction $u \in \Sph^1$ and its signed distance $\rho = u \cdot \J x \in \RR$ to the origin,
+    identifying the space of geodesic trajectories $\Geod(\RR^2)$ with the cylinder $\RR \times \Sph^1$ equipped with the canonical symplectic form $\Omega = \der\rho \wedge \der\theta$.
+    The lattice $\ZZ^2$ acts on $\RR \times \Sph^1$ by the real-analytic symplectic diffeomorphisms
+    $$%
+      \GroupAction(k)(\rho, u) = (\rho + \delta_k(\theta),\, u), \qquad
+      \delta_k(\theta) = u \cdot \J k = m\sin\theta - n\cos\theta \quad (k = (m, n) \in \ZZ^2),
+      $$%
+    giving a canonical diffeomorphism $\Geod(\Torus^2) \simeq (\RR \times \Sph^1)/\ZZ^2$ under which $\Omega = \der\rho \wedge \der\theta$ descends to a parasymplectic $2$-form $\omega \in \DForms^2(\Geod(\Torus^2))$ \cite{PIZ26}.
+    
+    Covering $\RR \times \Sph^1$ by two open strips in $\RR^2$
+    (or lifting to $\RR^2$ modulo $\ZZ^2 \times 2\pi\ZZ$)
+    equips $\Geod(\Torus^2)$ with a symplectically oriented quasi-analytic $2$-foliage atlas:
+    for distinct $k \neq k' \in \ZZ^2$,
+    the shifts $\delta_k(\theta)$ and $\delta_{k'}(\theta)$ never have the same germ even at rational angles where they coincide,
+    because their $\theta$-derivatives $\delta'_k(\theta) = \J u \cdot \J k = u \cdot k$ strictly differ;
+    moreover,
+    any local diffeomorphism $\Phi = (\Phi_1, \Phi_2)$ lifting $\Id_{\Geod(\Torus^2)}$ satisfies $\Phi_2(\rho, \theta) = \theta$,
+    $\partial_\rho(\Phi_1 - \rho) = 0$,
+    and $\partial_\theta^2(\Phi_1 - \rho) + (\Phi_1 - \rho) = 0$ on a dense open set and hence everywhere,
+    forcing $\Phi = \GroupAction(k)$ on connected domains.
+    The resulting structure groupoid is Morita-equivalent to the \'etale transformation groupoid
+    $\GG_{\mathrm{cyl}} = \ZZ^2 \ltimes (\RR \times \Sph^1)$,
+    with $\Src((\rho, u), k) = (\rho, u)$ and $\Trg((\rho, u), k) = (\rho + \delta_k(\theta), u)$.
+    Since $u \in \Sph^1$ is invariant,
+    its $\CC^*$-algebra $\fA(\GG_{\mathrm{cyl}}) = \Czero_0(\RR \times \Sph^1) \rtimes \ZZ^2$ is a continuous field of $\CC^*$-algebras over $\Sph^1$ whose fibers at irrational slopes $\tan\theta = \alpha \notin \QQ$ are strongly Morita-equivalent to the irrational rotation algebras $A_\alpha$,
+    and at rational slopes strongly Morita-equivalent to $\Czero(\Torus^2)$.
+    
+    Writing $f \in \Cinfty_c(\GG_{\mathrm{cyl}})$ by its finitely many nonzero components $f_k(\rho, \theta) = f((\rho, u), k) \in \Cinfty_c(\RR \times \Sph^1)$,
+    the constructions of \art{art:Canonical traces} and \art{art:Cyclic cocycles and periodic cyclic cohomology} apply verbatim over the oriented manifold unit space $\RR \times \Sph^1$
+    (matching those on the two-strip nebula $\cN$ under Morita equivalence),
+    so the three closed diffeological forms on $\Geod(\Torus^2)$ descended from $\der\rho \wedge \der\theta$,
+    $\der\theta$,
+    and $1$ produce the following explicit cyclic cocycles:
+    \begin{enumerate}
+      \item {\em Liouville trace ($p = 0$, $\beta_{\cN} = \der\rho \wedge \der\theta$):}
+      $$%
+        \tau_\omega(f) = \int_0^{2\pi} \!\int_{-\infty}^{+\infty} f_0(\rho, \theta)\,\der\rho\,\der\theta.
+        $$%
+      \item {\em Odd cyclic $1$-cocycle ($p = 1$, $\beta_{\cN} = \der\theta$):}
+      $$%
+        \tau_{\der\theta}(f^{(0)}, f^{(1)})
+        = \sum_{k \in \ZZ^2} \int_0^{2\pi} \!\int_{-\infty}^{+\infty}
+        f^{(0)}_k(\rho, \theta)\,\partial_\rho f^{(1)}_{-k}\big(\rho + \delta_k(\theta),\, \theta\big)\,\der\rho\,\der\theta.
+        $$%
+      \item {\em Transverse fundamental class ($p = 2$, $\beta_{\cN} = 1$):}
+      using $\GroupAction(k)^*(\der\rho) = \der\rho + (u \cdot k)\,\der\theta$,
+      \begin{multline*}
+        \tau_1(f^{(0)}, f^{(1)}, f^{(2)})
+        = \sum_{k_0 + k_1 + k_2 = 0} \int_0^{2\pi} \!\int_{-\infty}^{+\infty} f^{(0)}_{k_0}(\rho, \theta)\,\Big(
+        \partial_\rho f^{(1)}_{k_1}(\rho_1, \theta)\,\partial_\theta f^{(2)}_{k_2}(\rho_2, \theta) \\
+        - \partial_\theta f^{(1)}_{k_1}(\rho_1, \theta)\,\partial_\rho f^{(2)}_{k_2}(\rho_2, \theta)
+        + (u \cdot k_1)\,\partial_\rho f^{(1)}_{k_1}(\rho_1, \theta)\,\partial_\rho f^{(2)}_{k_2}(\rho_2, \theta)
+        \Big)\,\der\rho\,\der\theta,
+      \end{multline*}
+      where $\rho_1 = \rho + \delta_{k_0}(\theta)$ and $\rho_2 = \rho_1 + \delta_{k_1}(\theta)$.
+    \end{enumerate}
+  \end{article}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Section - Two Illuminating Counterexamples
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \section{Two Illuminating Counterexamples}
+  \label{sec:Two Illuminating Counterexamples}
+  
+  In the case of quasifolds \cite{IZP21},
+  quasi-analyticity held automatically because $\Gamma \subset \Aff(\RR^n)$,
+  and any two atlases of the same quasifold were automatically compatible because every smooth lift of a local diffeomorphism was forced to be a local diffeomorphism.
+  We now exhibit two elementary counterexamples showing why neither property survives in full generality for foliages,
+  and proving that without quasi-analyticity the diffeology of the leaf space no longer determines the foliation $\CC^*$-algebra up to strong Morita equivalence.
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Art. Failure of quasi-analyticity and Morita invariance
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{article}
+    \artlabel[Failure of quasi-analyticity and Morita invariance]
+    \label{art:Counterexample 1}
+    Let $I_n = ]2^{-n-1}, 2^{-n}[ \subset ]0,1[$ ($n \ge 1$) be pairwise disjoint open intervals accumulating at $0$,
+    and choose subintervals $J_n = ]a_n, b_n[$ with $[a_n, b_n] \subset I_n$.
+    For each $n \ge 1$,
+    choose a smooth function $\rho_n \in \Cinfty_c(I_n)$ that is strictly positive on $J_n$,
+    vanishes outside $J_n$,
+    and satisfies $\Modulus{\rho_n'(x)} < 1/2$ on $\RR$ and $\sup_{x \in I_n} \Modulus{\rho_n^{(q)}(x)} \le 2^{-n}$ for all $0 \le q \le n$.
+    Then each $h_n(x) = x + \rho_n(x)$ is a global diffeomorphism of $\RR$ supported in $[a_n, b_n] \subset I_n$,
+    and $\Gamma = \langle h_n : n \ge 1 \rangle \subset \Diff(\RR)$ is a countable abelian group isomorphic to $\bigoplus_{n \ge 1} \ZZ$.
+    Thus $X = \RR/\Gamma$,
+    with $\cF = \{\Class : \RR \to X\}$ and $\cP = \Gamma$,
+    is a $1$-foliage
+    (realizable as the leaf space of the suspension of $\Gamma$ over a second countable surface with fundamental group $F_\infty$).
+    
+    \begin{enumerate}
+      \item For every subset $S \subset \ZZ_{>0}$,
+      the map $\varphi_S(x) = x + \sum_{n \in S} \rho_n(x)$ is a global smooth diffeomorphism of $\RR$
+      (the supports $I_n$ are disjoint, $\varphi_S'(x) > 1/2$ everywhere, and the bounds $\le 2^{-n}$ ensure uniform $\Cinfty$ convergence of all derivatives)
+      satisfying $\varphi_S(x) \in \{x, h_n(x)\} \subset \Gamma \cdot x$ for all $x \in \RR$,
+      so $\Class \circ \varphi_S = \Class$.
+      Two subsets $S, S' \subset \ZZ_{>0}$ define the same germ at $0$ if and only if $S \triangle S'$ is finite.
+      Hence $\Src^{-1}(0) \cap \Trg^{-1}(0) \subset \Mor(\GG)$ has cardinality $2^{\aleph_0}$:
+      the full structure groupoid $\GG$ is strictly larger than $\GG(\Gamma)$,
+      non-Hausdorff
+      (for instance, $\Germ(\varphi_{\ZZ_{>0}})_0$ and $\Germ(\Id_{\RR})_0$ cannot be separated because $\varphi_{\ZZ_{>0}}$ agrees with $\Id_{\RR}$ on $]-\infty, 0[$),
+      and not second countable.
+      \item Let $\Gamma' = \langle \Gamma, \varphi_{\ZZ_{>0}} \rangle \subset \Diff(\RR)$.
+      Then $\Gamma'$ is a countable abelian subgroup of $\Diff(\RR)$ having the exact same orbits as $\Gamma$,
+      so $\RR/\Gamma$ and $\RR/\Gamma'$ are the same diffeological space $X$
+      (each realizable as the leaf space of a regular foliation on a connected second countable Hausdorff $3$-manifold).
+      Nevertheless,
+      the holonomy groupoids $\cH_1 = \GG(\Gamma)$ and $\cH_2 = \GG(\Gamma')$ are not Morita-equivalent,
+      and their full Connes $\CC^*$-algebras $\fA(\cH_1)$ and $\fA(\cH_2)$ are not strongly Morita-equivalent.
+    \end{enumerate}
+  \end{article}
+  
+  \begin{proof}
+    Assertion~(1) follows immediately from the remarks in the statement;
+    we prove assertion~(2) in four steps.
+    
+    \emph{Step 1: Isotropy and non-Morita-equivalence of groupoids.}
+    Because $\rho_n > 0$ on $J_n = ]a_n, b_n[$ and vanishes outside $J_n$,
+    the action of $\Gamma$
+    (and of $\Gamma'$, since $\varphi_{\ZZ_{>0}} = h_n$ on $I_n$)
+    is free and proper on each $J_n$ with quotient $J_n / \langle h_n \rangle \simeq \Sph^1$,
+    fixes every point of the closed complement $F = \RR \setminus W$
+    (where $W = \bigsqcup_{n \ge 1} J_n$),
+    and has nontrivial germ isotropy $\ZZ$ at every boundary point $a_n, b_n$.
+    At $x = 0$,
+    however,
+    every element of $\Gamma$ coincides with $\Id_{\RR}$ on a neighborhood of $0$,
+    whereas $\varphi_{\ZZ_{>0}}^k = h_n^k \neq \Id$ on $J_n$ for all $k \neq 0$ and all $n \ge 1$;
+    hence the isotropy group at $0$ is trivial in $\cH_1$ and isomorphic to $\ZZ$ in $\cH_2$.
+    In the topological orbit space $X_{\mathrm{top}} = \RR/\Gamma = \RR/\Gamma'$,
+    each $[a_n], [b_n]$ is isolated among $\{[a_m], [b_m] \mid m \ge 1\}$,
+    whose unique accumulation point is $[0]$.
+    Thus the locus of orbits with nontrivial isotropy is $\{[a_n], [b_n] \mid n \ge 1\}$ for $\cH_1$
+    (not closed in $X_{\mathrm{top}}$),
+    whereas it is $\{[0]\} \cup \{[a_n], [b_n] \mid n \ge 1\}$ for $\cH_2$
+    (closed in $X_{\mathrm{top}}$).
+    Since a Morita equivalence of \'etale groupoids induces a homeomorphism of orbit spaces preserving isotropy groups,
+    $\cH_1$ and $\cH_2$ are not Morita-equivalent.
+    
+    \emph{Step 2: The ideal $I_W$ and commutativity of the quotient.}
+    Recall that the full Connes $\CC^*$-algebra $\fA(\cH_i)$ is the enveloping $\CC^*$-algebra of the convolution algebra $\cA(\cH_i)$ spanned by $\Czero_c(\cO_\gamma)$ ($\gamma \in \Gamma$ or $\Gamma'$) \cite{Con82, Exe11};
+    while non-Hausdorff \'etale groupoids are already known to exhibit subtle $\CC^*$-algebraic behavior \cite{Exe11},
+    our goal here is specifically to show that the diffeology of the leaf space $X$ fails to determine $\fA(\cH_i)$ up to strong Morita equivalence.
+    Since $W = \bigsqcup_{n \ge 1} J_n$ is open and invariant,
+    the closure $I_W = \overline{\cA(\cH_i|_W)}$ is a closed two-sided ideal of $\fA(\cH_i)$ isomorphic to
+    $\bigoplus_{n \ge 1} (\Czero(\Sph^1) \otimes \mathcal{K}(\ell^2(\ZZ)))$.
+    For any $f_1 \in \Czero_c(\cO_{\gamma_1})$ and $f_2 \in \Czero_c(\cO_{\gamma_2})$ with $\gamma_1, \gamma_2 \in \Gamma'$,
+    since $\Gamma'$ is abelian,
+    $f_1 * f_2 - f_2 * f_1$ lies in $\Czero_c(\cO_{\gamma_1 \circ \gamma_2})$ and vanishes identically on $F = \RR \setminus W$
+    (where $\gamma_1(x) = \gamma_2(x) = x$).
+    Because $\|g\|_{\fA(\cH_i)}^2 = \|g * g^*\|_{\Czero_0(\RR)} = \|g\|_\infty^2$ on any single open bisection $\cO_\gamma$,
+    $f_1 * f_2 - f_2 * f_1$ is a $\CC^*$-norm limit of elements of $\Czero_c(\cO_{\gamma_1 \circ \gamma_2}|_W) \subset I_W$.
+    Hence the quotient $\fA(\cH_i)/I_W$ is commutative.
+    
+    \emph{Step 3: Closed points of the primitive ideal space.}
+    Consequently,
+    the primitive ideal space $\operatorname{Prim}(\fA(\cH_i))$ decomposes into the open subset
+    $\operatorname{Prim}(I_W) \simeq \bigsqcup_{n \ge 1} \Sph^1_n$
+    and the closed subset $K_i = \operatorname{Spec}(\fA(\cH_i)/I_W)$ of kernels of nonzero $1$-dimensional representations $\chi : \fA(\cH_i) \to \CC$ vanishing on $I_W$.
+    Every such character restricts to evaluation at a unique $x \in F$ on $\Czero_0(\RR)$ and is determined by a character $\lambda \in \widehat{\mathrm{Iso}_{\cH_i}(x)}$ via
+    $\chi_{x,\lambda}(f) = \sum_{\bmg \in \mathrm{Iso}_{\cH_i}(x)} f(\bmg)\,\lambda(\bmg)$.
+    Moreover,
+    no point $p \in \Sph^1_n \subset \operatorname{Prim}(I_W)$ is closed in $\operatorname{Prim}(\fA(\cH_i))$:
+    for the orbit representation $\pi_p$ on $\ell^2(\ZZ)$ along $\{x_k = h_n^k(x_0)\}_{k \in \ZZ} \subset J_n$,
+    the unit vectors $\xi_N = N^{-1/2} \sum_{k=-2N}^{-N-1} \delta_k$ satisfy $\langle \xi_N, \pi_p(f)\xi_N \rangle \to \chi_{a_n, 1}(f)$ as $N \to \infty$ for all $f \in \cA(\cH_i)$,
+    so $\ker(\pi_p) \subsetneq \ker(\chi_{a_n, 1})$.
+    Since every point of $K_i$ is a maximal ideal,
+    $K_i$ is precisely the subspace of closed points of $\operatorname{Prim}(\fA(\cH_i))$.
+    
+    \emph{Step 4: Non-homeomorphism of $K_1$ and $K_2$.}
+    Because the inclusion $\Czero_0(\RR) \hookrightarrow \fA(\cH_i)$ identifies the restriction of $\chi_{x, \lambda}$ with evaluation at $x$,
+    the projection $q : K_i \to F$,
+    $q(\chi_{x, \lambda}) = x$,
+    is continuous.
+    Writing $F = ]-\infty, 0] \cup \bigcup_{n \ge 1} [b_{n+1}, a_n] \cup [b_1, +\infty[$,
+    the subsets $[b_1, +\infty[$ and $[b_{n+1}, a_n]$ ($n \ge 1$) are clopen in $F$,
+    so their preimages
+    $L_0 = q^{-1}([b_1, +\infty[) \simeq \Sph^1_{b_1} \cup_{\{1\} \sim \{b_1\}} [b_1, +\infty[$
+    and
+    $L_n = q^{-1}([b_{n+1}, a_n]) \simeq \Sph^1_{b_{n+1}} \cup_{\{1\} \sim \{b_{n+1}\}} [b_{n+1}, a_n] \cup_{\{a_n\} \sim \{1\}} \Sph^1_{a_n}$
+    ($n \ge 1$)
+    are clopen and connected in $K_i$
+    (since each $h_n$ equals $\Id_{\RR}$ outside $[a_n, b_n]$, attaching the open intervals to the circles at the trivial character $1$).
+    Their complement $C_i = q^{-1}(]-\infty, 0])$ is therefore a single connected component of $K_i$:
+    in $K_1$,
+    $C_1 \simeq ]-\infty, 0]$ contains no embedded circle;
+    in $K_2$,
+    since $\varphi_{\ZZ_{>0}} = \Id_{\RR}$ on $]-\infty, 0[$ and generates $\mathrm{Iso}_{\cH_2}(0) \simeq \ZZ$,
+    $C_2 \simeq ]-\infty, 0] \cup_{\{0\} \sim \{1\}} \Sph^1_0$ contains an embedded circle
+    (as does every $L_n$, $n \ge 0$).
+    Thus $K_1$ and $K_2$ are not homeomorphic.
+    Since strong Morita equivalence induces a homeomorphism of primitive ideal spaces \cite{Rie74}
+    (preserving closed points),
+    $\fA(\cH_1)$ and $\fA(\cH_2)$ are not strongly Morita-equivalent.
+  \end{proof}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Art. A diffeological diffeomorphism with no local diffeomorphism lift
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{article}
+    \artlabel[A diffeological diffeomorphism with no local diffeomorphism lift]
+    \label{art:Counterexample 2}
+    Let $\cN = \RR$ and let $\cP = \{\phi^\ell \mid \ell \in \ZZ\} \cup \{\Id_{\RR}\}$ be the countable set of local diffeomorphisms generated by the single real-analytic local diffeomorphism
+    $$%
+      \phi(x) = x^{15} \QuadText{defined on} \RR \setminus \{0\}.
+      $$%
+    The quotient $X = \RR/\cP$ is a $1$-foliage;
+    in fact,
+    it is the leaf space of the regular real-analytic foliation by horizontal lines on the Hausdorff second countable $2$-manifold $M$ obtained by gluing
+    $U_1 = ]-1/2, 1/2[ \times \RR$ and $U_2 = ]0,1[ \times (\RR \setminus \{0\})$
+    via $(t,x) \mapsto (t,x)$ from $]0, 1/2[ \times (\RR \setminus \{0\}) \subset U_2$ into $U_1$
+    and $(t,x) \mapsto (t-1, x^{15})$ from $]1/2, 1[ \times (\RR \setminus \{0\}) \subset U_2$ into $U_1$.
+    Moreover,
+    the foliage atlas $(\{\Class\}, \cP)$ is quasi-analytic:
+    on each connected component of $\RR \setminus \{-1, 0, 1\}$,
+    any local diffeomorphism $\Phi$ lifting $\Id_X$ has the form $\Phi(x) = x^{15^\ell}$ for a constant $\ell \in \ZZ$;
+    differentiability across $\pm 1$
+    (where $(x^{15^\ell})' = 15^\ell$)
+    forces the exponent $\ell$ to match on both sides,
+    and being a local diffeomorphism across $0$ forces $\ell = 0$
+    (so $\Phi = \Id$ on any connected domain containing $0$).
+    
+    The smooth maps $\tilde f(x) = x^3$ and $\hat g(y) = y^5$ on $\RR$ commute with $\phi$
+    (since $(x^{15})^3 = (x^3)^{15}$ and $(y^{15})^5 = (y^5)^{15}$),
+    hence descend to smooth maps $f, g : X \to X$.
+    Since $(x^3)^5 = (x^5)^3 = x^{15} \sim x$ for $x \neq 0$ and $0 \mapsto 0$,
+    we have $g \circ f = \Id_X$ and $f \circ g = \Id_X$,
+    so $f : X \to X$ is a {\em diffeological diffeomorphism}.
+    
+    Yet $f$ admits {\em no} local diffeomorphism lift around $0$.
+    Indeed,
+    let $\varphi : ]-\epsilon, \epsilon[ \to \RR$ ($0 < \epsilon \le 1$) be any smooth local lift of $f$.
+    Since $\Class^{-1}(\Class(0)) = \{0\}$,
+    we have $\varphi(0) = 0$,
+    and for every $x \in ]0, \epsilon[$,
+    $\varphi(x) > 0$ lies in the orbit $\{x^{3 \cdot 15^\ell} \mid \ell \in \ZZ\}$.
+    Therefore $\ell(x) = \log_{15}\!\big(\frac{\log \varphi(x)}{3 \log x}\big)$ is a continuous $\ZZ$-valued function on $]0, \epsilon[$,
+    hence constant:
+    $\varphi(x) = x^{3 \cdot 15^\ell}$ on $]0, \epsilon[$.
+    If $\ell \ge 0$,
+    then $3 \cdot 15^\ell \ge 3$ and $\varphi'(0) = 0$,
+    so $\varphi$ is not a local diffeomorphism;
+    if $\ell \le -1$,
+    then $0 < 3 \cdot 15^\ell \le 1/5 < 1$ and $\varphi'(x) \to +\infty$ as $x \to 0^+$,
+    so $\varphi$ is not even differentiable at $0$.
+    
+    Consequently,
+    the two quasi-analytic foliage atlases $(\cF, \cP)$ and $(\cF', \cP)$
+    (with $\cF = \{\Class\}$ and $\cF' = \{f \circ \Class\}$)
+    generate the exact same diffeology on $X$,
+    yet they are not compatible at $0$:
+    any arrow $\Germ(h)_0 \in Z$ landing on $(f \circ \Class, 0)$ would satisfy $f \circ \Class \circ h = \Class$,
+    so $\varphi = h^{-1}$ would be a local diffeomorphism lift of $f$ around $0$,
+    which is impossible.
+    This phenomenon arises from the incompleteness of the holonomy map $\phi(x) = x^{15}$,
+    whose domain as a local diffeomorphism excludes the boundary point $0$
+    ---~a situation excluded for quasifolds \cite{IZP21},
+    where every element of $\Gamma \subset \Aff(\RR^n)$ acts globally and affinely on $\RR^n$.
+  \end{article}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Section — Classification of Foliage Structures
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \section{Classification of Foliage Structures}
+  \label{sec:Classification of Foliage Structures}
+  
+  Just as a single base manifold such as $\Sph^2$ supports inequivalent principal $\Sph^1$-bundles
+  ---~$\Sph^2 \times \Sph^1$, the Hopf fibration $\Sph^3$, and the lens spaces $L(p, 1)$ ($p \ge 2$)~---
+  a single foliage $X$ can admit inequivalent nebula structures $(\cF, \cP)$ over its fixed diffeology.
+  We now classify these structures intrinsically inside $\Category{Diffeology}$ and attach to each equivalence class its canonical algebraic invariants.
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Art. Equivalence of foliage atlases
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{article}
+    \artlabel[Equivalence of foliage atlases and $\Struct(X)$]
+    \label{art:Equivalence of foliage atlases}
+    Let $X$ be an $n$-foliage.
+    Given two foliage atlases $(\cF, \cP)$ and $(\cF', \cP')$ of $X$ with nebulae $\cN$ and $\cN'$,
+    let $\cF \coprod \cF'$ denote their tagged disjoint union
+    (allowing countable indexed generating families $\{F_i\}_{i \in I}$ with nebula $\coprod_{i \in I} \Domain(F_i)$ in \art{art:Foliages},
+    so that $\cF \coprod \cF'$ has nebula $\cN \sqcup \cN'$ and evaluation $\Eval \sqcup \Eval' : \cN \sqcup \cN' \to X$),
+    and let $\cP \coprod \cP'$ denote the local diffeomorphisms acting componentwise on $\cN \sqcup \cN'$.
+    We call $(\cF, \cP)$ and $(\cF', \cP')$ {\em equivalent},
+    written $(\cF, \cP) \sim_{\mathrm{ex}} (\cF', \cP')$,
+    if there exists a countable set $\cP'' \supset \cP \coprod \cP'$ of local diffeomorphisms of $\cN \sqcup \cN'$ such that:
+    \begin{enumerate}
+      \item $(\cF \coprod \cF', \cP'')$ is a foliage atlas on $X$;
+      \item $\cP''$ introduces no new germs inside $\cN$ or $\cN'$,
+      that is,
+      $$%
+        \GG(\cP'')|_{\cN} = \GG(\cP)
+        \QuadText{and}
+        \GG(\cP'')|_{\cN'} = \GG(\cP'),
+        $$%
+      where $\GG(\cP'')|_{\cN}$ denotes the subgroupoid of arrows of $\GG(\cP'')$ with both source and target in $\cN$.
+    \end{enumerate}
+    We denote by $\Struct_{\mathrm{ex}}(X)$ the set of equivalence classes
+    (called {\em foliage structures} on $X$).
+    
+    When both $(\cF, \cP)$ and $(\cF', \cP')$ are {\em quasi-analytic},
+    condition~(1) implies that $(\cF \coprod \cF', \cP'')$ is automatically quasi-analytic \art{art:Quasi-analytic foliages and C*-algebras},
+    and replacing $\GG(\cP)$ by the full structure groupoid $\GG$ makes condition~(2) automatic
+    (since $\GG$ already contains all germs of local diffeomorphisms of $\cN$ lifting $\Id_X$, and depends only on $\cF$).
+    We write $(\cF, \cP) \sim (\cF', \cP')$ for this relation on quasi-analytic atlases,
+    and denote by $\Struct_{\mathrm{qa}}(X)$ the set of {\em quasi-analytic foliage structures} $\mathfrak{s} = [(\cF, \cP)]$ on $X$.
+    If in addition both atlases are oriented,
+    we call them {\em oriented-equivalent} when $\cP''$ can be chosen to preserve the orientations of $\cN$ and $\cN'$,
+    and denote the resulting set of classes by $\Struct_{\mathrm{qa}}^{\mathrm{or}}(X)$.
+    
+    All three relations $\sim_{\mathrm{ex}}$,
+    $\sim$,
+    and oriented-equivalence are equivalence relations.
+    In this picture,
+    the nebula structure $(\cN, \cP)$ modulo equivalence is a superstructure refining the bare diffeology of $X$
+    ---~with the distinction that $\Struct_{\mathrm{qa}}(X)$ carries no canonical group structure in general,
+    but rather a natural $\Diff(X)$-action given by pushforward $f \cdot [(\cF, \cP)] = [(f \circ \cF, \cP)]$.
+  \end{article}
+  
+  \begin{proof}
+    {\em Reflexivity.}
+    For any foliage atlas $(\cF, \cP)$ with nebula $\cN$,
+    let $\sigma : \cN \sqcup \cN \to \cN \sqcup \cN$ be the diffeomorphism swapping the two copies,
+    and let $\phi_0, \phi_1$ denote $\phi \in \cP$ acting on copy~$0$ and copy~$1$ respectively.
+    Set
+    $$%
+      \cP'' = (\cP \coprod \cP) \cup \{\sigma\} \cup \{\sigma \circ \phi_0,\, \sigma \circ \phi_1 \mid \phi \in \cP\}.
+      $$%
+    Then $\cP''$ is countable,
+    contains $\cP \coprod \cP$,
+    lifts $\Id_X$,
+    acts transitively on all fibers of $\Eval \sqcup \Eval$
+    (and preserves orientation when $\cN$ is oriented).
+    Moreover,
+    under the fold map $p : \cN \sqcup \cN \to \cN$ forgetting the copy index,
+    every element of $\cP''$ projects to an element of $\cP$ or to $\Id_{\cN}$;
+    since transitivity on $(\nu, \nu)$ guarantees $\Id_\nu \in \GG(\cP)$ for every $\nu \in \cN$,
+    any arrow of $\GG(\cP'')$ with source and target in copy~$0$ projects to an arrow in $\GG(\cP)$,
+    giving $\GG(\cP'')|_{\cN_0} = \GG(\cP)$ and symmetrically $\GG(\cP'')|_{\cN_1} = \GG(\cP)$.
+    
+    {\em Symmetry} is immediate from the symmetry of $\cF \coprod \cF'$ and $\cP \coprod \cP'$.
+    
+    {\em Transitivity.}
+    Suppose $(\cF_1, \cP_1) \sim_{\mathrm{ex}} (\cF_2, \cP_2)$ via $\cP_{12}$ on $\cN_1 \sqcup \cN_2$,
+    and $(\cF_2, \cP_2) \sim_{\mathrm{ex}} (\cF_3, \cP_3)$ via $\cP_{23}$ on $\cN_2 \sqcup \cN_3$.
+    Define $\cP_{13}$ on $\cN_1 \sqcup \cN_3$ to consist of $\cP_1 \coprod \cP_3$ together with the restrictions
+    (whenever the indicated open domain is nonempty)
+    of:
+    \begin{itemize}
+      \item $\psi \circ \phi$ ($\phi \in \cP_{12}$, $\psi \in \cP_{23}$) to $\{u \in \Domain(\phi) \cap \cN_1 \mid \phi(u) \in \Domain(\psi) \cap \cN_2,\; \psi(\phi(u)) \in \cN_3\}$;
+      \item $\phi \circ \psi$ ($\psi \in \cP_{23}$, $\phi \in \cP_{12}$) to $\{w \in \Domain(\psi) \cap \cN_3 \mid \psi(w) \in \Domain(\phi) \cap \cN_2,\; \phi(\psi(w)) \in \cN_1\}$.
+    \end{itemize}
+    Then $\cP_{13}$ is countable,
+    contains $\cP_1 \coprod \cP_3$,
+    consists of local diffeomorphisms of $\cN_1 \sqcup \cN_3$ lifting $\Id_X$,
+    and preserves orientations whenever $\cP_{12}$ and $\cP_{23}$ do.
+    To check transitivity on fibers of $\Eval_1 \sqcup \Eval_3$,
+    pairs within $\cN_1$ or within $\cN_3$ are linked by $\cP_1$ or $\cP_3$;
+    given $\nu_1 \in \cN_1$ and $\nu_3 \in \cN_3$ with $\Eval_1(\nu_1) = \Eval_3(\nu_3) = x$,
+    since $\cF_2$ covers $X$ there exists $\nu_2 \in \cN_2$ with $\Eval_2(\nu_2) = x$,
+    together with $\phi \in \cP_{12}$ sending $\nu_1 \mapsto \nu_2$ and $\psi \in \cP_{23}$ sending $\nu_2 \mapsto \nu_3$,
+    so the restriction of $\psi \circ \phi$ in $\cP_{13}$ sends $\nu_1 \mapsto \nu_3$
+    (and symmetrically for $\nu_3 \mapsto \nu_1$).
+    
+    For condition~(2),
+    take any arrow $\bmg \in \GG(\cP_{13})|_{\cN_1}$ and factor it in diagrammatic order as a finite product of germs of elements of $\cP_{13}$ and their inverses.
+    Every factor of the form $\psi \circ \phi$ or $(\phi \circ \psi)^{-1} = \psi^{-1} \circ \phi^{-1}$ splits into an arrow in $\GG(\cP_{12})$ ($\cN_1 \to \cN_2$) followed by an arrow in $\GG(\cP_{23})$ ($\cN_2 \to \cN_3$),
+    and every factor $\phi \circ \psi$ or $(\psi \circ \phi)^{-1}$ splits into $\GG(\cP_{23})$ ($\cN_3 \to \cN_2$) followed by $\GG(\cP_{12})$ ($\cN_2 \to \cN_1$),
+    while $\GG(\cP_1) \subset \GG(\cP_{12})$ and $\GG(\cP_3) \subset \GG(\cP_{23})$.
+    Each maximal contiguous excursion passing through $\cN_3$ therefore begins in $\cN_2$,
+    moves inside $\GG(\cP_{23})$,
+    and returns to $\cN_2$,
+    so by condition~(2) for $\cP_{23}$ it lies in $\GG(\cP_{23})|_{\cN_2} = \GG(\cP_2) \subset \GG(\cP_{12})$.
+    Replacing every such excursion reduces $\bmg$ to a product of arrows in $\GG(\cP_{12})$ with source and target in $\cN_1$,
+    so $\bmg \in \GG(\cP_{12})|_{\cN_1} = \GG(\cP_1)$.
+    Symmetrically $\GG(\cP_{13})|_{\cN_3} = \GG(\cP_3)$.
+    For quasi-analytic atlases,
+    the same argument without condition~(2) establishes transitivity of $\sim$ and oriented-equivalence.
+  \end{proof}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Art. Canonical algebraic invariants of a foliage structure
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{article}
+    \artlabel[Canonical invariants of a foliage structure]
+    \label{art:Canonical invariants}
+    Let $X$ be an $n$-foliage.
+    \begin{enumerate}
+      \item Every foliage structure $\mathfrak{s} = [(\cF, \cP)] \in \Struct_{\mathrm{ex}}(X)$ determines a canonical Morita equivalence class of effective \'etale Lie groupoids represented by $\GG(\cP)$.
+      When $\mathfrak{s} \in \Struct_{\mathrm{qa}}(X)$ is quasi-analytic,
+      it determines a canonical strong Morita equivalence class $[\fA(\mathfrak{s})]_M$ of separable $\CC^*$-algebras,
+      represented by $\fA(\GG)$ for any $(\cF, \cP) \in \mathfrak{s}$.
+      \item Every oriented quasi-analytic foliage structure $\mathfrak{s} \in \Struct_{\mathrm{qa}}^{\mathrm{or}}(X)$ determines:
+      \begin{itemize}
+        \item for every positive volume form $\mu \in \DForms^n(X)$,
+        a canonical Morita-compatible family of lower-semicontinuous semifinite traces represented by $\tilde\tau_\mu$ on $\fA(\GG)$ \art{art:Canonical traces};
+        \item a canonical $\ZZ/2\ZZ$-graded vector space $HP^*(\mathfrak{s})$
+        (identifying the spaces $HP^{p \bmod 2}(\Cinfty_c(\GG))$ across all representatives $(\cF, \cP) \in \mathfrak{s}$ via the canonical isomorphisms induced by the clopen inclusions $\iota : \Cinfty_c(\GG) \hookrightarrow \Cinfty_c(\widetilde{\GG})$ and $\iota' : \Cinfty_c(\GG') \hookrightarrow \Cinfty_c(\widetilde{\GG})$ into the full structure groupoid $\widetilde{\GG}$ of $\cN \sqcup \cN'$),
+        together with canonical linear maps
+        $$%
+          \HDR^{n-p}(X) \longrightarrow HP^{p \bmod 2}(\mathfrak{s}) \qquad (0 \le p \le n)
+          $$%
+        whose representatives on each $(\cF, \cP) \in \mathfrak{s}$ are the cyclic-cocycle maps $\beta \mapsto [\tau_\beta]$ of \art{art:Cyclic cocycles and periodic cyclic cohomology}.
+      \end{itemize}
+      \item The $\Diff(X)$-action on $\Struct_{\mathrm{qa}}(X)$ preserves $[\fA(\mathfrak{s})]_M$,
+      so $\mathfrak{s} \mapsto [\fA(\mathfrak{s})]_M$ factors through $\Struct_{\mathrm{qa}}(X)/\Diff(X)$.
+    \end{enumerate}
+    For any regular foliation $(M, \cL)$ with leaf space $X$,
+    all transversal atlases define a single class in $\Struct_{\mathrm{ex}}(X)$
+    (and in $\Struct_{\mathrm{qa}}(X)$ if quasi-analytic).
+    Moreover,
+    if $X$ is a nonempty second countable $n$-manifold,
+    $n$-orbifold,
+    or $n$-quasifold,
+    then every foliage atlas on $X$ is automatically quasi-analytic and $\Struct_{\mathrm{qa}}(X)$ is a singleton.
+    By contrast,
+    \art{art:Counterexample 1} produces two distinct classes $[(\cF, \Gamma)] \neq [(\cF, \Gamma')]$ in $\Struct_{\mathrm{ex}}(X)$ whose holonomy groupoids and full $\CC^*$-algebras are not Morita-equivalent,
+    while \art{art:Counterexample 2} shows that $\Struct_{\mathrm{qa}}(X)$ can be infinite:
+    the classes $[(f^k \circ \cF, \cP)]$ ($k \in \ZZ$) are pairwise distinct in $\Struct_{\mathrm{qa}}^{\mathrm{or}}(X)$,
+    yet lie in a single $\Diff(X)$-orbit.
+  \end{article}
+  
+  \begin{proof}
+    (1) For $(\cF, \cP) \sim_{\mathrm{ex}} (\cF', \cP')$ via $\cP''$ on $\cN \sqcup \cN'$,
+    the clopen subspace $Z_{\mathrm{ex}} = \Src_{\GG(\cP'')}^{-1}(\cN) \cap \Trg_{\GG(\cP'')}^{-1}(\cN')$ of $\Mor(\GG(\cP''))$ is an \'etale Morita equivalence between $\GG(\cP)$ and $\GG(\cP')$:
+    exactness $\GG(\cP'')|_{\cN} = \GG(\cP)$ and $\GG(\cP'')|_{\cN'} = \GG(\cP')$ ensures that the left and right actions are free and transitive on the fibers of $\Trg$ and $\Src$,
+    while covering of $\cF, \cF'$ and transitivity of $\cP''$ ensure surjectivity of $\Src$ and $\Trg$.
+    When the atlases are quasi-analytic,
+    the full groupoid $\widetilde{\GG}$ of $\cN \sqcup \cN'$ is \'etale,
+    locally compact,
+    second countable,
+    and Hausdorff,
+    with clopen decomposition $\Mor(\widetilde{\GG}) = \Mor(\GG) \sqcup Z \sqcup Z^{-1} \sqcup \Mor(\GG')$,
+    so $\fA(\GG)$ and $\fA(\GG')$ are strongly Morita-equivalent by \art{art:Quasi-analytic foliages and C*-algebras}.
+    
+    (2) Trace compatibility follows immediately from \art{art:Canonical traces}~(3) applied to $\widetilde{\GG}$ and $Z$.
+    To prove that the clopen extension-by-zero inclusion $\iota : A_1 = \Cinfty_c(\GG) \hookrightarrow A = \Cinfty_c(\widetilde{\GG})$ induces an isomorphism on $HP^{p \bmod 2}$,
+    choose an at most countable locally finite cover $\{U_k\}_{k \in K}$ of $\cN$ by precompact open sets,
+    a subordinate smooth partition of unity $\{\phi_k\}_{k \in K}$,
+    and functions $\tilde\phi_k \in \Cinfty_c(U_k)$ with $\tilde\phi_k = 1$ on $\Supp(\phi_k)$;
+    since $\Trg : Z \to \cN'$ is a surjective local diffeomorphism,
+    choose likewise an at most countable locally finite cover $\{V_\ell\}_{\ell \in L}$ of $\cN'$ by precompact open sets,
+    each contained in the target of an open bisection $\cO_{f_\ell} \subset Z$ ($f_\ell : W_\ell \xrightarrow{\sim} V'_\ell \supset V_\ell$),
+    a subordinate smooth partition of unity $\{\psi_\ell\}_{\ell \in L}$,
+    and functions $\theta_\ell \in \Cinfty_c(V_\ell)$ with $\theta_\ell = 1$ on $\Supp(\psi_\ell)$.
+    Indexing both families by $J = K \sqcup L$,
+    define pairs $(x_j, y_j) \in A \times A$ by setting $x_j = \phi_k$,
+    $y_j = \tilde\phi_k \in \Cinfty_c(\cN) \subset A_1$ for $j = k \in K$,
+    and for $j = \ell \in L$ setting $x_j \in \Cinfty_c(Z^{-1})$ supported in $\cO_{f_\ell^{-1}}$ with $x_j(\Germ(f_\ell^{-1})_y) = \psi_\ell(y)$ and $y_j \in \Cinfty_c(Z)$ supported in $\cO_{f_\ell}$ with $y_j(\Germ(f_\ell)_u) = \theta_\ell(f_\ell(u))$.
+    
+    Then $\{\Src(\Supp(x_j))\}_{j \in J}$ and $\{\Trg(\Supp(y_j))\}_{j \in J}$ are locally finite in $\widetilde{\cN} = \cN \sqcup \cN'$,
+    every $x_j$ has target in $\cN$,
+    every $y_j$ has source in $\cN$,
+    and $\sum_{j \in J} x_j * y_j = \mathbf{1}_{\widetilde{\cN}}$ pointwise
+    (so $\sum_{j \in J} a * (x_j * y_j) = a$ and $\sum_{j \in J} (x_j * y_j) * a = a$ are finite sums for every $a \in A$).
+    Moreover,
+    $y_j * a * x_{j'} \in A_1$ for all $a \in A$ and $j, j' \in J$.
+    On the Hochschild chain complexes $C_q(A) = A^{\otimes (q+1)}$ and $C_q(A_1) = A_1^{\otimes (q+1)}$,
+    equipped for $q \ge 1$ with the bar boundary
+    $b'(a_0 \otimes \dots \otimes a_q) = \sum_{r=0}^{q-1} (-1)^r \, a_0 \otimes \dots \otimes (a_r * a_{r+1}) \otimes \dots \otimes a_q$
+    and the Hochschild boundary
+    $b(a_0 \otimes \dots \otimes a_q) = b'(a_0 \otimes \dots \otimes a_q) + (-1)^q \, (a_q * a_0) \otimes a_1 \otimes \dots \otimes a_{q-1}$
+    (with $b = b' = 0$ on $C_0$),
+    define $T : C_q(A) \to C_q(A_1)$ and $h_i : C_q(A) \to C_{q+1}(A)$ ($0 \le i \le q$) by
+    $$%
+      T(a_0 \otimes \dots \otimes a_q)
+      = \sum_{j_0, \dots, j_q \in J} (y_{j_0} * a_0 * x_{j_1}) \otimes \dots \otimes (y_{j_q} * a_q * x_{j_0}),
+      $$%
+    $$%
+      h_i(a_0 \otimes \dots \otimes a_q)
+      = \sum_{j_0, \dots, j_i \in J}
+      (a_0 * x_{j_0}) \otimes (y_{j_0} * a_1 * x_{j_1}) \otimes \dots \otimes (y_{j_{i-1}} * a_i * x_{j_i}) \otimes y_{j_i} \otimes a_{i+1} \otimes \dots \otimes a_q.
+      $$%
+    By local finiteness and compact support of each $a_r$,
+    both sums have only finitely many nonzero terms;
+    collapsing $\sum_{j \in J} x_j * y_j = \mathbf{1}_{\widetilde{\cN}}$ gives $b \circ T = T \circ b$,
+    and for $h = \sum_{i=0}^q (-1)^i h_i$ pairwise cancellation of the middle faces yields $bh + hb = \Id_{C_*(A)} - \iota_* \circ T$.
+    For $a_0, \dots, a_q \in A_1$,
+    all pairs $(x_j, y_j)$ with $j \in L$ vanish against $A_1$,
+    so $h$ restricts to $C_*(A_1)$ and gives $bh + hb = \Id_{C_*(A_1)} - T \circ \iota_*$.
+    Hence $\iota_* : HH_n(A_1) \xrightarrow{\sim} HH_n(A)$ is an isomorphism for all $n \ge 0$.
+    
+    Both $A_1$ and $A$ are $H$-unital:
+    for any $b'$-cycle $z = \sum_r c_r\,a_0^{(r)} \otimes \dots \otimes a_q^{(r)} \in C_q(A)$,
+    choosing $\chi \in \Cinfty_c(\widetilde{\cN}) \subset A$ equal to $1$ on $\bigcup_r \Src(\Supp(a_0^{(r)}))$ satisfies $\chi * a_0^{(r)} = a_0^{(r)}$ and hence $b'(\chi \otimes z) = z$
+    (and similarly for $A_1$).
+    Inductive application of the five lemma to Connes's $SBI$ long exact sequence for $H$-unital algebras \cite{Lod98} yields isomorphisms $\iota_* : HC_n(A_1) \xrightarrow{\sim} HC_n(A)$ for all $n \ge 0$.
+    Dualizing over the field $\CC$ gives isomorphisms $\iota^* : HC^n(A) \xrightarrow{\sim} HC^n(A_1)$ commuting with the periodicity operator $S : HC^n \to HC^{n+2}$,
+    and taking the direct limit $\varinjlim_S$ yields the isomorphism $\iota^* : HP^{p \bmod 2}(A) \xrightarrow{\sim} HP^{p \bmod 2}(A_1)$
+    (and symmetrically for $(\iota')^*$).
+    
+    Denote by $\Phi_{ab} = (\iota_{ab, b})^* \circ (\iota_{ab, a}^*)^{-1} : HP^{p \bmod 2}(\Cinfty_c(\GG_a)) \xrightarrow{\sim} HP^{p \bmod 2}(\Cinfty_c(\GG_b))$ the resulting isomorphism for any two representatives $(\cF_a, \cP_a), (\cF_b, \cP_b) \in \mathfrak{s}$
+    (depending only on $\cF_a, \cF_b$, since $\GG_{ab}$ is the full groupoid of $\cN_a \sqcup \cN_b$).
+    For any three representatives $a = 1, 2, 3$,
+    forming the full groupoid $\GG_{123}$ on $\cN_1 \sqcup \cN_2 \sqcup \cN_3$ with clopen inclusions $j_{ab} : \Cinfty_c(\GG_{ab}) \hookrightarrow \Cinfty_c(\GG_{123})$ and $j_a = j_{ab} \circ \iota_{ab, a}$,
+    all induced maps on $HP^{p \bmod 2}$ are isomorphisms
+    (applying the argument above to $\cN_1 \subset \cN_1 \sqcup (\cN_2 \sqcup \cN_3)$ and using $j_1^* = \iota_{12,1}^* \circ j_{12}^*$),
+    so
+    $$%
+      \Phi_{23} \circ \Phi_{12}
+      = \big(j_3^* (j_{23}^*)^{-1} j_{23}^* (j_2^*)^{-1}\big)
+      \big(j_2^* (j_{12}^*)^{-1} j_{12}^* (j_1^*)^{-1}\big)
+      = j_3^* (j_1^*)^{-1}
+      = \Phi_{13}.
+      $$%
+    Taking three identical copies of $(\cF, \cP)$ gives $\Phi_{11} \circ \Phi_{11} = \Phi_{11}$,
+    hence $\Phi_{11} = \Id$ and $\Phi_{21} = \Phi_{12}^{-1}$.
+    Thus $HP^{p \bmod 2}(\mathfrak{s})$ is canonically well-defined.
+    Moreover,
+    for every closed $\beta \in \DForms^{n-p}(X)$,
+    extension by zero $\iota : \DForms_c^*(\GG) \hookrightarrow \DForms_c^*(\widetilde{\GG})$ is a differential graded algebra homomorphism with $\iota(\eta)|_{\cN} = \eta|_{\cN}$,
+    $\iota(\eta)|_{\cN'} = 0$,
+    and $\widetilde{\Eval}^*(\beta)|_{\cN} = \Eval^*(\beta) = \beta_{\cN}$;
+    hence $\iota^*(\tilde\tau_\beta) = \tau_\beta$ and $(\iota')^*(\tilde\tau_\beta) = \tau'_\beta$ identically at the cochain level
+    (with both vanishing on $1$ when $p = 0$),
+    so $\Phi_{ab}([\tau_\beta]) = [\tau'_\beta]$ and the maps $\HDR^{n-p}(X) \to HP^{p \bmod 2}(\mathfrak{s})$ are canonical.
+    
+    (3) Pushing $(\cF, \cP)$ forward along $f \in \Diff(X)$ leaves $\cN$,
+    $\cP$,
+    $\GG$,
+    and the equivalence relation identically unchanged,
+    so $[\fA(f \cdot \mathfrak{s})]_M = [\fA(\mathfrak{s})]_M$.
+    
+    For a nonempty second countable $n$-quasifold $X$,
+    let $(\cF, \cP)$ be the canonical quasi-analytic foliage atlas built from a countable quasifold atlas $\{f_i : \RR^n/\Gamma_i \supset U_i \xrightarrow{\sim} V_i \subset X\}_{i \in I}$ as in \art{art:Elementary properties of foliages}
+    (with $F_i = f_i \circ \Class_i \restriction \tilde U_i$),
+    and let $(\cF', \cP')$ be any foliage atlas of $X$
+    (necessarily of dimension $n$ by \art{art:Elementary properties of foliages}~(2)).
+    Given any $\nu' = (F', r'_0) \in \cN'$ with $x = F'(r'_0) \in V_i$,
+    since $V_i$ is D-open and $\Class_i : \tilde U_i \to U_i$ is a subduction,
+    there is a smooth local lift $\psi : B' \to \tilde U_i$ on an open ball $B' \subset \Domain(F')$ around $r'_0$ satisfying $F_i \circ \psi = F' \restriction B'$.
+    Setting $r_0 = \psi(r'_0)$,
+    since $\cF'$ is a covering generating family and $\cP'$ is transitive on fibers,
+    there is a smooth local lift $\tilde\chi : B \to \Domain(F')$ on an open ball $B \subset \tilde U_i$ around $r_0$ with $\tilde\chi(r_0) = r'_0$ and $F' \circ \tilde\chi = F_i \restriction B$.
+    On a small connected ball $B_0 \subset B$ around $r_0$ with $\tilde\chi(B_0) \subset B'$,
+    we have $\psi(\tilde\chi(r)) \in \Gamma_i \cdot r$ for all $r \in B_0$;
+    since $\Gamma_i \subset \Aff(\RR^n)$ is countable,
+    the Baire Category Theorem gives $\Der^2(\psi \circ \tilde\chi) \equiv 0$ on a dense open set and hence everywhere on $B_0$,
+    so $\psi \circ \tilde\chi = \gamma_0 \in \Gamma_i$ on $B_0$.
+    Thus $\Der(\psi)_{r'_0} \circ \Der(\tilde\chi)_{r_0} = \Der(\gamma_0)_{r_0}$ is invertible,
+    and since both maps act between open subsets of $\RR^n$,
+    the inverse function theorem shows that $\psi$ (near $\nu'$) and $\tilde\chi$ (near $r_0$) are local diffeomorphisms lifting $\Id_X$.
+    The exact same argument starting from any $r_0 \in \tilde U_i$
+    (adjusting $\psi$ by an element of $\Gamma_i$ so that $\psi(\tilde\chi(r_0)) = r_0$)
+    gives a local diffeomorphism around every point of $\cN$ into $\cN'$ lifting $\Id_X$.
+    Conjugating locally into $\cN$ via $\psi$ shows that $(\cF', \cP')$ is quasi-analytic,
+    and extracting countable covers of $\cN$ and $\cN'$ by domains of such local diffeomorphisms generates $\cP'' \supset \cP \coprod \cP'$ witnessing $(\cF', \cP') \sim (\cF, \cP)$.
+    Hence $\Struct_{\mathrm{qa}}(X)$ is a singleton.
+
+    Finally,
+    in \art{art:Counterexample 1},
+    $\GG(\Gamma)$ and $\GG(\Gamma')$ are not Morita-equivalent,
+    so $[(\cF, \Gamma)] \neq [(\cF, \Gamma')]$ in $\Struct_{\mathrm{ex}}(X)$ by~(1).
+    In \art{art:Counterexample 2},
+    for any integer $r \ge 1$,
+    any smooth local lift $\varphi : ]-\epsilon, \epsilon[ \to \RR$ ($0 < \epsilon \le 1$) of $f^r$ satisfies $\varphi(0) = 0$ and $\varphi(x) = x^\alpha$ on $]0, \epsilon[$ with $\alpha = 3^{r+\ell} 5^\ell$ for a constant $\ell \in \ZZ$:
+    if $\ell \ge 0$,
+    then $\alpha \ge 3^r \ge 3$ and $\varphi'(0) = 0$;
+    if $\ell \le -1$,
+    then $\alpha > 0$ has reduced denominator divisible by $5^{-\ell} \ge 5$ and hence $\alpha \notin \ZZ$,
+    so $\varphi^{(\lceil \alpha \rceil)}(x)$ diverges as $x \to 0^+$ and $\varphi$ is not smooth at $0$.
+    The same argument applies to $f^{-r}$ ($r \ge 1$) with $3$ and $5$ interchanged.
+    Thus no $f^r$ ($r \neq 0$) lifts to a local diffeomorphism around $0$ of either orientation,
+    and since $\tilde f(x) = x^3$ and $\hat g(y) = y^5$ are strictly increasing,
+    the orientation $\der x$ is preserved as well;
+    hence the classes $[(f^k \circ \cF, \cP)]$ ($k \in \ZZ$) are pairwise distinct in $\Struct_{\mathrm{qa}}(X)$
+    (and in $\Struct_{\mathrm{qa}}^{\mathrm{or}}(X)$),
+    all lying in the single $\Diff(X)$-orbit of $[(\cF, \cP)]$.
+  \end{proof}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Section — Relation to Neighboring Approaches
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \section{Relation to Neighboring Approaches}
+  \label{sec:Relation to Neighboring Approaches}
+  
+  Before concluding,
+  we situate foliages alongside several neighboring frameworks in foliation theory,
+  diffeology,
+  stack theory,
+  and noncommutative geometry,
+  in order to clarify both what each approach achieves beyond the present paper and where the diffeological viewpoint offers a distinct perspective.
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Art. Comparison with neighboring frameworks
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{article}
+    \artlabel[Comparison with neighboring frameworks]
+    \label{art:Comparison with neighboring frameworks}
+    Readers familiar with foliations or noncommutative geometry may naturally ask why one should work with a diffeological leaf space $X$ when pseudogroups,
+    differentiable stacks,
+    and \'etale Lie groupoids already capture the transverse geometry of a foliation.
+    The differences are largely about which object is taken as primary,
+    which morphisms are allowed,
+    and which invariants are actually determined by the chosen structure.
+    
+    \begin{enumerate}
+      \item {\em Pseudogroup realization.}
+      Given a pseudogroup of local diffeomorphisms on a manifold,
+      Haefliger \cite{Hae84} formalized the problem of realizing it as the holonomy pseudogroup of a regular foliation on a {\em compact} manifold,
+      identifying compact generation as a necessary condition;
+      Meigniez \cite{Mei10} showed that compact generation is not sufficient in general.
+      By contrast,
+      our realization theorem \art{art:Realization of foliages} places no compactness requirement on the ambient $(n+2)$-manifold $M$ and applies to any countable atlas $(\cF, \cP)$.
+      Its point is not to refine compact realization,
+      but to establish the exact diffeological equivalence $\cL \simeq X$ identifying $\Category{Foliages}$ as the essential image of spaces of leaves of regular foliations inside $\Category{Diffeology}$.
+      
+      \item {\em Basic cohomology and singular foliations.}
+      For a given regular foliation $(M, \cL)$,
+      Hector,
+      Mac\'{\i}as-Virg\'os,
+      and Sanmart\'{\i}n-Carb\'on \cite{HMVS11} proved that $\pi^* : \DForms^*(\cL) \to \DForms^*_b(M, \cL)$ is an isomorphism of cochain complexes,
+      and Miyamoto \cite{Miy23} extended this isomorphism to broad classes of {\em singular} foliations
+      (including those with leaves forming submanifolds by dimension and those induced by linearizable Lie groupoids).
+      Leaf spaces of such singular foliations generally lie outside $\Category{Foliages}$
+      (for instance whenever their diffeological dimension jumps, unlike \art{art:Elementary properties of foliages}, or when branching occurs).
+      On the regular side,
+      our descent theorem \art{art:Descent of invariant differential forms} complements \cite{HMVS11, Miy23} by removing the ambient foliated manifold $M$ altogether:
+      the identification $\DForms^*(X) \cong \DForms^*(\cN)^{\cP}$ holds unconditionally on any foliage $X$,
+      and automatically yields full $\GG$-invariance of pulled-back forms and orientations.
+      
+      \item {\em Quasifolds and lift-complete Lie groupoids.}
+      Lin and Miyamoto \cite{LM24} proved that,
+      under mild completeness hypotheses,
+      the diffeological leaf space of a Killing Riemannian foliation is a quasifold,
+      with holonomy groupoid locally Morita-equivalent to an affine action groupoid.
+      Our definition moves in the opposite direction,
+      enlarging $\Category{Quasifolds}$ to $\Category{Foliages}$ so as to include non-quasifold leaf spaces such as geodesic trajectory spaces of compact hyperbolic surfaces.
+      In a closely related direction,
+      Miyamoto \cite{Miy26} introduced {\em lift-complete} Lie groupoids
+      (which include effective quasifold groupoids and \'etale holonomy groupoids of Riemannian foliations,
+      governed by complete quasi-analytic pseudogroups)
+      and showed that the quotient functor from the Hilsum--Skandalis category of Lie groupoids to $\Category{Diffeology}$ restricts to an equivalence between lift-complete Lie groupoids
+      (with isomorphism classes of surjective submersive bibundles)
+      and quasi-\'etale diffeological spaces
+      (with surjective local subductions).
+      In particular,
+      the Morita class of a lift-complete Lie groupoid is determined by its diffeological orbit space.
+      Our two counterexamples illustrate what happens beyond that regime:
+      in \art{art:Counterexample 1} quasi-analyticity fails and the diffeology no longer determines the Morita class of $\GG(\cP)$ or of its full $\CC^*$-algebra,
+      while in \art{art:Counterexample 2} the holonomy generator $\phi(x) = x^{15}$ is quasi-analytic yet incomplete
+      (its domain omits $0$),
+      allowing a diffeological diffeomorphism with no local diffeomorphism lift.
+      
+      \item {\em Differentiable stacks.}
+      In the stack viewpoint \cite{Moe02, WW24},
+      a leaf space is encoded by a Morita equivalence class of \'etale Lie groupoids,
+      and morphisms are principal bibundles rather than ordinary smooth maps.
+      As shown in \cite{WW24},
+      passing to the orbit space yields a left adjoint sending a stack to its diffeological coarse moduli space,
+      agreeing with basic forms under suitable hypotheses.
+      Stacks retain non-Hausdorff germs and enforce local lifting of equivalences by definition,
+      so the phenomena of \art{art:Counterexample 1} and \art{art:Counterexample 2} cannot occur there;
+      the trade-off is that a groupoid presentation remains primary.
+      Working in $\Category{Diffeology}$ reverses that priority:
+      the point-set quotient $X$ carries the smooth structure and differential forms intrinsically,
+      while the structure groupoid $\GG$ is reconstructed from a foliage atlas rather than postulated.
+      
+      \item {\em Groupoid $\CC^*$-algebras and cyclic homology.}
+      Connes \cite{Con82, Con85},
+      Renault \cite{JR80},
+      and Crainic and Moerdijk \cite{CM01} take a foliated manifold $(M, \cL)$ or an \'etale Lie groupoid $\GG$ as their starting point.
+      In particular,
+      \cite{CM01} proves Morita invariance of cyclic homology for foliation groupoids and computes it via sheaf and classifying-space cohomology,
+      while Exel \cite{Exe11} analyzes the subtleties separating full and reduced $\CC^*$-algebras in the non-Hausdorff \'etale setting.
+      The present paper does not construct spectral triples,
+      new $K$-theory computations,
+      or a complete determination of $HP_*(\Cinfty_c(\GG))$ in the style of \cite{CM01}.
+      Its aim is complementary:
+      starting solely from a commutative foliage $X$ equipped with an oriented quasi-analytic atlas $(\cF, \cP)$,
+      we derive the convolution algebra,
+      the $\CC^*$-algebra $\fA(\GG)$,
+      Morita-compatible semifinite traces \art{art:Canonical traces},
+      and explicit Morita-invariant linear maps $\HDR^{n-p}(X) \to HP^{p \bmod 2}(\Cinfty_c(\GG))$ \art{art:Cyclic cocycles and periodic cyclic cohomology}, \art{art:Canonical invariants} directly from diffeological forms on $X$
+      ---~as illustrated by the explicit formulas for $\Geod(\Torus^2)$ in \art{art:Geodesics of the 2-torus}~---
+      and we delimit explicitly,
+      via \art{art:Counterexample 1} and \art{art:Counterexample 2},
+      where diffeological invariance breaks down.
+    \end{enumerate}
+  \end{article}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Section — Conclusion
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \section*{Conclusion}
+  \label{sec:Conclusion}
+  
+  In a broader perspective,
+  this work closes a loop opened in 1983 with the study of the irrational torus \cite{DIZ83},
+  where the diffeological classification of $\Torus_\alpha$ was first observed to coincide with the strong Morita classification of the irrational rotation algebras $A_\alpha$ \cite{Rie81}.
+  By isolating the full subcategory $\Category{Foliages}$ of $\Category{Diffeology}$,
+  we have shown that diffeology captures precisely,
+  up to diffeomorphism,
+  all spaces of leaves of regular foliations on second countable Hausdorff manifolds as intrinsic categorical objects.
+  On the differential-geometric side,
+  differential forms descend unconditionally along the nebula,
+  recovering basic cohomology and unifying symplectically generated parasymplectic leaf spaces.
+  On the noncommutative-geometric side,
+  within the quasi-analytic compatible regime,
+  diffeology intrinsically recovers the central invariants of Connes's foliation construction
+  ---~the \'etale structure groupoid,
+  the strong Morita class of its $\CC^*$-algebra,
+  its canonical semifinite traces,
+  and periodic cyclic cohomology classes associated with diffeological de Rham cohomology~---
+  illustrated explicitly by the space of geodesic trajectories $\Geod(\Torus^2)$ of the flat $2$-torus.
+  
+  At the same time,
+  our two counterexamples delimit the exact boundary of this correspondence:
+  without quasi-analyticity,
+  the diffeology of the leaf space no longer determines the foliation $\CC^*$-algebra up to strong Morita equivalence \art{art:Counterexample 1};
+  and even in the real-analytic quasi-analytic setting,
+  diffeological diffeomorphisms need not lift to local diffeomorphisms of transversals \art{art:Counterexample 2}.
+  In \art{art:Counterexample 2},
+  the two incompatible atlases still yield abstractly isomorphic structure groupoids.
+  In the language of \art{art:Equivalence of foliage atlases},
+  this leaves an intriguing open question:
+  can the orbit set $\Struct_{\mathrm{qa}}(X)/\Diff(X)$ have more than one element,
+  and can two distinct orbits yield non-Morita-equivalent $\CC^*$-algebras?
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Acknowledgements
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \section*{Acknowledgements}
+  I thank the Hebrew University of Jerusalem for its continuous academic support.
+  I acknowledge the use of AI assistants Gemini (Google) and DeepSeek (\begin{CJK}{UTF8}{gbsn}深度求索\end{CJK}) in the preparation of this article.
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: Bibliography
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \begin{thebibliography}{HMVS11}
+    
+    \bibitem[Con82]{Con82}
+    Alain Connes,
+    \textit{A survey of foliations and operator algebras},
+    Operator Algebras and Applications, Part~I (Kingston, Ont., 1980),
+    Proc. Sympos. Pure Math., \textbf{38}, pp.\,521--628,
+    Amer. Math. Soc., Providence, RI, 1982.
+    
+    \bibitem[Con85]{Con85}
+    \bysame,
+    \textit{Non-commutative differential geometry},
+    Publications Math\'ematiques de l'IH\'ES, \textbf{62}, pp.\,41--144, 1985.
+    
+    \bibitem[CM01]{CM01}
+    Marius Crainic and Ieke Moerdijk,
+    \textit{Foliation groupoids and their cyclic homology},
+    Advances in Mathematics, \textbf{157}(2), pp.\,177--197, 2001.
+    
+    \bibitem[DIZ83]{DIZ83}
+    Paul Donato and Patrick Iglesias,
+    \textit{Exemple de groupes diff\'erentiels : flots irrationnels sur le tore},
+    Preprint CPT-83/P.1524, Centre de Physique Th\'eorique, Marseille, 1983;
+    published as \textit{Exemples de groupes diff\'eologiques : flots irrationnels sur le tore},
+    C.~R. Acad. Sci. Paris S\'er.~I Math., \textbf{301}(4), pp.\,127--130, 1985.\\
+    Available at \url{http://math.huji.ac.il/~piz/documents/EDGDFISLT.pdf}.
+    
+    \bibitem[Exe11]{Exe11}
+    Ruy Exel,
+    \textit{Non-Hausdorff \'etale groupoids},
+    Proceedings of the AMS, \textbf{139}(3), pp.\,897--907, 2011.
+    
+    \bibitem[Hae84]{Hae84}
+    Andr\'e Haefliger,
+    \textit{Groupo\"ides d'holonomie et classifiants},
+    in \textit{Structure transverse des feuilletages},
+    Ast\'erisque, \textbf{116}, pp.\,70--97, Soci\'et\'e Math\'ematique de France, 1984.
+    
+    \bibitem[HMVS11]{HMVS11}
+    Gilbert Hector, Enrique Mac\'{\i}as-Virg\'os, and Esperanza Sanmart\'{\i}n-Carb\'on,
+    \textit{De Rham cohomology of diffeological spaces and foliations},
+    Indagationes Mathematicae (N.S.), \textbf{21}(3--4), pp.\,212--220, 2011.
+    
+    \bibitem[PIZ13]{PIZ13}
+    Patrick Iglesias-Zemmour,
+    \textit{Diffeology},
+    Mathematical Surveys and Monographs AMS, \textbf{185}, 2013.
+    Revised print as \textit{Diffeology} (\begin{CJK}{UTF8}{gbsn}广义微分几何\end{CJK}), Beijing: Beijing World Publishing Corp. \& Amer. Math. Soc., 2022.
+    
+    \bibitem[PIZ26]{PIZ26}
+    \bysame,
+    \textit{Lectures on Diffeology},
+    Revised preprint edition (2026) archived at\\
+    {\small \url{https://github.com/p-i-z/Diffeology-Archives/tree/main/Monographs/2026-Lectures-on-Diffeology}}.
+        
+    \bibitem[IKZ10]{IKZ10}
+    Patrick Iglesias, Yael Karshon, and Moshe Zadka,
+    \textit{Orbifolds as diffeologies},
+    Transactions of the AMS, \textbf{362}(6), pp.\,2811--2831, 2010.
+    
+    \bibitem[IZL18]{IZL18}
+    Patrick Iglesias-Zemmour and Jean-Pierre Laffineur,
+    \textit{Noncommutative geometry and diffeology: The case of orbifolds},
+    Journal of Noncommutative Geometry, \textbf{12}(4), pp.\,1551--1572, 2018.
+    
+    \bibitem[IZP21]{IZP21}
+    Patrick Iglesias-Zemmour and Elisa Prato,
+    \textit{Quasifolds, diffeology and noncommutative geometry},
+    Journal of Noncommutative Geometry, \textbf{15}(2), pp.\,735--759, 2021.
+    
+    \bibitem[Jor82]{Jor82}
+    Henri Joris,
+    \textit{Une $\Cinfty$-application non-immersive qui poss\`ede la propri\'et\'e universelle des immersions},
+    Archiv der Mathematik, \textbf{39}(3), pp.\,269--277, 1982.
+    
+    \bibitem[Law74]{Law74}
+    Herbert Lawson,
+    \textit{Foliations},
+    Bulletin of the AMS, \textbf{80}(3), pp.\,369--418, 1974.
+    
+    \bibitem[LM24]{LM24}
+    Yi Lin and David Miyamoto,
+    \textit{Riemannian foliations and quasifolds},
+    Mathematische Zeitschrift, \textbf{308}(3), Article~49, 2024.
+    
+    \bibitem[Lod98]{Lod98}
+    Jean-Louis Loday,
+    \textit{Cyclic Homology},
+    2nd ed., Grundlehren der mathematischen Wissenschaften, \textbf{301}, Springer-Verlag, Berlin, 1998.
+    
+    \bibitem[Mei10]{Mei10}
+    Ga\"el Meigniez,
+    \textit{A compactly generated pseudogroup which is not realizable},
+    Journal of the Mathematical Society of Japan, \textbf{62}(4), pp.\,1205--1218, 2010;
+    Corrigendum, \textit{ibid.}, \textbf{74}(2), pp.\,681--682, 2022.
+    
+    \bibitem[Miy23]{Miy23}
+    David Miyamoto,
+    \textit{The basic de Rham complex of a singular foliation},
+    International Mathematics Research Notices, \textbf{2023}(8), pp.\,6364--6401, 2023.
+    
+    \bibitem[Miy26]{Miy26}
+    \bysame,
+    \textit{Lie groupoids determined by their orbit spaces},
+    Journal of Noncommutative Geometry, published online first, 2026. DOI:~10.4171/JNCG/687.
+    
+    \bibitem[Moe02]{Moe02}
+    Ieke Moerdijk,
+    \textit{Orbifolds as groupoids: an introduction},
+    Contemporary Mathematics, \textbf{310}, pp.\,205--222, Amer. Math. Soc., Providence, RI, 2002.
+    
+    \bibitem[MRW87]{MRW87}
+    Paul Muhly, Jean Renault, and Dana Williams,
+    \textit{Equivalence and isomorphism for groupoid $\CC^*$-algebras},
+    Journal of Operator Theory, \textbf{17}(1), pp.\,3--22, 1987.
+    
+    \bibitem[EP01]{EP01}
+    Elisa Prato,
+    \textit{Simple non-rational convex polytopes via symplectic geometry},
+    Topology, \textbf{40}, pp.\,961--975, 2001.
+    
+    \bibitem[JR80]{JR80}
+    Jean Renault,
+    \textit{A groupoid approach to $\CC^*$-algebras},
+    Lecture Notes in Mathematics, \textbf{793}, Springer-Verlag, Berlin--Heidelberg--New York, 1980.
+    
+    \bibitem[Rie74]{Rie74}
+    Marc A. Rieffel,
+    \textit{Induced representations of $\CC^*$-algebras},
+    Advances in Mathematics, \textbf{13}, pp.\,176--257, 1974.
+    
+    \bibitem[Rie81]{Rie81}
+    \bysame,
+    \textit{$\CC^*$-algebras associated with irrational rotations},
+    Pacific Journal of Mathematics, \textbf{93}(2), pp.\,415--429, 1981.
+    
+    \bibitem[WW24]{WW24}
+    Jordan Watts and Seth Wolbert,
+    \textit{Diffeological coarse moduli spaces of stacks over manifolds},
+    in \textit{Recent Advances in Diffeologies and Their Applications},
+    Contemporary Mathematics, \textbf{794}, pp.\,161--178, Amer. Math. Soc., Providence, RI, 2024.
+    
+  \end{thebibliography}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% MARK: End Document
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}
+
