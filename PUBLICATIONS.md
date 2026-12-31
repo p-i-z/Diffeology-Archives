@@ -34,8 +34,8 @@
   - [2025-On-The-Diffeology-of-Orbit-Spaces](Papers/2025-On-The-Diffeology-of-Orbit-Spaces/) — *updated 2026-05-08*
   - [2025-The-Boman-Paradox](Papers/2025-The-Boman-Paradox/) — *updated 2026-04-10*
   - [2025-Why-Diffeology](Papers/2025-Why-Diffeology/) — *updated 2026-01-02*
-  - [2026-Geometric-Quantization-by-Paths-Part-II](Papers/2026-Geometric-Quantization-by-Paths-Part-II/) — *updated 2026-10-02*
-  - [2026-Geometric-Quantization-by-Paths-Part-III](Papers/2026-Geometric-Quantization-by-Paths-Part-III/) — *updated 2026-02-01*
+  - [2026-Geometric-Quantization-by-Paths-Part-II](Papers/2026-Geometric-Quantization-by-Paths-Part-II/) — *updated 2026-12-31*
+  - [2026-Geometric-Quantization-by-Paths-Part-III](Papers/2026-Geometric-Quantization-by-Paths-Part-III/) — *updated 2026-12-31*
   - [2027-Foliages-and-Noncommutative-Geometry](Papers/2027-Foliages-and-Noncommutative-Geometry/) — *updated 2026-12-31*
 - [**Project-Log/**](Project-Log/)
 <!-- TREE:END -->
