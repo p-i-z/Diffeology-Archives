@@ -37,9 +37,10 @@ The extension to arbitrary connected (non-simply connected) spaces—yielding an
 
 ## Files in this Directory
 
-* `GQBP-I.tex`: The complete LaTeX source file for the paper.
-* `Figures/`: Contains the figures for the paper.
-
+* `GQBP-I.tex`: The complete LaTeX source file for the preprint.
+* `Figures/`: Contains the figures for the preprint.
+* `GQBP-I.pdf/`: The PDF of the preprint.
+* 
 ## 🛠️ Archival Notes
 
 * **Download this folder:** 📦 [Click here to download this paper (.zip)](https://downgit.github.io/#/home?url=https://github.com/p-i-z/Diffeology-Archives/tree/main/Papers/2025-Geometric-Quantization-by-Paths-Part-I/)
