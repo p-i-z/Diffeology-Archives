@@ -3,7 +3,7 @@
 %%  PROJECT: Bosonic and Fermionic Singularities
 %%
 %%  Created by Patrick Iglesias-Zemmour
-%%  Date: December 2025
+%%  Date: December 2025 (Revised December 2026)
 %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -22,10 +22,14 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage[cal=scr,uppercase = upright,greekfamily = didot,greeklowercase = upright,utopia]{mathdesign}
+\usepackage[supspaced=.04em]{superiors}
 
 % Standard Diffeology Macros
-\newcommand{\RR}{\pmb{R}}
-\newcommand{\ZZ}{\pmb{Z}}
+\newcommand{\RR}{\mathbf{R}}
+\newcommand{\CC}{\mathbf{C}}
+\newcommand{\ZZ}{\mathbf{Z}}
 \newcommand{\Ci}{\mathrm{C}^\infty}
 \newcommand{\cD}{\mathcal{D}}
 \newcommand{\cS}{\mathcal{S}}
@@ -35,8 +39,12 @@
 \renewcommand{\P}{\mathrm{P}}
 \newcommand{\U}{\mathrm{U}}
 \newcommand{\V}{\mathrm{V}}
+\newcommand{\W}{\mathrm{W}}
 \newcommand{\X}{\mathrm{X}}
+\newcommand{\Y}{\mathrm{Y}}
 \newcommand{\Z}{\mathrm{Z}}
+\newcommand{\OO}{\mathrm{O}}
+\newcommand{\id}{\mathrm{id}}
 \newcommand{\dx}{d\!x}
 \newcommand{\dy}{d\!y}
 \newcommand{\dt}{d\!t}
@@ -51,33 +59,14 @@
 \newcommand{\Hess}{\mathrm{Hess}}
 \newcommand{\Paths}{\mathrm{Paths}}
 
-% Environments
-
-\newtheoremstyle{article}% ⟨name⟩
-{7pt}%  ⟨Space above⟩
-{7pt}%  ⟨Space below⟩
-{}%      ⟨Body font⟩
-{0pt}%  ⟨Indent amount⟩
-{\bf}%  ⟨Theorem head font⟩
-{.\ }%  ⟨Punctuation after theorem head⟩
-{0pt}%  ⟨Space after theorem head⟩
-{}%     ⟨Theorem head spec (can be left empty, meaning ‘normal’)⟩
-
-\theoremstyle{article}
-\newtheorem{article}{}
-\newtheorem{theorem}{Theorem}
-
-\newcommand{\artlabel}[1]{{\textbf{#1}}.}
-
-\renewenvironment{proof}{\noindent \textit{Proof.}} {\nolinebreak\hfill $\square$}
-
-\newtheorem{lemma}{Lemma}
-\newtheorem{thm}{Theorem}
-
-% Caligraphy
-\usepackage{microtype}
-\usepackage[cal=scr,uppercase = upright,greekfamily = didot,greeklowercase = upright,utopia]{mathdesign}
-\usepackage[supspaced=.04em]{superiors}
+% Theorem-like environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
 
 \linespread{1.1}
 
@@ -90,19 +79,23 @@
   \title[Bosonic and Fermionic Singularities]{Bosonic and Fermionic Singularities\\ in Diffeology}
   
   \author{Patrick Iglesias-Zemmour}
-  \date{December 2025}
+  \date{December 2025; revised December 2026}
   
-  \address{Einstein Institute of Mathematics,
-  The Hebrew University of Jerusalem,
-  Campus Givat Ram,
+  \address{Einstein Institute of Mathematics,\\
+  The Hebrew University of Jerusalem,\\
+  Campus Givat Ram,\\
   9190401 Israel.}
   \email{piz@math.huji.ac.il}
   \urladdr{http://math.huji.ac.il/~piz}
   
-  \thanks{The author thanks the Hebrew University of Jerusalem, Israel, for his continuous academic support. He is also grateful for the stimulating discussions and assistance provided by the AI assistant Gemini (Google).}
+  \thanks{The author thanks the Hebrew University of Jerusalem,
+  Israel,
+  for its continuous academic support.
+  He is also grateful for the stimulating discussions and assistance provided by the AI assistant Gemini (Google) during the preparation of this manuscript,
+  and lastly to DeepSeek for fine tuning and final rendering.}
   
   \subjclass[2020]{Primary 58A40; Secondary 58A10, 58A32, 53A45, 58K70.}
-  \keywords{Diffeology, Differential spaces, Manifolds with corners, Differential forms, Symmetric tensors, Singularities, Singular capacity.}
+  \keywords{Diffeology, Differential spaces, Orbifolds, Manifolds with corners, Differential forms, Symmetric tensors, Singularities, Singular capacity.}
   
   \maketitle
   
@@ -111,426 +104,846 @@
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   
   \begin{abstract}
-    We explore the differential geometry of the quadrant $\C_2 = [0,\infty[^2$,
-    equipped with the subset diffeology of $\RR^2$.
-    We show a striking dichotomy between differential forms and symmetric tensors.
-    While differential forms on $\C_2$ are simply restrictions of smooth forms on $\RR^2$ (a ``fermionic'' behavior where singularities are hidden),
-    symmetric tensors exhibit a ``bosonic'' behavior where singularities accumulate.
-    We prove a decomposition theorem identifying exactly the singular parts:
-    they are purely axial.
-    Surprisingly,
-    the mixed interaction term is forced to be regular by the symmetries of the corner.
+    We investigate differential forms and covariant tensors on the orbifold half-line $\Delta_1 = \RR/\{\pm 1\}$ and the orbifold quadrant $\Delta_1^2 = \RR^2/(\ZZ_2 \times \ZZ_2)$,
+    and we contrast them with the subset diffeologies $\Delta = [0,\infty[ \subset \RR$ and $\C_2 = [0,\infty[^2 \subset \RR^2$.
+    On $\Delta_1$ and $\Delta_1^2$,
+    we establish a sharp dichotomy between differential forms and symmetric tensors.
+    While differential forms are simply restrictions of smooth ambient forms
+    (a ``fermionic'' behavior governed by antisymmetry),
+    symmetric tensors exhibit a ``bosonic'' behavior in which singularities survive.
+    We prove a decomposition theorem on $\Delta_1^2$ showing that the singular parts of symmetric $2$-tensors are purely axial:
+    the mixed cross-term is forced to be regular by the symmetries of the corner.
+    We characterize the Riemannian metrics on $\Delta_1$,
+    showing that the singular tensor $\dx^2/(4x)$ is in fact the canonical flat orbifold metric.
+    We also classify covariant $k$-tensors on $\Delta_1$ via the notion of \emph{singular capacity} $\kappa(k) = \lfloor k/2 \rfloor$.
     Finally,
-    we introduce the notion of \emph{singular capacity} to quantify the order of singularity a tensor can support.
+    we prove that on the subset diffeologies $\Delta$ and $\C_2$,
+    as well as on the higher quotient half-lines $\Delta_n = \RR^n/\OO(n)$ for $n \ge 2$,
+    all covariant singularities vanish.
+    Consequently,
+    symmetric $2$-tensors distinguish the orbifold half-line $\Delta_1$ from all $\Delta_n$ ($n \ge 2$) and $\Delta$,
+    whereas differential forms cannot tell them apart.
   \end{abstract}
   
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   %% MARK: Introduction
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  \section*{Introduction}
+  \section{Introduction}
   
-  Diffeology offers a change of paradigm regarding singularities.
+  Diffeology offers a change of paradigm regarding singularities \cite{PIZ13,PIZ25}.
   Instead of defining smoothness via charts to a fixed local model,
-  diffeology tests the space via smooth parametrizations (plots).
-  A geometric object is smooth if its pullback by any smooth plot is smooth.
+  diffeology tests a space via smooth parametrizations (plots).
+  A geometric object is smooth if its pullback by every plot is smooth and compatible with reparametrizations.
   
   In this note,
-  we investigate how this definition interacts with the simplest singularities:
-  boundaries and corners.
-  We focus on two spaces:
-  the half-line $\Delta = [0,\infty[$ and the quadrant $\C_2 = [0,\infty[^2$,
-  both embedded in their respective Euclidean spaces.
+  we investigate how this perspective interacts with the simplest boundary and corner singularities:
+  the half-line $[0,\infty[$ and the quadrant $[0,\infty[^2$.
+  Crucially,
+  diffeology distinguishes several inequivalent smooth structures on $[0,\infty[$ \cite{PIZ25}.
+  At one end lies the orbifold half-line $\Delta_1 = \RR/\{\pm 1\}$,
+  equipped with the quotient diffeology of the square map $\sq(t) = t^2$;
+  at the other lies the subset half-line $\Delta = [0,\infty[ \subset \RR$,
+  equipped with the subset diffeology of $\RR$.
+  Between them sits the strict hierarchy of quotient half-lines $\Delta_n = \RR^n/\OO(n)$ induced by $\sq_n(v) = \|v\|^2$.
+  Similarly,
+  on the quadrant $[0,\infty[^2$,
+  the orbifold corner $\Delta_1^2 = \RR^2/(\ZZ_2 \times \ZZ_2)$ is strictly finer than the subset quadrant $\C_2 = [0,\infty[^2 \subset \RR^2$.
   
-  We find that the algebraic nature of the geometric object determines its ability to ``see'' the singularity.
-  We use the terminology ``Fermionic'' and ``Bosonic'' to highlight the contrast between the antisymmetric nature of forms (akin to the Pauli exclusion principle) and the symmetric nature of tensors (akin to Bose-Einstein accumulation).
+  On the orbifold spaces $\Delta_1$ and $\Delta_1^2$,
+  the algebraic symmetry of a covariant tensor determines whether it can ``see'' the boundary.
+  We use the terminology ``fermionic'' and ``bosonic'' to highlight the contrast between antisymmetry
+  (akin to the Pauli exclusion principle)
+  and symmetry
+  (akin to Bose--Einstein accumulation):
   \begin{enumerate}
-    \item \textbf{Fermionic behavior:} Differential forms are blind to the boundary.
-    The antisymmetry forces them to vanish on singular strata in a way that makes them indistinguishable from restrictions of ambient forms.
-    \item \textbf{Bosonic behavior:} Symmetric tensors detect the boundary.
-    The symmetry allows singular terms to survive.
-    However,
-    we show that this accumulation is strictly limited to the diagonal terms of the tensor.
+    \item \textbf{Fermionic behavior:} Differential forms are blind to the orbifold fold and corner.
+    Antisymmetry forbids repeating any coordinate differential $\dx_i$,
+    forcing every form to be the restriction of a smooth ambient form.
+    \item \textbf{Bosonic behavior:} Symmetric tensors detect the orbifold singularity.
+    Repeated differentials allow poles to survive.
+    On the orbifold quadrant $\Delta_1^2$,
+    however,
+    the $\ZZ_2 \times \ZZ_2$ corner symmetry imposes a selection rule on symmetric $2$-tensors:
+    singularities are strictly confined to the diagonal components $\dx^2$ and $\dy^2$,
+    while the off-diagonal term $\dx\dy$ is forced to be regular.
   \end{enumerate}
   
+  Equally striking is what happens when one passes from $\Delta_1$ and $\Delta_1^2$ to the higher quotients $\Delta_n$ ($n \ge 2$) or the subset diffeologies $\Delta$ and $\C_2$.
+  Once two-dimensional plots such as $(u,v) \mapsto u^2 + v^2$ belong to the diffeology,
+  every singular covariant tensor is eliminated.
+  Thus,
+  while smooth functions and differential forms are identical on $\Delta_1$,
+  $\Delta_n$ ($n \ge 2$),
+  and $\Delta$,
+  symmetric $2$-tensors separate the orbifold $\Delta_1$ from all the others.
+  
+  The paper is organized as follows.
+  Section~\ref{sec:half-line} develops the subduction descent criterion on $\Delta_1$,
+  recovers the regularity of differential forms,
+  and proves the decomposition theorem for symmetric $2$-tensors.
+  Section~\ref{sec:riemannian} recalls the diffeological definition of a Riemannian metric \cite{PIZ25} and characterizes all Riemannian metrics on $\Delta_1$.
+  Section~\ref{sec:quadrant} extends the analysis to the orbifold quadrant $\Delta_1^2$,
+  proving the regularity of forms and the axial selection rule for symmetric $2$-tensors.
+  Section~\ref{sec:capacity} classifies covariant $k$-tensors on $\Delta_1$ via \emph{singular capacity} and explains the directional capacity on $\Delta_1^n$.
+  Finally,
+  Section~\ref{sec:subset} contrasts these results with the subset diffeologies $\Delta$ and $\C_2$ and the higher quotients $\Delta_n$ ($n \ge 2$).
+  
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  %% MARK: The Half-Line
+  %% MARK: The Orbifold Half-Line
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  \section*{The Case of the Half-Line}
+  \section{The Orbifold Half-Line $\Delta_1$}
+  \label{sec:half-line}
   
-  Let $\Delta = [0,\infty[ \subset \RR$ equipped with the subset diffeology.
-  Let $x$ be the coordinate.
+  Recall that on a diffeological space $\X$,
+  a \emph{differential covariant $k$-tensor} $\tau \in \cT^k(\X)$ assigns to every plot $\P \colon \U \to \X$ a smooth covariant $k$-tensor $\tau(\P) \in \cT^k(\U)$ such that $\tau(\P \circ F) = F^*(\tau(\P))$ for every smooth map $F \colon \V \to \U$ between Euclidean domains.
+  The spaces of symmetric $k$-tensors $\cS^k(\X)$ and differential $k$-forms $\Omega^k(\X)$ are the symmetric and antisymmetric subspaces of $\cT^k(\X)$,
+  respectively.
+  For $1$-forms $\alpha$ and $\beta$,
+  we write $\alpha\beta = \frac{1}{2}(\alpha \otimes \beta + \beta \otimes \alpha)$ and $\alpha^2 = \alpha \otimes \alpha$.
   
-  \begin{article}\artlabel{Differential Forms}
-    It is a known result \cite{GIZ16} that the injection $j \colon \Delta \hookrightarrow \RR$ induces a surjection on differential forms.
-    Any $1$-form $\alpha$ on $\Delta$ is of the form $\alpha = f(x) \dx$ where $f$ is the restriction of a smooth function on $\RR$.
-    The boundary condition is handled by the ``fermionic'' nature of the form:
-    if a plot $\P(t)$ touches the boundary at $t_0$ (i.e., $\P(t_0)=0$),
-    then $\P'(t_0)=0$.
-    The pullback $\P^*(\alpha) = f(\P(t)) \P'(t) \dt$ vanishes naturally,
-    hiding any potential singularity.
-  \end{article}
+  If $\pi \colon \Y \to \X$ is a subduction,
+  the pullback $\pi^* \colon \cT^k(\X) \to \cT^k(\Y)$ is injective.
+  Moreover,
+  a tensor $\tilde\tau \in \cT^k(\Y)$ lies in the image of $\pi^*$ if and only if for every pair of plots $P_1, P_2 \colon \U \to \Y$ satisfying $\pi \circ P_1 = \pi \circ P_2$,
+  one has $\tilde\tau(P_1) = \tilde\tau(P_2)$.
   
-  \begin{article}\artlabel{Symmetric Tensors}
-    The situation is different for $\cS^2(\Delta)$.
-    We define the \emph{polar tensor}:
-    $$
-      \tau_\sing = \frac{\dx \otimes \dx}{x}.
-      $$
-    We first establish that $\tau_\sing$ is indeed a smooth diffeological tensor.
-    Let $\P \colon \U \to \Delta$ be a plot.
-    We must verify that $\P^*(\tau_\sing) = (\P'(t)^2/\P(t)) \dt \otimes \dt$ is smooth.
-    If $\P(t_0) > 0$,
-    smoothness is trivial.
-    If $\P(t_0) = 0$,
-    we rely on the following classical inequality.
+  Let $\Delta_1 = \RR/\{\pm 1\}$,
+  identified as a set with $[0,\infty[$ via the subduction
+  \[
+    \sq \colon \RR \to \Delta_1, \qquad \sq(t) = t^2.
+  \]
+  Let $x$ denote the standard coordinate on $[0,\infty[$,
+  and let $j \colon \Delta_1 \hookrightarrow \RR$ be the natural inclusion,
+  which is smooth since $j \circ \sq(t) = t^2$.
+  
+  \begin{lemma}[Descent along $\sq$]\label{lem:descent-1d}
+    A covariant $k$-tensor $\tilde\tau = g(t)\,\dt^{\otimes k} \in \cT^k(\RR)$ lies in $\sq^*\bigl(\cT^k(\Delta_1)\bigr)$ if and only if it is $\ZZ_2$-invariant,
+    that is,
+    $g(-t) = (-1)^k g(t)$ for all $t \in \RR$.
+  \end{lemma}
+  
+  \begin{proof}
+    Let $\sigma(t) = -t$.
+    If $\tilde\tau = \sq^*(\tau)$,
+    then $\sq \circ \sigma = \sq$ gives $\sigma^*(\tilde\tau) = \tilde\tau$,
+    that is,
+    $g(-t) = (-1)^k g(t)$.
     
-    \begin{lemma}[Glaeser-Landau Inequality]
-      Let $f \colon \RR \to \RR$ be a smooth non-negative function.
-      For any compact interval $I$,
-      there exists a constant $C$ (depending on $\sup_I |f''|$) such that for all $t \in I$:
-      $$
-        f'(t)^2 \le 2 \, C \, f(t).
-        $$
-    \end{lemma}
+    Conversely,
+    assume $\sigma^*(\tilde\tau) = \tilde\tau$,
+    and let $P_1, P_2 \colon \U \to \RR$ be two plots satisfying $\sq \circ P_1 = \sq \circ P_2$,
+    so that $P_1^2 = P_2^2$ on $\U$.
+    Consider the subsets
+    \[
+      O_+ = \{w \in \U \mid P_1(w) = P_2(w) \neq 0\},
+      \qquad
+      O_- = \{w \in \U \mid P_1(w) = -P_2(w) \neq 0\}.
+    \]
+    If $w_0 \in O_+$,
+    then $P_1(w_0) + P_2(w_0) = 2P_1(w_0) \neq 0$.
+    By continuity,
+    there is an open neighborhood $\W \subset \U$ of $w_0$ on which $P_1$ and $P_1 + P_2$ never vanish.
+    Since $(P_1 - P_2)(P_1 + P_2) = P_1^2 - P_2^2 = 0$,
+    we have $P_1 = P_2$ on $\W$,
+    so $\W \subset O_+$.
+    Thus $O_+$ is open,
+    and the same argument shows that $O_-$ is open.
     
-    \begin{proof}
-      By Taylor expansion with Lagrange remainder,
-      $f(t+h) = f(t) + h f'(t) + \frac{h^2}{2} f''(\xi)$.
-      Since $f(t+h) \ge 0$ for all $h$,
-      the discriminant of this quadratic polynomial in $h$ must be non-positive:
-      $f'(t)^2 - 2 f(t) f''(\xi) \le 0$.
-      Taking the supremum of $|f''|$ yields the result.
-    \end{proof}
+    On $O_+$,
+    we have $P_1 = P_2$,
+    hence $P_1^*(\tilde\tau) = P_2^*(\tilde\tau)$.
+    On $O_-$,
+    we have $P_1 = \sigma \circ P_2$,
+    hence $P_1^*(\tilde\tau) = P_2^*(\sigma^*(\tilde\tau)) = P_2^*(\tilde\tau)$.
+    By continuity,
+    $P_1^*(\tilde\tau) = P_2^*(\tilde\tau)$ on the closure $\overline{O_+ \cup O_-}$ in $\U$.
+    Since $\U \setminus (O_+ \cup O_-) = \{w \in \U \mid P_1(w) = P_2(w) = 0\}$,
+    both $P_1$ and $P_2$ vanish identically on the open complement $\U \setminus \overline{O_+ \cup O_-}$.
+    Hence $P_1^*(\tilde\tau) = P_2^*(\tilde\tau)$ there as well
+    (both vanish if $k \ge 1$,
+    and both equal $g(0)$ if $k = 0$).
+    Therefore $P_1^*(\tilde\tau) = P_2^*(\tilde\tau)$ on all of $\U$,
+    so $\tilde\tau \in \sq^*\bigl(\cT^k(\Delta_1)\bigr)$.
+  \end{proof}
+  
+  \begin{proposition}[Differential forms on $\Delta_1$]\label{prop:forms-half-line}
+    For every integer $p \ge 0$,
+    the inclusion $j \colon \Delta_1 \hookrightarrow \RR$ induces a surjection on differential $p$-forms:
+    \[
+      \Omega^p(\Delta_1) = j^*\bigl(\Omega^p(\RR)\bigr).
+    \]
+    In particular,
+    differential forms on $\Delta_1$ are blind to the boundary.
+  \end{proposition}
+  
+  \begin{proof}
+    For $p = 0$,
+    if $f \in \Ci(\Delta_1)$,
+    then $f \circ \sq \in \Ci(\RR)$ is even.
+    By Whitney's theorem \cite{Whi43},
+    there exists $h \in \Ci(\RR)$ such that $f(t^2) = h(t^2)$ for all $t \in \RR$,
+    so $f = j^*(h)$.
     
-    Applying this to our plot $\P$,
-    we have $|\P'(t)^2/\P(t)| \le 2 \sup |\P''|$.
-    If $\P$ is flat at $t_0$,
-    then $\P''$ vanishes as we approach $t_0$,
-    so the ratio tends to $0$.
-    Differentiation of the ratio leads to similar expressions involving higher derivatives,
-    which also vanish.
-    Thus,
-    the pullback is smooth everywhere.
+    For $p = 1$,
+    if $\alpha \in \Omega^1(\Delta_1)$,
+    then $\sq^*(\alpha) = g(t)\,\dt$ with $g \in \Ci(\RR)$ odd by Lemma~\ref{lem:descent-1d}.
+    Since $g(0) = 0$,
+    Hadamard's lemma yields $g(t) = t\,\tilde g(t)$ for an even function $\tilde g \in \Ci(\RR)$.
+    By Whitney's theorem \cite{Whi43},
+    $\tilde g(t) = h(t^2)$ for some $h \in \Ci(\RR)$,
+    whence
+    \[
+      \sq^*(\alpha) = t\,h(t^2)\,\dt = \frac{1}{2} h(t^2)\,d(t^2) = \sq^*\!\left(j^*\!\left(\frac{1}{2} h(x)\,\dx\right)\right).
+    \]
+    Injectivity of $\sq^*$ gives $\alpha = j^*\bigl(\frac{1}{2} h(x)\,\dx\bigr)$.
+    Finally,
+    for $p \ge 2$,
+    $\Omega^p(\RR) = 0$,
+    so $\sq^*(\alpha) = 0$ and therefore $\alpha = 0$.
+  \end{proof}
+  
+  The situation for symmetric $2$-tensors is completely different.
+  Since $4\,\dt^2$ is smooth and $\ZZ_2$-invariant on $\RR$,
+  Lemma~\ref{lem:descent-1d} guarantees that it descends to a unique smooth symmetric $2$-tensor $\tau_\sing \in \cS^2(\Delta_1)$ characterized by
+  \begin{equation}\label{eq:tau-sing}
+    \sq^*(\tau_\sing) = 4\,\dt^2.
+  \end{equation}
+  On the open interior $]0,\infty[$,
+  setting $x = t^2$ gives $\dx = 2t\,\dt$,
+  so $\tau_\sing$ takes the singular coordinate expression
+  \[
+    \tau_\sing\big|_{]0,\infty[} = \frac{\dx^2}{x}.
+  \]
+  
+  \begin{theorem}[Decomposition on $\Delta_1$]\label{thm:decomp-half-line}
+    The space of differential symmetric $2$-tensors on $\Delta_1$ decomposes uniquely as
+    \[
+      \cS^2(\Delta_1) = \RR \cdot \tau_\sing \oplus j^*\bigl(\cS^2(\RR)\bigr).
+    \]
+    That is,
+    every tensor $\tau \in \cS^2(\Delta_1)$ can be written uniquely as $\tau = c\,\tau_\sing + \tau_\reg$,
+    where $c \in \RR$ and $\tau_\reg$ is the restriction of a smooth symmetric $2$-tensor on $\RR$.
+  \end{theorem}
+  
+  \begin{proof}
+    Let $\tau \in \cS^2(\Delta_1)$.
+    By Lemma~\ref{lem:descent-1d},
+    $\sq^*(\tau) = g(t)\,\dt^2$ for an even function $g \in \Ci(\RR)$.
+    By Whitney's theorem \cite{Whi43},
+    there exists $h \in \Ci(\RR)$ such that $g(t) = h(t^2)$.
+    By Hadamard's lemma,
+    we may write
+    \[
+      h(x) = h(0) + x\,k(x)
+    \]
+    for some $k \in \Ci(\RR)$.
+    Consequently,
+    \[
+      \sq^*(\tau)
+      = h(0)\,\dt^2 + t^2 k(t^2)\,\dt^2
+      = \frac{h(0)}{4}\,(4\,\dt^2) + \frac{k(t^2)}{4}\,(2t\,\dt)^2
+      = \sq^*\!\left(\frac{h(0)}{4}\,\tau_\sing + j^*\!\left(\frac{k(x)}{4}\,\dx^2\right)\right).
+    \]
+    By injectivity of $\sq^*$,
+    $\tau = c\,\tau_\sing + \tau_\reg$ with $c = h(0)/4$ and $\tau_\reg = j^*\bigl(\frac{k(x)}{4}\,\dx^2\bigr)$.
     
-    Now,
-    we prove that this is the \emph{only} type of singularity.
-    
-    \begin{thm}[Decomposition on the Half-Line]
-      The space of differential symmetric $2$-tensors on $\Delta$ decomposes uniquely as:
-      $$
-        \cS^2(\Delta) = \RR \cdot \tau_\sing \oplus j^*(\cS^2(\RR)).
-        $$
-      That is,
-      every tensor $\tau$ can be written uniquely as $\tau = c \tau_\sing + \tau_\reg$,
-      where $c \in \RR$ and $\tau_\reg$ is the restriction of a smooth tensor on $\RR$.
-    \end{thm}
-    
-    \begin{proof}
-      Let $\tau \in \cS^2(\Delta)$.
-      On the interior $]0,\infty[$,
-      $\tau = f(x) \dx \otimes \dx$ for some smooth function $f$.
-      Consider the parametrization $\sq \colon \RR \to \Delta$ defined by $\sq(t) = t^2$.
-      Since $\sq$ is a subduction from $\RR$ to $\Delta$,
-      checking the smoothness of the pullback by $\sq$ is sufficient to characterize the tensor.
-      We have:
-      $$
-        \sq^*(\tau) = f(t^2) \, d(t^2) \otimes d(t^2) = 4 t^2 f(t^2) \, \dt \otimes \dt.
-        $$
-      Let $g(t) = 4 t^2 f(t^2)$.
-      Since $\sq^*(\tau)$ is smooth,
-      $g \in \Ci(\RR)$.
-      Furthermore,
-      since $t \mapsto t^2$ is an even map,
-      the pullback tensor must be invariant under $t \mapsto -t$.
-      Since $\dt \otimes \dt$ is invariant,
-      $g(t)$ must be an even function.
-      According to Whitney's theorem on even functions \cite{Whi43},
-      there exists $h \in \Ci(\RR)$ such that $g(t) = h(t^2)$.
-      Restricting to $t \ge 0$ and setting $u = t^2$,
-      we have $h(u) = 4 u f(u)$ for $u > 0$.
-      We apply the Taylor expansion to $h$ at $0$:
-      $$
-        h(u) = h(0) + u k(u),
-        $$
-      where $k \in \Ci(\RR)$.
-      Substituting back:
-      $$
-        4 u f(u) = h(0) + u k(u) \implies f(u) = \frac{h(0)}{4u} + \frac{k(u)}{4}.
-        $$
-      This equality holds on $]0,\infty[$.
-      Thus:
-      $$
-        \tau = \frac{h(0)}{4} \frac{\dx \otimes \dx}{x} + \frac{k(x)}{4} \dx \otimes \dx.
-        $$
-      The first term is a multiple of $\tau_\sing$.
-      The second term is the restriction of the smooth tensor $\frac{k}{4} \dx \otimes \dx$ defined on $\RR$.
-      Uniqueness follows from the fact that $\tau_\sing$ is unbounded at the origin,
-      while any regular tensor is bounded.
-    \end{proof}
-  \end{article}
+    To prove uniqueness,
+    suppose $c\,\tau_\sing + j^*(f(x)\,\dx^2) = 0$ with $c \in \RR$ and $f \in \Ci(\RR)$.
+    Pulling back by $\sq$ yields $\bigl(4c + 4t^2 f(t^2)\bigr)\,\dt^2 = 0$ on $\RR$.
+    Evaluating at $t = 0$ gives $4c = 0$,
+    hence $c = 0$ and $j^*(f(x)\,\dx^2) = 0$.
+  \end{proof}
   
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   %% MARK: Riemannian Metrics
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  \section*{Riemannian Metrics}
+  \section{Riemannian Metrics on $\Delta_1$}
+  \label{sec:riemannian}
   
-  \begin{article}\artlabel{Definition and Exclusion of Singularities}
-    We adopt the definition of a Riemannian metric proposed in \cite[p.~224]{PIZ25}.
-    A \emph{Riemannian metric} on a diffeological space $\X$ is a smooth,
-    symmetric and
-    positive definite covariant 2-tensor $g$ in the following sense:
-    
+  We recall the diffeological definition of a Riemannian metric \cite[p.~224]{PIZ25}.
+  
+  \begin{definition}\label{def:metric}
+    A \emph{Riemannian metric} on a diffeological space $\X$ is a smooth symmetric covariant $2$-tensor $g \in \cS^2(\X)$ that is:
     \begin{enumerate}
-      \item For all $x \in X$ and all paths $\gamma \in \Paths(X)$ pointed at $x$ (i.e. $\gamma(0) = x$), $g(\gamma)_0(1,1) \geq 0$.
-      \item For every $x \in \X$ and every plot $\gamma$ centered at $x$:
-      $$
-        g(\gamma)_0(1)(1) = 0 \iff \forall \alpha \in \Lambda_x^1(\X), \ \alpha(\gamma)_0(1) = 0,
-        $$
-      where $\Lambda_x^1(\X)$ denotes the space of pointed 1-forms at $x$.
-      \end{enumerate}
-      
-      Applying this to the decomposition $\tau = c \tau_\sing + \tau_\reg$ on the half-line, we see that the singular part must vanish for a metric.
-      Consider the plot $\gamma(t) = t^2$.
-      It is centered at $0$, and for any 1-form $\alpha = f(x)\dx$,
-      we have $\alpha(\gamma) = f(t^2) 2t \dt$,
-      which vanishes at $t=0$.
-      Thus,
-      the "definite" condition requires $g(\gamma)_0 = 0$.
-      However, evaluating the singular tensor on this path gives:
-      $$
-        \gamma^*(\tau_\sing) = \frac{(2t \dt)^2}{t^2} = 4 \dt^2.
-        $$
-      This value is non-zero at $t=0$.
-      Therefore,
-      if $\tau$ is a Riemannian metric,
-      we must have $c=0$.
-      The "Bosonic" accumulation is incompatible with the non-degeneracy axiom of Riemannian geometry.
-      
-      \textbf{Remark.} The reader may notice that we define the metric and tensors directly via their action on plots (covariant tensors),
-      using pointed $1$-forms as test "functions" for the "definite" condition,
-      without reference to a specific definition of a "tangent vector" or "tangent bundle."
-      This choice
-      ---~discussed in the text book \cite[\textsection 6.53]{PIZ13}~---
-      is deliberate.
-      As demonstrated in a recent work by Masaki Taho \cite{Tah25},
-      there exist infinitely many non-isomorphic tangent functors on diffeological spaces that extend the classical functor on manifolds.
-      By working with the functional definition on plots,
-      we avoid the ambiguity of selecting a specific tangent functor and rely solely on the intrinsic smooth structure defined by the plots.
-    \end{article}
+      \item \textbf{Positive:} For every $x \in \X$ and every path $\gamma \in \Paths(\X)$ centered at $x$ (meaning $\gamma(0) = x$),
+        $g(\gamma)_0(1,1) \ge 0$.
+      \item \textbf{Definite:} For every $x \in \X$ and every path $\gamma \in \Paths(\X)$ centered at $x$,
+        \[
+          g(\gamma)_0(1,1) = 0 \quad\Longrightarrow\quad \forall \alpha \in \lambda_x^1(\X),\ \alpha(\gamma)_0(1) = 0,
+        \]
+        where $\lambda_x^1(\X)$ denotes the space of pointed $1$-forms at $x$.
+    \end{enumerate}
+  \end{definition}
+  
+  Unlike what one might expect from its singular expression $\dx^2/x$ in the coordinate $x$,
+  the tensor $\tau_\sing$ is not excluded by the metric axioms on $\Delta_1$.
+  On the contrary,
+  it provides the canonical orbifold metric.
+  
+  \begin{proposition}\label{prop:metric-orbifold}
+    A tensor $g = c\,\tau_\sing + j^*(f(x)\,\dx^2) \in \cS^2(\Delta_1)$ (with $c \in \RR$ and $f \in \Ci(\RR)$) is a Riemannian metric on $\Delta_1$ if and only if $c \ge 0$ and $c + x f(x) > 0$ for all $x > 0$.
+    In particular,
+    $g_0 = \frac{1}{4}\tau_\sing$ (equal to $\frac{\dx^2}{4x}$ on $]0,\infty[$) is a Riemannian metric on $\Delta_1$,
+    namely the pushforward of the standard Euclidean metric $\dt^2$ on $\RR$.
+  \end{proposition}
+  
+  \begin{proof}
+    Note that $\sq^*(g) = 4\bigl(c + t^2 f(t^2)\bigr)\,\dt^2$.
     
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    %% MARK: The Quadrant
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    \section*{The Case of the Quadrant}
+    Assume first that $g$ is a Riemannian metric on $\Delta_1$.
+    Evaluating positivity on the path $\sq \in \Paths(\Delta_1)$ centered at $0$ gives $g(\sq)_0(1,1) = 4c \ge 0$,
+    hence $c \ge 0$.
+    For any $x_0 > 0$,
+    consider the path $\gamma(t) = (\sqrt{x_0} + t)^2 = \sq(\sqrt{x_0} + t)$ centered at $x_0$.
+    We have $g(\gamma)_0(1,1) = 4\bigl(c + x_0 f(x_0)\bigr) \ge 0$ by positivity.
+    Since the global $1$-form $\alpha = j^*(\dx)$ induces an element of $\lambda_{x_0}^1(\Delta_1)$ satisfying $\alpha(\gamma)_0(1) = 2\sqrt{x_0} \neq 0$,
+    definiteness forbids $g(\gamma)_0(1,1) = 0$.
+    Thus $c + x_0 f(x_0) > 0$ for all $x_0 > 0$.
     
-    Let $\C_2 = [0,\infty[^2 \subset \RR^2$ with coordinates $(x,y)$.
-    This space represents a ``corner'' in the classical sense.
-    We are interested in the structure of the space of symmetric $2$-tensors $\cS^2(\C_2)$.
+    Conversely,
+    assume $c \ge 0$ and $c + x f(x) > 0$ for all $x > 0$.
+    Let $x \in \Delta_1$ and $\gamma \in \Paths(\Delta_1)$ with $\gamma(0) = x$.
+    Because $\sq$ is a subduction,
+    there exist an open neighborhood $\V$ of $0$ in $\RR$ and a smooth lift $\tilde\gamma \colon \V \to \RR$ such that $\gamma|_\V = \sq \circ \tilde\gamma$ and $\tilde\gamma(0)^2 = x$.
+    Then
+    \[
+      g(\gamma)_0(1,1) = (\sq^* g)(\tilde\gamma)_0(1,1) = 4\bigl(c + x f(x)\bigr)\,\tilde\gamma'(0)^2 \ge 0,
+    \]
+    which establishes positivity.
+    Now suppose $g(\gamma)_0(1,1) = 0$,
+    and let $\alpha \in \lambda_x^1(\Delta_1)$ be a pointed $1$-form at $x$.
+    Set $\beta = \sq^*(\alpha) \in \lambda_{\tilde\gamma(0)}^1(\RR)$.
+    Writing $\id_{t_0}(s) = t_0 + s$ for the shifted identity plot of $\RR$ at $t_0 = \tilde\gamma(0)$,
+    we have $\tilde\gamma(s) = \id_{t_0}\bigl(\tilde\gamma(s) - t_0\bigr)$,
+    so
+    \[
+      \alpha(\gamma)_0(1) = \beta(\tilde\gamma)_0(1) = \beta(\id_{t_0})_0\bigl(\tilde\gamma'(0)\bigr).
+    \]
+    If $x > 0$,
+    then $c + x f(x) > 0$ forces $\tilde\gamma'(0) = 0$,
+    hence $\alpha(\gamma)_0(1) = 0$.
+    If $x = 0$,
+    then $t_0 = 0$,
+    and $\sq \circ \sigma = \sq$ (where $\sigma(s) = -s$) implies
+    \[
+      \beta(\id_0)_0(1) = (\sigma^*\beta)(\id_0)_0(1) = \beta(\sigma)_0(1) = -\beta(\id_0)_0(1),
+    \]
+    so $\beta(\id_0)_0 = 0$ and again $\alpha(\gamma)_0(1) = 0$.
+    Thus $g$ is definite,
+    and hence a Riemannian metric.
+  \end{proof}
+  
+  \begin{remark}
+    Notice the role of the one-way implication in Definition~\ref{def:metric}.
+    Since $\lambda_0^1(\Delta_1) = \{0\}$,
+    strengthening definiteness to a biconditional ($\Longleftrightarrow$) would force $g(\sq)_0(1,1) = 0$,
+    and hence $c = 0$.
+    That stronger condition would reject the canonical Euclidean orbifold metric $g_0 = \frac{1}{4}\tau_\sing$ while accepting regular tensors such as $\dx^2$,
+    whose pullback $4t^2\,\dt^2$ degenerates at $0$.
+    Geometrically,
+    $g_0 = \frac{\dx^2}{4x}$ does not open up into an infinite horn:
+    its distance to the boundary is finite,
+    \[
+      \int_0^a \frac{\dx}{2\sqrt{x}} = \sqrt{a} < \infty,
+    \]
+    reflecting the flat geometry of $\RR$ folded in half at $0$.
+  \end{remark}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: The Orbifold Quadrant
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \section{The Orbifold Quadrant $\Delta_1^2$}
+  \label{sec:quadrant}
+  
+  Let $\Gamma = \ZZ_2 \times \ZZ_2$ act on $\RR^2$ by sign changes $(u,v) \mapsto (\varepsilon_1 u, \varepsilon_2 v)$ with $\varepsilon_1, \varepsilon_2 \in \{\pm 1\}$.
+  The orbifold quadrant is the quotient $\Delta_1^2 = \RR^2/\Gamma$,
+  identified as a set with $[0,\infty[^2$ via the subduction
+  \[
+    \sq^{(2)} \colon \RR^2 \to \Delta_1^2, \qquad \sq^{(2)}(u,v) = (u^2, v^2).
+  \]
+  Let $(x,y)$ denote the standard coordinates on $[0,\infty[^2$,
+  and let $j_2 \colon \Delta_1^2 \hookrightarrow \RR^2$ be the smooth inclusion.
+  
+  A key analytic ingredient in two variables is Schwarz's theorem for compact Lie group actions \cite{Sch75} applied to $\Gamma = \ZZ_2 \times \ZZ_2$:
+  every smooth $\Gamma$-invariant function $f \in \Ci(\RR^2)$ can be written as $f(u,v) = K(u^2,v^2)$ for some $K \in \Ci(\RR^2)$.
+  More generally,
+  if $f \in \Ci(\RR^2)$ satisfies $f(\varepsilon_1 u, \varepsilon_2 v) = \varepsilon_1^{r_1} \varepsilon_2^{r_2} f(u,v)$ for $r_1, r_2 \in \{0,1\}$,
+  applying Hadamard's lemma in each odd variable and then Schwarz's theorem yields
+  \begin{equation}\label{eq:parity-factor}
+    f(u,v) = u^{r_1} v^{r_2} K(u^2, v^2)
+  \end{equation}
+  for some $K \in \Ci(\RR^2)$.
+  
+  \begin{lemma}[Descent along $\sq^{(2)}$]\label{lem:descent-2d}
+    A covariant $k$-tensor $\tilde\tau \in \cT^k(\RR^2)$ lies in $(\sq^{(2)})^*\bigl(\cT^k(\Delta_1^2)\bigr)$ if and only if it is $\Gamma$-invariant.
+  \end{lemma}
+  
+  \begin{proof}
+    Necessity is immediate because $\sq^{(2)} \circ \gamma = \sq^{(2)}$ for all $\gamma \in \Gamma$.
     
-    \begin{thm}
-      Every differential symmetric $2$-tensor $\tau$ on the quadrant $\C_2$ decomposes uniquely as:
-      $$
-        \tau = \tau_\reg + \frac{A(y)}{x} \dx^2 + \frac{B(x)}{y} \dy^2,
-        $$
-      where $\tau_\reg$ is the restriction of a smooth tensor on $\RR^2$,
-      and $A, B \in \Ci([0,\infty[)$.
-    \end{thm}
+    Conversely,
+    assume $\tilde\tau$ is $\Gamma$-invariant,
+    and expand it in the coordinate basis as a sum of terms
+    \[
+      \tilde\tau_I = f_I(u,v)\,\omega_1 \otimes \dots \otimes \omega_k,
+    \]
+    where each $\omega_\ell \in \{\du,\dv\}$.
+    For a fixed term $\tilde\tau_I$,
+    let $i_1 < \dots < i_{m_1}$ be the indices with $\omega_{i_a} = \du$,
+    let $j_1 < \dots < j_{m_2}$ be the indices with $\omega_{j_b} = \dv$ ($m_1 + m_2 = k$),
+    and set $r_1 = m_1 \bmod 2$ and $r_2 = m_2 \bmod 2$ in $\{0,1\}$.
+    By linear independence of the basis tensors,
+    $\Gamma$-invariance of $\tilde\tau$ forces $f_I(\varepsilon_1 u, \varepsilon_2 v) = \varepsilon_1^{r_1} \varepsilon_2^{r_2} f_I(u,v)$.
+    By \eqref{eq:parity-factor},
+    there exists $K_I \in \Ci(\RR^2)$ such that $f_I(u,v) = u^{r_1} v^{r_2} K_I(u^2, v^2)$.
     
-    \begin{proof}
-      Let $\tau$ be a symmetric $2$-tensor on $\C_2$.
-      Restricted to the interior $\mathopen]0,\infty[^2$,
-      it is a standard smooth tensor:
-      $$
-        \tau = \alpha(x,y) \dx^2 + \beta(x,y) \dy^2 + 2\gamma(x,y) \dx \dy.
-        $$
-      Consider the square map $\sq \colon \RR^2 \to \C_2$ defined by $\sq(u,v) = (u^2, v^2)$.
-      Since $\sq$ is a subduction onto $\C_2$,
-      the pullback $\sq^*(\tau)$ must be a smooth tensor on $\RR^2$.
-      We compute:
-      $$
-        \sq^*(\tau) = \alpha(u^2,v^2) (2u\du)^2 + \beta(u^2,v^2) (2v\dv)^2 + 2\gamma(u^2,v^2) (2u\du)(2v\dv).
-        $$
-      Let us denote the coefficients of $\sq^*(\tau)$ on the basis $(\du^2, \dv^2, 2\du\dv)$ by $\tilde\alpha, \tilde\beta, \tilde\gamma$.
-      They are smooth functions on $\RR^2$:
-      \begin{align*}
-        \tilde\alpha(u,v) &= 4u^2 \alpha(u^2, v^2), \\
-        \tilde\beta(u,v) &= 4v^2 \beta(u^2, v^2), \\
-        \tilde\gamma(u,v) &= 4uv \gamma(u^2, v^2).
-      \end{align*}
-      The map $\sq$ is invariant under the group $\Gamma = \Z_2 \times \Z_2$ acting by sign changes on $u$ and $v$.
-      Consequently,
-      the tensor $\sq^*(\tau)$ must be invariant under the action of $\Gamma$.
-      
-      \textbf{1. The Axial Terms.}
-      Consider the invariance under $(u,v) \mapsto (-u,v)$.
-      We have $\du \to -\du$ and $\dv \to \dv$.
-      Thus $\du^2$ is invariant.
-      The coefficient $\tilde\alpha(u,v)$ must be even in $u$.
-      Similarly,
-      invariance under $(u,v) \mapsto (u,-v)$ implies $\tilde\alpha$ is even in $v$.
-      By Whitney's theorem on even functions,
-      there exists a smooth function $K_\alpha$ on $\RR^2$ such that:
-      $$
-        \tilde\alpha(u,v) = K_\alpha(u^2, v^2).
-        $$
-      Substituting back,
-      we have for $x=u^2, y=v^2$:
-      $$
-        4x \alpha(x,y) = K_\alpha(x,y).
-        $$
-      We apply the Taylor expansion with remainder to $K_\alpha$ with respect to its first variable $x$:
-      $$
-        K_\alpha(x,y) = K_\alpha(0,y) + x \, Q_\alpha(x,y),
-        $$
-      where $Q_\alpha$ is smooth.
-      Thus:
-      $$
-        \alpha(x,y) = \frac{K_\alpha(0,y)}{4x} + \frac{Q_\alpha(x,y)}{4}.
-        $$
-      The first term corresponds to the singular tensor $\frac{A(y)}{x} \dx^2$ with $A(y) = K_\alpha(0,y)/4$.
-      The second term is regular.
-      The same logic applies to $\beta(x,y)$,
-      yielding the term $\frac{B(x)}{y} \dy^2$.
-      
-      \textbf{2. The Cross Term.}
-      This is the subtle part.
-      The term $2\tilde\gamma \du \dv$ must be invariant.
-      Under $(u,v) \mapsto (-u,v)$,
-      the form $\du \dv$ changes sign ($\to -\du \dv$).
-      Therefore,
-      the coefficient $\tilde\gamma(u,v)$ must be \emph{odd} in $u$ to compensate.
-      This contrasts with the diagonal terms:
-      the invariance of $\du^2$ allows an even coefficient (and thus a singularity),
-      whereas the anti-invariance of $\du$ forces the coefficient to vanish at the origin.
-      Similarly,
-      under $(u,v) \mapsto (u,-v)$,
-      $\tilde\gamma$ must be \emph{odd} in $v$.
-      
-      A smooth function $\tilde\gamma(u,v)$ that is odd in both variables can be written as:
-      $$
-        \tilde\gamma(u,v) = uv \, K_\gamma(u^2, v^2),
-        $$
-      where $K_\gamma$ is a smooth function on $\RR^2$.
-      Comparing this with the expression from the pullback:
-      $$
-        4uv \gamma(u^2, v^2) = uv K_\gamma(u^2, v^2).
-        $$
-      For $u,v \neq 0$,
-      we can divide by $uv$:
-      $$
-        4 \gamma(x,y) = K_\gamma(x,y).
-        $$
-      Since $K_\gamma$ is smooth on $\RR^2$,
-      the function $\gamma$ extends to a smooth function on the whole quadrant $\C_2$.
-      
-      Therefore,
-      contrary to the axial terms,
-      the cross term $\gamma(x,y) \dx \dy$ cannot support a singularity of type $1/\sqrt{xy}$ or $1/xy$.
-      The symmetries of the corner enforce regularity for the mixed terms.
-    \end{proof}
+    Now let $P_1 = (u_1, v_1)$ and $P_2 = (u_2, v_2) \colon \U \to \RR^2$ be two plots with $\sq^{(2)} \circ P_1 = \sq^{(2)} \circ P_2$,
+    so that $u_1^2 = u_2^2$ and $v_1^2 = v_2^2$ on $\U$.
+    For any $w \in \U$ and any tangent vectors $V_1, \dots, V_k \in T_w\U$,
+    \[
+      P_1^*(\tilde\tau_I)_w(V_1, \dots, V_k)
+      = K_I\bigl(u_1(w)^2, v_1(w)^2\bigr)\,
+        \bigl(u_1^{r_1}\du_1^{\otimes m_1}\bigr)_w(V_{i_1}, \dots, V_{i_{m_1}})\,
+        \bigl(v_1^{r_2}\dv_1^{\otimes m_2}\bigr)_w(V_{j_1}, \dots, V_{j_{m_2}}),
+    \]
+    where an empty factor ($m_1 = 0$ or $m_2 = 0$) is understood to be $1$.
+    Since $r_1 \equiv m_1 \pmod 2$ and $r_2 \equiv m_2 \pmod 2$,
+    the $1$-dimensional tensors $u^{r_1}\du^{\otimes m_1}$ and $v^{r_2}\dv^{\otimes m_2}$ are $\ZZ_2$-invariant on $\RR$.
+    Applying Lemma~\ref{lem:descent-1d} to each factor gives $u_1^{r_1}\du_1^{\otimes m_1} = u_2^{r_1}\du_2^{\otimes m_1}$ and $v_1^{r_2}\dv_1^{\otimes m_2} = v_2^{r_2}\dv_2^{\otimes m_2}$ on $\U$.
+    Hence $P_1^*(\tilde\tau_I) = P_2^*(\tilde\tau_I)$,
+    and summing over $I$ yields $P_1^*(\tilde\tau) = P_2^*(\tilde\tau)$.
+    Therefore $\tilde\tau \in (\sq^{(2)})^*\bigl(\cT^k(\Delta_1^2)\bigr)$.
+  \end{proof}
+  
+  \begin{proposition}[Differential forms on $\Delta_1^2$]\label{prop:forms-quadrant}
+    For every integer $p \ge 0$,
+    \[
+      \Omega^p(\Delta_1^2) = j_2^*\bigl(\Omega^p(\RR^2)\bigr).
+    \]
+    Thus differential forms on $\Delta_1^2$ are blind to the corner.
+  \end{proposition}
+  
+  \begin{proof}
+    For $p = 0$,
+    this is Schwarz's theorem \cite{Sch75}.
+    For $p = 1$,
+    let $\alpha \in \Omega^1(\Delta_1^2)$ and write $(\sq^{(2)})^*(\alpha) = \tilde a\,\du + \tilde b\,\dv$.
+    By $\Gamma$-invariance and \eqref{eq:parity-factor},
+    $\tilde a(u,v) = u\,K_1(u^2,v^2)$ and $\tilde b(u,v) = v\,K_2(u^2,v^2)$ for some $K_1, K_2 \in \Ci(\RR^2)$,
+    whence
+    \[
+      (\sq^{(2)})^*(\alpha)
+      = (\sq^{(2)})^*\!\left(j_2^*\!\left(\frac{1}{2} K_1(x,y)\,\dx + \frac{1}{2} K_2(x,y)\,\dy\right)\right).
+    \]
+    For $p = 2$,
+    let $\omega \in \Omega^2(\Delta_1^2)$ and write $(\sq^{(2)})^*(\omega) = \tilde c\,\du \wedge \dv$.
+    Since $\du \wedge \dv$ is odd in both variables,
+    \eqref{eq:parity-factor} gives $\tilde c(u,v) = uv\,K(u^2,v^2)$ for some $K \in \Ci(\RR^2)$,
+    whence
+    \[
+      (\sq^{(2)})^*(\omega)
+      = (\sq^{(2)})^*\!\left(j_2^*\!\left(\frac{1}{4} K(x,y)\,\dx \wedge \dy\right)\right).
+    \]
+    In both cases,
+    injectivity of $(\sq^{(2)})^*$ gives the claim.
+    For $p \ge 3$,
+    $\Omega^p(\RR^2) = 0$,
+    so $\Omega^p(\Delta_1^2) = 0$.
+  \end{proof}
+  
+  \begin{theorem}[Decomposition on $\Delta_1^2$]\label{thm:decomp-quadrant}
+    For every pair of smooth functions $A, B \in \Ci(\Delta_1)$,
+    there exist unique smooth symmetric $2$-tensors $\tau_A, \tau_B \in \cS^2(\Delta_1^2)$ satisfying
+    \[
+      (\sq^{(2)})^*(\tau_A) = 4A(v^2)\,\du^2,
+      \qquad
+      (\sq^{(2)})^*(\tau_B) = 4B(u^2)\,\dv^2,
+    \]
+    whose expressions on the open interior $]0,\infty[^2$ are $\frac{A(y)}{x}\,\dx^2$ and $\frac{B(x)}{y}\,\dy^2$,
+    respectively.
+    Moreover,
+    every differential symmetric $2$-tensor $\tau \in \cS^2(\Delta_1^2)$ decomposes uniquely as
+    \[
+      \tau = \tau_\reg + \tau_A + \tau_B
+      \qquad
+      \text{\textup{(}written on $]0,\infty[^2$ as }
+      \tau_\reg + \frac{A(y)}{x}\,\dx^2 + \frac{B(x)}{y}\,\dy^2\text{\textup{)}},
+    \]
+    where $\tau_\reg \in j_2^*\bigl(\cS^2(\RR^2)\bigr)$ and $A, B \in \Ci(\Delta_1)$.
+  \end{theorem}
+  
+  \begin{proof}
+    By Proposition~\ref{prop:forms-half-line},
+    any $A, B \in \Ci(\Delta_1)$ extend to smooth functions on $\RR$,
+    so $4A(v^2)\,\du^2$ and $4B(u^2)\,\dv^2$ are smooth and $\Gamma$-invariant on $\RR^2$.
+    By Lemma~\ref{lem:descent-2d},
+    they descend to unique tensors $\tau_A, \tau_B \in \cS^2(\Delta_1^2)$,
+    whose expressions on $]0,\infty[^2$ are $\frac{A(y)}{x}\,\dx^2$ and $\frac{B(x)}{y}\,\dy^2$.
     
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    %% MARK: Singular Capacity
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    \section*{Singular Capacity}
+    Now let $\tau \in \cS^2(\Delta_1^2)$,
+    and write its pullback to $\RR^2$ as
+    \[
+      (\sq^{(2)})^*(\tau) = \tilde\alpha(u,v)\,\du^2 + \tilde\beta(u,v)\,\dv^2 + 2\tilde\gamma(u,v)\,\du\dv.
+    \]
+    By Lemma~\ref{lem:descent-2d},
+    $(\sq^{(2)})^*(\tau)$ is $\Gamma$-invariant.
     
-    \begin{article}\artlabel{A Distributional Interpretation}
-      This result illustrates a specific feature of Diffeology regarding singularities.
-      Classically,
-      an object like $1/x$ requires the theory of distributions to be handled rigorously,
-      defined as a functional on a space of smooth test functions.
-      
-      Here,
-      Diffeology provides an alternative approach.
-      According to the definition of covariant tensors \cite[art. 6.28]{PIZ13},
-      the tensor is defined by its pullbacks by the plots of the space.
-      The plots act as ``geometric test curves.''
-      The condition that a plot $\P$ takes its values in $\Delta$ (i.e., $\P(t) \ge 0$) imposes constraints on its derivatives at the boundary.
-      Specifically,
-      if $\P(t_0)=0$,
-      then $\P(t)$ behaves locally like $(t-t_0)^2$ (or higher even order).
-      Consequently,
-      the derivative $\P'(t)$ vanishes linearly as $(t-t_0)$.
-      
-      This vanishing acts as a built-in regularization,
-      but its power depends on the degree $k$ of the tensor.
-      The pullback of a $k$-tensor involves the factor $(\P'(t))^k$,
-      which vanishes to the order $t^k$.
-      To absorb a singularity of type $1/x^p$ (which behaves like $1/t^{2p}$),
-      we need the ``cushion'' to be strong enough:
-      $$
-        k \ge 2p.
-        $$
-      This motivates the following definition.
-      
-      \textsc{Definition.} --- \textit{We call \emph{singular capacity} of a tensor of degree $k$ on the half-line (or a boundary of codimension 1),
-      the maximum order of the pole $1/x^p$ that the tensor can support while remaining smooth in the diffeological sense.
-      It is given by:}
-      $$
-        \kappa(k) = \left\lfloor \frac{k}{2} \right\rfloor.
-        $$
-      
-      This explains the hierarchy we observe:
-      \begin{itemize}
-        \item For $k=0$ (functions) and $k=1$ (1-forms),
-        the capacity is $\kappa=0$.
-        No poles are allowed;
-        the objects must be regular.
-        \item For $k=2$ (metrics),
-        the capacity is $\kappa=1$.
-        A simple pole $1/x$ is allowed.
-        \item For higher degrees,
-        stronger singularities (like $1/x^2$ for $k=4$) become admissible.
-      \end{itemize}
-      Thus,
-      Diffeology implements a ``theory of distributions'' that is intrinsic to the geometry of the plots,
-      where the rank of the tensor determines its singular capacity.
-    \end{article}
+    \textbf{(1) Axial terms.}
+    The tensor $\du^2$ is $\Gamma$-invariant,
+    so $\tilde\alpha$ is even in both $u$ and $v$.
+    By \eqref{eq:parity-factor},
+    there exists $K_\alpha \in \Ci(\RR^2)$ such that $\tilde\alpha(u,v) = K_\alpha(u^2, v^2)$.
+    Applying Hadamard's lemma in the first variable gives
+    \[
+      K_\alpha(x,y) = K_\alpha(0,y) + x\,Q_\alpha(x,y)
+    \]
+    with $Q_\alpha \in \Ci(\RR^2)$.
+    Setting $A(y) = \frac{1}{4} K_\alpha(0,y)$ on $[0,\infty[$ yields $A \in \Ci(\Delta_1)$ and
+    \[
+      \tilde\alpha(u,v)\,\du^2
+      = 4A(v^2)\,\du^2 + \frac{1}{4} Q_\alpha(u^2, v^2)\,(2u\,\du)^2
+      = (\sq^{(2)})^*\!\left(\tau_A + j_2^*\!\left(\frac{1}{4} Q_\alpha(x,y)\,\dx^2\right)\right).
+    \]
+    The same reasoning applied to $\tilde\beta$ yields $B \in \Ci(\Delta_1)$ and $Q_\beta \in \Ci(\RR^2)$ such that
+    \[
+      \tilde\beta(u,v)\,\dv^2
+      = (\sq^{(2)})^*\!\left(\tau_B + j_2^*\!\left(\frac{1}{4} Q_\beta(x,y)\,\dy^2\right)\right).
+    \]
     
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    %% MARK: Conclusion
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    \section*{Conclusion}
+    \textbf{(2) Cross term.}
+    The symmetric product $\du\dv$ changes sign under both $(u,v) \mapsto (-u,v)$ and $(u,v) \mapsto (u,-v)$,
+    so $\tilde\gamma$ is odd in both $u$ and $v$.
+    By \eqref{eq:parity-factor},
+    there exists $K_\gamma \in \Ci(\RR^2)$ such that $\tilde\gamma(u,v) = uv\,K_\gamma(u^2, v^2)$.
+    Therefore
+    \[
+      2\tilde\gamma(u,v)\,\du\dv
+      = \frac{1}{2} K_\gamma(u^2, v^2)\,(2u\,\du)(2v\,\dv)
+      = (\sq^{(2)})^*\!\left(j_2^*\!\left(\frac{1}{2} K_\gamma(x,y)\,\dx\dy\right)\right).
+    \]
     
-    The quadrant $\C_2$ exhibits a rich diffeological structure.
-    While differential forms behave ``fermionically'' (blind to the corner),
-    symmetric tensors behave ``bosonically'' but with a selection rule.
-    The diagonal components of the metric can blow up at the boundary (creating a geometry that opens up like a horn),
-    but the off-diagonal terms must remain regular.
-    This suggests that Diffeology imposes a specific orthogonality constraint on singular metrics at the corner.
+    Summing the three contributions and invoking injectivity of $(\sq^{(2)})^*$ produces the decomposition $\tau = \tau_\reg + \tau_A + \tau_B$.
     
-    %************************************************
-    %***** Bibliographie
-    %************************************************
-        
-    \begin{thebibliography}{Whi43}
-      
-      \bibitem[GIZ16]{GIZ16}
-      Serap Gürer and Patrick Iglesias-Zemmour.
-      {\em $p$-Forms on Half-Spaces}.
-      Web publication, August 19, 2016.
-       {\tiny \url{http://math.huji.ac.il/~piz/documents/DBlog-Rmk-kFOHS.pdf}}.
-      
-      \bibitem[PIZ13]{PIZ13}
-      {Patrick Iglesias-Zemmour.}
-      {\em Diffeology.}
-      {Mathematical Surveys and Monographs. The American Mathematical Society, vol. 185, USA R.I. 2013.}
-      
-      \bibitem[PIZ25]{PIZ25}
-      {Patrick Iglesias-Zemmour.}
-      {\em Lectures on Diffeology.}
-      {Beijing World Publishing Corp., 2025.}
-      
-      \bibitem[Tah25]{Tah25}
-      Masaki Taho.
-       {\em Infinitely Many Tangent Functors on Diffeological Spaces.}
-       Preprint, 2025 {\tiny \url{https://arxiv.org/abs/2511.17871}}.
-      
-      \bibitem[Whi43]{Whi43}
-      Hassler Whitney.
-      {\em Differentiable even functions.}
-      {Duke Math. Journal, pp. 159--160, vol. 10, 1943.}
-      
-    \end{thebibliography}
+    Finally,
+    to prove uniqueness,
+    suppose $\tau_\reg + \tau_A + \tau_B = 0$ with $\tau_\reg = j_2^*(\alpha_\reg\,\dx^2 + \beta_\reg\,\dy^2 + 2\gamma_\reg\,\dx\dy)$.
+    Pulling back by $\sq^{(2)}$,
+    the $\du^2$-coefficient is $4u^2 \alpha_\reg(u^2,v^2) + 4A(v^2) = 0$.
+    Setting $u = 0$ gives $A(v^2) = 0$ for all $v \in \RR$,
+    so $A \equiv 0$.
+    Similarly,
+    setting $v = 0$ in the $\dv^2$-coefficient gives $B \equiv 0$,
+    and hence $\tau_\reg = 0$.
+  \end{proof}
+  
+  \begin{remark}
+    Theorem~\ref{thm:decomp-quadrant} reveals a sharp \emph{selection rule} for symmetric $2$-tensors on $\Delta_1^2$:
+    singularities appear only in the diagonal components $\dx^2$ and $\dy^2$,
+    while the off-diagonal cross-term $\dx\dy$ is forced to be regular by the $\ZZ_2 \times \ZZ_2$ symmetries of the corner.
+  \end{remark}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Singular Capacity
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \section{Singular Capacity and Higher-Rank Tensors}
+  \label{sec:capacity}
+  
+  The decomposition on $\Delta_1$ extends directly to covariant tensors of arbitrary rank $k$,
+  revealing a precise hierarchy of admissible pole orders.
+  
+  \begin{theorem}[Decomposition of $k$-tensors on $\Delta_1$]\label{thm:decomp-k}
+    Let $k \ge 0$ be an integer,
+    and set $q = \lfloor k/2 \rfloor$.
+    For each $p \in \{1, \dots, q\}$,
+    there exists a unique smooth covariant $k$-tensor $\tau_{k,p} \in \cT^k(\Delta_1)$ satisfying
+    \[
+      \sq^*(\tau_{k,p}) = 2^k t^{k-2p}\,\dt^{\otimes k},
+    \]
+    whose expression on $]0,\infty[$ is $\frac{\dx^{\otimes k}}{x^p}$.
+    Moreover,
+    \[
+      \cT^k(\Delta_1) = \left(\bigoplus_{p=1}^{q} \RR \cdot \tau_{k,p}\right) \oplus j^*\bigl(\cT^k(\RR)\bigr).
+    \]
+  \end{theorem}
+  
+  \begin{proof}
+    For each $1 \le p \le q$,
+    the integer $k - 2p$ is non-negative and has the same parity as $k$,
+    so $2^k t^{k-2p}\,\dt^{\otimes k}$ is smooth and $\ZZ_2$-invariant on $\RR$.
+    By Lemma~\ref{lem:descent-1d},
+    it descends to a unique tensor $\tau_{k,p} \in \cT^k(\Delta_1)$,
+    which equals $\frac{\dx^{\otimes k}}{x^p}$ on $]0,\infty[$.
     
-  \end{document}
+    Let $\tau \in \cT^k(\Delta_1)$,
+    so that $\sq^*(\tau) = g(t)\,\dt^{\otimes k}$ with $g(-t) = (-1)^k g(t)$.
+    Write $k = 2q + r$ with $r \in \{0,1\}$.
+    By Hadamard's lemma (when $r = 1$) and Whitney's theorem \cite{Whi43},
+    there exists $h \in \Ci(\RR)$ such that $g(t) = t^r h(t^2)$.
+    Expanding $h$ at $0$ by Taylor's theorem with integral remainder gives
+    \[
+      h(x) = \sum_{m=0}^{q-1} a_m x^m + x^q \tilde h(x),
+    \]
+    with $a_0, \dots, a_{q-1} \in \RR$ and $\tilde h \in \Ci(\RR)$
+    (the sum being empty if $q = 0$).
+    Setting $x = t^2$ and reindexing by $p = q - m \in \{1, \dots, q\}$ (so that $2m + r = k - 2p$),
+    we obtain
+    \begin{align*}
+      \sq^*(\tau)
+      &= \sum_{p=1}^{q} a_{q-p}\,t^{k-2p}\,\dt^{\otimes k} + t^k \tilde h(t^2)\,\dt^{\otimes k} \\
+      &= \sq^*\!\left(\sum_{p=1}^{q} c_p\,\tau_{k,p} + j^*\!\left(\frac{\tilde h(x)}{2^k}\,\dx^{\otimes k}\right)\right),
+    \end{align*}
+    where $c_p = a_{q-p}/2^k$.
+    Injectivity of $\sq^*$ gives $\tau = \sum_{p=1}^q c_p\,\tau_{k,p} + \tau_\reg$.
+    
+    For uniqueness,
+    suppose $\sum_{p=1}^q c_p\,\tau_{k,p} + j^*(f(x)\,\dx^{\otimes k}) = 0$.
+    Pulling back by $\sq$ yields
+    \[
+      \sum_{p=1}^{q} c_p 2^k t^{k-2p} + 2^k t^k f(t^2) = 0 \qquad \forall t \in \RR.
+    \]
+    Since the exponents $k - 2q < k - 2(q-1) < \dots < k - 2 < k$ are strictly increasing non-negative integers and $t^k f(t^2) = O(t^k)$ as $t \to 0$,
+    differentiating successively at $t = 0$ forces $c_q = \dots = c_1 = 0$,
+    and hence $j^*(f(x)\,\dx^{\otimes k}) = 0$.
+  \end{proof}
+  
+  \begin{definition}[Singular capacity]
+    The \emph{singular capacity} of covariant $k$-tensors on $\Delta_1$ is the integer
+    \[
+      \kappa(k) = \left\lfloor \frac{k}{2} \right\rfloor,
+    \]
+    which equals both the dimension of the quotient $\cT^k(\Delta_1) / j^*\bigl(\cT^k(\RR)\bigr)$ and the maximal pole order $p$ of a smooth singularity $\dx^{\otimes k}/x^p$ on $\Delta_1$.
+  \end{definition}
+  
+  \begin{example}
+    On $\Delta_1$,
+    the singular capacity begins as follows:
+    \begin{itemize}
+      \item $k = 0$ (functions) and $k = 1$ ($1$-forms): $\kappa = 0$;
+        no poles are allowed.
+      \item $k = 2$ (symmetric $2$-tensors): $\kappa = 1$;
+        a simple pole $1/x$ is allowed (namely $\tau_\sing$).
+      \item $k = 3$: $\kappa = 1$;
+        a simple pole $\dx^{\otimes 3}/x$ is allowed,
+        but not $1/x^2$.
+      \item $k = 4$: $\kappa = 2$;
+        poles up to $\dx^{\otimes 4}/x^2$ become smooth.
+    \end{itemize}
+  \end{example}
+  
+  \begin{remark}[Directional singular capacity on $\Delta_1^n$]\label{rem:directional}
+    The exact same analysis extends to the $n$-dimensional orbifold corner $\Delta_1^n = \RR^n/\ZZ_2^n$.
+    In a coordinate basis tensor $\omega_1 \otimes \dots \otimes \omega_k$ containing $m_i$ factors of $\dx_i$ ($i = 1, \dots, n$),
+    the maximal admissible pole order in the variable $x_i$ is not determined by the total rank $k$,
+    but by the \emph{directional singular capacity}
+    \[
+      \kappa_i = \left\lfloor \frac{m_i}{2} \right\rfloor,
+    \]
+    allowing poles up to $\prod_{i=1}^n x_i^{-\lfloor m_i/2 \rfloor}$.
+    This single formula unifies the entire picture:
+    \begin{enumerate}
+      \item For differential $p$-forms,
+        total antisymmetry enforces $m_i \le 1$ for every $i$
+        (the Pauli exclusion rule),
+        so $\kappa_i = 0$ for all $i$ and every form is regular.
+      \item For symmetric $2$-tensors on $\Delta_1^2$,
+        the multiplicities $(m_1, m_2)$ are $(2,0)$,
+        $(0,2)$,
+        and $(1,1)$,
+        giving capacities $(1,0)$,
+        $(0,1)$,
+        and $(0,0)$;
+        this explains the axial selection rule of Theorem~\ref{thm:decomp-quadrant}.
+      \item At rank $k = 4$ on $\Delta_1^2$,
+        the mixed component $\dx^2\dy^2$ has $(m_1, m_2) = (2,2)$ and directional capacities $(1,1)$.
+        Indeed,
+        the corner singularity $\frac{1}{xy}\,\dx^2\dy^2$ pulls back under $\sq^{(2)}$ to the smooth $\Gamma$-invariant tensor $16\,\du^2\dv^2$,
+        so genuine mixed corner singularities do appear once $k \ge 4$.
+    \end{enumerate}
+  \end{remark}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Contrast with Subset Diffeologies
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \section{Contrast with Higher Quotients and the Subset Diffeology}
+  \label{sec:subset}
+  
+  It is essential to distinguish the orbifold spaces $\Delta_1$ and $\Delta_1^2$ from the subset spaces $\Delta = [0,\infty[ \subset \RR$ and $\C_2 = [0,\infty[^2 \subset \RR^2$,
+  as well as from the higher quotient half-lines $\Delta_n = \RR^n/\OO(n)$ ($n \ge 2$) equipped with the pushforward diffeology of $\sq_n \colon \RR^n \to [0,\infty[$,
+  $\sq_n(v) = \|v\|^2$.
+  As shown in \cite{PIZ25},
+  these diffeologies form a strict hierarchy on $[0,\infty[$:
+  \[
+    \Delta_1 \subsetneq \Delta_2 \subsetneq \dots \subsetneq \Delta_\infty \subsetneq \Delta,
+  \]
+  and similarly $\Delta_1^2 \subsetneq \C_2$ on $[0,\infty[^2$.
+  In particular,
+  the square map $\sq \colon \RR \to \Delta$ is a plot of the subset diffeology $\Delta$,
+  but \emph{not} a subduction:
+  the $2$-plot $\P(u,v) = u^2 + v^2$ admits no local smooth square root around $(0,0)$.
+  
+  Remarkably,
+  the presence of this single $2$-plot destroys every singular covariant tensor.
+  
+  \begin{theorem}[Regularity on $\Delta_n$ ($n \ge 2$), $\Delta$, and $\C_2$]\label{thm:subset-regular}
+    \leavevmode
+    \begin{enumerate}
+      \item For every integer $k \ge 0$ and every $n \ge 2$,
+        \[
+          \cT^k(\Delta_n) = j^*\bigl(\cT^k(\RR)\bigr)
+          \qquad\text{and}\qquad
+          \cT^k(\Delta) = j^*\bigl(\cT^k(\RR)\bigr).
+        \]
+      \item On the subset quadrant $\C_2 = [0,\infty[^2 \subset \RR^2$,
+        \[
+          \cS^2(\C_2) = j_2^*\bigl(\cS^2(\RR^2)\bigr).
+        \]
+    \end{enumerate}
+  \end{theorem}
+  
+  \begin{proof}
+    \textbf{(1)} Let $\X$ denote either $\Delta_n$ ($n \ge 2$) or $\Delta$,
+    and let $\tau \in \cT^k(\X)$.
+    Since the identity map $\Delta_1 \to \X$ is smooth,
+    pulling $\tau$ back to $\Delta_1$ and applying Theorem~\ref{thm:decomp-k} yields unique scalars $c_1, \dots, c_q \in \RR$ ($q = \lfloor k/2 \rfloor$) and $\tau_\reg \in j^*\bigl(\cT^k(\RR)\bigr)$ such that $\sigma = \tau - \tau_\reg \in \cT^k(\X)$ satisfies
+    \[
+      \sigma\big|_{]0,\infty[} = \sum_{p=1}^{q} c_p \frac{\dx^{\otimes k}}{x^p}.
+    \]
+    Consider the $2$-plot $\P \colon \RR^2 \to \X$ given by $\P(u,v) = u^2 + v^2$
+    (note that $\P(u,v) = \sq_n(u,v,0,\dots,0)$ is a plot of $\Delta_n$ for every $n \ge 2$,
+    as well as of $\Delta$).
+    The $\du^{\otimes k}$-coefficient of the smooth tensor $\sigma(\P) \in \cT^k(\RR^2)$ is a smooth function $\Phi \in \Ci(\RR^2)$ satisfying,
+    on $\RR^2 \setminus \{(0,0)\}$,
+    \[
+      \Phi(u,v) = \sum_{p=1}^{q} c_p \frac{2^k u^k}{(u^2+v^2)^p}.
+    \]
+    Suppose toward a contradiction that not all $c_p$ vanish,
+    and let $p_* \in \{1, \dots, q\}$ be the largest index with $c_{p_*} \neq 0$.
+    Put $d = k - 2p_* \ge 0$.
+    In polar coordinates $(u,v) = (r\cos\theta, r\sin\theta)$ with $r > 0$,
+    every index $p < p_*$ satisfies $k - 2p \ge d + 2$,
+    so
+    \[
+      \lim_{r \to 0^+} r^{-d}\Phi(r\cos\theta, r\sin\theta) = c_{p_*} 2^k \cos^k\theta
+      \qquad \forall \theta \in \RR.
+    \]
+    Since $\Phi \in \Ci(\RR^2)$,
+    its Taylor expansion at $(0,0)$ up to order $d$ shows that the limit on the left must equal $P_d(\cos\theta, \sin\theta)$,
+    where $P_d(u,v)$ is the homogeneous polynomial of degree $d$ in the Taylor series of $\Phi$ at $(0,0)$.
+    Multiplying by $r^k = (u^2+v^2)^{p_*} r^d$ gives the polynomial identity
+    \[
+      c_{p_*} 2^k u^k = (u^2 + v^2)^{p_*} P_d(u,v)
+    \]
+    in $\CC[u,v]$.
+    Evaluating at $(u,v) = (1,i)$ yields $c_{p_*} 2^k = 0$,
+    a contradiction.
+    Thus $c_1 = \dots = c_q = 0$,
+    so $\sigma|_{]0,\infty[} = 0$.
+    
+    It remains to verify that $\sigma = 0$ on all plots of $\X$.
+    If $\X = \Delta_n$,
+    then $\sq_n^*(\sigma)$ vanishes on the open dense set $\RR^n \setminus \{0\}$,
+    hence on all of $\RR^n$ by continuity,
+    so $\sigma = 0$ by injectivity of $\sq_n^*$.
+    If $\X = \Delta$,
+    let $Q \colon \U \to \Delta$ be any plot,
+    and define a plot $\tilde Q \colon \U \times \RR \to \Delta$ by $\tilde Q(w,s) = Q(w) + s^2$.
+    For $s \neq 0$,
+    $\tilde Q(w,s) > 0$,
+    so $\sigma(\tilde Q)(w,s) = 0$;
+    by continuity,
+    $\sigma(\tilde Q)(w,0) = 0$.
+    Pulling back along $\iota(w) = (w,0)$ gives $\sigma(Q) = \iota^*\bigl(\sigma(\tilde Q)\bigr) = 0$.
+    Therefore $\tau = \tau_\reg \in j^*\bigl(\cT^k(\RR)\bigr)$.
+    
+    \textbf{(2)} Let $\tau \in \cS^2(\C_2)$.
+    Pulling $\tau$ back along the smooth identity map $\Delta_1^2 \to \C_2$ and applying Theorem~\ref{thm:decomp-quadrant} gives $\tau_\reg \in j_2^*\bigl(\cS^2(\RR^2)\bigr)$ and $A, B \in \Ci(\Delta_1)$ such that $\sigma = \tau - \tau_\reg \in \cS^2(\C_2)$ agrees on $]0,\infty[^2$ with $\frac{A(y)}{x}\,\dx^2 + \frac{B(x)}{y}\,\dy^2$.
+    For any $y_0 > 0$,
+    the smooth $2$-plot $\P_{y_0}(u,v) = (u^2+v^2, y_0)$ of $\C_2$ pulls $\sigma$ back on $\RR^2 \setminus \{(0,0)\}$ to a tensor whose $\du^2$-coefficient is $4A(y_0)\frac{u^2}{u^2+v^2}$.
+    Continuity at $(0,0)$ forces $A(y_0) = 0$ for all $y_0 > 0$,
+    and hence $A \equiv 0$.
+    Testing similarly on $(u,v) \mapsto (x_0, u^2+v^2)$ forces $B \equiv 0$,
+    so $\sigma|_{]0,\infty[^2} = 0$.
+    Finally,
+    for any plot $Q = (X,Y) \colon \U \to \C_2$,
+    applying the same continuity argument to $\tilde Q(w,s) = \bigl(X(w) + s^2, Y(w) + s^2\bigr)$ shows $\sigma(Q) = 0$.
+    Thus $\tau = \tau_\reg \in j_2^*\bigl(\cS^2(\RR^2)\bigr)$.
+  \end{proof}
+  
+  \begin{remark}[Separating the half-lines by symmetric $2$-tensors]\label{rem:separation}
+    For differential forms,
+    the same continuity argument (together with Theorem~\ref{thm:subset-regular} for $p = 0,1$,
+    and the fact that $\Omega^p(]0,\infty[) = 0$ for $p \ge 2$) recovers the result of \cite{GIZ16} and shows that
+    \[
+      \Omega^p(\Delta_1) = \Omega^p(\Delta_n) = \Omega^p(\Delta) = j^*\bigl(\Omega^p(\RR)\bigr)
+      \qquad (n \ge 2,\ p \ge 0).
+    \]
+    Likewise,
+    $\Omega^p(\Delta_1^2) = \Omega^p(\C_2) = j_2^*\bigl(\Omega^p(\RR^2)\bigr)$ for all $p \ge 0$.
+    Hence smooth functions and differential forms are completely blind to the distinction between the orbifold half-line $\Delta_1$,
+    the higher quotients $\Delta_n$ ($n \ge 2$),
+    and the subset half-line $\Delta$.
+    By contrast,
+    Theorems~\ref{thm:decomp-half-line} and~\ref{thm:subset-regular} show that symmetric $2$-tensors separate $\Delta_1$ from every $\Delta_n$ ($n \ge 2$) and from $\Delta$,
+    and likewise separate $\Delta_1^2$ from $\C_2$.
+  \end{remark}
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Conclusion
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \section*{Conclusion}
+  
+  Diffeology reveals a sharp interplay between tensor symmetry and the smooth structure of boundaries and corners.
+  On the orbifold models $\Delta_1 = \RR/\{\pm 1\}$ and $\Delta_1^2 = \RR^2/(\ZZ_2 \times \ZZ_2)$,
+  differential forms behave ``fermionically''
+  (antisymmetry enforces $m_i \le 1$ and forbids singularities),
+  while symmetric and higher covariant tensors behave ``bosonically'' with directional singular capacity $\kappa_i = \lfloor m_i/2 \rfloor$.
+  At rank $2$ on $\Delta_1^2$,
+  this produces a selection rule confining singularities strictly to the axial components $\dx^2$ and $\dy^2$,
+  whereas at rank $4$ genuine mixed corner poles such as $\frac{1}{xy}\,\dx^2\dy^2$ emerge.
+  Metrically,
+  the singular tensor $\frac{\dx^2}{4x}$ on $\Delta_1$ is not pathological:
+  under the diffeological definition \cite{PIZ25},
+  it is the canonical flat Euclidean orbifold metric.
+  
+  Finally,
+  passing to the higher quotients $\Delta_n$ ($n \ge 2$) or to the subset diffeologies $\Delta$ and $\C_2$ eliminates all covariant singularities.
+  Thus,
+  beyond quantifying how much singularity a tensor rank can support on orbifold corners,
+  symmetric $2$-tensors provide a clean geometric invariant separating $\Delta_1$ from the rest of the hierarchy of half-lines.
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %% MARK: Bibliography
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \begin{thebibliography}{Whi43}
+    
+    \bibitem[GIZ16]{GIZ16}
+    Serap Gürer and Patrick Iglesias-Zemmour.
+    \textit{$p$-Forms on Half-Spaces}.
+    Web publication, August 19, 2016.
+    \url{http://math.huji.ac.il/~piz/documents/DBlog-Rmk-kFOHS.pdf}.
+    
+    \bibitem[PIZ13]{PIZ13}
+    Patrick Iglesias-Zemmour.
+    \textit{Diffeology}.
+    Mathematical Surveys and Monographs, vol. 185,
+    American Mathematical Society, Providence, RI, 2013.
+    
+    \bibitem[PIZ25]{PIZ25}
+    Patrick Iglesias-Zemmour.
+    \textit{Lectures on Diffeology}.
+    Beijing World Publishing Corp., 2025.
+    
+    \bibitem[Sch75]{Sch75}
+    Gerald W. Schwarz.
+    \textit{Smooth functions invariant under the action of a compact Lie group}.
+    Topology, \textbf{14} (1975), 63--68.
+    
+    \bibitem[Whi43]{Whi43}
+    Hassler Whitney.
+    \textit{Differentiable even functions}.
+    Duke Math. J., \textbf{10} (1943), 159--160.
+    
+  \end{thebibliography}
+  
+\end{document}
