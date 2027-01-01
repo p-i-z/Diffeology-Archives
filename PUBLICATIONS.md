@@ -14,7 +14,7 @@ This archive gathers a list of my publications with their source files and PDFs.
   - [2007-The-Moment-Map-in-Diffeology](Monographs/2007-The-Moment-Map-in-Diffeology/) *(updated 2026-04-27)*
   - [2013-Diffeology](Monographs/2013-Diffeology/) *(updated 2026-10-02)*
   - [2026-Lectures-on-Diffeology](Monographs/2026-Lectures-on-Diffeology/) *(updated 2026-12-30)*
-  - [2027-Geometric-Quantization-by-Paths](Monographs/2027-Geometric-Quantization-by-Paths/) *(updated 2026-12-31)*
+  - [2027-Geometric-Quantization-by-Paths](Monographs/2027-Geometric-Quantization-by-Paths/) *(updated 2027-01-01)*
 - [**Open-Questions/**](Open-Questions/)
 - [**Papers/**](Papers/)
   - [1983-Flots-Irrationnels-sur-le-Tore](Papers/1983-Flots-Irrationnels-sur-le-Tore/) *(updated 2026-05-07)*
