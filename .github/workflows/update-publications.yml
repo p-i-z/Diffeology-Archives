@@ -13,14 +13,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Generate tree in PUBLICATIONS.md
         run: |
           python3 - << 'EOF'
-          import os, re, urllib.parse
+          import os, re, subprocess, urllib.parse
 
           IGNORE = {'.git', '.github', '.DS_Store', 'Common', 'Figures', 'PDF'}
           MAX_DEPTH = 2  # Top folders (Monographs, Papers, ...) + each item folder
+
+          def last_update(path):
+              res = subprocess.run(
+                  ['git', 'log', '-1', '--format=%cs', '--', path],
+                  capture_output=True,
+                  text=True,
+                  check=True,
+              )
+              return res.stdout.strip()
 
           lines = []
           def walk(path, depth=0):
@@ -35,8 +46,12 @@ jobs:
                   rel = os.path.relpath(os.path.join(path, d), '.')
                   url = urllib.parse.quote(rel)
                   indent = '  ' * depth
-                  label = f"**{d}/**" if depth == 0 else d
-                  lines.append(f"{indent}- [{label}]({url}/)")
+                  if depth == 0:
+                      lines.append(f"{indent}- [**{d}/**]({url}/)")
+                  else:
+                      date = last_update(rel)
+                      suffix = f" *(updated {date})*" if date else ""
+                      lines.append(f"{indent}- [{d}]({url}/){suffix}")
                   walk(os.path.join(path, d), depth + 1)
 
           walk('.')
