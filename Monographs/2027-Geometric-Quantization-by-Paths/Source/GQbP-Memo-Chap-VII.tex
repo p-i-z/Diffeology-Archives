@@ -674,18 +674,16 @@ without central extension.
   and integrating against the Liouville volume form.
   None of these contravariant or measure-theoretic tools generalizes naturally to an arbitrary parasymplectic diffeological space.
   
-  In his late work on geometric quantization,
-  Souriau explored an alternative route that bypasses polarizations altogether,
-  encoding a quantum representation in a \emph{function of positive type} (a reproducing kernel) defined directly on the prequantum bundle \cite{Sou04}.%
-  %% TODO: add references to Souriau's late papers on positive-type functions
-  On a principal bundle $\cY_x \to X$,
-  such a kernel must live on the product $\cY_x \times \cY_x$,
+  In his work on geometric quantization,
+  Souriau introduced \emph{functions of positive type} on symmetry and quantomorphism groups to describe quantum states \cite[\textsection 19, (19.211)]{Sou70},
+  and later explored this approach as a geometric route that bypasses polarizations altogether \cite{Sou77, Sou04}.
+  The analogous reproducing-kernel construction on a principal prequantum bundle $\cY_x \to X$ requires a two-variable kernel on the product $\cY_x \times \cY_x$,
   subject to separate equivariance constraints in each variable and invariance under the diagonal action of the structure group.
   On the prequantum groupoid $\Groupoid{T}_\omega$,
   this redundancy disappears.
   Because the morphism space is canonically the gauge groupoid $\cY \simeq (\cY_x \times \cY_x)/\Torus_\omega$ via $(y, y') \mapsto y^{-1} \cdot y'$
   (Chapter~\ref{chap:The Prequantum Groupoid for Simply Connected Spaces}, Article~\ref{art:Structure of the Space of Morphisms}),
-  Souriau's two-variable reproducing kernel collapses into a single smooth function directly on the space of morphisms.
+  such a two-variable reproducing kernel collapses into a single smooth function of positive type directly on the space of morphisms.
   
   \medskip
   \noindent
@@ -709,21 +707,66 @@ without central extension.
   
   \medskip
   \noindent
-  \textbf{The Intrinsic GNS Hilbert Space.}
+  \textbf{The Intrinsic Reproducing-Kernel Hilbert Space.}
   Given a smooth function $\varphi \colon \cY \to \fieldC$ of positive type and a basepoint $x \in X$,
-  equip the complex vector space $\fieldC[\cY_x]$ of formal finite linear combinations $\sum_j c_j \delta_{y_j}$ with the positive semi-definite Hermitian form:
+  associate with each transition $y \in \cY_x$ the smooth function $k_y \colon \cY_x \to \fieldC$ defined by:
   \[
-    \langle \delta_{y_1}, \delta_{y_2} \rangle_\varphi = \varphi\bigl( y_1^{-1} \cdot y_2 \bigr).
+    k_y(w) = \varphi\bigl( y^{-1} \cdot w \bigr).
     \]
-  Quotienting by the null space $\cN_\varphi = \{ v \in \fieldC[\cY_x] \mid \langle v, v \rangle_\varphi = 0 \}$ and completing yields a Hilbert space $\cH_\varphi$,
-  constructed purely from the groupoid law.
+  Applying the positive-type condition to singletons and pairs shows that $\varphi(\Id_{x'}) \ge 0$ for all $x' \in X$ and $\varphi(u^{-1}) = \overline{\varphi(u)}$ for all $u \in \cY$.
+  On the subspace $\cH_\varphi^0 = \mathrm{span}_\fieldC \{ k_y \mid y \in \cY_x \} \subset \Cinfty(\cY_x, \fieldC)$,
+  define the Hermitian form
+  (conjugate-linear in the first slot,
+  linear in the second):
+  \[
+    \left\langle \sum_j c_j k_{y_j}, \; \sum_k d_k k_{z_k} \right\rangle_\varphi
+    = \sum_{j, k} \bar{c}_j d_k \, \varphi\bigl( z_k^{-1} \cdot y_j \bigr).
+    \]
+  For any $f = \sum_j c_j k_{y_j}$ and $g = \sum_k d_k k_{z_k}$ in $\cH_\varphi^0$,
+  this equals $\sum_j \bar{c}_j g(y_j) = \sum_k d_k \overline{f(z_k)}$,
+  so the form depends only on the functions $f$ and $g$ on $\cY_x$,
+  not on their representations as linear combinations,
+  and it is positive semi-definite by the positive-type condition
+  (setting $a_j = \bar{c}_j$ in the defining sum).
+  In particular,
+  every $f \in \cH_\varphi^0$ satisfies the reproducing property:
+  \[
+    \langle k_y, f \rangle_\varphi = f(y) = \delta_y(f),
+    \]
+  where $\delta_y \colon \Cinfty(\cY_x, \fieldC) \to \fieldC$,
+  $\delta_y(f) = f(y)$,
+  denotes the smooth evaluation map at $y$
+  (and not a distribution).
+  Since $y^{-1} \cdot y = \Id_{\Trg(y)}$,
+  the Cauchy--Schwarz inequality gives:
+  \[
+    |f(y)|^2 \le \varphi(\Id_{\Trg(y)})\,\langle f, f \rangle_\varphi
+    \qquad (y \in \cY_x).
+    \]
+  Hence $\langle \cdot, \cdot \rangle_\varphi$ is strictly positive definite on $\cH_\varphi^0$,
+  and every Cauchy sequence $(f_m)$ in $\cH_\varphi^0$ converges pointwise on $\cY_x$
+  (and uniformly on any subset where $\varphi(\Id_{\Trg(y)})$ is bounded).
+  Moreover,
+  if $(f_m)$ converges pointwise to $0$,
+  then $\langle f_m, f_n \rangle_\varphi \to 0$ as $m \to \infty$ for every fixed $n$,
+  which forces $\|f_n\|_\varphi \to 0$.
+  Completing $\cH_\varphi^0$ therefore embeds faithfully as a Hilbert space $\cH_\varphi$ of functions on $\cY_x$,
+  constructed purely from the groupoid law,
+  on which each evaluation map $\delta_y$ remains bounded and given by $\delta_y(f) = \langle k_y, f \rangle_\varphi$.
+  
   If $\varphi$ transforms under the central phase action of $\Torus$ by a smooth unitary character $\chi \colon \Torus \to \U(1)$,
   that is,
   $\varphi(y \cdot \tau) = \chi(\tau)\,\varphi(y)$,
-  then a direct norm computation gives $\|\delta_{y \cdot \tau} - \chi(\tau)\delta_y\|_\varphi = 0$,
-  so the phase equivariance $[\delta_{y \cdot \tau}] = \chi(\tau)[\delta_y]$ holds automatically in $\cH_\varphi$.
-  Changing the basepoint $x$ to $x'$ via an arrow $g \in \Mor_{\Groupoid{T}_\omega}(x', x)$ induces a unitary isomorphism $\cH_{\varphi, x} \iso \cH_{\varphi, x'}$,
-  determined up to the global phase $\chi(\tau)$.
+  then every kernel function obeys:
+  \[
+    k_y(w \cdot \tau) = \chi(\tau)\,k_y(w)
+    \QuadText{and}
+    k_{y \cdot \tau} = \overline{\chi(\tau)}\,k_y,
+    \]
+  so every $f \in \cH_\varphi$ automatically satisfies the phase equivariance $f(w \cdot \tau) = \chi(\tau)\,f(w)$.
+  Changing the basepoint $x$ to $x'$ via an arrow $g \in \Mor_{\Groupoid{T}_\omega}(x', x)$ induces a unitary isomorphism $\cH_{\varphi, x} \iso \cH_{\varphi, x'}$ via $f \mapsto f \circ \Lm(g)^{-1}$
+  (mapping $k_y$ to $k_{g \cdot y}$),
+  determined up to the global phase $\overline{\chi(\tau)}$.
   
   \medskip
   \noindent
@@ -737,10 +780,18 @@ without central extension.
     = \exp\!\left( \frac{i}{\hbar}\int_{\gamma_{z, z'}}^{\gamma}\CHO\omega - \frac{|z - z'|^2}{4\hbar} \right)
     = e^{-i\tau/\hbar}\exp\!\left( \frac{\bar{z} \cdot z'}{2\hbar} - \frac{|z|^2 + |z'|^2}{4\hbar} \right).
     \]
-  This function is of positive type on $\Groupoid{T}_\omega$,
-  transforms by the fundamental character $\chi(\tau) = e^{-i\tau/\hbar}$,
-  and its GNS completion $\cH_\varphi$ is canonically isometric to the Bargmann--Fock Hilbert space,
-  with the classes $[\delta_{(0, 0, z)}]$ realizing the coherent states.
+  This function is of positive type on $\Groupoid{T}_\omega$ and transforms by the fundamental character $\chi(\tau) = e^{-i\tau/\hbar}$.
+  For $y = (0, 0, z')$ and $w = (0, \tau, z)$ in $\cY_0$,
+  the kernel function reads:
+  \[
+    k_{(0, 0, z')}(0, \tau, z)
+    = \varphi(z', \tau, z)
+    = e^{-i\tau/\hbar} e^{-|z|^2/4\hbar} \exp\!\left( \frac{\bar{z}' \cdot z}{2\hbar} - \frac{|z'|^2}{4\hbar} \right),
+    \]
+  which sits in the mode $m = -1$ and is holomorphic in $z$.
+  The completion $\cH_\varphi$ is therefore canonically isometric to the Bargmann--Fock Hilbert space $\cH_P$ of Chapter~\ref{chap:The Threshold of Analysis}
+  (with inner product normalized by $h^{-n}$),
+  and the functions $k_{(0, 0, z)}$ realize the coherent states.
   
   Symmetries act in a remarkably transparent way.
   Any automorphism $\Phi \in \Aut(\Groupoid{T}_\omega, \blambda)$ that preserves $\varphi$ maps $\cY_x$ to $\cY_{\phi(x)}$;
@@ -858,8 +909,8 @@ without central extension.
   and no such measure can exist.
   Every rigorous version of the path integral replaces the formal integral by a different analytical object:
   the Gaussian measure of the Feynman--Kac formula,
-  the time-slicing construction of Faddeev and Garrod,
-  the oscillatory integrals of H\"ormander,
+  the time-slicing construction of Faddeev and Garrod \cite{Fad69, Gar66},
+  the oscillatory integrals of H\"ormander \cite{Hor71},
   the probabilistic sums over lattice approximations,
   or Wiener-regularized phase-space path integrals.
   In particular,

@@ -14,9 +14,9 @@
 %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\input{../../../Common/Diffeology-macros.tex}
-\input{../../../Common/Environments.tex}
-\input{../../../Common/Packages.tex}
+\input{../Common/Diffeology-macros.tex}
+\input{../Common/Environments.tex}
+\input{../Common/Packages.tex}
 
 %%% Override or specific macros used here
 
@@ -78,7 +78,7 @@
 %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\subjclass[2020]{Prim. 53D50, 58A05; Second. 22A22, 81S10}
+\subjclass[2020]{Primary 53D50, 58A05; Secondary 22A22, 81S10}
 \keywords{Diffeology, Geometric Quantization, Feynman Path Integrals, Prequantum Groupoid, Closed 2-forms, Line Bundles, Paths, Loops}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -100,6 +100,54 @@
 \begin{document}
   
   \frontmatter
+  
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %%
+  %% Abstract
+  %%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \begin{abstract}
+    We develop \emph{Geometric Quantization by Paths} (GQbP),
+    a canonical framework in diffeology that distills prequantum geometry directly from the space of smooth paths $\Paths(X)$ of an arbitrary connected parasymplectic diffeological space $(X, \omega)$
+    ---a diffeological space equipped with a closed $2$-form $\omega$,
+    with no manifold,
+    non-degeneracy,
+    or integrality assumption.
+    Using the canonical path integrator (chain-homotopy operator) $\CHO$,
+    the closed $2$-form $\omega$ lifts to the Action Form $\CHO\omega \in \DForms^1(\Paths(X))$ satisfying $\der\CHO\omega = \1^*\omega - \0^*\omega$.
+    A three-tiered period hierarchy
+    ---spherical,
+    toric,
+    and surfacic periods extracted from a $2$-cocycle on $\FundamentalGroup(X)$ over balanced relations---
+    defines the canonical Total Group of Periods $\Periods_\omega \subset \fieldR$.
+    Under the sole hypothesis that $\Periods_\omega \neq \fieldR$ (diffeological discreteness),
+    quotienting $\Paths(X)$ by vanishing relative action modulo $\Periods_\omega$ yields a fibrating diffeological prequantum groupoid $\Groupoid{T}_\omega$
+    ---or,
+    when $\FundamentalGroup(X) \neq \{1\}$,
+    an affine family of quantum sectors $\{\Groupoid{T}_c\}_c$ directed by the moduli space $\cM(X, \omega) = \Hom(\FundamentalGroup(X), \Torus_\omega)$---
+    with connected isotropy isomorphic to the (possibly irrational) torus $\Torus_\omega = \fieldR/\Periods_\omega$ and a unique bi-invariant prequantum $1$-form $\blambda_c$ satisfying $\der\blambda_c = \Trg^*\omega - \Src^*\omega$.
+    
+    We prove that the automorphism group of each sector is strictly isomorphic to the kernel of its flux character,
+    $\Aut(\Groupoid{T}_c, \blambda_c) \simeq \Diff_c(X, \omega) = \ker\chi_c$,
+    with zero central extension at the groupoid level,
+    and that $\Diff_c^0(X, \omega) = \Ham^0(X, \omega)$ on the identity component,
+    recovering a diffeological Kostant--Souriau theorem while resolving multivalued moment maps.
+    The construction is tested across finite-dimensional archetypes
+    (orbifolds,
+    incommensurate spheres,
+    higher-genus surfaces,
+    symplectic quasifolds,
+    and the Aharonov--Bohm effect)
+    and two infinite-dimensional field-theoretic benchmarks:
+    the anomaly-free $\O(3)$ non-linear sigma model on $\Loops(\Sph^2)$
+    and the $\SU(2)$ Wess--Zumino--Witten model,
+    where the source fiber $\cY_{\id_\LG}$ of the naive prequantum groupoid natively yields the Kac--Moody central extension $\widehat{\LG}$ and its coadjoint orbit $\cO_{\,\widehat{A}} \simeq \Omega\SU(2) \times \Sph^2$ with period group $4\pi^2 k\,\ringZ + 4\pi\lambda\,\ringZ$.
+    Finally,
+    we construct the intrinsic convolution $*$-algebra $\cA_\omega$ of symplectic half-densities on $\Groupoid{T}_\omega$,
+    calibrating it on the $n$-dimensional harmonic oscillator via the Bargmann--Fock projector and holomorphic half-forms to recover the exact spectrum $\hbar(\sum n_k + n/2)$ and the Maslov phase $(-1)^n$,
+    and discuss positive-type functions on $\Groupoid{T}_\omega$ as an open covariant direction beyond polarizations.
+  \end{abstract}
   
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   %%
@@ -276,7 +324,7 @@
   %%
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   
-  \include{GQbP-Memo-Method.tex}
+  \input{GQbP-Memo-Method.tex}
   
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   %%

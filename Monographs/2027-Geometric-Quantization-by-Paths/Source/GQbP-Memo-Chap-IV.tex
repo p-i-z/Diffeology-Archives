@@ -163,7 +163,7 @@ We construct the total torus of periods through a sequence of successive diffeol
     \Periods_\sph = \left\{ \int_\sigma \CHO\omega \;\middle|\; \sigma \in \Loops(L_0) \right\} \subset \fieldR.
     \]
   Geometrically,
-  each loop $\sigma \in \Loops(L_0)$ represents a smooth $2$-sphere in $X$,
+  each loop $\sigma \in \Loops(L_0)$ represents a smooth $2$-sphere mapped into $X$,
   and $\int_\sigma \CHO\omega = \int_{\Sph^2} \omega$.
   We assume that $\Periods_\sph$ is a strict subgroup ($\Periods_\sph \neq \fieldR$).
   The quotient:
@@ -388,30 +388,6 @@ with values in the torus of toric periods.
       \]
   \end{proposition}
   
-  \textbf{Note (The Geometric Meaning of the Cocycle).}
-  The surfacic cocycle $\tau(i, j)$ measures the parasymplectic area associated with concatenating basis loops.
-  Its geometric behavior depends directly on whether the corresponding elements of the fundamental group commute:
-  
-  1.~\emph{Commuting Loops and Toric Areas.}
-  If two elements $i, j \in \cI$ commute ($i \cdot j = j \cdot i$),
-  the concatenations $\ell_i \vee \ell_j$ and $\ell_j \vee \ell_i$ belong to the exact same connected component $L_{i \cdot j}$.
-  They can therefore be connected by a smooth deformation path in $\Loops(X, x_0)$.
-  In this case,
-  the difference:
-  \[
-    \tau(i, j) - \tau(j, i) = \pi_\tor \left( \int_{\ell_j \vee \ell_i}^{\ell_i \vee \ell_j} \CHO\omega \right)
-    \]
-  is precisely the parasymplectic area of the $2$-torus in $X$ swept out by sliding the loop $\ell_i$ along $\ell_j$.
-  
-  2.~\emph{Non-Commuting Loops.}
-  If $i$ and $j$ do not commute,
-  the concatenations $\ell_i \vee \ell_j$ and $\ell_j \vee \ell_i$ lie in distinct connected components of the loop space,
-  and no such deformation path exists between them.
-  In this general setting,
-  the parasymplectic area cannot be captured by a simple two-loop swap,
-  but requires evaluating the flux over full closed relations in the fundamental group,
-  as we develop in Article~\ref{art:The Total Group of Periods}.
-  
 \end{article}
 
 %%----------
@@ -536,6 +512,70 @@ with values in the torus of toric periods.
 \end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MARK: Article — Symmetry on Commuting Pairs
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{article}\artlabel[Symmetry on Commuting Pairs]
+  \label{art:Symmetry on Commuting Pairs}
+  
+  The geometric behavior of the surfacic cocycle $\tau(i, j)$ depends sharply on whether the elements $i, j \in \cI$ commute in the fundamental group.
+  When they commute,
+  the area of the $2$-torus swept out by sliding $\ell_i$ past $\ell_j$ has already been quotiented out in $\Torus_\tor = \fieldR/\Periods_\tor$,
+  forcing $\tau$ to be symmetric on all commuting pairs.
+  
+  \begin{proposition}[(Symmetry on Commuting Pairs)]
+    If two elements $i, j \in \cI$ commute ($i \cdot j = j \cdot i$),
+    then
+    \[
+      \tau(i, j) = \tau(j, i) \QuadText{in} \Torus_\tor.
+      \]
+  \end{proposition}
+  
+  \textbf{Note (Commuting vs. Non-Commuting Loops).}
+  For a commuting pair $i, j \in \cI$,
+  the real integral $\int_{\ell_j \vee \ell_i}^{\ell_i \vee \ell_j} \CHO\omega \in \fieldR$ evaluates the parasymplectic area of the $2$-torus swept out by sliding $\ell_i$ past $\ell_j$;
+  precisely because this area already lies in $\Periods_\tor$,
+  its projection $\tau(i, j) - \tau(j, i)$ vanishes in $\Torus_\tor$.
+  When $i$ and $j$ do not commute,
+  $\ell_i \vee \ell_j$ and $\ell_j \vee \ell_i$ lie in distinct connected components of $\Loops(X, x_0)$,
+  no free-loop closure exists for a single commutator,
+  and genuine surfacic periods emerge only over balanced relations in $\cI$
+  (Article~\ref{art:The Total Group of Periods}).
+\end{article}
+
+%%----------
+\begin{proof}
+  Since $i \cdot j = j \cdot i$,
+  the concatenations $\ell_i \vee \ell_j$ and $\ell_j \vee \ell_i$ lie in the same connected component $L_{i \cdot j}$ of $\Loops(X, x_0)$.
+  Choose a smooth path $\sigma$ in $L_{i \cdot j}$ from $\ell_j \vee \ell_i$ to $\ell_i \vee \ell_j$.
+  By definition of $\tau$:
+  \[
+    \tau(i, j) - \tau(j, i)
+    = \pi_\tor\!\left( \int_{\ell_{i \cdot j}}^{\ell_i \vee \ell_j} \CHO\omega - \int_{\ell_{i \cdot j}}^{\ell_j \vee \ell_i} \CHO\omega \right)
+    = \pi_\tor\!\left( \int_\sigma \CHO\omega \right).
+    \]
+  Because $\ell_i$ and $\ell_j$ are stationary at $0$ and $1$,
+  $\ell_i \vee \ell_j$ is constant in neighborhoods of $0$,
+  $1/2$,
+  and $1$,
+  so it extends uniquely to a $1$-periodic smooth curve $\tilde{L} \colon \fieldR \to X$.
+  Using the smashing function $\lambda$ (Chapter~\ref{chap:A Primer on Diffeology}, Article~\ref{art:Stationary Paths}),
+  define the smooth path of stationary free loops $\tilde{\rho} \colon \fieldR \to \Loops(X)$ by
+  \[
+    \tilde{\rho}(s)(t) = \tilde{L}\!\left(\lambda(t) + \tfrac{1}{2}\lambda(s)\right).
+    \]
+  The endpoints $\tilde{\rho}(0) = (\ell_i \vee \ell_j) \circ \lambda$ and $\tilde{\rho}(1) = (\ell_j \vee \ell_i) \circ \lambda$ connect to $\ell_i \vee \ell_j$ and $\ell_j \vee \ell_i$ by reparametrizations factoring through $\tilde{L}$,
+  and the evaluation map $(t, s) \mapsto \tilde{\rho}(s)(t)$ itself factors through the $1$-plot $\tilde{L}$.
+  Therefore the pullback of the $2$-form $\omega$ vanishes identically along $\tilde{\rho}$ and along both reparametrizations,
+  so their integrals of $\CHO\omega$ are zero.
+  Concatenating $\sigma$ with these zero-action paths closes $\sigma$ into a loop $\Sigma$ inside a single connected component of the free loop space $\Loops(X)$.
+  By definition of the toric periods (Article~\ref{art:The Toric Periods}),
+  \[
+    \int_\sigma \CHO\omega = \int_\Sigma \CHO\omega \in \Periods_\tor,
+    \]
+  and projecting to $\Torus_\tor = \fieldR/\Periods_\tor$ yields $\tau(i, j) - \tau(j, i) = 0$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% MARK: Article — The Central Extension
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{article}\artlabel[The Central Extension]
@@ -561,14 +601,20 @@ with values in the torus of toric periods.
   this algebraic property expresses the physical principle that the quantum phase space $\Torus_\tor$ is an intrinsic,
   spatially homogeneous structure that does not twist as one traverses non-contractible loops in $X$.
   
-  \textbf{Geometric Meaning of the Central Commutator.}
+  \textbf{Commutativity of Lifts of Commuting Loops.}
   When two elements $i, j \in \cI$ commute in the fundamental group,
-  their commutator in the central extension $\tilde{\Gamma}$ is purely central:
+  the commutator of any lifts $\tilde{i} = (i, u)$ and $\tilde{j} = (j, v)$ in $\tilde{\Gamma}$ is
   \[
     [\tilde{i}, \tilde{j}] = (0, \; \tau(i, j) - \tau(j, i)).
     \]
-  By the note in Article~\ref{art:The Surfacic Cocycle},
-  this commutator algebraically captures the exact parasymplectic area of the $2$-torus swept out by sliding $\ell_i$ past $\ell_j$ in $X$.
+  By Article~\ref{art:Symmetry on Commuting Pairs},
+  $\tau(i, j) = \tau(j, i)$ in $\Torus_\tor$,
+  so $[\tilde{i}, \tilde{j}] = (0, 0)$:
+  elements that commute in $\cI$ lift to commuting elements in $\tilde{\Gamma}$,
+  because the parasymplectic area of the $2$-torus swept out by sliding $\ell_i$ past $\ell_j$ has already been absorbed into $\Periods_\tor$.
+  In particular,
+  whenever $\cI$ is abelian,
+  the central extension $\tilde{\Gamma}$ is itself abelian.
   
 \end{article}
 
@@ -654,6 +700,14 @@ with values in the torus of toric periods.
     such that $[\pi_\omega \circ \tau] = 0 \in H^2(\cI, \Torus_\omega)$.
   \end{proposition}
   
+  \begin{corollary}[(Abelian Fundamental Group)]
+    If the fundamental group $\cI = \FundamentalGroup(X, x_0)$ is abelian,
+    then $H_{\surf} = \{0\}$,
+    so $\Periods_\omega = \Periods_\tor$ and $\Torus_\omega = \Torus_\tor$.
+    In particular,
+    genuinely new surfacic periods ($H_{\surf} \neq \{0\}$) can arise only when $\FundamentalGroup(X, x_0)$ is non-abelian.
+  \end{corollary}
+  
   Consequently,
   there exists a $1$-cochain $c \colon \cI \to \Torus_\omega$ such that:
   \[
@@ -675,6 +729,67 @@ with values in the torus of toric periods.
   and evaluates to $\mathcal{T}(w_{i, j}) = \tau(i, j)$.
   Evaluating $\mathcal{T}$ on all of $\mathcal{R}$ would therefore force $\tau$ itself to vanish identically rather than merely becoming a coboundary,
   absorbing basis-dependent coboundary values into the period group even when $\omega$ is exact.
+  
+  \textbf{Remark (When $H_2(\cI, \ringZ)$ is trivial and the role of divisibility).}
+  A natural question arises when the quotient $(\mathcal{R} \cap [F(\cI), F(\cI)])/[F(\cI), \mathcal{R}] \simeq H_2(\cI, \ringZ)$ is trivial
+  --- that is,
+  when $\mathcal{R} \cap [F(\cI), F(\cI)] = [F(\cI), \mathcal{R}]$,
+  as occurs for all free groups,
+  all finite cyclic groups $\ringZ/m\ringZ$,
+  and knot groups.
+  Because $\{0\} \times \Torus_\tor$ is central in $\tilde{\Gamma}$,
+  the homomorphism $\mathcal{T} \colon \mathcal{R} \to \Torus_\tor$ vanishes identically on $[F(\cI), \mathcal{R}]$,
+  and therefore $H_{\surf} = \{0\}$,
+  so $\Periods_\omega = \Periods_\tor$ and $\Torus_\omega = \Torus_\tor$:
+  the surfacic tier introduces no new periods.
+  
+  One might nevertheless wonder how the surfacic cocycle $\tau$ is guaranteed to split as a coboundary in $\Torus_\tor$ when $\cI$ has non-trivial unbalanced relations
+  --- in particular,
+  when $\cI$ has torsion.
+  The mechanism is the \emph{divisibility} of the torus $\Torus_\tor = \fieldR/\Periods_\tor$.
+  Consider,
+  as the simplest test case,
+  $\cI = \ringZ/m\ringZ$
+  (for instance, $X = \SO(3)$ or a lens space),
+  for which $H_2(\ringZ/m\ringZ, \ringZ) = \{0\}$.
+  Pick a basis loop $\ell_1 \in L_1$ representing the generator $1 \in \ringZ/m\ringZ$.
+  The $m$-fold concatenation $\ell_1^{\vee m}$ lies in the contractible component $L_0$,
+  so its action relative to $\ConstPath{x_0}$ is a well-defined element
+  \[
+    a = \pi_\tor\!\left( \int_{\ConstPath{x_0}}^{\ell_1^{\vee m}} \CHO\omega \right) = \mathcal{T}(e_1^m) \in \Torus_\tor,
+    \]
+  which is generically non-zero and depends on the choice of $\ell_1$
+  (deforming $\ell_1$ across an area $\delta$ shifts $a$ by $m\delta$).
+  Because $e_1^m \notin [F(\cI), F(\cI)]$,
+  $a$ is not absorbed into $H_{\surf}$.
+  Instead,
+  since $\phi_c(\ell_1) = c(1)$ and $\phi_c(\ell_1^{\vee m}) = a$ (as $c(0) = 0$),
+  additivity of $\phi_c$ requires solving $m\,c(1) = a$ in $\Torus_\tor$.
+  Because $\Torus_\tor = \fieldR/\Periods_\tor$ is divisible,
+  lifting $a$ to a real number $r \in \fieldR$,
+  dividing by $m$,
+  and projecting back gives $c(1) = \pi_\tor(r/m) \in \Torus_\tor$ satisfying $m\,c(1) = a$,
+  without enlarging $\Periods_\tor$.
+  (Any two solutions differ by an $m$-torsion element of $\Torus_\tor$,
+  matching the moduli space $\Hom(\ringZ/m\ringZ, \Torus_\tor)$;
+  when $\Periods_\tor = \{0\}$ so $\Torus_\tor = \fieldR$,
+  the solution $c(1) = a/m$ is unique.)
+  
+  More generally,
+  because $\Torus_\tor$ is a divisible abelian group,
+  $\Ext^1_{\ringZ}(H_1(\cI, \ringZ), \Torus_\tor) = 0$,
+  and the Universal Coefficient Theorem yields an isomorphism
+  \[
+    H^2(\cI, \Torus_\tor) \;\xrightarrow{\;\sim\;}\; \Hom\bigl(H_2(\cI, \ringZ),\, \Torus_\tor\bigr).
+    \]
+  Whenever $H_2(\cI, \ringZ) = \{0\}$,
+  every $2$-cocycle $\tau \in Z^2(\cI, \Torus_\tor)$ is therefore automatically a coboundary:
+  geometrically,
+  every closed orientable surface assembled from balanced relations of $\FundamentalGroup(X)$ decomposes into pairs of oppositely oriented disks whose parasymplectic areas cancel modulo $\Periods_\tor$,
+  so any non-zero value of $\tau$ is purely an artifact of the chosen basis $\cB$,
+  absorbed into the rectifying cochain $c$.
+  This divisibility argument is the non-abelian,
+  path-space generalization of the splitting of abelian extensions of $H_1(X, \ringZ)$ by $\Torus_\omega$ used in \cite{PIZ95}.
   
   \textbf{Remark (Minimality and the Maximal Torus).}
   Dually to the minimality of $\Periods_\omega$,
@@ -706,7 +821,7 @@ with values in the torus of toric periods.
   Recall that a $1$-cochain $c \colon \cI \to \Torus_\tor/H$ satisfies
   $q_H(\tau(i, j)) = c(i) + c(j) - c(i \cdot j)$ for all $i, j \in \cI$
   if and only if the map $s \colon \cI \to \tilde{\Gamma}_H$ defined by $s(i) = (i, -c(i))$
-  is a group homomorphism with $\bar{p} \circ s = \id_\cI$.
+  is a group homomorphism with $\bar{p} \circ s = \Id_\cI$.
   Indeed,
   \[
     s(i) \cdot s(j) = \bigl(i \cdot j,\; -c(i) - c(j) + q_H(\tau(i, j))\bigr)
@@ -788,7 +903,16 @@ with values in the torus of toric periods.
     = c(i) + c(j) - c(i \cdot j).
   \]
   Thus $q_H \circ \tau$ is a coboundary,
-  which completes the proof.
+  establishing the proposition.
+  
+  \medskip
+  \noindent
+  \textit{Abelian fundamental group (Corollary).}
+  When $\cI$ is abelian,
+  the central extension $\tilde{\Gamma}$ is itself abelian (Article~\ref{art:The Central Extension}).
+  The homomorphism $\Psi \colon F(\cI) \to \tilde{\Gamma}$ therefore vanishes identically on $[F(\cI), F(\cI)]$,
+  and in particular on $\mathcal{R} \cap [F(\cI), F(\cI)]$.
+  Hence $H_{\surf} = \{0\}$ and $\Periods_\omega = \pi_\tor^{-1}(\{0\}) = \Periods_\tor$.
 \end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -2364,7 +2488,7 @@ together with the orbit of the base sector under it.
   \noindent
  \textit{6.~Injectivity.}
   Let $(F, f) \in \ker \Proj[\Pi]$,
-  so $f = \id_X$ and $\EndsMap \circ F = \EndsMap$.
+  so $f = \Id_X$ and $\EndsMap \circ F = \EndsMap$.
   Fix $x \in X$ and restrict $F$ to the source fiber $\cY_{c, x}$.
   For every $y \in \cY_{c, x}$,
   $F(y) \cdot y^{-1}$ lies in $\Groupoid{T}_{c, x}$,
@@ -2525,9 +2649,9 @@ a statement that we identify as the diffeological form of the Kostant--Souriau t
 We then introduce the one-point moment map and the Souriau class of the sector,
 which measure the failure of equivariance of the one-point map.
 The residual group of the sector collects what remains outside the identity component,
-and the section closes with the reading of the Aharonov--Bohm effect
-as the resolution, sector by sector,
-of the multivalued moment map of the full parasymplectic group.
+and the section closes by showing how fixing a sector resolves the multivalued moment map of the full parasymplectic group
+into a single-valued moment map
+(illustrated explicitly on the symplectic torus $\Torus^2$ in Article~\ref{art:The Torus T2}).
 
 Throughout the section we fix a sector $c$ and write
 \[
@@ -2816,7 +2940,7 @@ and is called the \emph{sector restriction}.
   Since the plot, the loop $\ell$, and the point $r$ were arbitrary,
   the flux character $\chi_c$ is locally constant on $\Ham(X, \omega)$.
   It is therefore constant on each connected component,
-  and since $\chi_c(\id_X) = 0$,
+  and since $\chi_c(\Id_X) = 0$,
   it vanishes on the identity component:
   \[
     \chi_c \restriction_{\Ham^0(X, \omega)} = 0.
@@ -2934,13 +3058,13 @@ and is called the \emph{sector restriction}.
   The family of sectors is thus the geometric locus where the multivalued classical moment map becomes single-valued after prequantization,
   and the choice of a sector replaces the choice of a branch.
 
-  The Aharonov--Bohm effect,
-  treated in Article~\ref{art:The Aharonov-Bohm Effect},
+  The symplectic torus $\Torus^2$,
+  treated in Article~\ref{art:The Torus T2},
   is the simplest instance of this resolution.
-  In that model the holonomy is non-trivial,
-  the classical moment map is a multivalued object,
-  and the magnetic flux selects one sector among the family,
-  restoring a single-valued moment map on the resulting quantum system.
+  In that model the translation group carries non-trivial holonomy $\Gamma \simeq \ringZ^2$,
+  forcing the classical moment map to take values in $(\fieldR^2)^*/\ringZ^2 \simeq \Torus^2$;
+  fixing a sector $c$ eliminates all non-trivial translations through $\ker\chi_c$,
+  restoring a globally single-valued moment map on the resulting quantum system.
 
 \end{article}
 
@@ -3145,7 +3269,7 @@ and they mark the range of the framework in the finite-dimensional non-simply co
   The fundamental group $\ringZ^2$ is abelian,
   so the commutator of the two generators is trivial:
   \[
-    ABA^{-1}B^{-1} = \Id.
+    ABA^{-1}B^{-1} = \id.
     \]
   The loop $ABA^{-1}B^{-1}$ is contractible in $X$,
   and it bounds a disk in the universal cover $\fieldR^2$.
@@ -3201,6 +3325,32 @@ and they mark the range of the framework in the finite-dimensional non-simply co
   correspond to the other sectors of the family,
   whose holonomy around the two generators of the fundamental group
   is non-trivial.
+
+  \medskip
+  \noindent
+  \textbf{Resolution of the Multivalued Moment Map.}
+  The torus $\Torus^2$ acts on itself by translations $T_{(a,b)}(x, y) = (x + a, y + b)$,
+  preserving $\omega = \dx \wedge \dy$.
+  Evaluating the paths moment map $\Psi_\omega$ on a plot $r \mapsto T_{(a_r, b_r)}$ with tangent vector $(\delta a, \delta b)$ yields
+  \[
+    \Psi_\omega(A)(r \mapsto T_{(a_r, b_r)})_r(\delta r)
+    = \int_0^1 (\dx \wedge \dy)\bigl((1, 0), (\delta a, \delta b)\bigr)\,\dt
+    = \delta b,
+    \]
+  and similarly $\Psi_\omega(B)(r \mapsto T_{(a_r, b_r)})_r(\delta r) = -\delta a$.
+  The holonomy group of the translation action is therefore the lattice $\Gamma = \ringZ\,\der b \oplus \ringZ\,\der a \simeq \ringZ^2 \subset (\fieldR^2)^*$,
+  forcing the classical moment map of translations to be multivalued
+  (taking values in $(\fieldR^2)^*/\ringZ^2 \simeq \Torus^2$ \cite{PIZ10}).
+  Integrating along $s \mapsto T_{(sa, sb)}$ gives the flux character of $T_{(a,b)}$ in any sector $c$:
+  \[
+    \chi_c(T_{(a,b)})([A]) = b \bmod \ringZ,
+    \quad
+    \chi_c(T_{(a,b)})([B]) = -a \bmod \ringZ.
+    \]
+  The map $(a, b) \mapsto \chi_c(T_{(a,b)})$ is thus an isomorphism from the translation torus onto $\cM(\Torus^2, \omega) \simeq (\Sph^1)^2$:
+  every non-trivial translation moves the base sector to a distinct sector.
+  Passing to $\Diff_c(\Torus^2, \omega) = \ker\chi_c$ eliminates all non-trivial translations,
+  leaving $\Diff_c^0(\Torus^2, \omega) = \Ham^0(\Torus^2, \omega)$ with vanishing holonomy and a globally single-valued moment map $\mu_c \colon \Torus^2 \to \cG_c^*$.
 
   \medskip
   \noindent
@@ -3333,7 +3483,7 @@ and they mark the range of the framework in the finite-dimensional non-simply co
  \textbf{The Period Hierarchy.}
   Because $\FundamentalGroup(X) \simeq \ringZ^4$ is free abelian,
   every relation in $\mathcal{R} \cap [F, F]$ is a product of pairwise commutators of generators;
-  each such commutator sweeps out a $2$-torus in $X$ whose parasymplectic area already belongs to $\Periods_\tor$,
+  each such commutator sweeps out a $2$-torus mapped into $X$ whose parasymplectic area already belongs to $\Periods_\tor$,
   so it vanishes in $\Torus_\tor = \fieldR/\Periods_\tor$:
   \[
     H_{\surf} = \{0\}.
