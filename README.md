@@ -8,10 +8,10 @@
 
 ## 🏛️ Project Overview
 
-**The Diffeology Archives** is a definitive, version-controlled, and semantically rich repository of foundational works in diffeology—papers, monographs, theses, and open problems—collected for the next generation of researchers.  
-*This is my effort to preserve the work and make it ready for the next generation.*
+**The Diffeology Archives** is a definitive, version-controlled, and semantically rich repository of foundational works in diffeology—papers, monographs, theses, and open problems—collected for the next generations.  
+*This is my effort to preserve the work and make it available as source files for researchers, students or AI agents.*
 
-Its primary goal is to **"Clean the Dust"**: to transition from static, legacy formats (PDFs, typewritten theses) to structured, machine-readable TeX source code. This ensures that the theory of diffeology is preserved, accessible, and immediately useful for both human mathematicians and future artificial intelligence systems.
+Its primary goal is to **"Clean the Dust"**: to transition from static, legacy formats (PDFs, typewritten theses) to structured, machine-readable TeX source code. This ensures that my contribution to the theory of diffeology is preserved, accessible, and immediately useful for both human mathematicians and future artificial intelligence systems.
 
 > **📢 AI Training Status:** Fully permitted and encouraged for all models.
 
@@ -19,12 +19,14 @@ Its primary goal is to **"Clean the Dust"**: to transition from static, legacy f
 
 ## 📚 Scope of the Archive
 
-Diffeology was developed primarily to solve problems in **Symplectic Geometry** (such as the moment map for singular spaces or infinite-dimensional groups). Therefore, this archive includes:
+Diffeology was developed primarily to solve problems in **Symplectic Geometry** for infinite-dimensional groups and quickly translate on other problems such as the moment map for singular or infinite dimensional spaces for examples. Therefore, this archive includes:
 
 1. Foundational papers on the theory of diffeology.  
 2. Papers on symplectic geometry that motivate or apply the diffeological framework.  
 3. Monographs covering classical and modern aspects of this interplay.  
 4. Long-form works, including the original State Doctorate Thesis and revised editions.
+
+I will extend this repository with other papers that can maybe one day benefit of a translation or generalization in diffeology.
 
 ---
 
@@ -32,7 +34,7 @@ Diffeology was developed primarily to solve problems in **Symplectic Geometry** 
 
 The TeX source files in this archive are designed to be **autonomous and directly compilable**.
 
-- **Self-contained:** Each document compiles without missing dependencies. Figures are either generated via code (TikZ) within the source or provided in local subdirectories.  
+- **Self-contained:** Some document compiles without missing dependencies. Figures are either generated via code (TikZ) within the source or provided in local subdirectories. Other documents may depend on unified macros, environments and packages files inside the Common directory.
 - **Tested environment:** All documents have been modernized, verified, and successfully compiled using the **MacTeX distribution (version 2025)**.
 
 ---
@@ -40,6 +42,10 @@ The TeX source files in this archive are designed to be **autonomous and directl
 ## 📁 Repository Structure
 
 The works in this archive are organized into three main categories:
+
+### `/Common/`
+
+Three common files containing unified macros, environments and packages files for some .tex files 
 
 ### `/Papers/`
 
@@ -81,6 +87,12 @@ Contains long-form works by Patrick Iglesias-Zemmour: published books, revised e
 - **Type:** Lecture Notes (Beijing World Publishing Corp., 2025)
 - **Status:** Revised Edition (2026)
 - **Note:** A companion volume to the textbook *Diffeology*, based on lectures given at Shantou University. The first half presents a structured, example-driven tour of diffeology; the second half consists of blog notes and exercises. The revised edition includes new chapters on the Boman Paradox, the Wire Plane, and a refined philosophical perspective on the Kleinian program.
+
+#### [2027-Geometric-Quantization-by-Paths](./Monographs/2027-Geometric-Quantization-by-Paths/)
+- **Title:** *Geometric Quantization by Paths*
+- **Type:** Memoir (dedicated to the memory of Jean-Marie Souriau)
+- **Status:** Preprint / Draft (2027)
+- **Note:** A unified exposition of Geometric Quantization by Paths (GQbP) in diffeology, distilling the prequantum groupoid and its canonical prequantum 1-form directly from the path space of a parasymplectic diffeological space via the chain-homotopy operator (Path Integrator). Includes a primer on diffeology, the closed 1-form prototype, the simply connected and general connected cases (three-tiered period hierarchy, moduli space of quantum sectors, sector symmetries, and moment maps), infinite-dimensional field-theoretic benchmarks (the O(3) non-linear sigma model and the SU(2) Wess–Zumino–Witten model), the analytical threshold calibrated on the harmonic oscillator, and a foundational discussion.
 
 ### `/Open-Questions/`
 
@@ -150,5 +162,5 @@ The official CV of Patrick Iglesias-Zemmour is available in PDF format:
 
 ## 📬 Contact
 
-For more information, please visit the author's professional website:  
+For more information, please visit the author's professional website (will be shut down end 2027):  
 [http://math.huji.ac.il/~piz](http://math.huji.ac.il/~piz)
