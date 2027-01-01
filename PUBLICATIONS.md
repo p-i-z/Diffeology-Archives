@@ -1,7 +1,12 @@
 # Publications
+
 [![Update Publications Tree](https://github.com/p-i-z/Diffeology-Archives/actions/workflows/update-publications.yml/badge.svg)](https://github.com/p-i-z/Diffeology-Archives/actions/workflows/update-publications.yml)
+
+This archive gathers a list of my publications with their source files and PDFs. It focuses primarily on my work on diffeology, and will be extended step by step to include all of my publications.
+
+> **Disclaimer on errors.** Please be aware that being published does not make a paper exempt from errors. If you use any of these constructions or results, you should check them carefully, get back to me, and [open an issue](https://github.com/p-i-z/Diffeology-Archives/issues) if you find an error.
+
 <!-- TREE:START -->
-- [**CV-2026/**](CV-2026/)
 - [**Monographs/**](Monographs/)
   - [1985-Fibrations-diffeologiques-et-Homotopie](Monographs/1985-Fibrations-diffeologiques-et-Homotopie/) *(updated 2025-12-28)*
   - [2000-Symetries-et-Moment](Monographs/2000-Symetries-et-Moment/) *(updated 2026-04-07)*
@@ -38,4 +43,5 @@
   - [2026-Geometric-Quantization-by-Paths-Part-III](Papers/2026-Geometric-Quantization-by-Paths-Part-III/) *(updated 2026-12-31)*
   - [2027-Foliages-and-Noncommutative-Geometry](Papers/2027-Foliages-and-Noncommutative-Geometry/) *(updated 2027-01-01)*
 - [**Project-Log/**](Project-Log/)
+-  [**CV-2026/**](CV-2026/)
 <!-- TREE:END -->
