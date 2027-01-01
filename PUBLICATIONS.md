@@ -19,7 +19,7 @@ This archive gathers a list of my publications with their source files and PDFs.
 - [**Papers/**](Papers/)
   - [1983-Flots-Irrationnels-sur-le-Tore](Papers/1983-Flots-Irrationnels-sur-le-Tore/) *(updated 2026-05-07)*
   - [1986-Connexions-et-Diffeologie](Papers/1986-Connexions-et-Diffeologie/) *(updated 2026-05-07)*
-  - [1995-La-Trilogie-Du-Moment](Papers/1995-La-Trilogie-Du-Moment/) *(updated 2025-12-18)*
+  - [1995-La-Trilogie-Du-Moment](Papers/1995-La-Trilogie-Du-Moment/) *(updated 2027-01-01)*
   - [1998-Les-Origines-du-Calcul-Symplectique](Papers/1998-Les-Origines-du-Calcul-Symplectique/) *(updated 2026-01-09)*
   - [2006-Dimension-in-Diffeology](Papers/2006-Dimension-in-Diffeology/) *(updated 2025-12-26)*
   - [2010-Orbifolds-as-Diffeologies](Papers/2010-Orbifolds-as-Diffeologies/) *(updated 2025-12-23)*
