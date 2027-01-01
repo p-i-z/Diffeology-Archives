@@ -25,5 +25,6 @@ In the category of manifolds, an irrational torus is a pathological object. Howe
 ## Files in this Directory
 
 *   **`trilogie.tex`**: The modernized LaTeX source file. This file has been "transmuted" from the original 1995 source code to use modern packages (`amsart`, `tikz-cd`) and a standardized macro set, while preserving the original content.
+*   **`trilogie.pdf`**: The PDF of the Modernized paper
 *   **`/figures/`**: Contains the figures for the paper.
     *   *Note:* The original PostScript figures have been replaced with high-resolution PNG captures for modern compatibility.
