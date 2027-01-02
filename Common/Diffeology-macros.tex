@@ -902,6 +902,26 @@
 \newcommand{\bphi}{\boldsymbol{\phi}}
 \newcommand{\bPhi}{\boldsymbol{\Phi}}
 
+%% ---------------------------------------------------------------------------
+%% Optional Cursive Lowercase Calligraphic Font (DutchCal)
+%% ---------------------------------------------------------------------------
+%% Call \UseDutchCal in a paper's preamble to enable \mathdutchcal{...}
+%% and \mathdutchbcal{...} for lowercase cursive letters,
+%% without altering standard \mathcal.
+%% Usage: \UseDutchCal
+\makeatletter
+\newif\if@dutchcal@loaded
+\newcommand{\UseDutchCal}{%
+  \if@dutchcal@loaded\else
+    \@dutchcal@loadedtrue
+    \DeclareMathAlphabet{\mathdutchcal}{U}{dutchcal}{m}{n}%
+    \SetMathAlphabet{\mathdutchcal}{bold}{U}{dutchcal}{b}{n}%
+    \DeclareMathAlphabet{\mathdutchbcal}{U}{dutchcal}{b}{n}%
+  \fi
+}
+\@onlypreamble\UseDutchCal
+\makeatother
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
 %% End of Diffeology-macros.tex

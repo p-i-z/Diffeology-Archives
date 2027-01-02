@@ -93,14 +93,18 @@
 %%
 %% MARK: Theorem-like Environments (Manual Labeling)
 %%
-%% Each environment takes one argument #1, which is the label (number, name,
-%% or empty). The label is placed after the environment name.
+%% Each environment takes one optional argument [#1],
+%% which is the label (number, name, or empty).
+%% When non-empty,
+%% a single space is inserted automatically before #1,
+%% and the result is placed in bold before the period.
 %%
 %% Examples:
-%%   \begin{theorem}{}           → "Theorem." (no label)
-%%   \begin{theorem}{~1}         → "Theorem 1."
-%%   \begin{theorem}{ (Uniqueness)} → "Theorem (Uniqueness)."
-%%   \begin{theorem}{~2 (Main)}  → "Theorem 2 (Main)."
+%%   \begin{theorem}               → "Theorem." (no label)
+%%   \begin{theorem}[]             → "Theorem." (no label)
+%%   \begin{theorem}[1]            → "Theorem 1."
+%%   \begin{theorem}[(Uniqueness)] → "Theorem (Uniqueness)."
+%%   \begin{theorem}[2 (Main)]     → "Theorem 2 (Main)."
 %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -129,7 +133,7 @@
 }
 
 %% Corollary environment
-%\newtheorem*{proposition}{Proposition}
+%\newtheorem*{corollary}{Corollary}
 \newenvironment{corollary}[1][]{%
 \par\noindent
 \textbf{Corollary%
@@ -151,7 +155,7 @@
 \par\medskip
 }
 
-%% Proposition environment
+%% Theorem environment
 %\newtheorem*{theorem}{Theorem}
 \newenvironment{theorem}[1][]{%
 \par\noindent
