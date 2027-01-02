@@ -91,18 +91,18 @@
 
 %% Default arrow style for tikz-cd
 \tikzcdset{
-  arrow style=tikz,
-  diagrams={>={Straight Barb[scale=0.8]}}
+arrow style=tikz,
+diagrams={>={Straight Barb[scale=0.8]}}
 }
 
 %% Custom TikZ style for symbols on arrows
 \tikzset{
-  symbol/.style={
-    draw=none,
-    every to/.append style={
-      edge node={node [sloped, allow upside down, auto=false]{$#1$}}
-    }
-  }
+symbol/.style={
+draw=none,
+every to/.append style={
+edge node={node [sloped, allow upside down, auto=false]{$#1$}}
+}
+}
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -124,8 +124,8 @@
 
 %% Custom underlined text that handles letters with descenders (g, j, p, q, y)
 \newcommand{\smuline}[1]{%
-  \uline{\phantom{#1}}%
-  \llap{\contour{white}{#1}}%
+\uline{\phantom{#1}}%
+\llap{\contour{white}{#1}}%
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -135,6 +135,9 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \usepackage{enumitem} %This package provides user control over the layout of the three basic list environments: enumerate, itemize and description
+%% Use as follow to reduce the margin of the item mark
+%% \setlist[itemize]{leftmargin=1.5em}
+%% \setlist[enumerate]{leftmargin=1.5em}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%

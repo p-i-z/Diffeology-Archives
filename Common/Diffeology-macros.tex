@@ -202,6 +202,9 @@
 %% \DIsom : Smooth isomorphisms
 \newcommand{\DIsom}{\Isom^\infty}
 
+%% \Struct : space of structures inside some category, depends of the definition of the structure
+\newcommand{\Struct}{\operatorname{Struct}}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
 %% MARK: Differential Calculus
@@ -255,6 +258,8 @@
 %% A chosen volume form of a manifold $M$ of any dimension.
 %% If $\dim(M) = n$ then $\Vol \in \DForms^n(M)$.
 \newcommand{\Vol}{\mathbf{vol}}
+%% \bvol is an alias to follow the convention used for letters in bold math \bx \ba eetc.
+\let \bvol \Vol
 
 %% The surface form of a 2-dimensional manifold.
 %% This is a specific name for the volume form of a surface.
@@ -295,8 +300,8 @@
 %% Usage: \Supp(f) = closure of {x | f(x) ≠ 0}
 \newcommand{\Supp}{\operatorname{Supp}}
 
-%% \Id : Identity map
-\newcommand{\Id}{{\mathbf{1}}}
+%% \Id : Identity map in a set usage \Id_E for example
+\newcommand{\Id}{\mathbf{1}}
 
 %% \Eval : Evaluation map
 %% Usage: \Eval(f,x) = f(x)
@@ -374,7 +379,7 @@
 
 %% The identity of a group
 %% Usage: \id_G, the identity of the group G
-\newcommand{\id}{\boldsymbol{1}}
+\newcommand{\id}{\mathbf{1}}
 
 %% \Stab : Stabilizer of a point under a group action
 \newcommand{\Stab}{\mathrm{St}}
@@ -410,6 +415,10 @@
 
 %% The target map of a groupoid
 \newcommand{\Trg}{\operatorname{trg}}
+
+%% The germ of a local diffeomorphism use: \Germ(\phi)_x
+\newcommand{\Germ}{\operatorname{germ}}
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
@@ -877,6 +886,7 @@
 
 %% Bold math symbols
 \newcommand{\bmx}{{\boldsymbol x}}
+\newcommand{\bmg}{{\boldsymbol g}}
 
 %% Bold Greek letters
 \newcommand{\balpha}{\boldsymbol \alpha}

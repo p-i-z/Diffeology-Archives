@@ -53,14 +53,14 @@
 
 %% Theorem style for articles (no extra font styling, just bold heading)
 \newtheoremstyle{article}%
-  {7pt}%      Space above
-  {7pt}%      Space below
-  {}%         Body font (normal)
-  {0pt}%      Indent amount
-  {\bf}%      Theorem head font (bold)
-  {.\hspace{.5ex}}%      Punctuation after theorem head
-  {0pt}%      Space after theorem head
-  {}%         Theorem head spec (empty = normal)
+{7pt}%      Space above
+{7pt}%      Space below
+{}%         Body font (normal)
+{0pt}%      Indent amount
+{\bf}%      Theorem head font (bold)
+{.\hspace{.5ex}}%      Punctuation after theorem head
+{0pt}%      Space after theorem head
+{}%         Theorem head spec (empty = normal)
 
 \theoremstyle{article}
 \newtheorem{article}{}
@@ -107,60 +107,72 @@
 %% Definition environment
 %\newtheorem*{definition}{Definition}
 \newenvironment{definition}[1][]{%
-    \par\noindent
-    \textbf{Definition%
-        \ifx\relax#1\relax\else\ #1\fi
-    .}\ %
-    \ignorespaces
+\par\noindent
+\textbf{Definition%
+\ifx\relax#1\relax\else\ #1\fi
+.}\ %
+\ignorespaces
 }{%
-    \par\medskip
+\par\medskip
 }
 
 %% Proposition environment
 %\newtheorem*{proposition}{Proposition}
 \newenvironment{proposition}[1][]{%
-    \par\noindent
-    \textbf{Proposition%
-        \ifx\relax#1\relax\else\ #1\fi
-    .}\ %
-    \ignorespaces
+\par\noindent
+\textbf{Proposition%
+\ifx\relax#1\relax\else\ #1\fi
+.}\ %
+\ignorespaces
 }{%
-    \par\medskip
+\par\medskip
 }
 
 %% Corollary environment
 %\newtheorem*{proposition}{Proposition}
 \newenvironment{corollary}[1][]{%
-    \par\noindent
-    \textbf{Corollary%
-        \ifx\relax#1\relax\else\ #1\fi
-    .}\ %
-    \ignorespaces
+\par\noindent
+\textbf{Corollary%
+\ifx\relax#1\relax\else\ #1\fi
+.}\ %
+\ignorespaces
 }{%
-    \par\medskip
+\par\medskip
 }
 
 %% Lemma environment
-\newenvironment{lemma}%
-  {\noindent\textbf{Lemma.}}%
-  {}
+\newenvironment{lemma}[1][]{%
+\par\noindent
+\textbf{Lemma%
+\ifx\relax#1\relax\else\ #1\fi
+.}\ %
+\ignorespaces
+}{%
+\par\medskip
+}
 
 %% Proposition environment
 %\newtheorem*{theorem}{Theorem}
 \newenvironment{theorem}[1][]{%
-    \par\noindent
-    \textbf{Theorem%
-        \ifx\relax#1\relax\else\ #1\fi
-    .}\ %
-    \ignorespaces
+\par\noindent
+\textbf{Theorem%
+\ifx\relax#1\relax\else\ #1\fi
+.}\ %
+\ignorespaces
 }{%
-    \par\medskip
+\par\medskip
 }
 
 %% Remark environment
-\newenvironment{remark}%
-  {\noindent\textbf{Remark.}}%
-  {}
+\newenvironment{remark}[1][]{%
+\par\noindent
+\textbf{Remark%
+\ifx\relax#1\relax\else\ #1\fi
+.}\ %
+\ignorespaces
+}{%
+\par\medskip
+}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
@@ -170,9 +182,9 @@
 
 %% Proof environment (standard, no manual label)
 \renewenvironment{proof}%
-  {\noindent\textit{Proof.~}}%
-  {~\nolinebreak$\square$}
- 
+{\noindent\textit{Proof.~}}%
+{~\nolinebreak$\square$}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
 %% MARK: Text Utilities
